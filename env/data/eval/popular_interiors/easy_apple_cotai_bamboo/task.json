@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "task_id": "popular_interiors_easy_apple_cotai_bamboo",
+  "split": "eval",
+  "held_out_from_training": true,
+  "style": "popular_interiors",
+  "style_label": "Popular Interiors",
+  "difficulty": "easy",
+  "room_type": "Flagship retail pavilion",
+  "title": "Apple Cotai Central — Bamboo Grove Flagship (Foster + Partners, Macau)",
+  "agent_visible": {
+    "primary_image": "primary.jpg",
+    "width": 1600,
+    "height": 900,
+    "recommended_bounds": {
+      "width": 22,
+      "height": 11,
+      "length": 22
+    }
+  },
+  "verifier_private": {
+    "additional_perspectives": [],
+    "architectural_characteristics": [
+      "Minimalist symmetrical retail pavilion anchored by a towering central square sky-lightwell filled with illuminated live green bamboo groves rising from crisp white rectangular planters",
+      "Continuous floor-to-ceiling perimeter glass curtain walls backed by a lush backlit bamboo garden beneath an upper band of pale translucent stone-composite panels",
+      "Smooth matte-white ceiling plane cut with a dramatic centered square skylight opening and crisp recessed black perimeter track lines",
+      "Signature warm light-oak Apple display tables arranged neatly on the left and a cluster of minimalist wooden cube Forum stools arranged on the right over a seamless pale terrazzo/concrete floor"
+    ],
+    "evaluation_criteria": [
+      "Must feature a centered tall square skylight opening in a smooth white ceiling with dense illuminated green bamboo stalks rising straight through from white floor planters",
+      "Perimeter walls must combine floor-to-ceiling glass revealing continuous exterior bamboo greenery topped by a clean upper stone/concrete frieze band",
+      "Floor must be pale seamless polished stone/concrete organized with signature light-oak product tables (left) and grouped wooden cube Forum stools (right)",
+      "Circulation around the central bamboo sanctuary and between the tables and stools must remain wide, open, and fully navigable"
+    ]
+  },
+  "provenance": {
+    "discovery_platform": "user_curated + fosterandpartners.com",
+    "discovery_url": "https://www.fosterandpartners.com/projects/apple-cotai-central",
+    "original_source_url": "https://www.dezeen.com/2018/07/04/apple-cotai-central-store-macau-foster-and-partners/",
+    "primary_image_url": "local://user_reference_apple_cotai_central_macau",
+    "attribution": "Foster + Partners & Apple Design (2018) — Apple Cotai Central, Macau; user-curated reference",
+    "license": "Editorial / All Rights Reserved (Foster + Partners / Apple; non-commercial research reference only)",
+    "redistribution_note": "Cached locally for non-commercial held-out evaluation only; follow provenance URLs for original rights holders."
+  }
+}

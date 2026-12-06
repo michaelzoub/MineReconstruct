@@ -1,0 +1,113 @@
+{
+  "agent_model": "anthropic/claude-sonnet-5.5",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "bounds": {
+    "min_x": 0,
+    "max_x": 23,
+    "min_y": 0,
+    "max_y": 11,
+    "min_z": 0,
+    "max_z": 23
+  },
+  "max_blocks": 6500,
+  "turns_executed": 2,
+  "total_tool_calls": 5,
+  "rollout_duration_s": 85.68,
+  "usage": {
+    "prompt_tokens": 18153,
+    "completion_tokens": 9952,
+    "total_tokens": 28105,
+    "estimated_cost_usd": 0.135826
+  },
+  "submission": {
+    "spawn": [
+      12,
+      1,
+      17
+    ],
+    "look_at": [
+      12.0,
+      2.5,
+      4.0
+    ],
+    "ceiling_y": 6,
+    "notes": "Living room with courtyard garden, curtain, fireplace wall with shelf niches, sofas, coffee table, chairs, ottomans, sideboard, lamps.",
+    "submitted_by_agent": true
+  },
+  "trajectory": [
+    {
+      "turn": 1,
+      "latency_s": 69.194,
+      "prompt_tokens": 5910,
+      "completion_tokens": 8847,
+      "assistant_text": "",
+      "tool_calls": [
+        {
+          "id": "toolu_vrtx_01G4sJsj6ynHSo7tyrGWYT66",
+          "name": "mc_run_builder",
+          "arguments": {
+            "code": "def build(world):\n    F = world.fill\n    S = world.set_block\n    # base\n    F(0,0,0,23,0,7,\"grass_block\")\n    F(0,0,8,23,0,23,\"smooth_sandstone\")\n    for x in range(0,23):\n        for z in range(0,8):\n            if (x*5+z*3)%7==0: S(x,0,z,\"podzol\")\n            if x<5 and z>=5: S(x,0,z,\"sandstone\")\n    # room shell\n    F(0,1,23,23,6,23,\"smooth_quartz\")\n    F(0,1,8,0,6,22,\"smooth_quartz\")\n    F(22,1,8,23,6,22,\"smooth_quartz\")\n    F(0,7,8,23,7,23,\"birch_planks\")\n    F(0,6,8,23,6,8,\"black_concrete\")\n    # glass left corner\n    F(0,1,8,0,5,12,\"air\")\n    F(0,1,8,0,5,8,\"black_stained_glass_pane\")\n    F(0,1,12,0,5,12,\"black_stained_glass_pane\")\n    # doorway\n    F(20,1,23,21,3,23,\"air\")\n    # courtyard walls\n    F(0,1,0,0,5,7,\"calcite\")\n    F(23,1,0,23,5,7,\"calcite\")\n    for x in range(0,24):\n        h = 5 - x//9\n        F(x,1,2,x,h,2,\"calcite\")\n    F(0,6,8,0,6,8,\"black_concrete\")\n    # curtains\n    F(15,1,9,19,6,9,\"brown_wool\")\n    for x in range(15,20):\n        for y in range(1,7):\n            if (x+y)%3==0: S(x,y,9,\"orange_terracotta\")\n    F(1,1,9,2,6,9,\"brown_wool\")\n    # fireplace\n    F(22,3,13,22,4,15,\"air\")\n    F(23,3,13,23,4,15,\"black_concrete\")\n    S(22,3,14,\"campfire[lit=true]\")\n    F(21,2,12,22,2,16,\"quartz_slab[type=bottom]\")\n    F(22,1,12,22,1,16,\"air\")\n    for z in (12,13,14):\n        S(22,1,z,\"oak_log[axis=z]\")\n    S(22,1,13,\"spruce_log[axis=x]\")\n    F(22,2,18,22,5,20,\"air\")\n    for y in (3,4,5):\n        F(22,y,18,22,y,20,\"oak_slab[type=top]\")\n    S(22,4,19,\"decorated_pot\"); S(22,5,18,\"potted_fern\"); S(22,3,20,\"potted_bamboo\")\n    F(22,6,18,22,6,20,\"smooth_quartz\")\n    # ceiling spots + light\n    for (x,z) in [(6,12),(15,12),(20,14),(10,17),(4,19),(17,19)]:\n        S(x,6,z,\"black_concrete\")\n        S(x+1,7,z,\"ochre_froglight\")\n    S(11,7,15,\"ochre_froglight\")\n    # rug\n    F(5,1,10,19,1,18,\"brown_carpet\")\n    # back sofa\n    F(9,1,10,17,1,12,\"white_wool\")\n    F(9,2,10,17,3,10,\"white_wool\")\n    F(9,2,11,9,2,12,\"white_wool\"); F(17,2,11,17,2,12,\"white_wool\")\n    F(9,3,10,9,3,10,\"white_wool\")\n    # front sofa\n    F(7,1,19,17,1,21,\"white_wool\")\n    F(7,2,21,17,3,21,\"white_wool\")\n    F(7,2,19,7,2,20,\"white_wool\"); F(17,2,19,17,2,20,\"white_wool\")\n    # coffee table\n    F(10,2,14,14,2,15,\"dark_oak_slab[type=bottom]\")\n    F(11,2,14,13,2,15,\"dark_oak_planks\")\n    S(12,1,14,\"dark_oak_log[axis=y]\"); S(12,1,15,\"dark_oak_log[axis=y]\"); S(13,1,14,\"dark_oak_log[axis=y]\")\n    S(12,3,14,\"flower_pot\")\n    # chairs\n    for z in (13,16):\n        S(5,1,z,\"dark_oak_planks\"); F(5,2,z,5,3,z,\"black_concrete\")\n        S(6,1,z,\"dark_oak_planks\"); S(6,2,z,\"green_carpet\")\n        S(7,1,z,\"dark_oak_planks\")\n    # ottomans\n    F(17,1,13,18,1,14,\"mangrove_planks\"); F(17,2,13,18,2,14,\"light_gray_wool\")\n    F(19,1,16,20,1,17,\"mangrove_planks\"); F(19,2,16,20,2,17,\"gray_wool\")\n    # sideboard\n    F(1,1,14,2,2,19,\"jungle_planks\")\n    for z in range(14,20,2):\n        S(2,2,z,\"jungle_trapdoor[facing=east,half=bottom,open=true]\")\n    F(1,3,16,1,3,16,\"white_wool\"); S(1,4,16,\"sea_lantern\"); S(1,5,16,\"white_wool\")\n    S(2,3,18,\"lantern\")\n    # floor lamp\n    F(4,1,10,4,1,10,\"black_concrete\")\n    F(4,2,10,4,6,10,\"iron_bars\")\n    S(4,5,10,\"red_concrete\"); S(4,6,10,\"end_rod[facing=down]\")\n    # courtyard plants\n    trunks=[(7,5,4),(11,4,3),(19,4,4)]\n    for (tx,tz,h) in trunks:\n        F(tx,1,tz,tx,h,tz,\"dark_oak_log[axis=y]\")\n        for dx in range(-2,3):\n            for dz in range(-2,3):\n                if abs(dx)+abs(dz)<=3 and (dx,dz)!=(0,0):\n                    S(tx+dx,h+1,tz+dz,\"jungle_leaves[persistent=true]\")\n        for dx,dz in [(0,1),(0,-1),(1,0),(-1,0),(0,0)]:\n            S(tx+dx,h+2,tz+dz,\"jungle_leaves[persistent=true]\")\n    for x in range(1,23):\n        for z in range(3,8):\n            k=(x*7+z*13)%6\n            if k==0: S(x,1,z,\"fern\")\n            elif k==1: S(x,1,z,\"large_fern[half=lower]\"); S(x,2,z,\"large_fern[half=upper]\")\n            elif k==2 and x<9: F(x,1,z,x,2,z,\"azalea_leaves[persistent=true]\")\n            elif k==3: S(x,1,z,\"flowering_azalea_leaves[persistent=true]\")\n    # background trees\n    for (tx,h) in [(2,8),(6,9),(10,7),(14,9),(18,8),(21,9)]:\n        F(tx,1,0,tx,h,0,\"jungle_log[axis=y]\")\n        for dx in range(-2,3):\n            for dz in range(0,2):\n                for dy in (h-1,h,h+1):\n                    if abs(dx)+(dy-h)*(dy-h)<=3:\n                        S(tx+dx,dy,dz,\"jungle_leaves[persistent=true]\")\n    F(0,7,0,23,7,0,\"air\")\n",
+            "reset_first": true
+          },
+          "result": "{\"ok\": true, \"exec_ms\": 1.92, \"total_blocks\": 2214, \"budget_remaining\": 4286, \"ops_count\": 510, \"unique_block_states\": 44}"
+        },
+        {
+          "id": "toolu_vrtx_01BCwxHdjGXn3ddyMJjLBAU2",
+          "name": "mc_inspect_state",
+          "arguments": {
+            "spawn_x": 12,
+            "spawn_y": 1,
+            "spawn_z": 17
+          },
+          "result": "{\n  \"total_blocks\": 2214,\n  \"max_blocks\": 6500,\n  \"violations_count\": 0,\n  \"recent_violations\": [],\n  \"spawn_checked\": [\n    12,\n    1,\n    17\n  ],\n  \"spawn_is_standable\": true,\n  \"spawn_blocks\": {\n    \"below\": \"minecraft:smooth_sandstone\",\n    \"feet\": \"minecraft:brown_carpet\",\n    \"head\": \"minecraft:air\"\n  },\n  \"navigability\": {\n    \"compute_ms\": 12.517,\n    \"total_standable_interior_cells\": 847,\n    \"reachable_cells\": 381,\n    \"unreachable_cells\": 466,\n    \"reachable_coverage_ratio\": 0.4498,\n    \"inaccessible_components\": [\n      {\n        \"cell_count\": 22,\n        \"bbox\": {\n          \"min\": [\n            1,\n            1,\n            1\n          ],\n          \"max\": [\n            22,\n            1,\n            1\n          ]\n        }\n      },\n      {\n        \"cell_count\": 407,\n        \"bbox\": {\n          \"min\": [\n            1,\n            4,\n            2\n          ],\n          \"max\": [\n            22,\n            8,\n            22\n          ]\n        }\n      },\n      {\n        \"cell_count\": 11,\n        \"bbox\": {\n          \"min\": [\n            19,\n            3,\n            12\n          ],\n          \"max\": [\n            22,\n            3,\n            17\n          ]\n        }\n      },\n      {\n        \"cell_count\": 11,\n        \"bbox\": {\n          \"min\": [\n            1,\n            3,\n            14\n          ],\n          \"max\": [\n            2,\n            3,\n            19\n          ]\n        }\n      },\n      {\n        \"cell_count\": 10,\n        \"bbox\": {\n          \"min\": [\n            10,\n            3,\n            14\n          ],\n          \"max\": [\n            14,\n            4,\n            15\n          ]\n        }\n      },\n      {\n        \"cell_count\": 1,\n        \"bbox\": {\n          \"min\": [\n            5,\n            4,\n            13\n          ],\n          \"max\": [\n            5,\n            4,\n            13\n          ]\n        }\n      },\n      {\n        \"cell_count\": 3,\n        \"bbox\": {\n          \"min\": [\n            9,\n            9,\n            1\n          ],\n          \"max\": [\n            11,\n            9,\n            1\n          ]\n        }\n      },\n      {\n        \"cell_count\": 1,\n        \"bbox\": {\n          \"min\": [\n            5,\n            4,\n            16\n          ],\n          \"max\": [\n            5,\n            4,\n            16\n          ]\n        }\n      }\n    ]\n  },\n  \"top_materials\": {\n    \"smooth_sandstone\": 384,\n    \"birch_planks\": 377,\n    \"smooth_quartz\": 346,\n    \"jungle_leaves\": 220,\n    \"calcite\": 168,\n    \"grass_block\": 153,\n    \"white_wool\": 110,\n    \"brown_carpet\": 93,\n    \"black_concrete\": 41,\n    \"large_fern\": 38,\n    \"jungle_log\": 35,\n    \"brown_wool\": 32,\n    \"podzol\": 24,\n    \"jungle_planks\": 21,\n    \"fern\": 18,\n    \"flowering_azalea_leaves\": 18,\n    \"sandstone\": 15,\n    \"azalea_leaves\": 14,\n    \"dark_oak_planks\": 12,\n    \"dark_oak_log\": 12,\n    \"quartz_slab\": 10,\n    \"black_stained_glass_pane\": 10,\n    \"orange_terracotta\": 10,\n    \"mangrove_planks\": 8,\n    \"ochre_froglight\": 7\n  }\n}"
+        },
+        {
+          "id": "toolu_vrtx_013tvXNMiEWeNoQTT2P5BcBt",
+          "name": "mc_render_preview",
+          "arguments": {
+            "cam_x": 12,
+            "cam_y": 3.2,
+            "cam_z": 22,
+            "look_x": 12,
+            "look_y": 2.5,
+            "look_z": 4,
+            "cutaway_y": 6
+          },
+          "result": "{\"ok\": true, \"rendered_views\": [\"01_reference_preview\", \"02_diagonal_preview\", \"03_isometric_cutaway_preview\"], \"note\": \"Preview images are attached in the next user observation message.\"}"
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "latency_s": 9.502,
+      "prompt_tokens": 12243,
+      "completion_tokens": 1105,
+      "assistant_text": "",
+      "tool_calls": [
+        {
+          "id": "toolu_vrtx_01JbtatJSTwS63RP1SMeaocK",
+          "name": "mc_run_builder",
+          "arguments": {
+            "code": "def build(world):\n    for x in range(15,20):\n        for y in range(1,7):\n            world.set_block(x,y,9,\"terracotta\" if x%2==0 else \"brown_wool\")\n    for (x,z) in [(6,12),(15,12),(20,14),(10,17),(4,19),(17,19)]:\n        world.set_block(x,6,z,\"polished_blackstone_button[face=ceiling,facing=north]\")\n"
+          },
+          "result": "{\"ok\": true, \"exec_ms\": 0.16, \"total_blocks\": 2214, \"budget_remaining\": 4286, \"ops_count\": 546, \"unique_block_states\": 45}"
+        },
+        {
+          "id": "toolu_vrtx_01NVZjSMp4psVqVVYv5SVBLW",
+          "name": "mc_submit_reconstruction",
+          "arguments": {
+            "spawn_x": 12,
+            "spawn_y": 1,
+            "spawn_z": 17,
+            "look_x": 12,
+            "look_y": 2.5,
+            "look_z": 4,
+            "ceiling_y": 6,
+            "notes": "Living room with courtyard garden, curtain, fireplace wall with shelf niches, sofas, coffee table, chairs, ottomans, sideboard, lamps."
+          },
+          "result": "{\"ok\": true, \"submitted\": true, \"total_blocks\": 2214, \"spawn\": [12, 1, 17]}"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "benchmarks": [
+    {
+      "scene": "study_room_8x6x8",
+      "final_non_air_blocks": 267,
+      "parity_all_modes_identical": true,
+      "mode_a_atomic_place_block": {
+        "tool_calls_required": 267,
+        "approx_action_tokens": 6981,
+        "sim_exec_ms": 0.194
+      },
+      "mode_b_coarse_fill_and_place": {
+        "tool_calls_required": 15,
+        "approx_action_tokens": 445,
+        "sim_exec_ms": 0.126
+      },
+      "mode_c_sandboxed_programmatic": {
+        "tool_calls_required": 1,
+        "approx_action_tokens": 157,
+        "static_check_ms": 0.153,
+        "in_process_exec_ms": 0.177,
+        "isolated_spawn_worker_ms": 63.12,
+        "world_ops_dispatched": 15
+      }
+    },
+    {
+      "scene": "three_room_suite_16x6x12",
+      "final_non_air_blocks": 718,
+      "parity_all_modes_identical": true,
+      "mode_a_atomic_place_block": {
+        "tool_calls_required": 718,
+        "approx_action_tokens": 18865,
+        "sim_exec_ms": 0.438
+      },
+      "mode_b_coarse_fill_and_place": {
+        "tool_calls_required": 23,
+        "approx_action_tokens": 690,
+        "sim_exec_ms": 0.123
+      },
+      "mode_c_sandboxed_programmatic": {
+        "tool_calls_required": 1,
+        "approx_action_tokens": 372,
+        "static_check_ms": 0.51,
+        "in_process_exec_ms": 0.124,
+        "isolated_spawn_worker_ms": 35.77,
+        "world_ops_dispatched": 23
+      }
+    }
+  ],
+  "security_tests": {
+    "import_os": {
+      "blocked": true,
+      "error": "SandboxViolation: line 1: disallowed syntax Import"
+    },
+    "dunder_class_escape": {
+      "blocked": true,
+      "error": "SandboxViolation: line 2: private attribute '.__bases__' forbidden"
+    },
+    "str_format_escape": {
+      "blocked": true,
+      "error": "SandboxViolation: line 2: disallowed attribute '.format'"
+    },
+    "open_file": {
+      "blocked": true,
+      "error": "SandboxViolation: line 2: forbidden identifier 'open'"
+    },
+    "private_facade_attr": {
+      "blocked": true,
+      "error": "SandboxViolation: line 2: disallowed attribute '.blocks'"
+    },
+    "out_of_bounds": {
+      "blocked": true,
+      "error": "ValueError: Out of bounds: (99,2,99)"
+    },
+    "budget_overflow": {
+      "blocked": true,
+      "error": "ValueError: Fill exceeds block budget (384 > 50)"
+    },
+    "infinite_loop_worker_kill": {
+      "blocked": true,
+      "error": "TimeoutError: worker killed after 0.25s",
+      "wall_ms": 252.53
+    }
+  },
+  "all_security_tests_blocked": true
+}

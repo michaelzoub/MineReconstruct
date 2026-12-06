@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Minecraft server & showcase client runtime binaries, packs & world saves (re-downloadable / ephemeral)
+*.jar
+env/rendering/runtime/
+bench/runs/**/mc_server/
+experiments/**/server/
+experiments/**/world*/
+experiments/**/logs/
+experiments/**/cache/
+experiments/**/versions/
+experiments/**/libraries/
+experiments/03_voyager/voyager_src/
+experiments/08_reference_envs/prime_envs/
+experiments/08_reference_envs/repos/
+
+# Verifiers run outputs
+outputs/
+*.log
+
+# OS / Editor
+.DS_Store
+.env

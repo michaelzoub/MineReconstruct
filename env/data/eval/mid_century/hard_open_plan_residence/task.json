@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "task_id": "mid_century_hard_open_plan_residence",
+  "split": "eval",
+  "held_out_from_training": true,
+  "style": "mid_century",
+  "style_label": "Mid-century modern",
+  "difficulty": "hard",
+  "room_type": "Open-plan residence",
+  "title": "Richard Neutra Open-Plan Hillside Residence (Brentwood)",
+  "agent_visible": {
+    "primary_image": "primary.jpg",
+    "width": 1400,
+    "height": 934,
+    "recommended_bounds": {
+      "width": 24,
+      "height": 10,
+      "length": 20
+    }
+  },
+  "verifier_private": {
+    "additional_perspectives": [],
+    "architectural_characteristics": [
+      "Expansive open-plan dining and living volume without dividing interior partition walls",
+      "Continuous floor-to-ceiling mitered glass curtain wall with slim vertical mullions framing hillside views",
+      "Full-height built-in teak bookshelf wall anchoring the interior structural core",
+      "Coordinated mid-century walnut/teak furnishings: circular dining table with chairs, floating credenza, low armchairs, and glass coffee table",
+      "Neutral light flat ceiling and seamless floor plane unifying the dining and living zones"
+    ],
+    "evaluation_criteria": [
+      "Must form a unified open-plan space containing distinct yet visually connected dining (foreground) and living (background) zones",
+      "Panoramic corner/perimeter glazing must span near floor-to-ceiling height across at least two walls",
+      "Full-height built-in bookshelf partition/wall must anchor the right-center core between zones",
+      "Both dining ensemble (table + surrounding chairs + credenza) and lounge ensemble (chairs + low table) must be clearly distinguishable and scaled realistically",
+      "Sightlines and walkable circulation must flow smoothly between dining, bookshelf core, and window-side lounge"
+    ]
+  },
+  "provenance": {
+    "discovery_platform": "cosmos.so",
+    "discovery_url": "https://www.cosmos.so/e/2060148865",
+    "original_source_url": "https://www.dwell.com/article/midcentury-modern-neutra-home-for-sale-brentwood-7f0e0621/6470751708570550272",
+    "primary_image_url": "https://cdn.cosmos.so/ce33c791-c36a-45d7-9bdd-e2cc8db49811",
+    "attribution": "Richard Neutra (Architect); featured in Dwell Magazine via Cosmos.so (element 2060148865)",
+    "license": "Editorial / All Rights Reserved (Dwell Magazine; non-commercial research reference only)",
+    "redistribution_note": "Cached locally for non-commercial held-out evaluation only; follow provenance URLs for original rights holders."
+  }
+}

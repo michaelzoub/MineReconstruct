@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "task_id": "popular_interiors_hard_nypl_rose_reading_room",
+  "split": "eval",
+  "held_out_from_training": true,
+  "style": "popular_interiors",
+  "style_label": "Popular Interiors",
+  "difficulty": "hard",
+  "room_type": "Grand reading room",
+  "title": "New York Public Library — Rose Main Reading Room (Carrère & Hastings, 1911)",
+  "agent_visible": {
+    "primary_image": "primary.jpg",
+    "width": 1920,
+    "height": 1280,
+    "recommended_bounds": {
+      "width": 22,
+      "height": 15,
+      "length": 28
+    }
+  },
+  "verifier_private": {
+    "additional_perspectives": [
+      {
+        "file": "perspective_2.jpg",
+        "width": 1920,
+        "height": 1280,
+        "bytes": 737960,
+        "source_image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Book_Shelves_and_Computers_%285914150081%29.jpg",
+        "view_description": "Side-aisle perspective running along the two-tier oak perimeter bookshelves and balcony balustrade looking across the long oak tables and chandeliers."
+      },
+      {
+        "file": "perspective_3.jpg",
+        "width": 1920,
+        "height": 1440,
+        "bytes": 607292,
+        "source_image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Every_Room_A_Rose_%2842548929781%29.jpg",
+        "view_description": "Oblique view highlighting the towering semicircular arched mullioned windows, stone pilasters, upper gallery railing, and glowing brass chandeliers."
+      }
+    ],
+    "architectural_characteristics": [
+      "Monumental Beaux-Arts reading hall crowned by a deeply coffered dark-wood and gilded ceiling inset with painted sky-and-cloud ceiling murals",
+      "Towering symmetrical rows of tall semicircular arched mullioned clerestory windows lining both pale limestone side walls",
+      "Continuous two-tier warm oak perimeter bookcases with an upper balustraded gallery walkway beneath the tall arched windows",
+      "Dual rows of grand bronze-and-crystal chandeliers suspended high above long parallel oak reading tables outfitted with glowing brass banker's lamps and wooden chairs",
+      "Wide central wood-and-stone axial promenade leading to the central carved oak book-delivery screen at the far end"
+    ],
+    "evaluation_criteria": [
+      "Must construct a grand symmetrical tall hall topped by a deeply coffered dark-wood and gold ceiling featuring bright pale-blue/cloud mural panels along the central spine",
+      "Both long side walls must pair continuous two-tier wood bookshelves and upper narrow gallery rail beneath towering arched mullioned windows",
+      "Two symmetrical rows of long wooden reading tables with chairs and warm glowing desk lamps must flank a wide central walkway leading to the central wood delivery desk",
+      "Suspended glowing chandeliers must hang rhythmically in two parallel rows down the length of the hall while keeping all floor aisles cleanly navigable"
+    ]
+  },
+  "provenance": {
+    "discovery_platform": "commons.wikimedia.org",
+    "discovery_url": "https://commons.wikimedia.org/wiki/File:Grand_Study_Hall,_New_York_Public_Library_(5914733818).jpg",
+    "original_source_url": "https://www.nypl.org/locations/schwarzman/rose-main-reading-room",
+    "primary_image_url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Grand_Study_Hall%2C_New_York_Public_Library_%285914733818%29.jpg",
+    "attribution": "Carrère and Hastings (Architects, 1911) — Rose Main Reading Room, NYPL; photos by Alex Proimos (CC BY 2.0) & Los Paseos (CC BY-SA 2.0)",
+    "license": "CC BY 2.0 (additional perspective CC BY-SA 2.0)",
+    "redistribution_note": "Licensed under Creative Commons via Wikimedia Commons; attribution preserved per license terms."
+  }
+}

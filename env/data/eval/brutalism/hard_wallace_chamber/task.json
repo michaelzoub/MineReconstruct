@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "task_id": "brutalism_hard_wallace_chamber",
+  "split": "eval",
+  "held_out_from_training": true,
+  "style": "brutalism",
+  "style_label": "Brutalism",
+  "difficulty": "hard",
+  "room_type": "Executive chamber",
+  "title": "Wallace Corporation Brutalist Chamber (Blade Runner 2049, Dennis Gassner)",
+  "agent_visible": {
+    "primary_image": "primary.jpg",
+    "width": 1280,
+    "height": 546,
+    "recommended_bounds": {
+      "width": 22,
+      "height": 11,
+      "length": 20
+    }
+  },
+  "verifier_private": {
+    "additional_perspectives": [],
+    "architectural_characteristics": [
+      "Monolithic windowless brutalist chamber enclosed by large-format paneled concrete/rammed-stone walls with crisp recessed joint lines",
+      "Centered deeply recessed square ceiling lightwell flooding the chamber with warm amber caustic light reflections",
+      "Two symmetrical monolithic block plinths flanking the rear wall, each topped with a slender vertical sculptural monolith",
+      "Wide cantilevered dark monolithic executive desk centered on a dark rectangular rug, paired with a sculptural pale chair behind and a curved lounge chair in the foreground corner",
+      "Stark symmetrical axial composition emphasizing negative space, heavy massing, and dramatic overhead warm illumination"
+    ],
+    "evaluation_criteria": [
+      "Must construct a grand single-level rectilinear monolithic chamber with seamless paneled stone/concrete walls and zero exterior windows",
+      "Ceiling must feature a centered deeply recessed rectangular skylight/lightwell serving as the primary warm amber light source",
+      "Rear wall must include the two symmetrical stepped concrete/stone corner plinths framing the central axial space",
+      "Central furniture ensemble must include the wide cantilevered dark executive desk resting over a dark rectangular floor rug with seating behind it and an accent chair in the foreground corner",
+      "Warm amber/ochre architectural lighting and dark monolithic proportions must remain cohesive and fully navigable across interior and cutaway views"
+    ]
+  },
+  "provenance": {
+    "discovery_platform": "film-grab.com",
+    "discovery_url": "https://film-grab.com/2019/05/24/blade-runner-2049/#bladerunner039",
+    "original_source_url": "https://film-grab.com/2019/05/24/blade-runner-2049/",
+    "primary_image_url": "https://film-grab.com/wp-content/uploads/photo-gallery/bladerunner039.jpg",
+    "attribution": "Blade Runner 2049 (2017) — Production Designer: Dennis Gassner; Cinematographer: Roger Deakins; curated via FILMGRAB",
+    "license": "Editorial / Fair-Use Film Still (All Rights Reserved by Alcon Entertainment / Warner Bros.; non-commercial research reference only)",
+    "redistribution_note": "Cached locally for non-commercial held-out evaluation only; follow provenance URLs for original rights holders."
+  }
+}

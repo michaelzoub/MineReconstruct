@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MineReconstruct Schematic Renderer Harness</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #1e2430; }
+    #canvas { width: 800px; height: 600px; display: block; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/node_modules/schematic-renderer/node_modules/three/build/three.module.js",
+        "nucleation": "/node_modules/nucleation/nucleation.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="canvas" width="800" height="600"></canvas>
+  <script type="module">
+    import { SchematicRenderer } from "/node_modules/schematic-renderer/dist/schematic-renderer.es.js";
+
+    window.__logs = [];
+    window.__errors = [];
+    const origErr = console.error;
+    console.error = (...args) => { window.__errors.push(args.map(String).join(" ")); origErr(...args); };
+
+    window.initRenderer = async (schemUrl, schemId) => {
+      const canvas = document.getElementById("canvas");
+      return new Promise((resolve, reject) => {
+        let resolved = false;
+        const timer = setTimeout(() => {
+          if (!resolved) reject(new Error("Timed out waiting for schematic render"));
+        }, 25000);
+
+        const renderer = new SchematicRenderer(
+          canvas,
+          {
+            [schemId]: async () => {
+              const r = await fetch(schemUrl);
+              if (!r.ok) throw new Error(`HTTP ${r.status} fetching ${schemUrl}`);
+              return r.arrayBuffer();
+            },
+          },
+          {
+            default_pack: async () => {
+              const r = await fetch("/node_modules/schematic-renderer/dist/pack.zip");
+              if (!r.ok) throw new Error(`HTTP ${r.status} fetching pack.zip`);
+              return r.blob();
+            },
+          },
+          {
+            backgroundColor: 0x87ceeb,
+            showGrid: false,
+            showAxes: false,
+            showRenderingBoundsHelper: false,
+            enableInteraction: false,
+            enableDragAndDrop: false,
+            enableGizmos: false,
+            enableProgressBar: false,
+            enableAdaptiveFPS: false,
+            meshBuildingMode: "batched",
+            sidebarOptions: { enabled: false },
+            cameraOptions: {
+              defaultCameraPreset: "perspective",
+              enableZoomInOnLoad: false,
+              autoOrbitAfterZoom: false,
+              useTightBounds: true,
+            },
+            postProcessingOptions: {
+              enabled: true,
+              enableSSAO: true,
+              enableSMAA: true,
+              enableGamma: true,
+            },
+            callbacks: {
+              onSchematicRendered: (id) => {
+                window.__logs.push(`rendered:${id}`);
+                if (!resolved) {
+                  resolved = true;
+                  clearTimeout(timer);
+                  window.__renderer = renderer;
+                  window.__schemId = id;
+                  resolve({ ok: true, id });
+                }
+              },
+            },
+          }
+        );
+        window.__renderer = renderer;
+      });
+    };
+
+    window.setCameraAndCapture = async ({ preset, localPos, localTarget, fov, maxY, isoPitch, isoYaw, width = 800, height = 600 }) => {
+      const r = window.__renderer;
+      const schem = r.schematicManager.getSchematic(window.__schemId);
+      if (schem) {
+        if (typeof maxY === "number") {
+          schem.setRenderingBounds([0, 0, 0], [8, maxY, 8], false);
+          await schem.rebuildMesh();
+        } else if (schem.renderingBounds && schem.renderingBounds.enabled) {
+          schem.resetRenderingBounds();
+          await schem.rebuildMesh();
+        }
+      }
+      // Compute schematic world-space origin (min corner) from group/boundingBox
+      const box = new (await import("three")).Box3().setFromObject(schem.group);
+      const ox = box.min.x;
+      const oy = box.min.y;
+      const oz = box.min.z;
+
+      if (preset) {
+        r.cameraManager.switchCameraPreset(preset);
+      }
+      if (preset === "isometric") {
+        if (typeof isoPitch === "number") {
+          r.setIsometricAngles(isoPitch, isoYaw ?? 45);
+        }
+        await r.cameraManager.focusOnSchematics({ animationDuration: 0, padding: 0.12 });
+      } else if (localPos && localTarget) {
+        const worldPos = [ox + localPos[0], oy + localPos[1], oz + localPos[2]];
+        const worldTarget = [ox + localTarget[0], oy + localTarget[1], oz + localTarget[2]];
+        if (typeof fov === "number") {
+          r.cameraManager.activeCamera.fov = fov;
+          if (r.cameraManager.activeCamera.camera.updateProjectionMatrix) {
+            r.cameraManager.activeCamera.camera.updateProjectionMatrix();
+          }
+        }
+        r.cameraManager.activeCamera.setPositionLookAt(worldPos, worldTarget);
+      }
+      // Allow 4 animation frames so bounds/camera/SSAO settle
+      await new Promise((res) =>
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() =>
+            requestAnimationFrame(() => requestAnimationFrame(res))
+          )
+        )
+      );
+      const blob = await r.takeScreenshot({ format: "image/png", width, height });
+      const buf = await blob.arrayBuffer();
+      const bytes = new Uint8Array(buf);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    };
+  </script>
+</body>
+</html>

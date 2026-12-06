@@ -1,0 +1,156 @@
+{
+  "ok": true,
+  "scene": "bauhaus_hard_open_plan_interior (Casa de Vidro)",
+  "comparison_sheet": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/e2e_runs/hard_open_plan_interior/comparison_eval_vs_showcase.png",
+  "compose_only": false,
+  "showcase": {
+    "mode": "showcase",
+    "joined_server": true,
+    "server_boot_ms": 4851.88,
+    "client_join_ms": 8068.52,
+    "total_wall_ms": 31513.28,
+    "config": {
+      "shader_pack": "rethinking-voxels_beta18d",
+      "enable_shaders": true,
+      "resource_pack": "ModernArch R304 [1.20.3-1.21.2] [128x].zip",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "time_of_day": 1800
+    },
+    "captures": [
+      {
+        "name": "01_primary_pavilion",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/e2e_runs/hard_open_plan_interior/comparison_showcase/01_primary_pavilion.png",
+        "captured": true,
+        "bytes": 10010007,
+        "capture_ms": 1208.17,
+        "method": "minecraft_f2",
+        "hud_hidden": true,
+        "mc_pose": {
+          "x": 13.5,
+          "y": -53.22,
+          "z": 26.2,
+          "yaw": -173.73,
+          "pitch": 0.63
+        }
+      },
+      {
+        "name": "02_reverse_gallery",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/e2e_runs/hard_open_plan_interior/comparison_showcase/02_reverse_gallery.png",
+        "captured": true,
+        "bytes": 9318417,
+        "capture_ms": 1403.14,
+        "method": "minecraft_f2",
+        "hud_hidden": true,
+        "mc_pose": {
+          "x": 16.5,
+          "y": -53.22,
+          "z": 7.6,
+          "yaw": 6.75,
+          "pitch": 0.67
+        }
+      },
+      {
+        "name": "03_pilotis_staircase",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/e2e_runs/hard_open_plan_interior/comparison_showcase/03_pilotis_staircase.png",
+        "captured": true,
+        "bytes": 6980766,
+        "capture_ms": 1055.87,
+        "method": "minecraft_f2",
+        "hud_hidden": true,
+        "mc_pose": {
+          "x": 19.2,
+          "y": -59.269999999999996,
+          "z": 28.4,
+          "yaw": -174.76,
+          "pitch": -4.44
+        }
+      }
+    ],
+    "log_summary": {
+      "exists": true,
+      "line_count": 401,
+      "fabric_mods": [
+        "[12:17:18] [main/INFO]: Loading 60 mods:",
+        "\t- fabric-api 0.97.3+1.20.4",
+        "\t   |-- fabric-api-base 0.4.37+78d798af4f",
+        "\t   |-- fabric-api-lookup-api-v1 1.6.50+82b1bb3e4f",
+        "\t- iris 1.7.2+mc1.20.4",
+        "\t- sodium 0.5.8+mc1.20.4",
+        "[12:17:18] [main/INFO]: Loaded configuration file for Sodium: 42 options available, 3 override(s) found",
+        "[12:17:19] [main/WARN]: Force-disabling mixin 'features.render.entity.CuboidMixin' as rule 'mixin.features.render.entity' (added by mods [iris]) disables it and children",
+        "[12:17:19] [main/WARN]: Force-disabling mixin 'features.render.entity.ModelPartMixin' as rule 'mixin.features.render.entity' (added by mods [iris]) disables it and children",
+        "[12:17:19] [main/WARN]: Force-disabling mixin 'features.render.entity.cull.EntityRendererMixin' as rule 'mixin.features.render.entity' (added by mods [iris]) disables it and children",
+        "[12:17:19] [main/WARN]: Force-disabling mixin 'features.render.entity.shadows.EntityRenderDispatcherMixin' as rule 'mixin.features.render.entity' (added by mods [iris]) disables it and children",
+        "[12:17:19] [main/WARN]: Force-disabling mixin 'features.render.gui.font.GlyphRendererMixin' as rule 'mixin.features.render.gui.font' (added by mods [iris]) disables it and children",
+        "[12:17:19] [main/WARN]: Force-disabling mixin 'features.render.world.sky.BackgroundRendererMixin' as rule 'mixin.features.render.world.sky' (added by mods [iris]) disables it and children",
+        "[12:17:19] [main/WARN]: Force-disabling mixin 'features.render.world.sky.ClientWorldMixin' as rule 'mixin.features.render.world.sky' (added by mods [iris]) disables it and children",
+        "[12:17:19] [main/WARN]: Force-disabling mixin 'features.render.world.sky.WorldRendererMixin' as rule 'mixin.features.render.world.sky' (added by mods [iris]) disables it and children",
+        "[12:17:23] [Render thread/INFO]: Reloading ResourceManager: vanilla, fabric, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-view-api-v2, fabric-blockrenderlayer-v1, fabric-client-tags-api-v1, fabric-command-api-v1, fabric-command-api-v2, fabric-commands-v0, fabric-containers-v0, fabric-content-registries-v0, fabric-convention-tags-v1, fabric-crash-report-info-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-events-lifecycle-v0, fabric-game-rule-api-v1, fabric-item-api-v1, fabric-item-group-api-v1, fabric-key-binding-api-v1, fabric-keybindings-v0, fabric-lifecycle-events-v1, fabric-loot-api-v2, fabric-message-api-v1, fabric-mining-level-api-v1, fabric-model-loading-api-v1, fabric-models-v0, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-renderer-registries-v1, fabric-rendering-data-attachment-v1, fabric-rendering-fluids-v1, fabric-rendering-v0, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-screen-api-v1, fabric-screen-handler-api-v1, fabric-sound-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, iris, sodium, file/ModernArch R304 [1.20.3-1.21.2] [128x].zip",
+        "WARNING: Could not find vertex shader attribute 'iris_Entity' to match BindAttributeLocation request.",
+        "WARNING: Could not find vertex shader attribute 'iris_Entity' to match BindAttributeLocation request.",
+        "WARNING: Output of vertex shader 'iris_FogFragCoord' not read by fragment shader",
+        "WARNING: Could not find vertex shader attribute 'iris_Entity' to match BindAttributeLocation request."
+      ],
+      "opengl_info": [
+        "[12:17:19] [main/INFO]: Found graphics card: GraphicsAdapterInfo[vendor=UNKNOWN, name=Apple M4, version=unknown]",
+        "[12:17:22] [Render thread/INFO]: OpenGL Vendor: Apple",
+        "[12:17:22] [Render thread/INFO]: OpenGL Renderer: Apple M4",
+        "[12:17:22] [Render thread/INFO]: OpenGL Version: 4.1 Metal - 89.4",
+        "[12:17:23] [Render thread/INFO]: CPU: 10x Apple M4",
+        "[12:17:23] [Render thread/INFO]: GPU: Apple M4 (Supports OpenGL 4.1 Metal - 89.4)",
+        "[12:17:29] [Render thread/WARN]: Shader compilation log for iris:sodium-terrain-shadow.fsh: WARNING: 0:3: extension 'GL_ARB_shader_image_load_store' is not supported",
+        "[12:17:29] [Render thread/WARN]: Shader compilation log for iris:sodium-terrain-shadow_cutout.fsh: WARNING: 0:3: extension 'GL_ARB_shader_image_load_store' is not supported"
+      ],
+      "resource_packs": [
+        "[12:17:23] [Render thread/INFO]: Reloading ResourceManager: vanilla, fabric, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-view-api-v2, fabric-blockrenderlayer-v1, fabric-client-tags-api-v1, fabric-command-api-v1, fabric-command-api-v2, fabric-commands-v0, fabric-containers-v0, fabric-content-registries-v0, fabric-convention-tags-v1, fabric-crash-report-info-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-events-lifecycle-v0, fabric-game-rule-api-v1, fabric-item-api-v1, fabric-item-group-api-v1, fabric-key-binding-api-v1, fabric-keybindings-v0, fabric-lifecycle-events-v1, fabric-loot-api-v2, fabric-message-api-v1, fabric-mining-level-api-v1, fabric-model-loading-api-v1, fabric-models-v0, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-renderer-registries-v1, fabric-rendering-data-attachment-v1, fabric-rendering-fluids-v1, fabric-rendering-v0, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-screen-api-v1, fabric-screen-handler-api-v1, fabric-sound-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, iris, sodium, file/ModernArch R304 [1.20.3-1.21.2] [128x].zip"
+      ],
+      "shader_status": [
+        "\t- iris 1.7.2+mc1.20.4",
+        "[12:17:19] [main/WARN]: Force-disabling mixin 'features.render.entity.CuboidMixin' as rule 'mixin.features.render.entity' (added by mods [iris]) disables it and children",
+        "[12:17:19] [main/WARN]: Force-disabling mixin 'features.render.entity.ModelPartMixin' as rule 'mixin.features.render.entity' (added by mods [iris]) disables it and children",
+        "[12:17:19] [main/WARN]: Force-disabling mixin 'features.render.entity.cull.EntityRendererMixin' as rule 'mixin.features.render.entity' (added by mods [iris]) disables it and children",
+        "[12:17:19] [main/WARN]: Force-disabling mixin 'features.render.entity.shadows.EntityRenderDispatcherMixin' as rule 'mixin.features.render.entity' (added by mods [iris]) disables it and children",
+        "[12:17:19] [main/WARN]: Force-disabling mixin 'features.render.gui.font.GlyphRendererMixin' as rule 'mixin.features.render.gui.font' (added by mods [iris]) disables it and children",
+        "[12:17:19] [main/WARN]: Force-disabling mixin 'features.render.world.sky.BackgroundRendererMixin' as rule 'mixin.features.render.world.sky' (added by mods [iris]) disables it and children",
+        "[12:17:19] [main/WARN]: Force-disabling mixin 'features.render.world.sky.ClientWorldMixin' as rule 'mixin.features.render.world.sky' (added by mods [iris]) disables it and children",
+        "[12:17:19] [main/WARN]: Force-disabling mixin 'features.render.world.sky.WorldRendererMixin' as rule 'mixin.features.render.world.sky' (added by mods [iris]) disables it and children",
+        "[12:17:19] [main/WARN]: Failed sysctl call: hw.cpufrequency, Error code: 2",
+        "[12:17:22] [Download-2/ERROR]: Failed to fetch user properties",
+        "[12:17:22] [Render thread/WARN]: Failed sysctl call: hw.cpufrequency, Error code: 2",
+        "[12:17:22] [Render thread/WARN]: Unable to resolve shader pack option menu element \"SUN_SHADOWS\" defined in shaders.properties",
+        "[12:17:22] [Render thread/WARN]: Unable to resolve shader pack option menu element \"SUN_SHADOWS\" defined in shaders.properties",
+        "[12:17:23] [Render thread/INFO]: Using shaderpack: rethinking-voxels_beta18d",
+        "[12:17:23] [Render thread/INFO]: Reloading ResourceManager: vanilla, fabric, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-view-api-v2, fabric-blockrenderlayer-v1, fabric-client-tags-api-v1, fabric-command-api-v1, fabric-command-api-v2, fabric-commands-v0, fabric-containers-v0, fabric-content-registries-v0, fabric-convention-tags-v1, fabric-crash-report-info-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-events-lifecycle-v0, fabric-game-rule-api-v1, fabric-item-api-v1, fabric-item-group-api-v1, fabric-key-binding-api-v1, fabric-keybindings-v0, fabric-lifecycle-events-v1, fabric-loot-api-v2, fabric-message-api-v1, fabric-mining-level-api-v1, fabric-model-loading-api-v1, fabric-models-v0, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-renderer-registries-v1, fabric-rendering-data-attachment-v1, fabric-rendering-fluids-v1, fabric-rendering-v0, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-screen-api-v1, fabric-screen-handler-api-v1, fabric-sound-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, iris, sodium, file/ModernArch R304 [1.20.3-1.21.2] [128x].zip",
+        "[12:17:25] [Render thread/WARN]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.",
+        "[12:17:26] [Render thread/WARN]: Program link log for centerDepthSmooth: WARNING: Could not find vertex shader attribute 'at_tangent' to match BindAttributeLocation request.",
+        "WARNING: Could not find vertex shader attribute 'mc_midTexCoord' to match BindAttributeLocation request.",
+        "WARNING: Could not find vertex shader attribute 'UV0' to match BindAttributeLocation request.",
+        "WARNING: Could not find vertex shader attribute 'iris_Entity' to match BindAttributeLocation request.",
+        "WARNING: Could not find vertex shader attribute 'at_midBlock' to match BindAttributeLocation request.",
+        "WARNING: Could not find vertex shader attribute 'mc_Entity' to match BindAttributeLocation request.",
+        "WARNING: Could not find vertex shader attribute 'Position' to match BindAttributeLocation request.",
+        "[12:17:26] [Render thread/WARN]: Program link log for deferred1: WARNING: Could not find vertex shader attribute 'at_tangent' to match BindAttributeLocation request.",
+        "WARNING: Could not find vertex shader attribute 'mc_midTexCoord' to match BindAttributeLocation request.",
+        "WARNING: Could not find vertex shader attribute 'iris_Entity' to match BindAttributeLocation request.",
+        "WARNING: Could not find vertex shader attribute 'at_midBlock' to match BindAttributeLocation request.",
+        "WARNING: Could not find vertex shader attribute 'mc_Entity' to match BindAttributeLocation request.",
+        "WARNING: Output of vertex shader 'iris_FogFragCoord' not read by fragment shader",
+        "[12:17:26] [Render thread/WARN]: Program link log for composite: WARNING: Could not find vertex shader attribute 'at_tangent' to match BindAttributeLocation request.",
+        "WARNING: Could not find vertex shader attribute 'mc_midTexCoord' to match BindAttributeLocation request.",
+        "WARNING: Could not find vertex shader attribute 'iris_Entity' to match BindAttributeLocation request.",
+        "WARNING: Could not find vertex shader attribute 'at_midBlock' to match BindAttributeLocation request.",
+        "WARNING: Could not find vertex shader attribute 'mc_Entity' to match BindAttributeLocation request.",
+        "WARNING: Output of vertex shader 'iris_FogFragCoord' not read by fragment shader",
+        "[12:17:26] [Render thread/WARN]: Program link log for composite4: WARNING: Could not find vertex shader attribute 'at_tangent' to match BindAttributeLocation request.",
+        "WARNING: Could not find vertex shader attribute 'mc_midTexCoord' to match BindAttributeLocation request.",
+        "WARNING: Could not find vertex shader attribute 'iris_Entity' to match BindAttributeLocation request.",
+        "WARNING: Could not find vertex shader attribute 'at_midBlock' to match BindAttributeLocation request."
+      ],
+      "joined_world": true
+    },
+    "log_path": "/Users/michaelzoubkoff/Documents/MineReconstruct/env/rendering/runtime/game/logs/latest.log"
+  }
+}

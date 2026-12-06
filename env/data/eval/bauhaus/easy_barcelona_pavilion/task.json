@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "task_id": "bauhaus_easy_barcelona_pavilion",
+  "split": "eval",
+  "held_out_from_training": true,
+  "style": "bauhaus",
+  "style_label": "Bauhaus",
+  "difficulty": "easy",
+  "room_type": "Modernist pavilion",
+  "title": "Barcelona Pavilion Marble & Glass Hall (Mies van der Rohe, 1929)",
+  "agent_visible": {
+    "primary_image": "primary.jpg",
+    "width": 1920,
+    "height": 1280,
+    "recommended_bounds": {
+      "width": 20,
+      "height": 9,
+      "length": 18
+    }
+  },
+  "verifier_private": {
+    "additional_perspectives": [
+      {
+        "file": "perspective_2.jpg",
+        "width": 1600,
+        "height": 870,
+        "bytes": 1407405,
+        "source_image_url": "https://upload.wikimedia.org/wikipedia/commons/0/00/BCN_-_MIES_VAN_DER_ROHE_-_panoramio.jpg",
+        "view_description": "Interior view across the black wool rug, Barcelona chair, and golden onyx wall looking through the glass screen onto the enclosed reflecting pool and bronze sculpture."
+      },
+      {
+        "file": "perspective_3.jpg",
+        "width": 1024,
+        "height": 603,
+        "bytes": 78908,
+        "source_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Barcelona_mies_v_d_rohe_pavillon_weltausstellung1999_03.jpg",
+        "view_description": "Wide pavilion view highlighting the floating thin white roof slab, freestanding green marble plane, gleaming chrome columns, and continuous travertine plinth."
+      }
+    ],
+    "architectural_characteristics": [
+      "Pure Bauhaus / International Style free-plan pavilion defined by a floating crisp white flat roof slab supported on slender chrome cruciform columns",
+      "Freestanding planes of rich dark-green veined Tinian marble and golden-amber Moroccan onyx stone dividing space without enclosed box rooms",
+      "Seamless gridded pale travertine stone floor extending smoothly past full-height chrome-mullioned glass walls onto shallow reflecting pools",
+      "Bold minimalist focal ensemble: deep crimson-red floor-to-ceiling velvet curtain, rectangular black carpet, and paired white tufted Barcelona chairs and ottomans"
+    ],
+    "evaluation_criteria": [
+      "Must construct a clean, uncluttered open-plan pavilion under a flat white roof slab with slender metallic columns and full-height glass partitions",
+      "Must feature contrasting freestanding walls of dark veined green stone and warm honey-amber stone (onyx) over a pale travertine tiled floor",
+      "Lounge area must include the black rectangular carpet, two white Barcelona lounge chairs with ottomans, and the bold vertical crimson-red curtain accent",
+      "Exterior reflecting pool edge visible past the glazing and open pavilion circulation must remain crisp and navigable across all perspectives"
+    ]
+  },
+  "provenance": {
+    "discovery_platform": "commons.wikimedia.org",
+    "discovery_url": "https://commons.wikimedia.org/wiki/File:BCN_Mies_van_der_Rohe_Pavillon_Innensicht.jpg",
+    "original_source_url": "https://commons.wikimedia.org/wiki/File:BCN_Mies_van_der_Rohe_Pavillon_Innensicht.jpg",
+    "primary_image_url": "https://upload.wikimedia.org/wikipedia/commons/6/62/BCN_Mies_van_der_Rohe_Pavillon_Innensicht.jpg",
+    "attribution": "Ludwig Mies van der Rohe & Lilly Reich (1929) — Barcelona Pavilion; photos by Alice Wiegand, buztanki, & Hans Peter Schaefer (Wikimedia Commons)",
+    "license": "CC BY-SA 3.0",
+    "redistribution_note": "Licensed under CC BY-SA 3.0 via Wikimedia Commons; attribution preserved per license terms."
+  }
+}

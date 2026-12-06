@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "task_id": "biophilic_medium_courtyard_library",
+  "split": "eval",
+  "held_out_from_training": true,
+  "style": "biophilic",
+  "style_label": "Biophilic / Tropical Modernism",
+  "difficulty": "medium",
+  "room_type": "Courtyard library",
+  "title": "Skylit Timber & Concrete Courtyard Reading Library",
+  "agent_visible": {
+    "primary_image": "primary.jpg",
+    "width": 1304,
+    "height": 1378,
+    "recommended_bounds": {
+      "width": 16,
+      "height": 12,
+      "length": 22
+    }
+  },
+  "verifier_private": {
+    "additional_perspectives": [],
+    "architectural_characteristics": [
+      "Long narrow double-height reading gallery lined overhead on both walls with gridded warm timber bookshelves filled with books",
+      "Continuous louvered translucent skylight running the full length of the upper book-lined lightwell, spanned by rhythmic pale steel tie-beams fitted with articulated reading lamps",
+      "Continuous cantilevered warm-wood reading desk running along a floor-to-ceiling glass curtain wall overlooking an exterior gravel-and-pine courtyard garden",
+      "Opposite lower wall fitted with warm timber cabinetry, crisp white countertop, integrated black appliances, and a potted green houseplant",
+      "Polished raw grey concrete floor strip linking the cabinetry side and the sunlit window-desk seating zone down to a full-height rear bookshelf wall"
+    ],
+    "evaluation_criteria": [
+      "Must construct a tall, narrow linear gallery featuring upper gridded wood bookshelves along both sides beneath a continuous overhead skylight",
+      "Horizontal light-colored steel tie-beams must bridge rhythmically across the upper skylight void between the opposing bookshelf walls",
+      "Right facade must feature a floor-to-ceiling glazed wall looking onto an adjacent gravel-and-greenery courtyard, fronted inside by a continuous built-in wooden reading desk with chair and white table lamp",
+      "Left lower wall must feature built-in wood cabinetry with a light countertop and potted greenery, separated from the desk by a clean navigable grey concrete corridor floor"
+    ]
+  },
+  "provenance": {
+    "discovery_platform": "user_curated",
+    "discovery_url": "user://curated/biophilic_medium_courtyard_library",
+    "original_source_url": "user://curated/biophilic_medium_courtyard_library",
+    "primary_image_url": "local://cropped_from_user_reference_1",
+    "attribution": "User-curated architectural interior reference (Skylit Timber & Concrete Courtyard Reading Library)",
+    "license": "All Rights Reserved (non-commercial research reference only)",
+    "redistribution_note": "Provided by project maintainer strictly for non-commercial held-out evaluation; do not redistribute commercially."
+  }
+}

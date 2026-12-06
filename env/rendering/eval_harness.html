@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MineReconstruct Evaluation Renderer</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #1e2430; }
+    #canvas { display: block; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/exp04/node_modules/schematic-renderer/node_modules/three/build/three.module.js",
+        "nucleation": "/exp04/node_modules/nucleation/nucleation.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="canvas" width="800" height="600"></canvas>
+  <script type="module">
+    import * as THREE from "three";
+    import { SchematicRenderer } from "/exp04/node_modules/schematic-renderer/dist/schematic-renderer.es.js";
+
+    window.__errors = [];
+    const origErr = console.error;
+    console.error = (...args) => { window.__errors.push(args.map(String).join(" ")); origErr(...args); };
+
+    window.initEvalRenderer = async ({ schemUrl, schemId, overlayPackUrl = null, width = 800, height = 600, enableSSAO = true }) => {
+      const canvas = document.getElementById("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+
+      const defaultPacks = {
+        vanilla_base: async () => {
+          const r = await fetch("/exp04/node_modules/schematic-renderer/dist/pack.zip");
+          if (!r.ok) throw new Error(`HTTP ${r.status} fetching vanilla pack.zip`);
+          return r.blob();
+        },
+      };
+
+      const initResult = await new Promise((resolve, reject) => {
+        let resolved = false;
+        const timer = setTimeout(() => {
+          if (!resolved) reject(new Error("Timed out waiting for schematic render"));
+        }, 45000);
+
+        const renderer = new SchematicRenderer(
+          canvas,
+          {
+            [schemId]: async () => {
+              const r = await fetch(schemUrl);
+              if (!r.ok) throw new Error(`HTTP ${r.status} fetching ${schemUrl}`);
+              return r.arrayBuffer();
+            },
+          },
+          defaultPacks,
+          {
+            backgroundColor: 0x87ceeb,
+            showGrid: false,
+            showAxes: false,
+            showRenderingBoundsHelper: false,
+            enableInteraction: false,
+            enableDragAndDrop: false,
+            enableGizmos: false,
+            enableProgressBar: false,
+            enableAdaptiveFPS: false,
+            meshBuildingMode: "batched",
+            sidebarOptions: { enabled: false },
+            cameraOptions: {
+              defaultCameraPreset: "perspective",
+              enableZoomInOnLoad: false,
+              autoOrbitAfterZoom: false,
+              useTightBounds: true,
+            },
+            postProcessingOptions: {
+              enabled: true,
+              enableSSAO,
+              enableSMAA: true,
+              enableGamma: true,
+            },
+            callbacks: {
+              onSchematicRendered: (id) => {
+                if (!resolved) {
+                  resolved = true;
+                  clearTimeout(timer);
+                  window.__renderer = renderer;
+                  window.__schemId = id;
+                  resolve({ ok: true, id });
+                }
+              },
+            },
+          }
+        );
+        window.__renderer = renderer;
+      });
+
+      if (overlayPackUrl && window.__renderer?.packs) {
+        try {
+          const packId = await window.__renderer.packs.loadPackFromUrl(overlayPackUrl, {
+            name: "overlay",
+            priority: 10,
+            enabled: true,
+            useCache: false,
+          });
+          await window.__renderer.rebuildAllSchematics();
+          initResult.overlayPackLoaded = packId;
+          initResult.packs = window.__renderer.packs.getAllPacks().map((p) => ({
+            id: p.id,
+            name: p.name,
+            priority: p.priority,
+            enabled: p.enabled,
+            packFormat: p.packFormat,
+            assetCounts: p.assetCounts,
+          }));
+        } catch (err) {
+          initResult.overlayPackError = String(err);
+        }
+      }
+      return initResult;
+    };
+
+    window.captureShot = async ({ preset = "perspective", pos, target, fov = 75, isoPitch = 35.264, isoYaw = 45, width = 800, height = 600 }) => {
+      const r = window.__renderer;
+      const schem = r.schematicManager.getSchematic(window.__schemId);
+      const box = new THREE.Box3().setFromObject(schem.group);
+      const ox = box.min.x;
+      const oy = box.min.y;
+      const oz = box.min.z;
+
+      if (preset === "isometric") {
+        r.cameraManager.switchCameraPreset("isometric");
+        r.setIsometricAngles(isoPitch, isoYaw);
+        await r.cameraManager.focusOnSchematics({ animationDuration: 0, padding: 0.12 });
+      } else {
+        if (r.cameraManager.getCurrentPreset?.() !== "perspective") {
+          r.cameraManager.switchCameraPreset("perspective");
+        }
+        const worldPos = [ox + pos[0], oy + pos[1], oz + pos[2]];
+        const worldTarget = [ox + target[0], oy + target[1], oz + target[2]];
+        r.cameraManager.activeCamera.fov = fov;
+        if (r.cameraManager.activeCamera.camera?.updateProjectionMatrix) {
+          r.cameraManager.activeCamera.camera.updateProjectionMatrix();
+        }
+        r.cameraManager.activeCamera.setPositionLookAt(worldPos, worldTarget);
+        const ctrl = r.cameraManager.controls?.get(r.cameraManager.activeControlKey);
+        if (ctrl) {
+          ctrl.enableDamping = false;
+          if (ctrl.target) {
+            ctrl.target.set(worldTarget[0], worldTarget[1], worldTarget[2]);
+          }
+          ctrl.update?.();
+        }
+        r.cameraManager.activeCamera.camera.position.set(worldPos[0], worldPos[1], worldPos[2]);
+        r.cameraManager.activeCamera.camera.lookAt(worldTarget[0], worldTarget[1], worldTarget[2]);
+        r.cameraManager.activeCamera.camera.updateMatrixWorld(true);
+        r.invalidate?.();
+      }
+
+      await new Promise((res) =>
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() =>
+            requestAnimationFrame(() => requestAnimationFrame(res))
+          )
+        )
+      );
+      const blob = await r.takeScreenshot({ format: "image/png", width, height });
+      const buf = await blob.arrayBuffer();
+      const bytes = new Uint8Array(buf);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    };
+  </script>
+</body>
+</html>

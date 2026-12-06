@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "task_id": "contemporary_easy_rattan_garden_study",
+  "split": "eval",
+  "held_out_from_training": true,
+  "style": "contemporary",
+  "style_label": "Contemporary Architecture",
+  "difficulty": "easy",
+  "room_type": "Garden study",
+  "title": "Woven-Rattan Ceiling Contemporary Garden Study",
+  "agent_visible": {
+    "primary_image": "primary.jpg",
+    "width": 2000,
+    "height": 1241,
+    "recommended_bounds": {
+      "width": 16,
+      "height": 9,
+      "length": 14
+    }
+  },
+  "verifier_private": {
+    "additional_perspectives": [],
+    "architectural_characteristics": [
+      "Warm textured woven-rattan / cane ceiling framed by slim dark-green/black structural perimeter steel beams",
+      "Crisp matte-white rear feature wall fitted with three horizontal dark-bracketed wall shelves displaying books on the left and sculptural earth-toned ceramics on the right",
+      "Wide dark-framed floor-to-ceiling sliding glass doors on both opposing side walls opening onto lush green trees",
+      "Clear dual-zone layout pairing a walnut writing desk with leather swivel chair on warm wood planks (left) and a low cream linen sofa over a pale woven rug (right)"
+    ],
+    "evaluation_criteria": [
+      "Ceiling must feature a distinct warm woven/textured tan plane framed by dark perimeter trim beams",
+      "Rear white wall must feature three long horizontal floating shelves populated with colorful books (left) and ceramic vessels (right)",
+      "Left and right side walls must incorporate tall dark-framed glass sliding doors opening onto outdoor greenery",
+      "Room must cleanly pair the wood desk + chair workspace on the left with a cream sofa on a pale rug on the right, preserving wide navigable floor space"
+    ]
+  },
+  "provenance": {
+    "discovery_platform": "user_curated",
+    "discovery_url": "user://curated/contemporary_easy_rattan_garden_study",
+    "original_source_url": "user://curated/contemporary_easy_rattan_garden_study",
+    "primary_image_url": "local://user_reference_rattan_garden_study",
+    "attribution": "User-curated architectural interior reference (Woven-Rattan Ceiling Contemporary Garden Study)",
+    "license": "All Rights Reserved (non-commercial research reference only)",
+    "redistribution_note": "Provided by project maintainer strictly for non-commercial held-out evaluation; do not redistribute commercially."
+  }
+}

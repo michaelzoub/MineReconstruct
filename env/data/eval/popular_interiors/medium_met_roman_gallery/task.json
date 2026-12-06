@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "task_id": "popular_interiors_medium_met_roman_gallery",
+  "split": "eval",
+  "held_out_from_training": true,
+  "style": "popular_interiors",
+  "style_label": "Popular Interiors",
+  "difficulty": "medium",
+  "room_type": "Classical sculpture court",
+  "title": "The Metropolitan Museum of Art — Leon Levy & Shelby White Roman Court (New York)",
+  "agent_visible": {
+    "primary_image": "primary.jpg",
+    "width": 1920,
+    "height": 1246,
+    "recommended_bounds": {
+      "width": 22,
+      "height": 14,
+      "length": 26
+    }
+  },
+  "verifier_private": {
+    "additional_perspectives": [
+      {
+        "file": "perspective_2.jpg",
+        "width": 1920,
+        "height": 1228,
+        "bytes": 444869,
+        "source_image_url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Ame02052_03.jpg",
+        "view_description": "Close architectural view across the wide circular dark bronze fountain basin toward the fluted Ionic colonnade and freestanding marble sculptures."
+      },
+      {
+        "file": "perspective_3.jpg",
+        "width": 1920,
+        "height": 1275,
+        "bytes": 697094,
+        "source_image_url": "https://upload.wikimedia.org/wikipedia/commons/6/67/DSC_0701_%2810335488656%29.jpg",
+        "view_description": "Elevated balcony overlook revealing the complete geometric grid of pale-and-green inlaid marble floor panels, central fountain, and surrounding peristyle colonnade."
+      }
+    ],
+    "architectural_characteristics": [
+      "Grand Beaux-Arts sky-lit Roman peristyle sculpture court crowned by a soaring curved gridded glass barrel-vault skylight",
+      "Monumental fluted pale limestone Ionic columns lining the court perimeter beneath a classical cornice and recessed rectangular upper blind windows",
+      "Richly patterned geometric dark-slate and green-veined marble inlaid floor grid framed by pale stone borders",
+      "Centered wide circular dark bronze water fountain basin surrounded by classical marble statues displayed on clean grey stone pedestals"
+    ],
+    "evaluation_criteria": [
+      "Must construct a grand symmetrical rectangular peristyle court framed by tall fluted pale stone columns beneath a high gridded arched glass skylight roof",
+      "Floor must express a crisp geometric grid of contrasting dark stone and mottled green/white marble panels",
+      "Center of the court must feature a wide circular dark bronze fountain/basin flanked by classical sculptures on clean rectangular stone pedestals",
+      "Colonnaded side aisles and central sculpture court must remain spacious, symmetrical, and cleanly navigable across all views"
+    ]
+  },
+  "provenance": {
+    "discovery_platform": "commons.wikimedia.org",
+    "discovery_url": "https://commons.wikimedia.org/wiki/File:Ame02052_02.jpg",
+    "original_source_url": "https://www.metmuseum.org/about-the-met/collection-areas/greek-and-roman-art",
+    "primary_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Ame02052_02.jpg",
+    "attribution": "The Metropolitan Museum of Art (McKim, Mead & White) — Leon Levy & Shelby White Court; photos by Gorup de Besanez (CC BY-SA 4.0) & Ted (CC BY-SA 2.0)",
+    "license": "CC BY-SA 4.0 (additional perspective CC BY-SA 2.0)",
+    "redistribution_note": "Licensed under Creative Commons via Wikimedia Commons; attribution preserved per license terms."
+  }
+}

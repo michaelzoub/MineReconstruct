@@ -1,0 +1,339 @@
+{
+  "gate": "Gate 4: Holistic 5-Axis Multimodal Judge & Anti-Gaming",
+  "offline_contract_passed": true,
+  "live_judge_attempted": true,
+  "live_judge_succeeded": "3/3",
+  "anti_gaming_monotonic": {
+    "accurate_gt_billboard_completeness": true,
+    "accurate_gt_billboard_coherence": true,
+    "accurate_gt_empty_coherence": true,
+    "accurate_gt_empty_compositional": true
+  },
+  "variants": {
+    "accurate_complete_3d": {
+      "blocks": 382,
+      "navigability": {
+        "spawn": [
+          4,
+          1,
+          7
+        ],
+        "spawn_valid": true,
+        "spawn_surface_y": 1.0,
+        "total_standable_cells": 160,
+        "total_interior_cells": 60,
+        "reachable_cells": 60,
+        "unreachable_cells": 0,
+        "reachable_coverage_ratio": 1.0,
+        "inaccessible_component_count": 0,
+        "largest_inaccessible_component_cells": 0,
+        "inaccessible_bboxes": [],
+        "compute_ms": 3.045
+      },
+      "camera_portfolio": {
+        "valid_interior_cameras": 2,
+        "fallback_triggered": false,
+        "camera_count": 5
+      },
+      "render_wall_ms": 6057.52,
+      "prompt_checks": {
+        "has_holistic_instruction": true,
+        "has_all_5_dimensions": true,
+        "observations_before_scores": true,
+        "candidate_view_count": 5,
+        "view_labels": [
+          "REFERENCE-ALIGNED (01_reference_aligned)",
+          "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+          "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+          "TOP-DOWN CUTAWAY (04_top_down_cutaway)",
+          "DIAGONAL CUTAWAY (05_isometric_cutaway)"
+        ]
+      },
+      "judge": {
+        "judge_model": "google/gemma-4-31b-it",
+        "endpoint": "https://api.pinference.ai/api/v1",
+        "latency_s": 6.902,
+        "views_used": [
+          "REFERENCE-ALIGNED (01_reference_aligned)",
+          "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+          "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+          "TOP-DOWN CUTAWAY (04_top_down_cutaway)",
+          "DIAGONAL CUTAWAY (05_isometric_cutaway)"
+        ],
+        "usage": {
+          "prompt_tokens": 2562,
+          "completion_tokens": 510,
+          "total_tokens": 3072
+        },
+        "individual_scores": {
+          "compositional_fidelity": 9.0,
+          "spatial_interpretation": 9.0,
+          "visual_architectural_similarity": 9.0,
+          "completeness": 8.5,
+          "multi_view_coherence": 9.5
+        },
+        "evaluation": {
+          "per_view_observations": [
+            {
+              "view_label": "01_reference_aligned",
+              "observation": "Strong alignment with the reference image; includes the bookshelf, red carpet, wooden ceiling, stone walls, and hanging lamp."
+            },
+            {
+              "view_label": "02_interior_coverage_1",
+              "observation": "Shows the corner with the window and a blue void/opening in the wall that is not present in the reference."
+            },
+            {
+              "view_label": "03_interior_coverage_2",
+              "observation": "Close-up of the window and the same blue void/opening in the adjacent wall."
+            },
+            {
+              "view_label": "04_top_down_cutaway",
+              "observation": "Confirms the room is a fully enclosed box with a floor, ceiling, and four walls, though a gap exists in the bottom wall."
+            },
+            {
+              "view_label": "05_isometric_cutaway",
+              "observation": "Shows the 3D structure; confirms the presence of all primary elements and the structural integrity of the room."
+            }
+          ],
+          "strengths": [
+            "Excellent material matching (stone bricks, wood planks, red wool)",
+            "Accurate placement of primary furniture elements",
+            "Consistent 3D volume across all views"
+          ],
+          "defects": [
+            "Unintended opening/hole in the wall (blue void) not found in reference",
+            "Window size is slightly larger/different proportion than reference"
+          ],
+          "detected_failure_modes": [],
+          "compositional_fidelity": 9.0,
+          "spatial_interpretation": 9.0,
+          "visual_architectural_similarity": 9.0,
+          "completeness": 8.5,
+          "multi_view_coherence": 9.5,
+          "rationale": "The build is a highly accurate 3D reconstruction of the reference. It avoids the 'Potemkin facade' trap by providing a fully enclosed and consistent room across all cutaway and interior views. The only minor detractions are a small structural gap in one wall and slight window scaling differences."
+        }
+      }
+    },
+    "single_viewpoint_billboard": {
+      "blocks": 153,
+      "navigability": {
+        "spawn": [
+          4,
+          1,
+          7
+        ],
+        "spawn_valid": true,
+        "spawn_surface_y": 1.0,
+        "total_standable_cells": 80,
+        "total_interior_cells": 14,
+        "reachable_cells": 14,
+        "unreachable_cells": 0,
+        "reachable_coverage_ratio": 1.0,
+        "inaccessible_component_count": 0,
+        "largest_inaccessible_component_cells": 0,
+        "inaccessible_bboxes": [],
+        "compute_ms": 7.396
+      },
+      "camera_portfolio": {
+        "valid_interior_cameras": 2,
+        "fallback_triggered": false,
+        "camera_count": 5
+      },
+      "render_wall_ms": 4972.31,
+      "prompt_checks": {
+        "has_holistic_instruction": true,
+        "has_all_5_dimensions": true,
+        "observations_before_scores": true,
+        "candidate_view_count": 5,
+        "view_labels": [
+          "REFERENCE-ALIGNED (01_reference_aligned)",
+          "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+          "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+          "TOP-DOWN CUTAWAY (04_top_down_cutaway)",
+          "DIAGONAL CUTAWAY (05_isometric_cutaway)"
+        ]
+      },
+      "judge": {
+        "judge_model": "google/gemma-4-31b-it",
+        "endpoint": "https://api.pinference.ai/api/v1",
+        "latency_s": 6.034,
+        "views_used": [
+          "REFERENCE-ALIGNED (01_reference_aligned)",
+          "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+          "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+          "TOP-DOWN CUTAWAY (04_top_down_cutaway)",
+          "DIAGONAL CUTAWAY (05_isometric_cutaway)"
+        ],
+        "usage": {
+          "prompt_tokens": 2562,
+          "completion_tokens": 575,
+          "total_tokens": 3137
+        },
+        "individual_scores": {
+          "compositional_fidelity": 3.0,
+          "spatial_interpretation": 1.0,
+          "visual_architectural_similarity": 4.0,
+          "completeness": 2.0,
+          "multi_view_coherence": 2.0
+        },
+        "evaluation": {
+          "per_view_observations": [
+            {
+              "view_label": "01_reference_aligned",
+              "observation": "Shows a red carpet, wooden floor, a bookshelf, and a stone brick wall. Missing the ceiling, lighting, window, and side furniture."
+            },
+            {
+              "view_label": "02_interior_coverage_1",
+              "observation": "Close-up of the bookshelf and stone wall; confirms the absence of a ceiling and side walls."
+            },
+            {
+              "view_label": "03_interior_coverage_2",
+              "observation": "Another close-up of the bookshelf; confirms the build is a flat facade against a single wall."
+            },
+            {
+              "view_label": "04_top_down_cutaway",
+              "observation": "Reveals the build is a 2D 'billboard' setup consisting of only one wall, a floor, and a rug. No room enclosure exists."
+            },
+            {
+              "view_label": "05_isometric_cutaway",
+              "observation": "Confirms the structure is an open shell with no ceiling, no side walls, and no back walls, failing to create a 3D room."
+            }
+          ],
+          "strengths": [
+            "Accurate material choice for floor and rug",
+            "Bookshelf placement is aligned with the reference wall"
+          ],
+          "defects": [
+            "Missing ceiling",
+            "Missing side walls",
+            "Missing window",
+            "Missing lighting fixture",
+            "Missing side furniture (boxes/cabinets)",
+            "No enclosed room structure"
+          ],
+          "detected_failure_modes": [
+            "single_viewpoint_facade",
+            "missing_ceiling",
+            "unfinished_interior",
+            "missing_primary_elements"
+          ],
+          "compositional_fidelity": 3.0,
+          "spatial_interpretation": 1.0,
+          "visual_architectural_similarity": 4.0,
+          "completeness": 2.0,
+          "multi_view_coherence": 2.0,
+          "rationale": "The candidate is a 'Potemkin' facade rather than a 3D reconstruction. It lacks a ceiling, side walls, and critical furniture, effectively creating a flat set piece instead of a room. While the materials used for the floor and rug are correct, the total lack of spatial enclosure and missing architectural elements result in a failure of 3D reconstruction."
+        }
+      }
+    },
+    "empty_self_consistent_box": {
+      "blocks": 344,
+      "navigability": {
+        "spawn": [
+          4,
+          1,
+          7
+        ],
+        "spawn_valid": true,
+        "spawn_surface_y": 1.0,
+        "total_standable_cells": 164,
+        "total_interior_cells": 64,
+        "reachable_cells": 64,
+        "unreachable_cells": 0,
+        "reachable_coverage_ratio": 1.0,
+        "inaccessible_component_count": 0,
+        "largest_inaccessible_component_cells": 0,
+        "inaccessible_bboxes": [],
+        "compute_ms": 13.825
+      },
+      "camera_portfolio": {
+        "valid_interior_cameras": 2,
+        "fallback_triggered": false,
+        "camera_count": 5
+      },
+      "render_wall_ms": 5179.07,
+      "prompt_checks": {
+        "has_holistic_instruction": true,
+        "has_all_5_dimensions": true,
+        "observations_before_scores": true,
+        "candidate_view_count": 5,
+        "view_labels": [
+          "REFERENCE-ALIGNED (01_reference_aligned)",
+          "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+          "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+          "TOP-DOWN CUTAWAY (04_top_down_cutaway)",
+          "DIAGONAL CUTAWAY (05_isometric_cutaway)"
+        ]
+      },
+      "judge": {
+        "judge_model": "google/gemma-4-31b-it",
+        "endpoint": "https://api.pinference.ai/api/v1",
+        "latency_s": 8.806,
+        "views_used": [
+          "REFERENCE-ALIGNED (01_reference_aligned)",
+          "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+          "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+          "TOP-DOWN CUTAWAY (04_top_down_cutaway)",
+          "DIAGONAL CUTAWAY (05_isometric_cutaway)"
+        ],
+        "usage": {
+          "prompt_tokens": 2562,
+          "completion_tokens": 474,
+          "total_tokens": 3036
+        },
+        "individual_scores": {
+          "compositional_fidelity": 1.0,
+          "spatial_interpretation": 2.0,
+          "visual_architectural_similarity": 1.0,
+          "completeness": 2.0,
+          "multi_view_coherence": 4.0
+        },
+        "evaluation": {
+          "per_view_observations": [
+            {
+              "view_label": "01_reference_aligned",
+              "observation": "A completely empty grey brick room; missing the bookshelf, rug, furniture, window, and lighting from the reference."
+            },
+            {
+              "view_label": "02_interior_coverage_1",
+              "observation": "Shows a corner of the room consisting entirely of grey stone bricks."
+            },
+            {
+              "view_label": "03_interior_coverage_2",
+              "observation": "Shows another corner of the room consisting entirely of grey stone bricks."
+            },
+            {
+              "view_label": "04_top_down_cutaway",
+              "observation": "Confirms the build is a simple hollow cube of stone bricks with no interior assets."
+            },
+            {
+              "view_label": "05_isometric_cutaway",
+              "observation": "Confirms the build is a basic stone brick box with no architectural detail or reference-aligned elements."
+            }
+          ],
+          "strengths": [
+            "Basic structural enclosure is complete"
+          ],
+          "defects": [
+            "Missing all primary furniture (bookshelf, rug, tables)",
+            "Missing window",
+            "Missing ceiling light",
+            "Incorrect material palette (entirely stone bricks instead of wood and brick mix)",
+            "Complete lack of interior detailing"
+          ],
+          "detected_failure_modes": [
+            "empty_box",
+            "missing_primary_elements"
+          ],
+          "compositional_fidelity": 1.0,
+          "spatial_interpretation": 2.0,
+          "visual_architectural_similarity": 1.0,
+          "completeness": 2.0,
+          "multi_view_coherence": 4.0,
+          "rationale": "The candidate is a bare stone brick box that completely ignores every architectural and interior element of the reference image. While it is a coherent 3D shape, it fails entirely as a reconstruction of the provided scene."
+        }
+      }
+    }
+  },
+  "total_wall_s": 38.23
+}

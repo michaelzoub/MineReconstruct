@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "task_id": "art_deco_medium_eltham_entrance_hall",
+  "split": "eval",
+  "held_out_from_training": true,
+  "style": "art_deco",
+  "style_label": "Art Deco",
+  "difficulty": "medium",
+  "room_type": "Circular entrance hall",
+  "title": "Eltham Palace Circular Art Deco Entrance Hall (Seely & Paget, London, 1936)",
+  "agent_visible": {
+    "primary_image": "primary.jpg",
+    "width": 1920,
+    "height": 1440,
+    "recommended_bounds": {
+      "width": 22,
+      "height": 12,
+      "length": 22
+    }
+  },
+  "verifier_private": {
+    "additional_perspectives": [
+      {
+        "file": "perspective_2.jpg",
+        "width": 1920,
+        "height": 1440,
+        "bytes": 439619,
+        "source_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/The_Entrance_Hall_at_Eltham_Palace_-_geograph.org.uk_-_7775386.jpg",
+        "view_description": "Wide view across the circular marquetry hall looking toward the central doorway, curved glass-block clerestory band, and paired curved white sofas."
+      },
+      {
+        "file": "perspective_3.jpg",
+        "width": 640,
+        "height": 480,
+        "bytes": 209313,
+        "source_image_url": "https://upload.wikimedia.org/wikipedia/commons/5/55/The_Entrance_Hall%2C_Eltham_Palace_-_geograph.org.uk_-_4773541.jpg",
+        "view_description": "Side perspective showing the recessed dark staircase bay rising alongside the warm timber-veneered curved wall and cream lounge seating."
+      }
+    ],
+    "architectural_characteristics": [
+      "Expansive circular Art Deco rotunda entrance hall lined with flush warm Australian blackbean timber veneer paneling and figurative wood marquetry",
+      "Continuous curved upper clerestory band of translucent glass blocks and domed overhead skylight admitting soft natural light",
+      "Monumental circular Art Deco rug patterned in terracotta-rust, cream, and brown geometric arcs spanning the center of the polished wood floor",
+      "Clean, sculptural curved cream sofas, barrel armchairs, and round timber tables arranged radially with a recessed architectural staircase opening off the perimeter"
+    ],
+    "evaluation_criteria": [
+      "Must construct a generous circular or octagonal warm wood-paneled rotunda hall crowned by a curved clerestory window band and bright overhead dome/skylight",
+      "Floor center must feature a bold large circular rug in warm rust/terracotta and cream geometric Art Deco bands",
+      "Seating must consist of cleanly spaced curved cream sofas, rounded armchairs, and small circular wood coffee tables arranged radially without clutter",
+      "Perimeter must include recessed portal doorways and the visible stepped staircase alcove while keeping wide navigable circulation around the rotunda"
+    ]
+  },
+  "provenance": {
+    "discovery_platform": "commons.wikimedia.org",
+    "discovery_url": "https://commons.wikimedia.org/wiki/File:The_Entrance_Hall_at_Eltham_Palace_-_geograph.org.uk_-_7775392.jpg",
+    "original_source_url": "https://commons.wikimedia.org/wiki/File:The_Entrance_Hall_at_Eltham_Palace_-_geograph.org.uk_-_7775392.jpg",
+    "primary_image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/The_Entrance_Hall_at_Eltham_Palace_-_geograph.org.uk_-_7775392.jpg",
+    "attribution": "Seely & Paget / Rolf Engströmer (1936) — Eltham Palace Entrance Hall, London; photos by Marathon & Oliver Dixon (Wikimedia Commons)",
+    "license": "CC BY-SA 2.0",
+    "redistribution_note": "Licensed under CC BY-SA 2.0 via Wikimedia Commons; attribution preserved per license terms."
+  }
+}

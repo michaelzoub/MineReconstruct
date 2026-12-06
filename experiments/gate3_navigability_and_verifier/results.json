@@ -1,0 +1,83 @@
+{
+  "gate": "Gate 3: Minecraft-Accurate Navigability & Deterministic Verification",
+  "passed": true,
+  "cases_passed": "14/14",
+  "cases": {
+    "01_oriented_stairs_ascent": {
+      "passed": true,
+      "coverage": 1.0,
+      "compute_ms": 2.081
+    },
+    "02_stair_low_headroom_blocked": {
+      "passed": true,
+      "reachable_cells": 12
+    },
+    "03_bottom_slab_walkable": {
+      "passed": true,
+      "coverage": 1.0
+    },
+    "04_bottom_slab_1_5m_headroom_blocked": {
+      "passed": true,
+      "inaccessible_components": 1
+    },
+    "05_top_slab_ceiling_blocked": {
+      "passed": true
+    },
+    "06_carpet_doorway_passable": {
+      "passed": true
+    },
+    "07_1_block_crawl_slit_blocked": {
+      "passed": true,
+      "inaccessible_bboxes": [
+        {
+          "cell_count": 16,
+          "bbox": {
+            "min": [
+              5,
+              1,
+              1
+            ],
+            "max": [
+              8,
+              1,
+              4
+            ]
+          }
+        }
+      ]
+    },
+    "08_wooden_vs_iron_door": {
+      "passed": true
+    },
+    "09_1_5m_fence_unjumpable": {
+      "passed": true
+    },
+    "10_jump_headroom_open_vs_trapped": {
+      "passed": true
+    },
+    "11_safe_vs_unsafe_drop": {
+      "passed": true
+    },
+    "12_diagonal_corner_pinch_blocked": {
+      "passed": true
+    },
+    "13_multiblock_and_support_checks": {
+      "passed": true,
+      "multiblock_issues": [
+        "Incomplete door at (3,1,0) (oak_door[half=lower]): missing upper at y=2"
+      ],
+      "support_issues": [
+        "Floating carpet at (2,2,2) with air below",
+        "Floating hanging lantern at (4,3,4) with air above"
+      ]
+    },
+    "14_32x16x32_benchmark": {
+      "passed": true,
+      "compute_ms": 42.592,
+      "total_interior_cells": 873,
+      "reachable_cells": 873,
+      "roof_excluded": true
+    }
+  },
+  "total_wall_s": 0.072
+}

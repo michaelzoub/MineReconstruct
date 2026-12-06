@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "task_id": "biophilic_hard_tropical_residence",
+  "split": "eval",
+  "held_out_from_training": true,
+  "style": "biophilic",
+  "style_label": "Biophilic / Tropical Modernism",
+  "difficulty": "hard",
+  "room_type": "Tropical residence",
+  "title": "Patisandhika Brutalist Tropical Concrete & Vinyl Residence (Canggu, Bali)",
+  "agent_visible": {
+    "primary_image": "primary.jpg",
+    "width": 1440,
+    "height": 1378,
+    "recommended_bounds": {
+      "width": 22,
+      "height": 13,
+      "length": 20
+    }
+  },
+  "verifier_private": {
+    "additional_perspectives": [],
+    "architectural_characteristics": [
+      "Raw board-formed concrete tropical-modernist double-height living hall with exposed concrete ceiling slab, beams, and dark ceiling fan",
+      "Monumental full-width warm timber shelving wall packed with vinyl records, books, vintage hi-fi speakers, audio console, and a leaning timber library ladder crowned by cascading green vines",
+      "Large sculptural ponytail palm tree growing directly out of a circular planter cutout recessed into the polished concrete floor",
+      "Striped woven hammock suspended across the foreground living zone over a textured woven rug, flanked by potted tropical foliage, tall cactus, round white paper lantern, and floor-standing wood hi-fi speakers",
+      "Low horizontal ribbon glass window running beneath the concrete bookshelf beam, framing lush outdoor tropical bamboo jungle"
+    ],
+    "evaluation_criteria": [
+      "Must construct a double-height raw concrete hall anchored by a massive warm-wood gridded bookshelf/vinyl wall with a vertical wooden ladder and trailing greenery cascading along the top",
+      "Floor must be polished light-grey concrete featuring a recessed circular planter pit holding a tall indoor tree/palm with lush spreading foliage",
+      "Lower rear wall must incorporate a wide low horizontal garden window revealing lush green tropical foliage behind the lounging area",
+      "Foreground lounging zone must feature a woven rug, suspended hammock/lounge centerpiece, box speaker cabinets, warm white spherical paper lantern, and grouped potted indoor plants",
+      "Concrete structure, timber joinery, indoor vegetation, and open floor circulation must read coherently across interior and cutaway views"
+    ]
+  },
+  "provenance": {
+    "discovery_platform": "user_curated + dezeen.com",
+    "discovery_url": "https://www.dezeen.com/2019/02/07/patisandhika-dan-mitchell-brutalist-tropical-home-bali-indonesia/",
+    "original_source_url": "https://www.yellowtrace.com.au/patisandhika-daniel-mitchell-concrete-house-bali/",
+    "primary_image_url": "local://user_reference_0_patisandhika_bali",
+    "attribution": "Patisandhika & Daniel Mitchell (Architects, 2017) — A Brutalist Tropical Home (Padang Linjong Residence), Canggu, Bali; featured in Dezeen & Yellowtrace",
+    "license": "Editorial / All Rights Reserved (Patisandhika / Dezeen / Yellowtrace; non-commercial research reference only)",
+    "redistribution_note": "Cached locally for non-commercial held-out evaluation only; follow provenance URLs for original rights holders."
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "task_id": "classical_hard_louvre_gallery",
+  "split": "eval",
+  "held_out_from_training": true,
+  "style": "classical",
+  "style_label": "Classical / Beaux-Arts",
+  "difficulty": "hard",
+  "room_type": "Grand museum gallery",
+  "title": "Musée du Louvre — Grande Galerie Section (Paris)",
+  "agent_visible": {
+    "primary_image": "primary.jpg",
+    "width": 1920,
+    "height": 1197,
+    "recommended_bounds": {
+      "width": 20,
+      "height": 14,
+      "length": 28
+    }
+  },
+  "verifier_private": {
+    "additional_perspectives": [
+      {
+        "file": "perspective_2.jpg",
+        "width": 1920,
+        "height": 2230,
+        "bytes": 981617,
+        "source_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Endless_Louvre_Hall_%28cropped%29.jpg",
+        "view_description": "Tall architectural perspective emphasizing the full height of the arched gridded skylight vault, paired marbled columns with gilded capitals, and herringbone parquet axis."
+      },
+      {
+        "file": "perspective_3.jpg",
+        "width": 1920,
+        "height": 1280,
+        "bytes": 665235,
+        "source_image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Grande_Galerie%2C_Louvre_Museum%2C_25_September_2019_01.jpg",
+        "view_description": "Alternate bay along the Grande Galerie highlighting the warm marble column plinths, stone arch soffits, central sculptural benches, and rhythmic painting walls."
+      }
+    ],
+    "architectural_characteristics": [
+      "Monumental Beaux-Arts / Classical barrel-vaulted painting gallery divided into rhythmic bays by paired veined marble columns with gilded Corinthian capitals on warm stone pedestals",
+      "Continuous gridded arched glass skylight crowning the coffered stone barrel vault with gilded cornice moldings",
+      "Warm matte-grey paneled exhibition walls above a brown veined marble dado/baseboard, densely hung with framed Renaissance paintings and classical niches",
+      "Banded chevron/herringbone oak parquet flooring featuring a lighter central walkway runner",
+      "Centered deep-burgundy tufted circular banquette seating anchoring the grand axial promenade"
+    ],
+    "evaluation_criteria": [
+      "Must construct a monumental multi-bay axial gallery divided by paired freestanding light-marble columns with gold capital accents resting on square stone plinths",
+      "Ceiling must feature a true arched barrel vault incorporating gridded glazed skylight bays separated by stone transverse arches",
+      "Side walls must contrast matte-grey painting surfaces with a darker veined stone baseboard, classical wall pilasters/niches, and evenly arranged framed paintings",
+      "Floor must express warm wood parquetry with a distinct lighter central axial band and a centered crimson/burgundy circular museum banquette",
+      "Full length of the gallery promenade must remain wide, symmetrical, and cleanly navigable across all perspectives"
+    ]
+  },
+  "provenance": {
+    "discovery_platform": "commons.wikimedia.org",
+    "discovery_url": "https://commons.wikimedia.org/wiki/File:CF6264_Louvre_Grande_galerie_rwk.jpg",
+    "original_source_url": "https://commons.wikimedia.org/wiki/File:CF6264_Louvre_Grande_galerie_rwk.jpg",
+    "primary_image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/CF6264_Louvre_Grande_galerie_rwk.jpg",
+    "attribution": "Musée du Louvre, Grande Galerie (Paris); primary photo by Mbzt (CC BY 4.0); additional views by Amaury Laporte (CC BY 2.0) and Cheng-en Cheng (CC BY-SA 2.0)",
+    "license": "CC BY 4.0 (additional perspectives CC BY 2.0 / CC BY-SA 2.0)",
+    "redistribution_note": "Licensed under Creative Commons via Wikimedia Commons; attribution preserved per license terms."
+  }
+}

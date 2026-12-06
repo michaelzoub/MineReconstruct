@@ -1,0 +1,83 @@
+{
+  "gate": "Gate 1: Minimal, Primitive Agent Interface",
+  "passed": true,
+  "macro_leaks": [],
+  "procedural_multi_room": {
+    "ok": true,
+    "blocks_placed": 705,
+    "exec_ms": 0.13,
+    "wall_ms": 1113.976
+  },
+  "atomic_rollback_verified": true,
+  "security_tests_passed": "11/11",
+  "security_tests": {
+    "import_os": {
+      "blocked": true,
+      "error_kind": "sandbox_violation",
+      "error": "SandboxViolation: line 1: disallowed syntax Import",
+      "wall_ms": 0.078
+    },
+    "from_import": {
+      "blocked": true,
+      "error_kind": "sandbox_violation",
+      "error": "SandboxViolation: line 1: disallowed syntax ImportFrom",
+      "wall_ms": 0.021
+    },
+    "dunder_class": {
+      "blocked": true,
+      "error_kind": "sandbox_violation",
+      "error": "SandboxViolation: line 2: private attribute '.__bases__' is forbidden",
+      "wall_ms": 0.025
+    },
+    "str_format_escape": {
+      "blocked": true,
+      "error_kind": "sandbox_violation",
+      "error": "SandboxViolation: line 2: disallowed attribute '.format'",
+      "wall_ms": 0.018
+    },
+    "open_file": {
+      "blocked": true,
+      "error_kind": "sandbox_violation",
+      "error": "SandboxViolation: line 2: forbidden identifier 'open'",
+      "wall_ms": 0.011
+    },
+    "private_facade_attr": {
+      "blocked": true,
+      "error_kind": "sandbox_violation",
+      "error": "SandboxViolation: line 2: private attribute '._world' is forbidden",
+      "wall_ms": 0.013
+    },
+    "forbidden_macro_hollow_box": {
+      "blocked": true,
+      "error_kind": "sandbox_violation",
+      "error": "SandboxViolation: line 2: disallowed attribute '.hollow_box'",
+      "wall_ms": 0.019
+    },
+    "invalid_mc_block": {
+      "blocked": true,
+      "error_kind": "invalid_material",
+      "error": "line 2 in build: WorldConstraintError: Unknown Minecraft 1.20.4 block ID: 'fake_block_xyz'",
+      "wall_ms": 1039.401
+    },
+    "invalid_mc_state_prop": {
+      "blocked": true,
+      "error_kind": "invalid_material",
+      "error": "line 2 in build: WorldConstraintError: Invalid value 'upwards' for 'oak_stairs[facing=...]'. Allowed: ['north', 'south', 'west', 'east']",
+      "wall_ms": 1065.653
+    },
+    "budget_overflow": {
+      "blocked": true,
+      "error_kind": "budget_exceeded",
+      "error": "line 2 in build: WorldConstraintError: Fill would require 384 blocks (budget 64).",
+      "wall_ms": 1042.727
+    },
+    "infinite_loop_kill": {
+      "blocked": true,
+      "error_kind": "timeout",
+      "error": "TimeoutError: program exceeded 0.3s limit and was terminated (world rolled back).",
+      "wall_ms": 303.856
+    }
+  },
+  "freeze_verified": true,
+  "total_wall_s": 5.611
+}

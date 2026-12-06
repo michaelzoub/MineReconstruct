@@ -1,0 +1,371 @@
+{
+  "gate": "Gate 2: Trusted Rendering & Coverage-Driven Camera Planner",
+  "passed": true,
+  "clipped_or_occluded_interior_views": 0,
+  "two_room_suite": {
+    "cutaway_y": 5,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 56,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 121,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          3.5,
+          2.62,
+          9.5
+        ],
+        "look_at": [
+          3.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 29
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          6.5,
+          2.62,
+          5.5
+        ],
+        "look_at": [
+          12.485,
+          2.201,
+          5.5
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 32
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          8.5,
+          2.62,
+          5.5
+        ],
+        "look_at": [
+          2.515,
+          2.201,
+          5.5
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 31
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          13.5,
+          2.683,
+          8.5
+        ],
+        "look_at": [
+          7.515,
+          2.264,
+          8.5
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 29
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          8.0,
+          20.4,
+          6.5
+        ],
+        "look_at": [
+          8.0,
+          1.0,
+          6.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          31.0,
+          22.0,
+          27.0
+        ],
+        "look_at": [
+          8.0,
+          2.0,
+          6.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "pillar_cluttered_room": {
+    "cutaway_y": 4,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 59,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 127,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          2.5,
+          2.62,
+          9.5
+        ],
+        "look_at": [
+          8.5,
+          2.2,
+          2.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 28
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          4.5,
+          2.62,
+          7.5
+        ],
+        "look_at": [
+          0.268,
+          2.201,
+          11.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          6.5,
+          2.62,
+          7.5
+        ],
+        "look_at": [
+          10.732,
+          2.201,
+          11.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 32
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          4.5,
+          2.62,
+          5.5
+        ],
+        "look_at": [
+          8.732,
+          2.201,
+          1.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 32
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          6.0,
+          15.8,
+          6.5
+        ],
+        "look_at": [
+          6.0,
+          1.0,
+          6.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          23.0,
+          17.0,
+          23.0
+        ],
+        "look_at": [
+          6.0,
+          2.0,
+          6.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "solid_cube_fallback": {
+    "valid_interior_cameras": 0,
+    "fallback_triggered": true,
+    "camera_count": 3
+  },
+  "empty_void_fallback": {
+    "valid_interior_cameras": 0,
+    "fallback_triggered": true,
+    "camera_count": 3
+  },
+  "headless_render": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 8198.63,
+    "valid_pngs": "6/6",
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/env/experiments/gate2_rendering_and_cameras/renders_two_room_suite/01_reference_aligned.png",
+        "bytes": 408588,
+        "capture_ms": 222.61,
+        "role": "reference_aligned"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/env/experiments/gate2_rendering_and_cameras/renders_two_room_suite/02_interior_coverage_1.png",
+        "bytes": 503150,
+        "capture_ms": 232.19,
+        "role": "interior_coverage"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/env/experiments/gate2_rendering_and_cameras/renders_two_room_suite/03_interior_coverage_2.png",
+        "bytes": 485665,
+        "capture_ms": 234.3,
+        "role": "interior_coverage"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/env/experiments/gate2_rendering_and_cameras/renders_two_room_suite/04_interior_coverage_3.png",
+        "bytes": 394449,
+        "capture_ms": 228.71,
+        "role": "interior_coverage"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/env/experiments/gate2_rendering_and_cameras/renders_two_room_suite/05_top_down_cutaway.png",
+        "bytes": 349590,
+        "capture_ms": 228.68,
+        "role": "top_down_cutaway"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/env/experiments/gate2_rendering_and_cameras/renders_two_room_suite/06_isometric_cutaway.png",
+        "bytes": 332276,
+        "capture_ms": 639.07,
+        "role": "isometric_cutaway"
+      }
+    ],
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "total_wall_s": 8.251
+}

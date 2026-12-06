@@ -1,0 +1,444 @@
+{
+  "task_id": "mid_century_easy_living_room",
+  "title": "Timber-Ceiling Mid-Century Living Room",
+  "note": "Individual component metrics reported directly; shared pipeline & RL reward weights remain deferred.",
+  "agent_interface": {
+    "mode": "primitives_only_sandboxed_program",
+    "macros_exposed": [],
+    "exec_ms": 0.632,
+    "wall_ms": 1097.42,
+    "blocks_placed": 1069,
+    "post_freeze_mutation_blocked": true
+  },
+  "schematic_exports": {
+    "full_schem": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/e2e_runs/mid_century_easy_living_room/reconstruction.schem",
+    "full_bytes": 1132,
+    "cutaway_schem": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/e2e_runs/mid_century_easy_living_room/reconstruction_cutaway.schem",
+    "cutaway_bytes": 1099,
+    "cutaway_y": 5
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 1069,
+    "max_blocks": 4096,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        5,
+        1,
+        13
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 422,
+      "total_interior_cells": 152,
+      "reachable_cells": 145,
+      "unreachable_cells": 7,
+      "reachable_coverage_ratio": 0.9539,
+      "inaccessible_component_count": 7,
+      "largest_inaccessible_component_cells": 1,
+      "inaccessible_bboxes": [
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              0,
+              1,
+              2
+            ],
+            "max": [
+              0,
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              0,
+              1,
+              4
+            ],
+            "max": [
+              0,
+              1,
+              4
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              0,
+              1,
+              6
+            ],
+            "max": [
+              0,
+              1,
+              6
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              0,
+              1,
+              8
+            ],
+            "max": [
+              0,
+              1,
+              8
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              0,
+              1,
+              10
+            ],
+            "max": [
+              0,
+              1,
+              10
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              0,
+              1,
+              12
+            ],
+            "max": [
+              0,
+              1,
+              12
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              5,
+              2,
+              0
+            ],
+            "max": [
+              5,
+              2,
+              0
+            ]
+          }
+        }
+      ],
+      "compute_ms": 9.974
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 5,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 53,
+    "candidates_rejected_void": 2,
+    "total_unique_voxels_covered": 120,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          4.4,
+          2.62,
+          13.4
+        ],
+        "look_at": [
+          9.2,
+          2.55,
+          2.2
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 26
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          6.5,
+          3.12,
+          10.5
+        ],
+        "look_at": [
+          6.5,
+          2.701,
+          16.485
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0286,
+        "novel_voxels_covered": 34
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          6.5,
+          2.683,
+          5.5
+        ],
+        "look_at": [
+          2.268,
+          2.264,
+          1.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 30
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          11.5,
+          2.62,
+          12.5
+        ],
+        "look_at": [
+          17.485,
+          2.201,
+          12.5
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 30
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          8.0,
+          22.4,
+          8.5
+        ],
+        "look_at": [
+          8.0,
+          1.0,
+          8.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          31.0,
+          24.0,
+          31.0
+        ],
+        "look_at": [
+          8.0,
+          2.0,
+          8.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 6846.44,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/e2e_runs/mid_century_easy_living_room/eval_renders/01_reference_aligned.png",
+        "bytes": 608314,
+        "capture_ms": 284.55,
+        "role": "reference_aligned"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/e2e_runs/mid_century_easy_living_room/eval_renders/02_interior_coverage_1.png",
+        "bytes": 360834,
+        "capture_ms": 283.27,
+        "role": "interior_coverage"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/e2e_runs/mid_century_easy_living_room/eval_renders/03_interior_coverage_2.png",
+        "bytes": 457686,
+        "capture_ms": 227.98,
+        "role": "interior_coverage"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/e2e_runs/mid_century_easy_living_room/eval_renders/04_interior_coverage_3.png",
+        "bytes": 505408,
+        "capture_ms": 185.49,
+        "role": "interior_coverage"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/e2e_runs/mid_century_easy_living_room/eval_renders/05_top_down_cutaway.png",
+        "bytes": 411350,
+        "capture_ms": 227.71,
+        "role": "top_down_cutaway"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/e2e_runs/mid_century_easy_living_room/eval_renders/06_isometric_cutaway.png",
+        "bytes": 384952,
+        "capture_ms": 627.41,
+        "role": "isometric_cutaway"
+      }
+    ],
+    "contact_sheet": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/e2e_runs/mid_century_easy_living_room/multi_view_evaluation_sheet.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "https://api.pinference.ai/api/v1",
+    "latency_s": 7.725,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 3704,
+      "completion_tokens": 686,
+      "total_tokens": 4390
+    },
+    "individual_scores": {
+      "compositional_fidelity": 6.0,
+      "spatial_interpretation": 5.0,
+      "visual_architectural_similarity": 4.0,
+      "completeness": 7.0,
+      "multi_view_coherence": 8.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Captures the basic layout with a white fireplace, window wall, and a low wooden platform for a daybed, but the ceiling is a flat mix of wood and light-colored blocks rather than continuous slats."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Shows a gap in the wall/doorway and the side of the fireplace; the wall texture is a generic light wood plank that lacks the architectural refinement of the reference."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Confirms the window wall construction using glass panes and dark wood pillars, but the exterior is a void of blue sky and basic trees."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows a basic wooden counter with a bookshelf and plant; the wall behind it is a flat white surface with floating light blocks."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals a simple rectangular room. The 'rug' is a white square, and the furniture consists of basic block clusters."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the structure is a basic box. The ceiling is inconsistent, and the overall scale is very small, lacking the expansive feel of the reference."
+        }
+      ],
+      "strengths": [
+        "Correct placement of the monolithic white fireplace",
+        "Basic spatial arrangement of the seating area and window wall",
+        "Use of dark flooring to contrast with white elements"
+      ],
+      "defects": [
+        "Ceiling lacks the continuous slatted timber texture, appearing as a flat patchwork",
+        "Furniture is represented by primitive block clusters rather than modeled mid-century pieces",
+        "Wall textures are generic and lack the warmth and detail of the reference teak/walnut",
+        "Lighting is implemented as floating glowing blocks rather than integrated architectural lighting",
+        "Lack of detailed mullions in the window wall"
+      ],
+      "detected_failure_modes": [
+        "unfinished_interior"
+      ],
+      "compositional_fidelity": 6.0,
+      "spatial_interpretation": 5.0,
+      "visual_architectural_similarity": 4.0,
+      "completeness": 7.0,
+      "multi_view_coherence": 8.0,
+      "rationale": "The build captures the basic 'zoning' of the reference (fireplace, window wall, seating), but fails significantly on architectural detail. The ceiling is a major failure, missing the iconic slatted timber look, and the furniture is overly simplistic. While the 3D coherence is high (it is a consistent box), the fidelity to the mid-century modern aesthetic is low."
+    }
+  },
+  "total_wall_s": 15.916
+}

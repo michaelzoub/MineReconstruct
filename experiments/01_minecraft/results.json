@@ -1,0 +1,41 @@
+{
+  "minecraft_version": "1.20.4",
+  "java_bin": "/opt/homebrew/opt/openjdk@17/bin/java",
+  "cold_boot": {
+    "startup_to_rcon_s": 4.32,
+    "shutdown_s": 0.774,
+    "rss_mb": 897.53,
+    "world_disk_mb": 7.945
+  },
+  "inplace_rcon_reset": {
+    "volume_blocks": 3072,
+    "trials_ms": [
+      40.6,
+      11.73,
+      22.0,
+      24.71,
+      8.28
+    ],
+    "mean_ms": 21.46,
+    "verify_air": "Test passed",
+    "verify_floor": "Test passed"
+  },
+  "snapshot_restore_boot": {
+    "world_copy_ms": 14.51,
+    "warm_startup_to_rcon_s": 4.223,
+    "shutdown_s": 1.025,
+    "total_reset_cycle_s": 5.263,
+    "rss_mb": 1123.64
+  },
+  "parallel_isolation": {
+    "num_servers": 2,
+    "concurrent_boot_s": 8.165,
+    "rss_mb_server_a": 784.62,
+    "rss_mb_server_b": 661.89,
+    "total_rss_mb": 1446.51,
+    "server_a_has_gold": "Test passed",
+    "server_b_has_gold": "Test failed",
+    "server_b_has_air": "Test passed",
+    "isolation_verified": true
+  }
+}

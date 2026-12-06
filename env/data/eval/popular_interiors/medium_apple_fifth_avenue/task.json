@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "task_id": "popular_interiors_medium_apple_fifth_avenue",
+  "split": "eval",
+  "held_out_from_training": true,
+  "style": "popular_interiors",
+  "style_label": "Popular Interiors",
+  "difficulty": "medium",
+  "room_type": "Flagship retail hall",
+  "title": "Apple Fifth Avenue Flagship Hall (Foster + Partners, New York)",
+  "agent_visible": {
+    "primary_image": "primary.jpg",
+    "width": 1920,
+    "height": 1440,
+    "recommended_bounds": {
+      "width": 24,
+      "height": 11,
+      "length": 24
+    }
+  },
+  "verifier_private": {
+    "additional_perspectives": [
+      {
+        "file": "perspective_2.jpg",
+        "width": 816,
+        "height": 544,
+        "bytes": 92831,
+        "source_image_url": "https://www.apple.com/newsroom/2019/09/apple-fifth-avenue-the-cube-is-back/",
+        "view_description": "Symmetrical axial view from the main floor showing the central spiral glass-and-steel staircase descending through the square skylight, flanked by indoor ficus trees, cylindrical columns, living green walls, and circular ceiling Sky Lenses."
+      },
+      {
+        "file": "perspective_3.jpg",
+        "width": 1920,
+        "height": 1440,
+        "bytes": 618870,
+        "source_image_url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Apple_Fifth_through_an_oculus.jpg",
+        "view_description": "Top-down architectural view looking directly through a mirrored circular ceiling 'Sky Lens' oculus onto the bright white ceiling and pale oak display tables below."
+      }
+    ],
+    "architectural_characteristics": [
+      "Luminous subterranean flagship hall crowned by a sculpted white backlit ceiling punctured with symmetrical circular mirrored skylight oculi ('Sky Lenses') and a central square glass skylight",
+      "Monumental Forum wall clad in warm pale limestone hosting a huge flush black video screen fronted by grouped wooden cube Forum stools",
+      "Parallel rows of signature pale oak display tables arranged across a seamless bright cream terrazzo floor",
+      "Central spiral stainless-steel and glass staircase, paired indoor ficus trees in circular bench planters, brushed steel columns, and recessed living-plant side walls (visible across perspectives)"
+    ],
+    "evaluation_criteria": [
+      "Hall must feature pale warm-grey limestone walls with a prominent recessed black Forum display wall and wooden cube stools arranged cleanly in front",
+      "Seamless pale terrazzo floor must be organized with symmetrical parallel rows of minimalist light-oak display tables and wide navigable aisles",
+      "White ceiling must incorporate bright uniform illumination with circular skylight oculi and the central glass stairwell aperture",
+      "Secondary elements visible across perspectives (indoor trees in circular planters, sleek metallic columns, sculptural staircase) should integrate cohesively without cluttering floor circulation"
+    ]
+  },
+  "provenance": {
+    "discovery_platform": "commons.wikimedia.org + fosterandpartners.com",
+    "discovery_url": "https://commons.wikimedia.org/wiki/File:Apple_Store_5th_Avenue_2024.jpg",
+    "original_source_url": "https://www.fosterandpartners.com/projects/apple-fifth-avenue",
+    "primary_image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Apple_Store_5th_Avenue_2024.jpg",
+    "attribution": "Foster + Partners & Apple Design (2019) — Apple Fifth Avenue, New York; photos by Seasider53 (CC BY 4.0), Ɱ (CC BY-SA 4.0), & Apple Newsroom",
+    "license": "CC BY 4.0 (additional perspectives CC BY-SA 4.0 / Editorial)",
+    "redistribution_note": "Wikimedia Commons perspectives licensed CC BY 4.0 / CC BY-SA 4.0; Apple Newsroom editorial perspective cached for non-commercial research only."
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "task_id": "art_deco_easy_lounge",
+  "deterministic": {
+    "bounds": {
+      "min_x": 0,
+      "max_x": 15,
+      "min_y": 0,
+      "max_y": 8,
+      "min_z": 0,
+      "max_z": 15
+    },
+    "blocks_placed": 1322,
+    "schema_violations": 0,
+    "navigability": {
+      "spawn_valid": true,
+      "standable_cells": 110,
+      "reachable_cells": 110,
+      "coverage_pct": 100.0
+    }
+  },
+  "judge_standardized_eval_mode": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "https://api.pinference.ai/api/v1",
+    "latency_s": 5.232,
+    "usage": {
+      "prompt_tokens": 2592,
+      "completion_tokens": 407,
+      "total_tokens": 2999
+    },
+    "views_used": [
+      "01_reference_aligned.png",
+      "02_diagonal_left.png",
+      "03_diagonal_right.png",
+      "04_opposite_back_wall.png",
+      "05_top_down_cutaway.png",
+      "06_isometric_cutaway.png"
+    ],
+    "scores": {
+      "compositional_fidelity": 8.0,
+      "spatial_interpretation": 8.5,
+      "visual_architectural_similarity": 7.0,
+      "completeness": 9.0,
+      "multi_view_coherence": 9.5,
+      "overall_score": 8.4,
+      "per_view_observations": [
+        "Accurate translation of the geometric wall art and checkered floor, though banquette curvature is simplified to blocks.",
+        "Reveals a side wall with horizontal stone banding that is not present in the reference photograph.",
+        "Confirms the symmetrical layout but highlights the blocky nature of the 'curved' seating.",
+        "Shows a basic doorway and inconsistent wall detailing compared to the reference's seamless wood paneling.",
+        "Confirms the room is a fully enclosed box with a consistent floor pattern.",
+        "Shows the overall layout is a faithful spatial map but lacks the organic flow of the original furniture."
+      ],
+      "strengths": [
+        "Strong translation of the geometric mosaic artwork",
+        "Accurate checkered floor pattern",
+        "Correct color palette for wood and ochre seating",
+        "Consistent spatial layout across all views"
+      ],
+      "defects": [
+        "Banquette lacks the smooth curvature of the original",
+        "Introduction of extraneous stone banding on side walls",
+        "Lamps are overly simplistic block representations",
+        "Ceiling geometry is generic and lacks the Art Deco chandelier's complexity"
+      ],
+      "rationale": "The reconstruction is highly coherent and spatially accurate, successfully capturing the key Art Deco elements like the mosaic and checkered floor. While it suffers from Minecraft's inherent blockiness regarding the curved banquette and introduces some non-reference wall details, it is a complete and consistent 3D interpretation."
+    }
+  },
+  "judge_with_showcase_views": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "https://api.pinference.ai/api/v1",
+    "latency_s": 4.437,
+    "usage": {
+      "prompt_tokens": 2575,
+      "completion_tokens": 411,
+      "total_tokens": 2986
+    },
+    "views_used": [
+      "01_reference_aligned.png",
+      "02_diagonal_lounge.png",
+      "03_diagonal_right.png",
+      "04_opposite_back_wall.png",
+      "05_top_down_cutaway.png",
+      "06_isometric_cutaway.png"
+    ],
+    "scores": {
+      "compositional_fidelity": 6.5,
+      "spatial_interpretation": 7.0,
+      "visual_architectural_similarity": 6.0,
+      "completeness": 8.0,
+      "multi_view_coherence": 9.0,
+      "overall_score": 7.3,
+      "per_view_observations": [
+        "Front view captures the basic layout and color palette but lacks the curved geometry of the banquette.",
+        "Diagonal left view confirms the checkered floor and basic blocky seating arrangement.",
+        "Diagonal right view shows the blocky interpretation of the Art Deco wall art and ceiling structure.",
+        "Opposite view reveals a simplistic entry and continued wood paneling, though lacking detail.",
+        "Top-down view shows the room is a simple rectangle with a basic U-shaped seating arrangement.",
+        "Isometric view highlights the lack of architectural depth and the blocky nature of the furniture.",
+        "Isometric ceiling view confirms the basic spatial enclosure and material distribution."
+      ],
+      "strengths": [
+        "Accurate checkered floor pattern",
+        "Correct color palette for wood and ochre seating",
+        "Successful translation of the geometric wall art concept"
+      ],
+      "defects": [
+        "Lack of curved banquette geometry (replaced by straight blocks)",
+        "Missing intricate Art Deco lighting details",
+        "Overly simplistic furniture proportions",
+        "Lack of textural depth in the wood paneling"
+      ],
+      "rationale": "The reconstruction captures the essential color scheme and layout of the Art Deco lounge, including the checkered floor and geometric wall art. However, it fails to translate the sophisticated curves of the banquette and the layered lighting of the original, resulting in a very blocky, simplified interpretation. The build is complete and consistent across all views, but lacks architectural refinement."
+    }
+  }
+}

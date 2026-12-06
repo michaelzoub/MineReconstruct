@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "task_id": "mid_century_medium_conversation_pit",
+  "split": "eval",
+  "held_out_from_training": true,
+  "style": "mid_century",
+  "style_label": "Mid-century modern",
+  "difficulty": "medium",
+  "room_type": "Conversation pit",
+  "title": "Sunken Square Mid-Century Conversation Pit",
+  "agent_visible": {
+    "primary_image": "primary.jpg",
+    "width": 1080,
+    "height": 1350,
+    "recommended_bounds": {
+      "width": 18,
+      "height": 10,
+      "length": 18
+    }
+  },
+  "verifier_private": {
+    "additional_perspectives": [
+      {
+        "file": "perspective_2.jpg",
+        "width": 1080,
+        "height": 1350,
+        "bytes": 398041,
+        "source_image_url": "https://cdn.cosmos.so/492e0960-07db-4ab1-8764-0a0bf715d3a0",
+        "view_description": "Overhead top-down view confirming the recessed square floor geometry, wrap-around black seating, central dark table, and wide plaster ledge."
+      },
+      {
+        "file": "perspective_3.jpg",
+        "width": 1080,
+        "height": 1350,
+        "bytes": 239769,
+        "source_image_url": "https://cdn.cosmos.so/7f9808c0-c904-4c63-b64f-dfbdf4a4a015",
+        "view_description": "Reverse eye-level perspective showing the recessed steps, warm wood wall paneling, and open living zone beyond the pit."
+      },
+      {
+        "file": "perspective_4.jpg",
+        "width": 1080,
+        "height": 1350,
+        "bytes": 243661,
+        "source_image_url": "https://cdn.cosmos.so/61bf91b5-64ab-4b84-abb0-c56c21e7e069",
+        "view_description": "Wide angle revealing the stone-clad fireplace wall adjacent to the sunken conversation pit and continuous slatted timber ceiling."
+      }
+    ],
+    "architectural_characteristics": [
+      "Square sunken conversation pit recessed below the surrounding floor level with integrated entry steps",
+      "Continuous U/square-shaped built-in dark tufted leather seating lining the pit perimeter",
+      "Wide light-colored plaster/stone coping ledge framing the sunken pit edge",
+      "Warm horizontal wood-slat ceiling extending over panoramic corner glass windows",
+      "Low dark central coffee table/ottoman anchored in the center of the pit, plus stone fireplace wall in rear zone"
+    ],
+    "evaluation_criteria": [
+      "Floor must exhibit a genuine multi-level drop (recessed sunken pit) with playable/navigable steps down into the pit",
+      "Built-in seating must wrap continuously around at least three sides of the sunken square footprint",
+      "Light perimeter coping ledge must clearly separate the dark sunken seating from the surrounding wood/tile floor",
+      "Corner window walls must provide expansive glazing under a continuous warm timber ceiling",
+      "Secondary perspectives verify full 4-sided coherence including the opposite wood/stone fireplace wall and top-down square symmetry"
+    ]
+  },
+  "provenance": {
+    "discovery_platform": "cosmos.so",
+    "discovery_url": "https://www.cosmos.so/e/723895211",
+    "original_source_url": "https://www.instagram.com/p/DVMILTgCDaE/",
+    "primary_image_url": "https://cdn.cosmos.so/a9d904ed-8813-485a-9590-b0449bf3dc6f",
+    "attribution": "Curated via Cosmos.so (element 723895211); original Instagram architectural archive post",
+    "license": "All Rights Reserved (non-commercial research reference only; see provenance URLs)",
+    "redistribution_note": "Cached locally for non-commercial held-out evaluation only; follow provenance URLs for original rights holders."
+  }
+}

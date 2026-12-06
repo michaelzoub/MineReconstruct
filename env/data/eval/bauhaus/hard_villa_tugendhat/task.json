@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "task_id": "bauhaus_hard_villa_tugendhat",
+  "split": "eval",
+  "held_out_from_training": true,
+  "style": "bauhaus",
+  "style_label": "Bauhaus",
+  "difficulty": "hard",
+  "room_type": "Open-plan living hall",
+  "title": "Villa Tugendhat Open-Plan Onyx & Glass Living Hall (Mies van der Rohe, Brno, 1930)",
+  "agent_visible": {
+    "primary_image": "primary.jpg",
+    "width": 1920,
+    "height": 1440,
+    "recommended_bounds": {
+      "width": 24,
+      "height": 10,
+      "length": 22
+    }
+  },
+  "verifier_private": {
+    "additional_perspectives": [
+      {
+        "file": "perspective_2.jpg",
+        "width": 1920,
+        "height": 1440,
+        "bytes": 554047,
+        "source_image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Vila_Tugendhat_%28Brno%29%2C_onyxov%C3%A1_st%C4%9Bna.JPG",
+        "view_description": "Front-oblique perspective highlighting the full width of the freestanding honey-veined onyx wall, cream Barcelona/Tugendhat seating row, emerald chairs, and red lounge chair."
+      },
+      {
+        "file": "perspective_3.jpg",
+        "width": 1280,
+        "height": 960,
+        "bytes": 170719,
+        "source_image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Tugendhat_living_room.jpg",
+        "view_description": "Interior perspective framed by the gleaming slender chrome cruciform columns looking past the onyx wall into the glazed winter-garden conservatory."
+      }
+    ],
+    "architectural_characteristics": [
+      "Expansive Bauhaus / International Style free-plan living hall enclosed by continuous floor-to-ceiling panoramic glass curtain walls along two facades",
+      "Iconic freestanding honey-and-amber veined Moroccan onyx marble partition wall floating cleanly between the pale linoleum floor and crisp white ceiling",
+      "Slender freestanding chrome-plated cruciform structural columns freeing the entire interior from load-bearing walls",
+      "Glazed indoor winter-garden conservatory bay at the far end filled with lush tropical foliage",
+      "Disciplined minimalist Miesian seating ensemble: white/cream Barcelona-style lounge chairs, emerald-green chairs, a ruby-red cantilevered lounge chair, and a sleek glass table on a pale rectangular rug"
+    ],
+    "evaluation_criteria": [
+      "Must establish a true expansive free-plan hall with floor-to-ceiling panoramic glazing along the outer facade and slender freestanding metallic structural columns",
+      "Interior must be anchored by a monumental freestanding warm honey/amber veined stone (onyx) feature wall that does not close off circulation",
+      "Far end of the hall must incorporate a glazed winter-garden bay with lush green indoor plants",
+      "Minimalist seating zones on the pale rectangular rug must balance cream, emerald-green, and crimson-red accent chairs with generous uncluttered walkable space"
+    ]
+  },
+  "provenance": {
+    "discovery_platform": "commons.wikimedia.org",
+    "discovery_url": "https://commons.wikimedia.org/wiki/File:Villa_Tugendhat_Haus_house_Brno_Br%C3%BCnn_Bauhaus_classic_living_room_MD284.jpg",
+    "original_source_url": "https://commons.wikimedia.org/wiki/File:Villa_Tugendhat_Haus_house_Brno_Br%C3%BCnn_Bauhaus_classic_living_room_MD284.jpg",
+    "primary_image_url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Villa_Tugendhat_Haus_house_Brno_Br%C3%BCnn_Bauhaus_classic_living_room_MD284.jpg",
+    "attribution": "Ludwig Mies van der Rohe (Architect, 1930) — Villa Tugendhat, Brno; photos by Mike Duchstein (CC BY-SA 4.0), Lehotsky (CC BY-SA 3.0), & Simonma (CC BY 2.5)",
+    "license": "CC BY-SA 4.0 (additional perspectives CC BY-SA 3.0 / CC BY 2.5)",
+    "redistribution_note": "Licensed under Creative Commons via Wikimedia Commons; attribution preserved per license terms."
+  }
+}

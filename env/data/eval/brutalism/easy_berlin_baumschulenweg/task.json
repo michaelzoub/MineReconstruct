@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "task_id": "brutalism_easy_berlin_baumschulenweg",
+  "split": "eval",
+  "held_out_from_training": true,
+  "style": "brutalism",
+  "style_label": "Brutalism",
+  "difficulty": "easy",
+  "room_type": "Columned concrete hall",
+  "title": "Crematorium Baumschulenweg Columned Brutalist Hall (Axel Schultes & Charlotte Frank, Berlin, 1999)",
+  "agent_visible": {
+    "primary_image": "primary.jpg",
+    "width": 1920,
+    "height": 1440,
+    "recommended_bounds": {
+      "width": 22,
+      "height": 14,
+      "length": 22
+    }
+  },
+  "verifier_private": {
+    "additional_perspectives": [
+      {
+        "file": "perspective_2.jpg",
+        "width": 1229,
+        "height": 1105,
+        "bytes": 151853,
+        "source_image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Krematorium_Baumschulenweg3-_Mutter_Erde_fec.jpg",
+        "view_description": "Oblique view through the irregular forest of massive raw cylindrical concrete columns showing the tie-hole concrete perimeter walls and dramatic shafts of natural light."
+      },
+      {
+        "file": "perspective_3.jpg",
+        "width": 1920,
+        "height": 1440,
+        "bytes": 520160,
+        "source_image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Krematorium_interi%C3%B6r.jpg",
+        "view_description": "Upward architectural perspective highlighting the glowing circular halo skylights ('light capitals') ringing the top of every concrete column where it meets the raw concrete roof slab."
+      }
+    ],
+    "architectural_characteristics": [
+      "Monumental Berlin brutalist hypostyle hall filled with a forest of tall, slender cylindrical cast-in-place raw concrete columns",
+      "Signature glowing circular halo skylights ('light capitals') ringing the crown of every single concrete column beneath the hovering raw concrete ceiling slab",
+      "Massive tie-hole-patterned raw concrete perimeter walls separated from the roof plane by continuous upper clerestory daylight slots and tall narrow vertical light slits",
+      "Centered flush circular black reflecting water basin ringed with small warm glowing candles/lights set into the smooth stone-tiled floor"
+    ],
+    "evaluation_criteria": [
+      "Must construct a tall, spacious rectangular raw-concrete hall populated by a prominent grid/forest of tall freestanding cylindrical/octagonal concrete columns",
+      "Each column top must meet a glowing circular skylight halo inset into the thick flat concrete ceiling slab",
+      "Perimeter raw-concrete walls must feature continuous upper perimeter skylight gaps, a tall centered vertical light slit, and wide glazed corner openings",
+      "Smooth stone floor center must incorporate a recessed circular dark reflecting water pool while keeping the entire columned hall open and navigable"
+    ]
+  },
+  "provenance": {
+    "discovery_platform": "commons.wikimedia.org",
+    "discovery_url": "https://commons.wikimedia.org/wiki/File:Berlin,_Krematorium_Baumschulenweg_(03).jpg",
+    "original_source_url": "https://commons.wikimedia.org/wiki/File:Berlin,_Krematorium_Baumschulenweg_(03).jpg",
+    "primary_image_url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Berlin%2C_Krematorium_Baumschulenweg_%2803%29.jpg",
+    "attribution": "Axel Schultes & Charlotte Frank (Architects, 1999) — Krematorium Baumschulenweg, Berlin; photos by Wolfgang Reich (CC BY-SA 3.0), Mutter Erde (Attribution), & Sebastian F (Public domain)",
+    "license": "CC BY-SA 3.0 (additional perspectives Attribution / Public domain)",
+    "redistribution_note": "Licensed under Creative Commons / Public domain via Wikimedia Commons; attribution preserved per license terms."
+  }
+}

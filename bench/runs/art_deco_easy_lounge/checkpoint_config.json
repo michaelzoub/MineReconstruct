@@ -1,0 +1,28 @@
+{
+  "full_schem": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/e2e_runs/art_deco_easy_lounge/reconstruction.schem",
+  "cutaway_schem": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/e2e_runs/art_deco_easy_lounge/reconstruction_cutaway.schem",
+  "out_dir": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/e2e_runs/art_deco_easy_lounge/checkpoint",
+  "min_occupied": [0, 0, 0],
+  "views": [
+    {
+      "name": "01_reference_checkpoint",
+      "use_cutaway": false,
+      "preset": "perspective",
+      "localPos": [7.2, 2.85, 13.8],
+      "localTarget": [7.2, 2.75, 1.0],
+      "fov": 72,
+      "width": 800,
+      "height": 600
+    },
+    {
+      "name": "02_top_down_cutaway",
+      "use_cutaway": true,
+      "preset": "perspective",
+      "localPos": [8.0, 21.0, 8.2],
+      "localTarget": [8.0, 1.0, 8.0],
+      "fov": 56,
+      "width": 800,
+      "height": 600
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "renderer": "schematic-renderer",
+  "version": "1.6.1",
+  "license": "AGPL-3.0-only",
+  "browser_launch_ms": 658.79,
+  "variants": {
+    "accurate": {
+      "variant": "accurate",
+      "init_and_mesh_ms": 1038.35,
+      "captures": [
+        {
+          "view": "01_reference_interior",
+          "file": "renders/schematic/schem_accurate_01_reference_interior.png",
+          "bytes": 509022,
+          "capture_ms": 168.39
+        },
+        {
+          "view": "02_cardinal_east",
+          "file": "renders/schematic/schem_accurate_02_cardinal_east.png",
+          "bytes": 414307,
+          "capture_ms": 227.19
+        },
+        {
+          "view": "03_diagonal_interior",
+          "file": "renders/schematic/schem_accurate_03_diagonal_interior.png",
+          "bytes": 463885,
+          "capture_ms": 288.42
+        },
+        {
+          "view": "04_top_down_cutaway",
+          "file": "renders/schematic/schem_accurate_04_top_down_cutaway.png",
+          "bytes": 234820,
+          "capture_ms": 403.77
+        },
+        {
+          "view": "05_isometric_cutaway",
+          "file": "renders/schematic/schem_accurate_05_isometric_cutaway.png",
+          "bytes": 273640,
+          "capture_ms": 652.76
+        },
+        {
+          "view": "06_random_ne_corner",
+          "file": "renders/schematic/schem_accurate_06_random_ne_corner.png",
+          "bytes": 468272,
+          "capture_ms": 509.65
+        }
+      ],
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    "degraded_minor": {
+      "variant": "degraded_minor",
+      "init_and_mesh_ms": 801.47,
+      "captures": [
+        {
+          "view": "01_reference_interior",
+          "file": "renders/schematic/schem_degraded_minor_01_reference_interior.png",
+          "bytes": 482406,
+          "capture_ms": 171.15
+        },
+        {
+          "view": "03_diagonal_interior",
+          "file": "renders/schematic/schem_degraded_minor_03_diagonal_interior.png",
+          "bytes": 450301,
+          "capture_ms": 388.55
+        },
+        {
+          "view": "04_top_down_cutaway",
+          "file": "renders/schematic/schem_degraded_minor_04_top_down_cutaway.png",
+          "bytes": 234825,
+          "capture_ms": 397.03
+        },
+        {
+          "view": "05_isometric_cutaway",
+          "file": "renders/schematic/schem_degraded_minor_05_isometric_cutaway.png",
+          "bytes": 273269,
+          "capture_ms": 799.77
+        }
+      ],
+      "errors": []
+    },
+    "degraded_severe": {
+      "variant": "degraded_severe",
+      "init_and_mesh_ms": 810.22,
+      "captures": [
+        {
+          "view": "01_reference_interior",
+          "file": "renders/schematic/schem_degraded_severe_01_reference_interior.png",
+          "bytes": 296009,
+          "capture_ms": 133.12
+        },
+        {
+          "view": "03_diagonal_interior",
+          "file": "renders/schematic/schem_degraded_severe_03_diagonal_interior.png",
+          "bytes": 278526,
+          "capture_ms": 183.19
+        },
+        {
+          "view": "04_top_down_cutaway",
+          "file": "renders/schematic/schem_degraded_severe_04_top_down_cutaway.png",
+          "bytes": 291730,
+          "capture_ms": 274.33
+        },
+        {
+          "view": "05_isometric_cutaway",
+          "file": "renders/schematic/schem_degraded_severe_05_isometric_cutaway.png",
+          "bytes": 260461,
+          "capture_ms": 612.75
+        }
+      ],
+      "errors": []
+    }
+  }
+}

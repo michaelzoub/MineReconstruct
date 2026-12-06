@@ -1,0 +1,21 @@
+{
+  "world_name": "MineReconstruct_TropicalLounge",
+  "world_path": "/Users/michaelzoubkoff/Library/Application Support/minecraft/saves/MineReconstruct_TropicalLounge",
+  "schematic_origin_in_world": [
+    0,
+    -59,
+    0
+  ],
+  "player_spawn_world": [
+    12.5,
+    -58,
+    17.5
+  ],
+  "player_yaw_pitch": [
+    177.9,
+    0.5
+  ],
+  "blocks_imported": 2214,
+  "rcon_commands": 674,
+  "rcon_warnings": 0
+}

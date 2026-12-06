@@ -1,0 +1,86 @@
+{
+  "mineflayer_version": "4.39.0",
+  "port": 25578,
+  "connection": {
+    "spawn_and_chunks_ms": 915.23,
+    "detected_version": "1.20.4",
+    "game_mode": "creative",
+    "initial_position": {
+      "x": -1.5,
+      "y": -60,
+      "z": 2.5
+    }
+  },
+  "movement": {
+    "walk_duration_ms": 700.96,
+    "walk_distance_blocks": 2.513,
+    "walk_verified": true,
+    "creative_fly_ok": true,
+    "creative_fly_error": null,
+    "creative_fly_ms": 268.59,
+    "pos_after_fly": {
+      "x": 4.5,
+      "y": 6,
+      "z": 4.5
+    }
+  },
+  "single_block_ops": {
+    "placeBlock_api_ok": true,
+    "placeBlock_api_ms": 54.2,
+    "placeBlock_api_error": null,
+    "dig_api_ok": true,
+    "dig_api_ms": 1.65,
+    "dig_api_error": null,
+    "setblock_cmd_ok": true,
+    "setblock_cmd_ms": 25.48,
+    "setblock_preserves_state": true,
+    "setblock_observed_props": {
+      "waterlogged": false,
+      "shape": "straight",
+      "half": "bottom",
+      "facing": "north"
+    }
+  },
+  "bulk_construction": {
+    "method_a_placeBlock_api": {
+      "attempted_blocks": 15,
+      "placed_blocks": 15,
+      "errors": 0,
+      "sample_errors": [],
+      "duration_ms": 4026.94,
+      "blocks_per_sec": 3.7
+    },
+    "method_b_chat_commands_paced": {
+      "command_count": 14,
+      "verified_non_air_blocks": 266,
+      "duration_ms": 3100.58,
+      "blocks_per_sec": 85.8,
+      "note": "Requires 220ms pacing to avoid vanilla disconnect.spam kick; 35ms pacing triggered disconnect."
+    },
+    "method_c_rcon_batch": {
+      "command_count": 14,
+      "verified_non_air_blocks": 266,
+      "duration_ms": 82.08,
+      "blocks_per_sec": 3240.7,
+      "lantern_hanging_verified": true,
+      "material_histogram": {
+        "oak_planks": 64,
+        "stone_bricks": 100,
+        "spruce_planks": 64,
+        "bookshelf": 15,
+        "oak_stairs": 2,
+        "red_carpet": 11,
+        "spruce_stairs": 1,
+        "lantern": 1,
+        "glass": 8
+      },
+      "sample_rcon_response": "Successfully filled 64 block(s)"
+    }
+  },
+  "block_inspection": {
+    "volume_scanned_cells": 3072,
+    "full_volume_scan_ms": 3.67,
+    "findBlocks_bookshelf_count": 15,
+    "findBlocks_ms": 37.55
+  }
+}

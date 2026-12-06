@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "task_id": "bauhaus_medium_studio",
+  "split": "eval",
+  "held_out_from_training": true,
+  "style": "bauhaus",
+  "style_label": "Bauhaus",
+  "difficulty": "medium",
+  "room_type": "Studio",
+  "title": "Clerestory Minimalist Bauhaus Artist Studio",
+  "agent_visible": {
+    "primary_image": "primary.jpg",
+    "width": 1080,
+    "height": 851,
+    "recommended_bounds": {
+      "width": 16,
+      "height": 10,
+      "length": 18
+    }
+  },
+  "verifier_private": {
+    "additional_perspectives": [
+      {
+        "file": "perspective_2.jpg",
+        "width": 1080,
+        "height": 851,
+        "bytes": 74929,
+        "source_image_url": "https://cdn.cosmos.so/42944e5d-4e88-4703-98ec-e93d916f2899",
+        "view_description": "Shifted perspective of the same Bauhaus studio revealing the full white storage bank, dark worktables, red geometric wall piece, and ceiling fan."
+      }
+    ],
+    "architectural_characteristics": [
+      "Crisp white rectilinear studio volume with high horizontal clerestory ribbon window along the upper left wall",
+      "Unadorned utilitarian floor and flat ceiling with a central minimal ceiling fan",
+      "Bold primary-red rectangular artwork punctuating the rear white wall",
+      "Functional studio furnishings: long white modular storage cabinets along the right wall, dark drafting/work tables on the left, and wooden artist easel"
+    ],
+    "evaluation_criteria": [
+      "High horizontal clerestory ribbon window must run along the upper wall while keeping the lower wall solid for studio work",
+      "Interior shell must remain stark white and rectilinear with a clean focal red rectangular panel/painting on the end wall",
+      "Studio layout must distinguish the left-side dark work desk zone from the right-side low white modular storage bench/cabinetry",
+      "Central aisle between desk and storage cabinetry must remain cleanly navigable with clear headroom"
+    ]
+  },
+  "provenance": {
+    "discovery_platform": "cosmos.so",
+    "discovery_url": "https://www.cosmos.so/e/1555872673",
+    "original_source_url": "https://www.instagram.com/p/CwXRcqVrnPi/?igshid=ODk2MDJkZDc2Zg==",
+    "primary_image_url": "https://cdn.cosmos.so/d6f44c10-11d7-4ff2-9ec6-4d85b611624c",
+    "attribution": "Curated via Cosmos.so (element 1555872673); original Instagram architectural archive post",
+    "license": "All Rights Reserved (non-commercial research reference only; see provenance URLs)",
+    "redistribution_note": "Cached locally for non-commercial held-out evaluation only; follow provenance URLs for original rights holders."
+  }
+}

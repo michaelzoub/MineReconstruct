@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "task_id": "popular_interiors_easy_dune_arrakeen_chamber",
+  "split": "eval",
+  "held_out_from_training": true,
+  "style": "popular_interiors",
+  "style_label": "Popular Interiors",
+  "difficulty": "easy",
+  "room_type": "Palace bedroom",
+  "title": "Dune (2021) — Paul Atreides' Arrakeen Palace Chamber (Patrice Vermette)",
+  "agent_visible": {
+    "primary_image": "primary.jpg",
+    "width": 980,
+    "height": 653,
+    "recommended_bounds": {
+      "width": 20,
+      "height": 10,
+      "length": 18
+    }
+  },
+  "verifier_private": {
+    "additional_perspectives": [
+      {
+        "file": "perspective_2.jpg",
+        "width": 1920,
+        "height": 800,
+        "bytes": 98928,
+        "source_image_url": "https://film-grab.com/wp-content/uploads/photo-gallery/Dune_2021_038.jpg",
+        "view_description": "Full-HD reverse/bedside angle of the Arrakeen Palace angled-concrete bedroom showing the sloped monolithic wall, horizontal ribbed wall stone, recessed carved relief headboard mural, and glowing overhead linear slit lamp."
+      }
+    ],
+    "architectural_characteristics": [
+      "Oppressive brutalist desert-fortress bedroom with deeply textured angled board-formed concrete ceiling slabs and horizontally ribbed stone walls",
+      "Monumental cantilevered stone-and-concrete alcove canopy housing a low platform bed framed against a wide carved silver-grey relief mural and warm recessed overhead slit lighting",
+      "Massive intricately patterned geometric metal blast door recessed into the right stone wall, balanced by a deep shadowed stone doorway on the left",
+      "Large richly patterned dark earth-toned geometric woven rug centered on dark stone flooring, anchored by a low dark octagonal table and dark wooden storage chests"
+    ],
+    "evaluation_criteria": [
+      "Must construct a windowless monumental grey concrete/stone chamber with angled or stepped heavy ceiling massing and textured horizontal/fluted wall bands",
+      "Central back wall must feature the deeply recessed cantilevered stone canopy enclosing the low platform bed, its wide horizontal carved relief headboard panel, and warm linear recessed illumination",
+      "Right wall must include a prominent recessed geometric dark metal door, balanced by a deep recessed stone doorway corridor on the left",
+      "Center floor must feature a large patterned dark brown/taupe rectangular rug with a low octagonal centerpiece table and clean open circulation around the room"
+    ]
+  },
+  "provenance": {
+    "discovery_platform": "user_curated + film-grab.com",
+    "discovery_url": "https://film-grab.com/2022/06/24/dune-2021/#Dune_2021_038",
+    "original_source_url": "https://www.archpaper.com/2021/10/dune-production-designer-patrice-vermette-architecture/",
+    "primary_image_url": "local://user_reference_dune_arrakeen_chamber",
+    "attribution": "Dune (2021) — Production Designer: Patrice Vermette; Cinematographer: Greig Fraser (Warner Bros. / Legendary); curated via FILMGRAB & user reference",
+    "license": "Editorial / Fair-Use Film Still (All Rights Reserved by Warner Bros. / Legendary; non-commercial research reference only)",
+    "redistribution_note": "Cached locally for non-commercial held-out evaluation only; follow provenance URLs for original rights holders."
+  }
+}

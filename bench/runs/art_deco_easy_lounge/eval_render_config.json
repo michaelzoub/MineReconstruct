@@ -1,0 +1,111 @@
+{
+  "full_schem": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/e2e_runs/art_deco_easy_lounge/reconstruction.schem",
+  "cutaway_schem": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/e2e_runs/art_deco_easy_lounge/reconstruction_cutaway.schem",
+  "out_dir": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/e2e_runs/art_deco_easy_lounge/eval_renders",
+  "min_occupied": [
+    0,
+    0,
+    0
+  ],
+  "views": [
+    {
+      "name": "01_reference_aligned",
+      "use_cutaway": false,
+      "preset": "perspective",
+      "localPos": [
+        7.2,
+        2.85,
+        13.8
+      ],
+      "localTarget": [
+        7.2,
+        2.75,
+        1.0
+      ],
+      "fov": 72,
+      "width": 800,
+      "height": 600
+    },
+    {
+      "name": "02_diagonal_left",
+      "use_cutaway": false,
+      "preset": "perspective",
+      "localPos": [
+        3.2,
+        2.75,
+        13.4
+      ],
+      "localTarget": [
+        11.0,
+        2.6,
+        3.0
+      ],
+      "fov": 74,
+      "width": 800,
+      "height": 600
+    },
+    {
+      "name": "03_diagonal_right",
+      "use_cutaway": false,
+      "preset": "perspective",
+      "localPos": [
+        11.8,
+        2.75,
+        13.2
+      ],
+      "localTarget": [
+        3.5,
+        2.6,
+        3.0
+      ],
+      "fov": 74,
+      "width": 800,
+      "height": 600
+    },
+    {
+      "name": "04_opposite_back_wall",
+      "use_cutaway": false,
+      "preset": "perspective",
+      "localPos": [
+        7.0,
+        2.75,
+        5.2
+      ],
+      "localTarget": [
+        7.5,
+        2.5,
+        14.8
+      ],
+      "fov": 74,
+      "width": 800,
+      "height": 600
+    },
+    {
+      "name": "05_top_down_cutaway",
+      "use_cutaway": true,
+      "preset": "perspective",
+      "localPos": [
+        8.0,
+        21.0,
+        8.2
+      ],
+      "localTarget": [
+        8.0,
+        1.0,
+        8.0
+      ],
+      "fov": 56,
+      "width": 800,
+      "height": 600
+    },
+    {
+      "name": "06_isometric_cutaway",
+      "use_cutaway": true,
+      "preset": "isometric",
+      "isoPitch": 36,
+      "isoYaw": 45,
+      "width": 800,
+      "height": 600
+    }
+  ]
+}

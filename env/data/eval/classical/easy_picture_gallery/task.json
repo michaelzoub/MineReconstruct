@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "task_id": "classical_easy_picture_gallery",
+  "split": "eval",
+  "held_out_from_training": true,
+  "style": "classical",
+  "style_label": "Classical / Beaux-Arts",
+  "difficulty": "easy",
+  "room_type": "Picture gallery",
+  "title": "Dulwich Picture Gallery Skylit Hall (Sir John Soane, London, 1817)",
+  "agent_visible": {
+    "primary_image": "primary.jpg",
+    "width": 1920,
+    "height": 1440,
+    "recommended_bounds": {
+      "width": 16,
+      "height": 11,
+      "length": 18
+    }
+  },
+  "verifier_private": {
+    "additional_perspectives": [
+      {
+        "file": "perspective_2.jpg",
+        "width": 480,
+        "height": 640,
+        "bytes": 90385,
+        "source_image_url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Dulwich-picture-gallery-interior.JPG",
+        "view_description": "Longitudinal view down the enfilade of interconnected skylit Dulwich gallery rooms showing repeated ceiling lanterns, central benches, and warm wood flooring."
+      }
+    ],
+    "architectural_characteristics": [
+      "Compact Neoclassical public art gallery with saturated Pompeian crimson/burgundy painted walls framing gilt-edged oil paintings",
+      "Iconic Soanean white vaulted ceiling with pendentive cove arches rising to a central glazed roof lantern skylight",
+      "Symmetrical semicircular arched portals opening in axial enfilade to adjoining gallery rooms plus a side arched doorway",
+      "Warm honey-oak plank timber floor with a single dark upholstered museum bench positioned cleanly along the central axis"
+    ],
+    "evaluation_criteria": [
+      "Walls must be finished in rich crimson/terracotta-red tones adorned with framed paintings arranged symmetrically on both side walls and flanking the central arch",
+      "Ceiling must transition via white coved/arched vaults into a bright central skylight lantern admitting natural daylight",
+      "End wall must feature a prominent centered semicircular arched doorway aligned with an adjoining gallery bay, plus a side arch opening",
+      "Warm wooden plank flooring and a centered dark museum bench must preserve clean, unobstructed gallery circulation"
+    ]
+  },
+  "provenance": {
+    "discovery_platform": "commons.wikimedia.org",
+    "discovery_url": "https://commons.wikimedia.org/wiki/File:Interior_of_Dulwich_Picture_Gallery.jpg",
+    "original_source_url": "https://commons.wikimedia.org/wiki/File:Interior_of_Dulwich_Picture_Gallery.jpg",
+    "primary_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Interior_of_Dulwich_Picture_Gallery.jpg",
+    "attribution": "Sir John Soane (Architect, 1817) — Dulwich Picture Gallery, London; photo by Doyle of London (Wikimedia Commons)",
+    "license": "CC BY-SA 4.0",
+    "redistribution_note": "Licensed under CC BY-SA 4.0 via Wikimedia Commons; attribution preserved per license terms."
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "task_id": "biophilic_easy_garden_pavilion",
+  "split": "eval",
+  "held_out_from_training": true,
+  "style": "biophilic",
+  "style_label": "Biophilic / Tropical Modernism",
+  "difficulty": "easy",
+  "room_type": "Garden pool pavilion",
+  "title": "Amantaka Timber-Truss Tropical Garden Pool Pavilion (Luang Prabang)",
+  "agent_visible": {
+    "primary_image": "primary.jpg",
+    "width": 1920,
+    "height": 1280,
+    "recommended_bounds": {
+      "width": 16,
+      "height": 10,
+      "length": 18
+    }
+  },
+  "verifier_private": {
+    "additional_perspectives": [],
+    "architectural_characteristics": [
+      "Serene single-volume tropical modernist pavilion with crisp white lime-plaster walls and pitched white-planked gable ceiling",
+      "Exposed dark teak king-post timber roof truss warmly uplit at the ridge junction",
+      "Centered rectangular sunken jade-green plunge/reflecting pool with stepped entry stairs and wooden coping ledges",
+      "Tall dark-framed multipane French glass doors swung open on the left facade directly onto lush tropical palm foliage and river pebbles",
+      "Symmetrical trio of slender vertical slit windows on the rear gable wall and recessed arched display niches with sculptural dark vessels on the right wall"
+    ],
+    "evaluation_criteria": [
+      "Must construct a rectangular white-walled gable-roofed pavilion featuring an exposed dark-wood triangular king-post roof truss spanning the upper volume",
+      "Floor center must contain a recessed stepped green-tinted indoor plunge/reflecting pool bordered by narrow walkways and low wood coping curbs",
+      "Left facade must include tall dark-mullioned French glass doors opening onto visible tropical greenery/palms outside",
+      "Rear wall must feature three narrow vertical centered windows, balanced by recessed arched wall niches along the right wall"
+    ]
+  },
+  "provenance": {
+    "discovery_platform": "commons.wikimedia.org",
+    "discovery_url": "https://commons.wikimedia.org/wiki/File:Indoor_pool_of_spa_with_open_door_at_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "original_source_url": "https://commons.wikimedia.org/wiki/File:Indoor_pool_of_spa_with_open_door_at_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "primary_image_url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Indoor_pool_of_spa_with_open_door_at_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "attribution": "Amantaka Resort & Spa Pavilion, Luang Prabang, Laos; photo by Basile Morin (Wikimedia Commons)",
+    "license": "CC BY-SA 4.0",
+    "redistribution_note": "Licensed under CC BY-SA 4.0 via Wikimedia Commons; attribution preserved per license terms."
+  }
+}

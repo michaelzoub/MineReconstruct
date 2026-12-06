@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "task_id": "art_deco_hard_hotel_lobby",
+  "split": "eval",
+  "held_out_from_training": true,
+  "style": "art_deco",
+  "style_label": "Art Deco",
+  "difficulty": "hard",
+  "room_type": "Hotel lobby",
+  "title": "Monumental Marble-Column & Brass-Globe Art Deco Lobby",
+  "agent_visible": {
+    "primary_image": "primary.jpg",
+    "width": 1400,
+    "height": 934,
+    "recommended_bounds": {
+      "width": 24,
+      "height": 14,
+      "length": 24
+    }
+  },
+  "verifier_private": {
+    "additional_perspectives": [],
+    "architectural_characteristics": [
+      "Monumental full-height dark green/black veined marble columns arranged around a grand circular lobby rotunda",
+      "Deep circular recessed ceiling dome ringed with metallic brass/chrome trim and indirect cove lighting",
+      "Iconic suspended gilded brass armillary/globe sculpture hanging centrally beneath the rotunda dome",
+      "Warm honey-amber horizontal wood-paneled perimeter walls with recessed elevator/corridor portals and polished patterned dark terrazzo/marble floor"
+    ],
+    "evaluation_criteria": [
+      "Must construct a grand tall-ceilinged lobby rotunda anchored by at least four monumental dark marble/stone columns arranged radially/symmetrically",
+      "Ceiling must feature a distinct circular/octagonal recessed dome with a central suspended golden/brass spherical chandelier or armillary centerpiece",
+      "Perimeter walls must contrast the dark columns with warm horizontally banded wood paneling and a visible reception desk / portal openings",
+      "Floor must feature dark polished stone/terrazzo with geometric inlay banding and wide unobstructed lobby circulation"
+    ]
+  },
+  "provenance": {
+    "discovery_platform": "are.na + cosmos.so",
+    "discovery_url": "https://www.cosmos.so/e/480840416",
+    "original_source_url": "https://www.are.na/evan-collins-1522646491/frasurbane",
+    "primary_image_url": "https://cdn.cosmos.so/dd47586a-90ff-4dd0-bf6d-56ff641a0d2f",
+    "attribution": "Curated via Are.na (evan-collins-1522646491/frasurbane) & Cosmos.so (element 480840416)",
+    "license": "All Rights Reserved (curated via Are.na / Cosmos.so; non-commercial research reference only)",
+    "redistribution_note": "Cached locally for non-commercial held-out evaluation only; follow provenance URLs for original rights holders.",
+    "arena_url": "https://www.are.na/evan-collins-1522646491/frasurbane"
+  }
+}

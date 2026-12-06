@@ -1,0 +1,45 @@
+{
+  "renderer": "prismarine-viewer",
+  "version": "1.33.0",
+  "license": "MIT",
+  "native_headless_check": {
+    "available": false,
+    "error": "node-canvas-webgl (native headless-gl + node-canvas) is not installed by default with prismarine-viewer; requires native C++/OpenGL/Cairo toolchain compilation."
+  },
+  "viewer_start_ms": 95.64,
+  "browser_launch_ms": 635.56,
+  "first_frame_ready_ms": 3347.81,
+  "captures": [
+    {
+      "view": "01_reference_interior",
+      "file": "renders/prismarine/prismarine_01_reference_interior.png",
+      "bytes": 118438,
+      "capture_ms": 508.38
+    },
+    {
+      "view": "02_cardinal_east",
+      "file": "renders/prismarine/prismarine_02_cardinal_east.png",
+      "bytes": 139342,
+      "capture_ms": 502.57
+    },
+    {
+      "view": "03_diagonal_interior",
+      "file": "renders/prismarine/prismarine_03_diagonal_interior.png",
+      "bytes": 137406,
+      "capture_ms": 496.99
+    },
+    {
+      "view": "04_top_down_cutaway",
+      "file": "renders/prismarine/prismarine_04_top_down_cutaway.png",
+      "bytes": 88466,
+      "capture_ms": 809
+    },
+    {
+      "view": "05_random_ne_corner",
+      "file": "renders/prismarine/prismarine_05_random_ne_corner.png",
+      "bytes": 75605,
+      "capture_ms": 496.67
+    }
+  ],
+  "errors": []
+}

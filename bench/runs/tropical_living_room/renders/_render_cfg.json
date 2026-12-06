@@ -1,0 +1,104 @@
+{
+  "full_schem": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/e2e_runs/tropical_living_room/reconstruction.schem",
+  "cutaway_schem": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/e2e_runs/tropical_living_room/reconstruction_cutaway.schem",
+  "out_dir": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/e2e_runs/tropical_living_room/renders",
+  "min_occupied": [
+    0,
+    0,
+    0
+  ],
+  "cutaway_min_occupied": [
+    0,
+    0,
+    0
+  ],
+  "views": [
+    {
+      "name": "01_reference_aligned",
+      "use_cutaway": false,
+      "preset": "perspective",
+      "localPos": [
+        12.5,
+        2.65,
+        17.5
+      ],
+      "localTarget": [
+        12.0,
+        2.5,
+        4.0
+      ],
+      "fov": 72
+    },
+    {
+      "name": "02_cardinal_east_fireplace",
+      "use_cutaway": false,
+      "preset": "perspective",
+      "localPos": [
+        8.5,
+        2.65,
+        17.5
+      ],
+      "localTarget": [
+        21.5,
+        2.4,
+        10.5
+      ],
+      "fov": 76
+    },
+    {
+      "name": "03_diagonal_interior",
+      "use_cutaway": false,
+      "preset": "perspective",
+      "localPos": [
+        7.5,
+        3.25,
+        18.5
+      ],
+      "localTarget": [
+        16.0,
+        2.0,
+        4.0
+      ],
+      "fov": 80
+    },
+    {
+      "name": "04_opposite_corner",
+      "use_cutaway": false,
+      "preset": "perspective",
+      "localPos": [
+        16.0,
+        3.05,
+        6.0
+      ],
+      "localTarget": [
+        12.5,
+        2.0,
+        19.0
+      ],
+      "fov": 80
+    },
+    {
+      "name": "05_top_down_cutaway",
+      "use_cutaway": true,
+      "preset": "perspective",
+      "localPos": [
+        11.5,
+        26.0,
+        12.5
+      ],
+      "localTarget": [
+        11.5,
+        1.0,
+        11.5
+      ],
+      "fov": 52
+    },
+    {
+      "name": "06_isometric_cutaway",
+      "use_cutaway": true,
+      "preset": "isometric",
+      "isoPitch": 36,
+      "isoYaw": 45
+    }
+  ]
+}

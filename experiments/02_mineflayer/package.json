@@ -1,0 +1,10 @@
+{
+  "name": "minereconstruct-exp02-mineflayer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "mineflayer": "^4.25.0",
+    "vec3": "^0.1.10"
+  }
+}

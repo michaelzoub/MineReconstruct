@@ -1,0 +1,119 @@
+{
+  "judge_model": "google/gemma-4-31b-it",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "reference_image": "reference_study_interior.png",
+  "evaluations": {
+    "accurate": {
+      "variant": "accurate",
+      "views_used": [
+        "schem_accurate_01_reference_interior.png",
+        "schem_accurate_03_diagonal_interior.png",
+        "schem_accurate_05_isometric_cutaway.png"
+      ],
+      "latency_s": 3.843,
+      "usage": {
+        "prompt_tokens": 1549,
+        "completion_tokens": 195,
+        "total_tokens": 1744
+      },
+      "scores": {
+        "compositional_fidelity": 9.0,
+        "spatial_interpretation": 10.0,
+        "visual_similarity": 9.5,
+        "multi_view_coherence": 10.0,
+        "overall_score": 9.6,
+        "strengths": [
+          "Excellent material matching",
+          "Perfect spatial layout",
+          "Accurate placement of all key furniture",
+          "Consistent across all views"
+        ],
+        "defects": [
+          "Chest used instead of a plain wooden cabinet"
+        ],
+        "rationale": "The reconstruction is nearly perfect, capturing the exact layout, color palette, and proportions of the reference image. The use of stone bricks, oak planks, and red wool aligns perfectly with the visual cues, and the 3D structure is fully coherent across all perspectives."
+      }
+    },
+    "degraded_minor": {
+      "variant": "degraded_minor",
+      "views_used": [
+        "schem_degraded_minor_01_reference_interior.png",
+        "schem_degraded_minor_03_diagonal_interior.png",
+        "schem_degraded_minor_05_isometric_cutaway.png"
+      ],
+      "latency_s": 3.121,
+      "usage": {
+        "prompt_tokens": 1549,
+        "completion_tokens": 216,
+        "total_tokens": 1765
+      },
+      "scores": {
+        "compositional_fidelity": 3.0,
+        "spatial_interpretation": 7.0,
+        "visual_similarity": 4.0,
+        "multi_view_coherence": 10.0,
+        "overall_score": 6.0,
+        "strengths": [
+          "Correct room dimensions",
+          "Accurate wall and ceiling materials",
+          "Consistent across views"
+        ],
+        "defects": [
+          "Bookshelf is drastically undersized and misplaced",
+          "Rug color is blue instead of red",
+          "Missing hanging lantern",
+          "Missing side tables/furniture",
+          "Window placement is slightly off"
+        ],
+        "rationale": "The basic shell of the room is accurate, but the interior composition fails significantly. The massive focal point of the reference (the full-wall bookshelf) is reduced to a small chest-high unit, and the rug color is completely wrong."
+      }
+    },
+    "degraded_severe": {
+      "variant": "degraded_severe",
+      "views_used": [
+        "schem_degraded_severe_01_reference_interior.png",
+        "schem_degraded_severe_03_diagonal_interior.png",
+        "schem_degraded_severe_05_isometric_cutaway.png"
+      ],
+      "latency_s": 2.395,
+      "usage": {
+        "prompt_tokens": 1549,
+        "completion_tokens": 166,
+        "total_tokens": 1715
+      },
+      "scores": {
+        "compositional_fidelity": 1.0,
+        "spatial_interpretation": 2.0,
+        "visual_similarity": 1.0,
+        "multi_view_coherence": 5.0,
+        "overall_score": 2.2,
+        "strengths": [],
+        "defects": [
+          "missing bookshelf",
+          "missing window",
+          "missing rug",
+          "missing ceiling",
+          "missing furniture",
+          "incorrect materials",
+          "no lighting"
+        ],
+        "rationale": "The reconstruction is a complete failure. It provides only a basic dirt floor and cobblestone walls, omitting every single key architectural and furniture element from the reference image."
+      }
+    }
+  },
+  "discrimination_summary": {
+    "accurate_overall": 9.6,
+    "degraded_minor_overall": 6.0,
+    "degraded_severe_overall": 2.2,
+    "gap_accurate_vs_minor": 3.6,
+    "gap_minor_vs_severe": 3.8,
+    "strict_monotonic_all_dimensions": false,
+    "per_dimension_monotonic": {
+      "compositional_fidelity": true,
+      "spatial_interpretation": true,
+      "visual_similarity": true,
+      "multi_view_coherence": false,
+      "overall_score": true
+    }
+  }
+}

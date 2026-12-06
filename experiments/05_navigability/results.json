@@ -1,0 +1,62 @@
+{
+  "scene_description": "3-room interior: Room A (entry, y=5), Room B (raised +1 step via doorway, y=6), Room C (inaccessible vault behind 1-block-tall slit, y=5)",
+  "mineflayer_pathfinder": {
+    "room_a_to_b_accessible": {
+      "plan_status": "success",
+      "plan_path_nodes": 5,
+      "plan_ms": 2.03,
+      "physical_walk_ok": true,
+      "physical_walk_error": null,
+      "physical_walk_ms": 1138.24,
+      "final_pos": {
+        "x": 8.32,
+        "y": 6,
+        "z": 4.5
+      }
+    },
+    "room_a_to_c_inaccessible": {
+      "plan_status": "noPath",
+      "plan_path_nodes": 7,
+      "plan_ms": 4.66,
+      "correctly_detected_unreachable": true
+    }
+  },
+  "voxel_graph_bfs": {
+    "compute_ms": 1.49,
+    "spawn_standable": true,
+    "total_standable_interior_cells": 81,
+    "reachable_cells": 60,
+    "unreachable_cells": 21,
+    "reachable_coverage_ratio": 0.7407,
+    "inaccessible_components": [
+      {
+        "cell_count": 21,
+        "bbox": {
+          "min": [
+            12,
+            5,
+            1
+          ],
+          "max": [
+            14,
+            5,
+            7
+          ]
+        }
+      }
+    ],
+    "max_bfs_distance_steps": 7,
+    "ascii_map_legend": "S=spawn, .=reachable(y=5), +=reachable_raised(y=6), X=unreachable_interior, #=wall/obstacle",
+    "ascii_map": [
+      "################",
+      "#.....#++###XXX#",
+      "#.....#++###XXX#",
+      "#.....#++++#XXX#",
+      "#..S...++++#XXX#",
+      "#.....#++++#XXX#",
+      "#.....#++++#XXX#",
+      "#.....#++++#XXX#",
+      "################"
+    ]
+  }
+}

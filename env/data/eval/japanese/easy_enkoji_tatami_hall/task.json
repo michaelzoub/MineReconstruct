@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "task_id": "japanese_easy_enkoji_tatami_hall",
+  "split": "eval",
+  "held_out_from_training": true,
+  "style": "japanese",
+  "style_label": "Traditional Japanese",
+  "difficulty": "easy",
+  "room_type": "Temple tatami hall",
+  "title": "Enkō-ji Temple Tatami Guest Hall & Moss Garden (Kyoto)",
+  "agent_visible": {
+    "primary_image": "primary.jpg",
+    "width": 1920,
+    "height": 1280,
+    "recommended_bounds": {
+      "width": 20,
+      "height": 10,
+      "length": 18
+    }
+  },
+  "verifier_private": {
+    "additional_perspectives": [
+      {
+        "file": "perspective_2.jpg",
+        "width": 1920,
+        "height": 1440,
+        "bytes": 1047732,
+        "source_image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Enk%C5%8D-ji%2C_Temple_Guest_Hall_01.jpg",
+        "view_description": "Exterior-oblique view along the timber engawa veranda, crimson carpet runner, white-plaster walls, overhanging tiled eaves, and stepping-stone moss garden."
+      }
+    ],
+    "architectural_characteristics": [
+      "Spacious, completely uncluttered traditional Japanese temple reception hall floored in tightly gridded woven tatami mats with dark brocade borders",
+      "Bold continuous crimson-red wool carpet runner spanning the open wooden engawa veranda threshold",
+      "Rhythmic dark-stained cedar structural posts and deep timber lintel beams topped by paired translucent white gridded shoji transom windows",
+      "Panoramic open-wall 'borrowed scenery' (shakkei) framing a lush Kyoto moss garden with Japanese maple trees, mossy boulders, and traditional stone lanterns"
+    ],
+    "evaluation_criteria": [
+      "Interior floor must feature a clean spacious grid of tan/straw tatami mats bordered by a distinct continuous bright crimson-red runner along the open garden edge",
+      "Open garden-facing facade must be divided by evenly spaced slender dark-wood posts beneath a heavy timber header beam and glowing white shoji transom panes",
+      "Exterior threshold must depict a rich green moss-and-maple garden with natural stone boulders and a stone lantern visible straight through the open bays",
+      "Space must remain serene, unobstructed, and fully navigable across the tatami hall and wooden veranda"
+    ]
+  },
+  "provenance": {
+    "discovery_platform": "commons.wikimedia.org",
+    "discovery_url": "https://commons.wikimedia.org/wiki/File:Enk%C5%8D-ji_in_Kyoto_Japan04-r.jpg",
+    "original_source_url": "https://commons.wikimedia.org/wiki/File:Enk%C5%8D-ji_in_Kyoto_Japan04-r.jpg",
+    "primary_image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Enk%C5%8D-ji_in_Kyoto_Japan04-r.jpg",
+    "attribution": "Enkō-ji Temple Guest Hall, Kyoto; photos by Oilstreet & Naokijp (Wikimedia Commons)",
+    "license": "CC BY-SA 4.0",
+    "redistribution_note": "Licensed under CC BY-SA 4.0 via Wikimedia Commons; attribution preserved per license terms."
+  }
+}

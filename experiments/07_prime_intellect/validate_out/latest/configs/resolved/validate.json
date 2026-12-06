@@ -1,0 +1,96 @@
+{
+  "run": {
+    "name": "mine-reconstruct--validate--89870186",
+    "dir": "latest"
+  },
+  "taskset": {
+    "task": {
+      "judges": [],
+      "stops": {},
+      "metrics": {},
+      "rewards": {},
+      "tools": {
+        "runtime": {
+          "type": "subprocess"
+        },
+        "url": null,
+        "timeout": {
+          "startup": 600.0
+        },
+        "service": null,
+        "bounds": {
+          "min_x": 0,
+          "max_x": 15,
+          "min_y": 0,
+          "max_y": 11,
+          "min_z": 0,
+          "max_z": 15
+        },
+        "max_blocks": 512,
+        "allowed_materials": [
+          "oak_planks",
+          "spruce_planks",
+          "stone_bricks",
+          "glass",
+          "bookshelf",
+          "oak_stairs",
+          "lantern",
+          "red_carpet",
+          "oak_door",
+          "air"
+        ]
+      },
+      "max_tool_calls": 32
+    },
+    "system_prompt": null,
+    "id": "mine-reconstruct",
+    "num_samples": 1
+  },
+  "select": {
+    "include": {
+      "idx": [],
+      "ids": [],
+      "keys": [],
+      "names": [],
+      "files": {
+        "idx": null,
+        "ids": null,
+        "keys": null,
+        "names": null
+      }
+    },
+    "exclude": {
+      "idx": [],
+      "ids": [],
+      "keys": [],
+      "names": [],
+      "files": {
+        "idx": null,
+        "ids": null,
+        "keys": null,
+        "names": null
+      }
+    },
+    "shuffle": false,
+    "seed": 0,
+    "skip": 0,
+    "limit": null
+  },
+  "runtime": {
+    "type": "subprocess"
+  },
+  "deployment": {
+    "mode": "colocated",
+    "trust_compose": false
+  },
+  "timeout": {
+    "setup": null,
+    "total": null
+  },
+  "only_setup": false,
+  "only_gold": false,
+  "only_noop": false,
+  "max_concurrent": 128,
+  "verbose": false,
+  "output_dir": "/Users/michaelzoubkoff/documents/MineReconstruct/env/experiments/07_prime_intellect/validate_out"
+}

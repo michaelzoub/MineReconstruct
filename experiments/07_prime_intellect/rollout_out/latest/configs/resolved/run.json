@@ -1,0 +1,182 @@
+{
+  "env": {
+    "taskset": {
+      "task": {
+        "judges": [],
+        "stops": {},
+        "metrics": {},
+        "rewards": {},
+        "tools": {
+          "runtime": {
+            "type": "subprocess"
+          },
+          "url": null,
+          "timeout": {
+            "startup": 600.0
+          },
+          "service": null,
+          "bounds": {
+            "min_x": 0,
+            "max_x": 15,
+            "min_y": 0,
+            "max_y": 11,
+            "min_z": 0,
+            "max_z": 15
+          },
+          "max_blocks": 512,
+          "allowed_materials": [
+            "oak_planks",
+            "spruce_planks",
+            "stone_bricks",
+            "glass",
+            "bookshelf",
+            "oak_stairs",
+            "lantern",
+            "red_carpet",
+            "oak_door",
+            "air"
+          ]
+        },
+        "max_tool_calls": 32
+      },
+      "system_prompt": null,
+      "id": "mine-reconstruct",
+      "num_samples": 1
+    },
+    "timeout": {
+      "episode": null,
+      "finalize": null
+    },
+    "retries": {
+      "max_retries": 0,
+      "rules": []
+    },
+    "max_concurrent_agents": 1,
+    "interception": {
+      "type": "elastic",
+      "multiplex": 32
+    },
+    "id": "",
+    "agent": {
+      "harness": {
+        "id": "null",
+        "env": {},
+        "forward_env": [],
+        "mcp_header_env": {},
+        "tool_timeout": 600.0,
+        "disabled_tools": null,
+        "dialect": "chat_completions",
+        "skills": [],
+        "compaction": null
+      },
+      "runtime": {
+        "allow": [
+          "*"
+        ],
+        "block": [],
+        "type": "prime",
+        "image": "python:3.11-slim",
+        "workdir": null,
+        "region": null,
+        "labels": [],
+        "cpu": 1.0,
+        "memory": 2.0,
+        "gpu": null,
+        "disk": 5.0,
+        "checkpoint": null,
+        "restore_memory": false,
+        "idle_timeout": 3600.0,
+        "creates_per_min": null,
+        "snapshots_per_min": null,
+        "mounts": {}
+      },
+      "scoring": {},
+      "deployment": {
+        "mode": "colocated",
+        "trust_compose": false
+      },
+      "model": null,
+      "client": null,
+      "sampling": null,
+      "max_turns": null,
+      "max_input_tokens": null,
+      "max_output_tokens": null,
+      "max_total_tokens": null,
+      "max_turn_tokens": null,
+      "timeout": {
+        "setup": null,
+        "rollout": null,
+        "finalize": null,
+        "scoring": null
+      },
+      "retries": {
+        "max_retries": 0,
+        "rules": []
+      },
+      "checkpoint": {
+        "interval": null,
+        "keep": "last"
+      },
+      "network_notice": true
+    }
+  },
+  "run": {
+    "name": "mine-reconstruct--qwen--qwen3.6-35b-a3b-fast--null--0376a40a",
+    "dir": "latest"
+  },
+  "model": "qwen/qwen3.6-35b-a3b-fast",
+  "client": {
+    "base_url": "https://api.pinference.ai/api/v1",
+    "api_key_var": "PRIME_API_KEY",
+    "headers": {},
+    "headers_from_env": {},
+    "timeout": {
+      "connect": 30.0,
+      "read": null,
+      "write": null,
+      "pool": null
+    },
+    "type": "eval",
+    "cache_retention": null
+  },
+  "sampling": {
+    "temperature": null,
+    "top_p": null,
+    "reasoning_effort": null,
+    "max_tokens": null
+  },
+  "select": {
+    "include": {
+      "idx": [],
+      "ids": [],
+      "keys": [],
+      "names": [],
+      "files": {
+        "idx": null,
+        "ids": null,
+        "keys": null,
+        "names": null
+      }
+    },
+    "exclude": {
+      "idx": [],
+      "ids": [],
+      "keys": [],
+      "names": [],
+      "files": {
+        "idx": null,
+        "ids": null,
+        "keys": null,
+        "names": null
+      }
+    },
+    "shuffle": false,
+    "seed": 0,
+    "skip": 0,
+    "limit": 1
+  },
+  "num_rollouts": 1,
+  "max_concurrent": 128,
+  "output_dir": "/Users/michaelzoubkoff/documents/MineReconstruct/env/experiments/07_prime_intellect/rollout_out",
+  "verbose": false
+}

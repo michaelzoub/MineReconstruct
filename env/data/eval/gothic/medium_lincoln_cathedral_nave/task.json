@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "task_id": "gothic_medium_lincoln_cathedral_nave",
+  "split": "eval",
+  "held_out_from_training": true,
+  "style": "gothic",
+  "style_label": "Gothic",
+  "difficulty": "medium",
+  "room_type": "Gothic cathedral nave",
+  "title": "Lincoln Cathedral Early English Gothic Nave (Lincoln, c. 1220)",
+  "agent_visible": {
+    "primary_image": "primary.jpg",
+    "width": 1024,
+    "height": 683,
+    "recommended_bounds": {
+      "width": 22,
+      "height": 16,
+      "length": 28
+    }
+  },
+  "verifier_private": {
+    "additional_perspectives": [
+      {
+        "file": "perspective_2.jpg",
+        "width": 640,
+        "height": 427,
+        "bytes": 113525,
+        "source_image_url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Cathedral_nave_-_geograph.org.uk_-_3706865.jpg",
+        "view_description": "Reverse axial perspective looking west down the nave toward the large pointed traceried west window, hanging brass chandelier, and stone entrance archway."
+      },
+      {
+        "file": "perspective_3.jpg",
+        "width": 1920,
+        "height": 2560,
+        "bytes": 1337317,
+        "source_image_url": "https://upload.wikimedia.org/wikipedia/commons/9/92/06-Lincoln-040.jpg",
+        "view_description": "Oblique architectural elevation showcasing the three-story Early English Gothic bay structure: dark marble clustered arcade piers, double-arched triforium gallery, clerestory lancets, and tierceron star rib vaults."
+      }
+    ],
+    "architectural_characteristics": [
+      "Three-aisle Early English Gothic nave defined by bold material contrast between dark polished Purbeck marble clustered piers and warm honey-cream limestone pointed arches",
+      "Soaring pale limestone tierceron star-ribbed vaulting spanning the wide central nave above a three-story arcade, triforium gallery, and clerestory window elevation",
+      "Expansive, completely unobstructed pale stone flagstone floor leading axially to a richly carved golden stone pulpitum/choir screen crowned by dark-and-gold organ pipes",
+      "Side aisles illuminated by colorful pointed stained-glass windows above carved stone wall arcading, balanced at the west end by a grand traceried Gothic window"
+    ],
+    "evaluation_criteria": [
+      "Must construct a three-aisle vaulted cathedral hall framed by paired rows of thick dark-grey/black clustered piers supporting pale cream limestone pointed arcade arches",
+      "Ceiling must form pointed ribbed stone vaults with branching ribs rather than a flat slab, rising above distinct triforium and clerestory wall registers",
+      "East axial end must feature the carved golden stone choir screen and central arched portal topped by an organ case, balanced by a large pointed west window at the opposite end",
+      "Wide pale flagstone nave and both vaulted side aisles must remain completely unobstructed and cleanly navigable across all views"
+    ]
+  },
+  "provenance": {
+    "discovery_platform": "commons.wikimedia.org",
+    "discovery_url": "https://commons.wikimedia.org/wiki/File:Cathedral_nave_-_geograph.org.uk_-_4322460.jpg",
+    "original_source_url": "https://commons.wikimedia.org/wiki/File:Cathedral_nave_-_geograph.org.uk_-_4322460.jpg",
+    "primary_image_url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Cathedral_nave_-_geograph.org.uk_-_4322460.jpg",
+    "attribution": "Lincoln Cathedral Nave (c. 1220); photos by Richard Croft (CC BY-SA 2.0) & Tilman2007 (CC BY-SA 3.0)",
+    "license": "CC BY-SA 2.0 (additional perspective CC BY-SA 3.0)",
+    "redistribution_note": "Licensed under Creative Commons via Wikimedia Commons; attribution preserved per license terms."
+  }
+}

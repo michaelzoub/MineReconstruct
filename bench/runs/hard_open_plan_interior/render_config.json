@@ -1,0 +1,57 @@
+{
+  "full_schem": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/e2e_runs/hard_open_plan_interior/reconstruction.schem",
+  "cutaway_schem": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/e2e_runs/hard_open_plan_interior/reconstruction_cutaway.schem",
+  "out_dir": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/e2e_runs/hard_open_plan_interior/renders",
+  "min_occupied": [0, 0, 0],
+  "views": [
+    {
+      "name": "01_primary_reference",
+      "use_cutaway": false,
+      "preset": "perspective",
+      "localPos": [12.5, 8.6, 25.5],
+      "localTarget": [17.0, 8.1, 10.5],
+      "fov": 72,
+      "width": 800,
+      "height": 600
+    },
+    {
+      "name": "02_reverse_perspective2",
+      "use_cutaway": false,
+      "preset": "perspective",
+      "localPos": [14.5, 8.6, 9.5],
+      "localTarget": [17.0, 8.1, 24.5],
+      "fov": 72,
+      "width": 800,
+      "height": 600
+    },
+    {
+      "name": "03_pilotis_staircase",
+      "use_cutaway": false,
+      "preset": "perspective",
+      "localPos": [12.5, 2.7, 29.5],
+      "localTarget": [21.5, 3.8, 23.5],
+      "fov": 72,
+      "width": 800,
+      "height": 600
+    },
+    {
+      "name": "04_top_down_cutaway",
+      "use_cutaway": true,
+      "preset": "perspective",
+      "localPos": [17.5, 32.0, 17.0],
+      "localTarget": [17.5, 6.0, 16.5],
+      "fov": 58,
+      "width": 800,
+      "height": 600
+    },
+    {
+      "name": "05_isometric_cutaway",
+      "use_cutaway": true,
+      "preset": "isometric",
+      "isoPitch": 36,
+      "isoYaw": 42,
+      "width": 800,
+      "height": 600
+    }
+  ]
+}

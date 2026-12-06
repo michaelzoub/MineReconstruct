@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "task_id": "gothic_easy_sainte_chapelle",
+  "split": "eval",
+  "held_out_from_training": true,
+  "style": "gothic",
+  "style_label": "Gothic",
+  "difficulty": "easy",
+  "room_type": "Rayonnant Gothic chapel",
+  "title": "Sainte-Chapelle Upper Chapel (Paris, 1248)",
+  "agent_visible": {
+    "primary_image": "primary.jpg",
+    "width": 1920,
+    "height": 1280,
+    "recommended_bounds": {
+      "width": 18,
+      "height": 16,
+      "length": 24
+    }
+  },
+  "verifier_private": {
+    "additional_perspectives": [
+      {
+        "file": "perspective_2.jpg",
+        "width": 1920,
+        "height": 1278,
+        "bytes": 977777,
+        "source_image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Sainte_Chapelle_0001_01.jpg",
+        "view_description": "Reverse axial perspective looking back down the single-aisle Rayonnant chapel toward the monumental circular Flamboyant west rose window above the entrance portal."
+      },
+      {
+        "file": "perspective_3.jpg",
+        "width": 1920,
+        "height": 1280,
+        "bytes": 1250277,
+        "source_image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Santa_Capilla%2C_Par%C3%ADs%2C_Francia%2C_2022-11-01%2C_DD_80-82_HDR.jpg",
+        "view_description": "Wide HDR architectural view showing the full sequence of gilded ribs across the starry midnight-blue vault bays and continuous stained-glass side walls."
+      }
+    ],
+    "architectural_characteristics": [
+      "Single-aisle High Gothic Rayonnant royal chapel whose perimeter walls dissolve almost entirely into 15-meter jewel-toned stained-glass lancet windows in sapphire blue, ruby red, and gold",
+      "Polygonal seven-bay apse anchored by a gilded Gothic canopy shrine (baldachin) framed between slender painted stone wall shafts",
+      "Soaring pointed quadripartite ribbed vault painted deep midnight blue speckled with golden fleur-de-lis stars and gilded stone ribs",
+      "Monumental circular tracery rose window crowning the opposite west entrance wall above a gilded blind-arcade dado (visible in reverse view)"
+    ],
+    "evaluation_criteria": [
+      "Must construct a tall, single-vessel polygonal-ended chapel whose perimeter consists predominantly of towering jewel-toned stained-glass lancet windows (blue, red, purple, gold)",
+      "Ceiling must form pointed Gothic ribbed vaults in deep blue accented with gold/warm ribs and star highlights",
+      "Apse focal point must feature a centered pointed gilded Gothic shrine canopy, balanced at the opposite west end by a prominent circular stained-glass rose window",
+      "Floor must remain wide, open, and fully navigable down the full length of the chapel nave"
+    ]
+  },
+  "provenance": {
+    "discovery_platform": "commons.wikimedia.org",
+    "discovery_url": "https://commons.wikimedia.org/wiki/File:Sainte_Chapelle_Interior_Stained_Glass.jpg",
+    "original_source_url": "https://commons.wikimedia.org/wiki/File:Sainte_Chapelle_Interior_Stained_Glass.jpg",
+    "primary_image_url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Sainte_Chapelle_Interior_Stained_Glass.jpg",
+    "attribution": "Sainte-Chapelle Upper Chapel, Paris (1248); photos by Oldmanisold (CC BY-SA 4.0), Isra Rulowsinsky (CC0), & Diego Delso (CC BY-SA 4.0)",
+    "license": "CC BY-SA 4.0 (additional perspectives CC0 / CC BY-SA 4.0)",
+    "redistribution_note": "Licensed under Creative Commons / CC0 via Wikimedia Commons; attribution preserved per license terms."
+  }
+}

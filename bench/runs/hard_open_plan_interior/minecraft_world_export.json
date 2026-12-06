@@ -1,0 +1,21 @@
+{
+  "world_name": "MineReconstruct_CasaDeVidro",
+  "world_path": "/Users/michaelzoubkoff/Library/Application Support/minecraft/saves/MineReconstruct_CasaDeVidro",
+  "schematic_origin_in_world": [
+    0,
+    -59,
+    0
+  ],
+  "player_spawn_world": [
+    11.5,
+    -52,
+    26.5
+  ],
+  "player_yaw_pitch": [
+    -160.5,
+    1.1
+  ],
+  "blocks_imported": 5275,
+  "rcon_commands": 2702,
+  "rcon_warnings": 0
+}

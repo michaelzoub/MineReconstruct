@@ -1,0 +1,91 @@
+{
+  "voyager_source_audit": {
+    "present": true,
+    "node_dependencies_snapshot": {
+      "mineflayer": "^4.8.1",
+      "mineflayer-pathfinder": "^2.4.2",
+      "minecraft-data": "^3.31.0",
+      "prismarine-block": "=1.16.3",
+      "prismarine-viewer": "^1.24.0",
+      "express": "^4.18.2"
+    },
+    "control_primitives_files": [
+      "craftHelper.js",
+      "craftItem.js",
+      "exploreUntil.js",
+      "givePlacedItemBack.js",
+      "killMob.js",
+      "mineBlock.js",
+      "placeItem.js",
+      "shoot.js",
+      "smeltItem.js",
+      "useChest.js",
+      "waitForMobRemoved.js"
+    ],
+    "uses_raw_eval_in_host_node": true,
+    "single_global_bot_per_node_process": true,
+    "hardcoded_survival_return_items": true,
+    "has_line_mapped_error_formatter": true,
+    "bridge_uses_http_express": true,
+    "skill_library_uses_legacy_langchain_chroma": true,
+    "requires_fabric_client_or_lan_port": true,
+    "python_setup_preview_lines": [
+      "def _read_install_requires():",
+      "install_requires=_read_install_requires(),"
+    ]
+  },
+  "sandboxed_procedural_prototype": {
+    "valid_procedural_skill": {
+      "ok": true,
+      "duration_ms": 1.48,
+      "placed_blocks": 264,
+      "generated_commands": 10
+    },
+    "infinite_loop_guard": {
+      "ok": false,
+      "duration_ms": 101.38,
+      "error": "Script execution timed out after 100ms",
+      "stack_top": [
+        "Error: Script execution timed out after 100ms",
+        "    at Script.runInContext (node:vm:149:12)",
+        "    at runSandboxedProgram (file:///Users/michaelzoubkoff/documents/MineReconstruct/env/experiments/03_voyager/procedural_sandbox.mjs:116:12)"
+      ]
+    },
+    "host_escape_blocked": {
+      "ok": false,
+      "duration_ms": 0.46,
+      "error": "process is not defined",
+      "stack_top": [
+        "agent_skill.js:1",
+        "process.exit(1);",
+        "^"
+      ]
+    },
+    "out_of_bounds_guard": {
+      "ok": false,
+      "duration_ms": 0.36,
+      "error": "Out of bounds: (99,5,99)",
+      "stack_top": [
+        "file:///Users/michaelzoubkoff/documents/MineReconstruct/env/experiments/03_voyager/procedural_sandbox.mjs:41",
+        "      throw new Error(msg);",
+        "      ^"
+      ]
+    }
+  },
+  "reuse_assessment": {
+    "reuse_directly": [],
+    "adapt_pattern": [
+      "Python <-> Node.js localhost HTTP JSON bridge (Express / Fastify) with per-episode port isolation",
+      "Line-mapped stack trace formatting for LLM code execution feedback",
+      "Code-as-action procedural macros (replace raw eval() with node:vm or Python AST-checked DSL + strict bounds/budget wrapper)",
+      "Modular observation collector registry (swap survival obs for bounded voxel summaries + camera renders)"
+    ],
+    "reject_for_minereconstruct": [
+      "Voyager control_primitives (survival-only: mineBlock, craftItem, killMob, smeltItem, useChest, survival placeItem)",
+      "Unbounded host eval() and single-global-bot index.js",
+      "Fabric client + LAN launcher (replace with headless dedicated server)",
+      "Cross-episode ChromaDB SkillManager during RL training (violates rollout independence; optional only for inference-time baselines)",
+      "Pinned 2023 npm/LangChain v0 dependencies"
+    ]
+  }
+}

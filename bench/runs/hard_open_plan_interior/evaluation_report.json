@@ -1,0 +1,50 @@
+{
+  "task_id": "bauhaus_hard_open_plan_interior",
+  "title": "Casa de Vidro Open-Plan Modernist Pavilion (Lina Bo Bardi)",
+  "bounds": {
+    "min_x": 0,
+    "max_x": 35,
+    "min_y": 0,
+    "max_y": 15,
+    "min_z": 0,
+    "max_z": 33
+  },
+  "blocks_placed": 5275,
+  "violations": [],
+  "submission": {
+    "spawn": [
+      11,
+      7,
+      26
+    ],
+    "look_at": [
+      17.0,
+      8.3,
+      11.0
+    ],
+    "garden_spawn": [
+      13,
+      1,
+      25
+    ]
+  },
+  "navigability": {
+    "upper_spawn_valid": true,
+    "garden_spawn_valid": true,
+    "stair_connects_levels": true,
+    "upper_pavilion_standable_cells": 308,
+    "upper_pavilion_reachable_cells": 307,
+    "upper_pavilion_coverage_pct": 99.68,
+    "total_reachable_across_both_levels": 766
+  },
+  "min_occupied": [
+    0,
+    0,
+    0
+  ],
+  "min_occupied_cutaway": [
+    0,
+    0,
+    0
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "task_id": "contemporary_hard_concrete_spiral_studio",
+  "split": "eval",
+  "held_out_from_training": true,
+  "style": "contemporary",
+  "style_label": "Contemporary Architecture",
+  "difficulty": "hard",
+  "room_type": "Design studio",
+  "title": "Curved Concrete & Spiral Timber-Stair Plant Studio",
+  "agent_visible": {
+    "primary_image": "primary.jpg",
+    "width": 1274,
+    "height": 1378,
+    "recommended_bounds": {
+      "width": 18,
+      "height": 12,
+      "length": 18
+    }
+  },
+  "verifier_private": {
+    "additional_perspectives": [],
+    "architectural_characteristics": [
+      "Curved raw board-formed concrete ceiling slab and sweeping curved floor-to-ceiling mullioned window wall overlooking urban glass architecture",
+      "Monumental cylindrical raw concrete structural column on the right wrapped by cantilevered warm-wood spiral stair treads suspended on slender steel rods",
+      "Lush indoor botanical greenery cascading along the floating wooden spiral staircase treads and flanking the studio corners",
+      "Wraparound U-shaped warm oak drafting/work desk with twin drawer pedestals, vintage desktop monitor, mid-century wood swivel chair, and open window-mounted display shelves on light timber flooring"
+    ],
+    "evaluation_criteria": [
+      "Must construct a curved glazed perimeter wall meeting a thick cylindrical raw concrete structural column under a raw concrete ceiling with a circular stair opening",
+      "Cantilevered warm-wood spiral stair treads with slender railing verticals must wrap around the concrete column, accented with lush potted greenery",
+      "Workspace must feature a wraparound U-shaped timber desk with twin under-desk drawer units, central chair, monitor, and airy open shelves spanning across the lower window bays",
+      "Light wood floor and studio circulation around the desk, column, and spiral stair start must be coherent and navigable across perspectives"
+    ]
+  },
+  "provenance": {
+    "discovery_platform": "user_curated",
+    "discovery_url": "user://curated/contemporary_hard_concrete_spiral_studio",
+    "original_source_url": "user://curated/contemporary_hard_concrete_spiral_studio",
+    "primary_image_url": "local://cropped_from_user_reference_concrete_spiral_studio",
+    "attribution": "User-curated architectural interior reference (Curved Concrete & Spiral Timber-Stair Plant Studio)",
+    "license": "All Rights Reserved (non-commercial research reference only)",
+    "redistribution_note": "Provided by project maintainer strictly for non-commercial held-out evaluation; do not redistribute commercially."
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "task_id": "japanese_medium_tatami_residence",
+  "split": "eval",
+  "held_out_from_training": true,
+  "style": "japanese",
+  "style_label": "Traditional Japanese",
+  "difficulty": "medium",
+  "room_type": "Tatami residence",
+  "title": "Marumado & Engawa Traditional Japanese Tatami Residence",
+  "agent_visible": {
+    "primary_image": "primary.jpg",
+    "width": 1400,
+    "height": 1050,
+    "recommended_bounds": {
+      "width": 20,
+      "height": 9,
+      "length": 18
+    }
+  },
+  "verifier_private": {
+    "additional_perspectives": [
+      {
+        "file": "perspective_2.jpg",
+        "width": 1400,
+        "height": 1050,
+        "bytes": 281036,
+        "source_image_url": "https://cdn.cosmos.so/01a18961-d64d-786b-87e8-3b4c09477e0a",
+        "view_description": "Adjacent main tatami hall looking through wide sliding shoji panels directly toward the moss-and-stone garden."
+      },
+      {
+        "file": "perspective_3.jpg",
+        "width": 1400,
+        "height": 1050,
+        "bytes": 369254,
+        "source_image_url": "https://cdn.cosmos.so/01a18961-c9e5-7e8d-a6c9-075294a8d0cb",
+        "view_description": "Symmetrical wide view of the tatami residence room with central open shoji doors framing the exterior landscape."
+      },
+      {
+        "file": "perspective_4.jpg",
+        "width": 1400,
+        "height": 1050,
+        "bytes": 345552,
+        "source_image_url": "https://cdn.cosmos.so/01a18961-ca18-7f8d-b1bf-9690be970a3c",
+        "view_description": "Exterior wooden engawa veranda corridor running along the perimeter, showing the circular marumado window from the side."
+      },
+      {
+        "file": "perspective_5.jpg",
+        "width": 1400,
+        "height": 1050,
+        "bytes": 359070,
+        "source_image_url": "https://cdn.cosmos.so/01a18961-c760-7bea-8dcc-c559fa7653f7",
+        "view_description": "Diagonal corner view of the primary tatami room showcasing two continuous perpendicular walls of open gridded shoji screens."
+      }
+    ],
+    "architectural_characteristics": [
+      "Interconnected multi-room traditional Japanese residence floored in crisp dark-bordered tatami mats",
+      "Signature circular marumado window integrated into white gridded shoji sliding screens framing lush green foliage",
+      "Continuous dark cedar timber post-and-beam structure with stark white plaster upper transoms (ranma) and coffered wood ceiling",
+      "Perimeter wooden engawa veranda gallery bridging the interior tatami rooms and the exterior garden"
+    ],
+    "evaluation_criteria": [
+      "Primary room must feature gridded tatami flooring, dark timber framing, white upper wall bands, and a centered circular/octagonal shoji garden window",
+      "Additional perspectives confirm this is a multi-zone tatami residence: include sliding shoji screen walls opening onto a perimeter wooden engawa veranda",
+      "Shoji lattice proportions and contrast between dark cedar posts, warm straw tatami, and bright white shoji panels must be faithful",
+      "All tatami rooms and the adjoining engawa veranda corridor must remain freely navigable"
+    ]
+  },
+  "provenance": {
+    "discovery_platform": "cosmos.so",
+    "discovery_url": "https://www.cosmos.so/e/1410816088",
+    "original_source_url": "https://www.instagram.com/p/DeceuoICEjJ/?xtok=MWRtb3Btamo0ZmFyNA==",
+    "primary_image_url": "https://cdn.cosmos.so/01a18961-c6ba-7aaa-ae02-8379e7fe525b",
+    "attribution": "Curated via Cosmos.so (element 1410816088); original Instagram architectural photography post",
+    "license": "All Rights Reserved (non-commercial research reference only; see provenance URLs)",
+    "redistribution_note": "Cached locally for non-commercial held-out evaluation only; follow provenance URLs for original rights holders."
+  }
+}

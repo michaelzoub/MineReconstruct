@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "task_id": "mid_century_easy_living_room",
+  "split": "eval",
+  "held_out_from_training": true,
+  "style": "mid_century",
+  "style_label": "Mid-century modern",
+  "difficulty": "easy",
+  "room_type": "Living room",
+  "title": "Timber-Ceiling Mid-Century Living Room",
+  "agent_visible": {
+    "primary_image": "primary.jpg",
+    "width": 1080,
+    "height": 1308,
+    "recommended_bounds": {
+      "width": 16,
+      "height": 9,
+      "length": 16
+    }
+  },
+  "verifier_private": {
+    "additional_perspectives": [
+      {
+        "file": "perspective_2.jpg",
+        "width": 1080,
+        "height": 1306,
+        "bytes": 317322,
+        "source_image_url": "https://cdn.cosmos.so/bd2e9a07-5bb3-4ffa-8cce-00c5d8b17f73",
+        "view_description": "Adjacent angle of the same wood-slatted ceiling and open teak millwork counter/kitchenette zone."
+      },
+      {
+        "file": "perspective_3.jpg",
+        "width": 1080,
+        "height": 1306,
+        "bytes": 270831,
+        "source_image_url": "https://cdn.cosmos.so/7f61b0ac-7627-49d7-8ef1-f16ad0a3f35a",
+        "view_description": "Corner view showing the seating arrangement, floor-to-ceiling timber-framed glass windows, and mid-century lamp."
+      }
+    ],
+    "architectural_characteristics": [
+      "Continuous warm wood-planked / tongue-and-groove sloped timber ceiling",
+      "Monolithic smooth white plaster fireplace volume with recessed firebox opening",
+      "Floor-to-ceiling timber-mullioned glazing opening to exterior foliage",
+      "Low-profile dark leather daybed, sculptural orange accent lounge chair, and woven area rug",
+      "Dark slate/tile flooring contrasting with warm teak and walnut wood surfaces"
+    ],
+    "evaluation_criteria": [
+      "Ceiling must feature continuous warm wood planking/beams rather than flat white plaster",
+      "Monolithic white chimney/fireplace mass must be positioned cleanly against the feature wall with a visible hearth/firebox",
+      "Large full-height window wall must occupy the left/perimeter facade with slim wooden mullions",
+      "Furniture proportions must stay low and horizontal (daybed, low coffee table, contrasting accent chair, framed rug)",
+      "Interior circulation around the seating cluster and toward adjacent zones (visible in additional perspectives) must remain navigable"
+    ]
+  },
+  "provenance": {
+    "discovery_platform": "cosmos.so",
+    "discovery_url": "https://www.cosmos.so/e/196063880",
+    "original_source_url": "https://www.instagram.com/p/C2WHigvNIfY/?igsh=emRpd2U5djl0OTBp",
+    "primary_image_url": "https://cdn.cosmos.so/ee1022ff-a7e7-4fba-b14f-4470c41e4fb2",
+    "attribution": "Curated via Cosmos.so (element 196063880); original Instagram architectural archive post",
+    "license": "All Rights Reserved (non-commercial research reference only; see provenance URLs)",
+    "redistribution_note": "Cached locally for non-commercial held-out evaluation only; follow provenance URLs for original rights holders."
+  }
+}

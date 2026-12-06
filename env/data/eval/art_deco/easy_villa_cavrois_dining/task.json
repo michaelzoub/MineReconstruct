@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "task_id": "art_deco_easy_villa_cavrois_dining",
+  "split": "eval",
+  "held_out_from_training": true,
+  "style": "art_deco",
+  "style_label": "Art Deco",
+  "difficulty": "easy",
+  "room_type": "Marble dining hall",
+  "title": "Villa Cavrois Grand Marble Dining Hall (Robert Mallet-Stevens, Croix, 1932)",
+  "agent_visible": {
+    "primary_image": "primary.jpg",
+    "width": 1920,
+    "height": 1349,
+    "recommended_bounds": {
+      "width": 18,
+      "height": 10,
+      "length": 18
+    }
+  },
+  "verifier_private": {
+    "additional_perspectives": [
+      {
+        "file": "perspective_2.jpg",
+        "width": 1920,
+        "height": 1265,
+        "bytes": 633169,
+        "source_image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Croix_villa_cavrois_salle_a_manger.jpg",
+        "view_description": "Opposite oblique view across the black lacquer dining table and yellow leather chairs toward the panoramic garden window and marble sideboard ledge."
+      }
+    ],
+    "architectural_characteristics": [
+      "Spacious French Art Deco / Modernist dining hall clad continuously from floor to upper dado in richly veined green-grey Swedish marble",
+      "Sleek rectangular black-lacquer dining table surrounded by minimalist yellow-ochre leather armchairs resting on a large geometric linear-patterned cream rug",
+      "Built-in black lacquer credenzas and marble shelf ledges flanking a wide horizontal mirror/window band framed by glowing vertical tubular Art Deco light sconces",
+      "Crisp high plaster upper walls and clean flat ceiling keeping the architectural volumes bold, bright, and completely uncluttered"
+    ],
+    "evaluation_criteria": [
+      "Floor and lower-to-mid walls must feature cohesive green-grey stone/marble cladding contrasting against clean off-white upper walls and ceiling",
+      "Center of the hall must feature a large cream rectangular geometric rug anchored by a long dark-black dining table and symmetrically arranged warm yellow/ochre chairs",
+      "Back/side walls must incorporate long horizontal marble ledges, dark lacquer sideboards, and a wide recessed horizontal window/mirror flanked by vertical light bars",
+      "Room layout must feel generous, rectilinear, and completely navigable around the full dining table perimeter"
+    ]
+  },
+  "provenance": {
+    "discovery_platform": "commons.wikimedia.org",
+    "discovery_url": "https://commons.wikimedia.org/wiki/File:Villa_Cavrois_%C3%A0_Croix_-_La_salle_%C3%A0_manger.jpg",
+    "original_source_url": "https://commons.wikimedia.org/wiki/File:Villa_Cavrois_%C3%A0_Croix_-_La_salle_%C3%A0_manger.jpg",
+    "primary_image_url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Villa_Cavrois_%C3%A0_Croix_-_La_salle_%C3%A0_manger.jpg",
+    "attribution": "Robert Mallet-Stevens (Architect, 1932) — Villa Cavrois, Croix; photos by JackyM59 & Velvet (Wikimedia Commons)",
+    "license": "CC BY-SA 4.0",
+    "redistribution_note": "Licensed under CC BY-SA 4.0 via Wikimedia Commons; attribution preserved per license terms."
+  }
+}

@@ -1,0 +1,18 @@
+# Python / build / caches
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+outputs/
+*.log
+.DS_Store
+
+# Large downloadable Minecraft showcase client, assets, mods & packs (re-created by rendering/install_showcase.py)
+rendering/runtime/
+*.jar
+
+# Node dependencies (not needed in Prime Env Hub package)
+node_modules/

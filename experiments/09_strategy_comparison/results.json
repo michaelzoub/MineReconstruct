@@ -1,0 +1,93 @@
+{
+  "voxel_simulator": {
+    "blocks_built": 267,
+    "mean_reset_ms": 0.00154,
+    "mean_build_ms": 0.0423,
+    "construction_blocks_per_sec": 6310254.7,
+    "mean_schem_export_ms": 0.0487,
+    "schem_bytes": 398,
+    "cutaway_schem_export_ms": 0.1399,
+    "cutaway_schem_bytes": 386,
+    "parent_process_rss_mb": 18.33
+  },
+  "navigability_parity_vs_live_mc": {
+    "voxel_sim_bfs": {
+      "compute_ms": 0.427,
+      "total_standable_interior_cells": 81,
+      "reachable_cells": 60,
+      "unreachable_cells": 21,
+      "reachable_coverage_ratio": 0.7407,
+      "inaccessible_components": [
+        {
+          "cell_count": 21,
+          "bbox": {
+            "min": [
+              12,
+              5,
+              1
+            ],
+            "max": [
+              14,
+              5,
+              7
+            ]
+          }
+        }
+      ]
+    },
+    "live_mc_bfs": {
+      "compute_ms": 1.49,
+      "total_standable_interior_cells": 81,
+      "reachable_cells": 60,
+      "unreachable_cells": 21,
+      "reachable_coverage_ratio": 0.7407
+    },
+    "exact_parity_verified": true
+  },
+  "parallel_scalability_voxel_sim": {
+    "1_workers": {
+      "workers": 1,
+      "total_episodes": 50,
+      "wall_s": 0.066,
+      "episodes_per_sec": 752.4,
+      "mean_worker_rss_mb": 20.09,
+      "total_workers_rss_mb": 20.09
+    },
+    "8_workers": {
+      "workers": 8,
+      "total_episodes": 400,
+      "wall_s": 0.108,
+      "episodes_per_sec": 3700.3,
+      "mean_worker_rss_mb": 23.93,
+      "total_workers_rss_mb": 191.48
+    },
+    "16_workers": {
+      "workers": 16,
+      "total_episodes": 800,
+      "wall_s": 0.184,
+      "episodes_per_sec": 4339.5,
+      "mean_worker_rss_mb": 23.78,
+      "total_workers_rss_mb": 380.55
+    },
+    "32_workers": {
+      "workers": 32,
+      "total_episodes": 1600,
+      "wall_s": 0.365,
+      "episodes_per_sec": 4386.5,
+      "mean_worker_rss_mb": 23.65,
+      "total_workers_rss_mb": 756.66
+    }
+  },
+  "live_minecraft_baseline_summary": {
+    "cold_boot_s": 4.32,
+    "snapshot_reset_cycle_s": 5.263,
+    "inplace_rcon_reset_ms": 21.46,
+    "two_server_rss_mb": 1446.51,
+    "per_server_rss_mb": 723.25,
+    "mineflayer_placeBlock_blocks_per_sec": 3.7,
+    "mineflayer_chat_blocks_per_sec": 85.8,
+    "rcon_batch_blocks_per_sec": 3240.7,
+    "prismarine_first_frame_ms": 3347.81,
+    "schematic_renderer_init_ms": 1038.35
+  }
+}

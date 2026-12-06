@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "task_id": "brutalism_medium_kimbell_gallery",
+  "split": "eval",
+  "held_out_from_training": true,
+  "style": "brutalism",
+  "style_label": "Brutalism",
+  "difficulty": "medium",
+  "room_type": "Vaulted concrete gallery",
+  "title": "Kimbell Art Museum Vaulted Concrete Gallery (Louis I. Kahn, Fort Worth, 1972)",
+  "agent_visible": {
+    "primary_image": "primary.jpg",
+    "width": 1920,
+    "height": 1419,
+    "recommended_bounds": {
+      "width": 22,
+      "height": 11,
+      "length": 24
+    }
+  },
+  "verifier_private": {
+    "additional_perspectives": [
+      {
+        "file": "perspective_2.jpg",
+        "width": 1920,
+        "height": 1435,
+        "bytes": 669320,
+        "source_image_url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Kimbell_Art_Museum_Fort_Worth_galleries_2.jpg",
+        "view_description": "Perpendicular gallery view showing the travertine floor walkway channels, freestanding white partition panels, glazed sculpture pedestal, and repeating cycloid concrete vaults."
+      },
+      {
+        "file": "perspective_3.jpg",
+        "width": 1920,
+        "height": 1280,
+        "bytes": 601135,
+        "source_image_url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Kimbell_Art_Museum_interior_04.jpg",
+        "view_description": "Axial view along a concrete vault bay terminating in a semicircular glass lunette and floor-to-ceiling windows framing a green courtyard with sculpture."
+      }
+    ],
+    "architectural_characteristics": [
+      "Parallel cycloid raw-concrete barrel vaults split continuously down the crown by narrow linear skylights fitted with perforated aluminum daylight diffusers",
+      "Warm Roman travertine stone infill walls and flat concrete ceiling channels separating adjacent vaulted gallery bays",
+      "Warm white-oak wood strip gallery flooring bordered cleanly by travertine stone circulation bands beneath the structural channels",
+      "Minimalist freestanding exhibition partitions, solitary glass-capped sculpture pedestals, and a glazed arched end wall opening onto a tranquil green sculpture courtyard"
+    ],
+    "evaluation_criteria": [
+      "Ceiling must consist of true curved raw grey concrete barrel vaults featuring continuous linear skylight channels down the apex",
+      "Walls must pair pale warm travertine/limestone masonry with crisp freestanding exhibition partitions and minimal framed paintings",
+      "Floor must combine warm oak planks inside the gallery bays with pale grey-beige stone borders along the structural bay lines",
+      "Gallery must include a glazed lunette/courtyard end opening and wide, serene, uncluttered circulation across multiple bays"
+    ]
+  },
+  "provenance": {
+    "discovery_platform": "commons.wikimedia.org",
+    "discovery_url": "https://commons.wikimedia.org/wiki/File:Kimbell_Art_Museum_Fort_Worth_galleries_1.jpg",
+    "original_source_url": "https://commons.wikimedia.org/wiki/File:Kimbell_Art_Museum_Fort_Worth_galleries_1.jpg",
+    "primary_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Kimbell_Art_Museum_Fort_Worth_galleries_1.jpg",
+    "attribution": "Louis I. Kahn (Architect, 1972) — Kimbell Art Museum, Fort Worth; photos by Andreas Praefcke (Public domain) & Joe Mabel (CC BY-SA 4.0)",
+    "license": "Public domain (additional perspective CC BY-SA 4.0)",
+    "redistribution_note": "Public domain & CC BY-SA 4.0 via Wikimedia Commons; attribution preserved per license terms."
+  }
+}

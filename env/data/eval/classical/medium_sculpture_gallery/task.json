@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "task_id": "classical_medium_sculpture_gallery",
+  "split": "eval",
+  "held_out_from_training": true,
+  "style": "classical",
+  "style_label": "Classical / Beaux-Arts",
+  "difficulty": "medium",
+  "room_type": "Sculpture gallery",
+  "title": "Glyptothek Vaulted Classical Sculpture Hall (Leo von Klenze, Munich, 1830)",
+  "agent_visible": {
+    "primary_image": "primary.jpg",
+    "width": 1920,
+    "height": 1440,
+    "recommended_bounds": {
+      "width": 20,
+      "height": 12,
+      "length": 22
+    }
+  },
+  "verifier_private": {
+    "additional_perspectives": [
+      {
+        "file": "perspective_2.jpg",
+        "width": 1920,
+        "height": 1440,
+        "bytes": 524454,
+        "source_image_url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Interior%2C_Glyptothek_Munich_-_DSC07242.JPG",
+        "view_description": "Adjacent vaulted sculpture hall looking through a tall rectangular limestone portal toward a sunlit gallery with freestanding classical statues and carved reliefs on plinths."
+      },
+      {
+        "file": "perspective_3.jpg",
+        "width": 1920,
+        "height": 2560,
+        "bytes": 1083878,
+        "source_image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Glyptothek_M%C3%BCnchen_-_S%C3%A4le.JPG",
+        "view_description": "Axial enfilade perspective through sequential coffered barrel-vaulted masonry rooms terminating at a tall round-arched garden window."
+      }
+    ],
+    "architectural_characteristics": [
+      "Monumental Neoclassical sculpture museum halls built in pale lime-washed brick and sandstone masonry",
+      "High barrel-vaulted ceilings articulated with recessed geometric coffers and broad semicircular archways",
+      "Axial enfilade connecting sequential vaulted rooms down to a tall round-arched mullioned courtyard window",
+      "Large-format grey limestone/slate stone slab floor supporting freestanding pale stone pedestals displaying classical marble sculptures and stelae"
+    ],
+    "evaluation_criteria": [
+      "Must construct a sequence of at least two interconnected pale stone/brick gallery bays linked by a prominent semicircular masonry archway",
+      "Ceilings must form true curved barrel vaults with recessed coffer detailing rather than a flat ceiling slab",
+      "Floor must be paved in large grey stone tiles supporting multiple freestanding light stone plinths with sculptural vertical accents arranged with clear viewing space around them",
+      "Far axial wall must terminate in a tall arched mullioned window admitting natural daylight down the gallery axis"
+    ]
+  },
+  "provenance": {
+    "discovery_platform": "commons.wikimedia.org",
+    "discovery_url": "https://commons.wikimedia.org/wiki/File:Interior,_Glyptothek_Munich_-_DSC07346.JPG",
+    "original_source_url": "https://commons.wikimedia.org/wiki/File:Interior,_Glyptothek_Munich_-_DSC07346.JPG",
+    "primary_image_url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Interior%2C_Glyptothek_Munich_-_DSC07346.JPG",
+    "attribution": "Leo von Klenze (Architect, 1830) — Glyptothek, Munich; photo by Daderot (Wikimedia Commons)",
+    "license": "Public domain (CC0)",
+    "redistribution_note": "Public domain / CC0 via Wikimedia Commons (perspective 3 by User:Mattes under CC BY-SA 3.0)."
+  }
+}

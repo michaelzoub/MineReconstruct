@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "task_id": "japanese_hard_courtyard_interior",
+  "split": "eval",
+  "held_out_from_training": true,
+  "style": "japanese",
+  "style_label": "Traditional Japanese",
+  "difficulty": "hard",
+  "room_type": "Courtyard interior",
+  "title": "Illuminated Kyoto Machiya Tsuboniwa Courtyard Interior",
+  "agent_visible": {
+    "primary_image": "primary.jpg",
+    "width": 1108,
+    "height": 739,
+    "recommended_bounds": {
+      "width": 22,
+      "height": 11,
+      "length": 22
+    }
+  },
+  "verifier_private": {
+    "additional_perspectives": [],
+    "architectural_characteristics": [
+      "Traditional Japanese machiya courtyard architecture wrapping dark timber interior rooms around an open-air central tsuboniwa garden",
+      "Foreground dark-stained wooden engawa deck overlooking a sunken courtyard with stepping stones, raked light gravel, moss, and ornamental maple trees",
+      "Warmly illuminated rear wooden pavilion room visible straight across the courtyard through wide open sliding doors",
+      "Left-side timber corridor with glowing shoji/mullioned windows and deep overhanging dark-wood eaves"
+    ],
+    "evaluation_criteria": [
+      "Must create a true enclosed-perimeter courtyard layout with dark-timber interior spaces on at least three sides framing a central open-sky garden",
+      "Central tsuboniwa courtyard must contain recognizable Japanese garden elements: stepping stones, pale gravel/sand, moss/foliage, and a slender ornamental tree",
+      "Interior lighting must contrast dark exterior cedar woodwork against warm amber interior glow from the rear pavilion and side corridor windows",
+      "Covered wooden veranda/corridor circulation must connect the foreground deck around the courtyard to the opposite glowing interior room"
+    ]
+  },
+  "provenance": {
+    "discovery_platform": "cosmos.so",
+    "discovery_url": "https://www.cosmos.so/e/507431605",
+    "original_source_url": "https://www.homify.jp/ideabooks/37367/10",
+    "primary_image_url": "https://cdn.cosmos.so/cda43e90-e1d8-4eb1-9c57-6c4b042f3b51",
+    "attribution": "Featured in Homify Japan (Ideabook 37367) via Cosmos.so (element 507431605)",
+    "license": "Editorial / All Rights Reserved (Homify Japan; non-commercial research reference only)",
+    "redistribution_note": "Cached locally for non-commercial held-out evaluation only; follow provenance URLs for original rights holders."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "task_id": "contemporary_medium_vesterheim_oculus",
+  "split": "eval",
+  "held_out_from_training": true,
+  "style": "contemporary",
+  "style_label": "Contemporary Architecture",
+  "difficulty": "medium",
+  "room_type": "Museum commons",
+  "title": "Vesterheim Commons Timber-Oculus Gallery (Snøhetta, Decorah, Iowa, 2023)",
+  "agent_visible": {
+    "primary_image": "primary.jpg",
+    "width": 2000,
+    "height": 1241,
+    "recommended_bounds": {
+      "width": 22,
+      "height": 11,
+      "length": 20
+    }
+  },
+  "verifier_private": {
+    "additional_perspectives": [],
+    "architectural_characteristics": [
+      "Sculptural circular funnel-shaped wooden oculus carved upward through a horizontal slatted mass-timber ceiling, ringed with warm concealed perimeter cove lighting",
+      "Mass-timber glulam square structural columns framing raw board-formed concrete exhibition walls alongside crisp white gallery partition walls",
+      "Large floor-to-ceiling timber-framed window opening on the left facade onto a planted exterior garden",
+      "Seamless polished concrete floor with wide unobstructed museum reception circulation and framed folk-art wall displays plus black ceiling track lights"
+    ],
+    "evaluation_criteria": [
+      "Ceiling must feature horizontal slatted warm timber strips dominated by a large centered recessed circular/octagonal funnel oculus lined with wood slats and warm cove lighting",
+      "Interior perimeter must combine structural timber posts with raw gray concrete wall bays (left/center) and crisp white gallery walls (right)",
+      "Left facade must include a wide timber-trimmed floor-to-ceiling garden window admitting natural daylight",
+      "Polished grey concrete floor must remain wide, open, and fully navigable through the gallery portals with hanging art/textiles along the walls"
+    ]
+  },
+  "provenance": {
+    "discovery_platform": "user_curated + snohetta.com",
+    "discovery_url": "https://www.snohetta.com/projects/vesterheim-commons",
+    "original_source_url": "https://www.snohetta.com/projects/vesterheim-commons",
+    "primary_image_url": "local://user_reference_vesterheim_commons",
+    "attribution": "Snøhetta & BNIM (Architects, 2023) — Vesterheim Commons, Decorah, Iowa; user-curated reference",
+    "license": "Editorial / All Rights Reserved (Snøhetta / Vesterheim; non-commercial research reference only)",
+    "redistribution_note": "Cached locally for non-commercial held-out evaluation only; follow provenance URLs for original rights holders."
+  }
+}

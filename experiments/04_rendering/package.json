@@ -1,0 +1,16 @@
+{
+  "name": "minereconstruct-exp04-rendering",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "canvas": "^3.2.3",
+    "mineflayer": "^4.25.0",
+    "playwright-core": "^1.50.0",
+    "prismarine-nbt": "^2.7.0",
+    "prismarine-viewer": "^1.33.0",
+    "schematic-renderer": "latest",
+    "three": "^0.170.0",
+    "vec3": "^0.1.10"
+  }
+}

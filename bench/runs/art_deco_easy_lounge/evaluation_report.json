@@ -1,0 +1,51 @@
+{
+  "task_id": "art_deco_easy_lounge",
+  "title": "Wood-Paneled Geometric Art Deco Cocktail Lounge",
+  "bounds": {
+    "min_x": 0,
+    "max_x": 15,
+    "min_y": 0,
+    "max_y": 8,
+    "min_z": 0,
+    "max_z": 15
+  },
+  "blocks_placed": 1322,
+  "violations": [],
+  "submission": {
+    "spawn": [
+      7,
+      1,
+      13
+    ],
+    "look_at": [
+      7.0,
+      2.95,
+      1.0
+    ],
+    "canonical_camera": {
+      "name": "01_reference_aligned",
+      "pos": [
+        7.2,
+        2.85,
+        13.8
+      ],
+      "target": [
+        7.2,
+        2.75,
+        1.0
+      ],
+      "fov": 72.0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "standable_cells": 110,
+    "reachable_cells": 110,
+    "coverage_pct": 100.0
+  },
+  "min_occupied": [
+    0,
+    0,
+    0
+  ]
+}

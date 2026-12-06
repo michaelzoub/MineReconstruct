@@ -1,0 +1,90 @@
+{
+  "verifiers_version": "0.5.0",
+  "programmatic_load": {
+    "load_ms": 512.33,
+    "module_name": "mine_reconstruct",
+    "env_class": "SingleAgentEnv",
+    "taskset_class": "MineReconstructTaskset",
+    "loaded_task_count": 1,
+    "first_task_id": "study-corner-001",
+    "tool_names": [
+      "mc_place_block",
+      "mc_fill_region",
+      "mc_inspect_state",
+      "mc_submit_reconstruction"
+    ]
+  },
+  "reward_unit_checks": {
+    "unsubmitted_reward": 0.0,
+    "compliant_reward": 1.0,
+    "penalized_reward": 0.8,
+    "monotonic_verified": true
+  },
+  "vf_validate": {
+    "returncode": 0,
+    "duration_s": 1.722,
+    "summary": {
+      "checks": {
+        "gold": {
+          "error": 0,
+          "invalid": 0,
+          "missing": 0,
+          "timeout": 0,
+          "unchecked": 0,
+          "valid": 1
+        },
+        "noop": {
+          "error": 0,
+          "invalid": 0,
+          "missing": 0,
+          "timeout": 0,
+          "unchecked": 0,
+          "valid": 1
+        }
+      },
+      "mode": "all",
+      "outcomes": {
+        "error": 0,
+        "invalid": 0,
+        "missing": 0,
+        "timeout": 0,
+        "unchecked": 0,
+        "valid": 1
+      },
+      "owed": 0,
+      "recorded": 1,
+      "terminal": 1,
+      "total": 1,
+      "valid_rate": 1.0
+    }
+  },
+  "vf_run_live_rollout": {
+    "model": "qwen/qwen3.6-35b-a3b-fast",
+    "returncode": 0,
+    "duration_s": 27.738,
+    "summary": null,
+    "episode_excerpt": {
+      "ok": true,
+      "reward": 0.9,
+      "rewards": {
+        "scaffold_compliance": {
+          "score": 0.9,
+          "weight": 1.0
+        }
+      },
+      "metrics": {
+        "block_count": 38.0,
+        "submitted": 1.0,
+        "tool_calls": 9.0
+      },
+      "num_turns": 9,
+      "num_input_tokens": 1177,
+      "num_output_tokens": 1062,
+      "num_total_tokens": 2239
+    },
+    "stderr_tail": [],
+    "stdout_tail": [
+      "1/1 episodes ok, mean reward 0.900: /Users/michaelzoubkoff/documents/MineReconstruct/env/experiments/07_prime_intellect/rollout_out/latest"
+    ]
+  }
+}
