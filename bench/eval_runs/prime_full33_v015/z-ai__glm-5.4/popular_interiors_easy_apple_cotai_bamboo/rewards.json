@@ -1,0 +1,83 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "z-ai/glm-5.4",
+  "task_id": "popular_interiors_easy_apple_cotai_bamboo",
+  "submitted_by_agent": true,
+  "provisional_scaffold_compliance": 1.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 2223,
+    "max_blocks": 4259,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.7597,
+    "reachable_cells": 294,
+    "total_interior_cells": 387,
+    "inaccessible_component_count": 55
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 6.0,
+      "spatial_interpretation": 5.0,
+      "visual_architectural_similarity": 4.0,
+      "completeness": 7.0,
+      "multi_view_coherence": 8.0
+    },
+    "unweighted_mean_1_to_10": 6.0,
+    "detected_failure_modes": [
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Correct overall symmetrical layout",
+      "Successful implementation of the glass perimeter"
+    ],
+    "defects": [
+      "Ceiling architecture is completely wrong (small holes instead of one large skylight)",
+      "Furniture is represented by generic Minecraft heuristics",
+      "Perimeter bamboo is messy with visible dirt blocks on the floor",
+      "Floor texture is too grid-like and not seamless",
+      "Lack of lighting detail to match the 'illuminated' feel of the reference"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a central bamboo grove and basic furniture; however, the ceiling is flat with small holes rather than a large square skylight, and the floor is a grid of tiles rather than seamless concrete."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals chunky wooden tables made of planks and fences, lacking the refined minimalist profile of the reference tables."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows the perimeter glass walls; the bamboo is represented by floating vertical lines of leaves/vines with dirt blocks placed on the interior floor, creating a messy look."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Duplicate of view 03, confirming the repetitive and simplistic nature of the perimeter greenery."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Confirms a symmetrical but overly simplistic layout; the central planter is a basic white box with dirt inside."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Shows the overall shell is a simple box with glass walls; the ceiling lacks the dramatic architectural void of the reference."
+      }
+    ],
+    "rationale": "The candidate captured the basic layout and the glass perimeter, but failed significantly on the key architectural statement: the central skylight. The furniture and greenery are handled with generic Minecraft heuristics that lack the minimalist sophistication of the reference. While the build is coherent across views, it is a simplistic approximation rather than a faithful architectural reconstruction.",
+    "error": null
+  }
+}

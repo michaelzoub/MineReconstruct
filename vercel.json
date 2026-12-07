@@ -1,0 +1,28 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/summary",
+      "destination": "/bench/eval_runs/prime_full33_v015/summary.json"
+    },
+    {
+      "source": "/runs/:path*",
+      "destination": "/bench/eval_runs/prime_full33_v015/:path*"
+    },
+    {
+      "source": "/hero.jpg",
+      "destination": "/bench/viewer/hero.jpg"
+    },
+    {
+      "source": "/explore",
+      "destination": "/bench/viewer/index.html"
+    },
+    {
+      "source": "/run/:path*",
+      "destination": "/bench/viewer/index.html"
+    },
+    {
+      "source": "/",
+      "destination": "/bench/viewer/index.html"
+    }
+  ]
+}

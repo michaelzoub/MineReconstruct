@@ -1,0 +1,83 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "moonshotai/kimi-k3",
+  "task_id": "contemporary_easy_rattan_garden_study",
+  "submitted_by_agent": true,
+  "provisional_scaffold_compliance": 1.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 1238,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.9756,
+    "reachable_cells": 120,
+    "total_interior_cells": 123,
+    "inaccessible_component_count": 3
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 7.0,
+      "spatial_interpretation": 7.0,
+      "visual_architectural_similarity": 5.0,
+      "completeness": 9.0,
+      "multi_view_coherence": 9.0
+    },
+    "unweighted_mean_1_to_10": 7.4,
+    "detected_failure_modes": [
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Correct spatial zoning of desk and sofa",
+      "Accurate color palette for the walls and rug",
+      "Successful implementation of the three-tier shelving layout"
+    ],
+    "defects": [
+      "Furniture is represented by primitive block masses (heuristic substitutes)",
+      "Wall construction is too heavy (wood planks instead of slim frames)",
+      "Lack of architectural detail in the ceiling beams",
+      "Exterior leaf coverage is an addition not present in the reference"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Captures the general layout with the white wall, shelves, and sofa, but uses blocky, oversized representations for furniture."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Shows the side walls are made of dark wood planks with glass panes, which contradicts the reference's dark-framed sliding glass doors."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Reveals a ceiling with yellow-tan blocks and dark beams, and confirms the white sofa is a simple white block mass."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows the desk area and the white wall; the desk is a basic brown block construction."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Confirms the room is a simple rectangular box with a white rug and basic furniture placement."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Shows the exterior walls are entirely covered in leaves, which is not in the reference."
+      }
+    ],
+    "rationale": "The candidate successfully mapped the layout and color scheme of the room, but relied heavily on generic Minecraft heuristics for all furniture and architectural details. The 'sliding glass doors' were interpreted as windows in thick wooden walls, and the furniture consists of simple block masses rather than modeled pieces. While structurally coherent across all views, it lacks the architectural refinement of the reference.",
+    "error": null
+  }
+}

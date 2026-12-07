@@ -1,0 +1,560 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-07T16:09:02Z",
+  "model_id": "z-ai/glm-5.4",
+  "model_slug": "z-ai__glm-5.4",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "classical_hard_louvre_gallery",
+    "title": "Mus\u00e9e du Louvre \u2014 Grande Galerie Section (Paris)",
+    "style": "classical",
+    "style_label": "Classical / Beaux-Arts",
+    "difficulty": "hard",
+    "room_type": "Grand museum gallery",
+    "bounds": {
+      "width": 20,
+      "height": 14,
+      "length": 28,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        19,
+        13,
+        27
+      ]
+    },
+    "max_blocks": 6272,
+    "canonical_spawn": [
+      9,
+      1,
+      25
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        9.5,
+        2.62,
+        25.5
+      ],
+      "look_at": [
+        9.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [
+      {
+        "file": "extra_references/perspective_01.jpg",
+        "description": "Tall architectural perspective emphasizing the full height of the arched gridded skylight vault, paired marbled columns with gilded capitals, and herringbone parquet axis."
+      },
+      {
+        "file": "extra_references/perspective_02.jpg",
+        "description": "Alternate bay along the Grande Galerie highlighting the warm marble column plinths, stone arch soffits, central sculptural benches, and rhythmic painting walls."
+      }
+    ],
+    "architectural_characteristics": [
+      "Monumental Beaux-Arts / Classical barrel-vaulted painting gallery divided into rhythmic bays by paired veined marble columns with gilded Corinthian capitals on warm stone pedestals",
+      "Continuous gridded arched glass skylight crowning the coffered stone barrel vault with gilded cornice moldings",
+      "Warm matte-grey paneled exhibition walls above a brown veined marble dado/baseboard, densely hung with framed Renaissance paintings and classical niches",
+      "Banded chevron/herringbone oak parquet flooring featuring a lighter central walkway runner",
+      "Centered deep-burgundy tufted circular banquette seating anchoring the grand axial promenade"
+    ],
+    "evaluation_criteria": [
+      "Must construct a monumental multi-bay axial gallery divided by paired freestanding light-marble columns with gold capital accents resting on square stone plinths",
+      "Ceiling must feature a true arched barrel vault incorporating gridded glazed skylight bays separated by stone transverse arches",
+      "Side walls must contrast matte-grey painting surfaces with a darker veined stone baseboard, classical wall pilasters/niches, and evenly arranged framed paintings",
+      "Floor must express warm wood parquetry with a distinct lighter central axial band and a centered crimson/burgundy circular museum banquette",
+      "Full length of the gallery promenade must remain wide, symmetrical, and cleanly navigable across all perspectives"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 10,
+    "tool_calls_count": 10,
+    "checkpoint_calls": 4,
+    "submitted_by_agent": false,
+    "rollout_error": null,
+    "prompt_tokens": 171066,
+    "completion_tokens": 25018,
+    "reasoning_tokens": 16628
+  },
+  "artifacts": {
+    "run_dir": "z-ai__glm-5.4/classical_hard_louvre_gallery",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": null,
+    "entity_count": 0,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+    "model_id": "z-ai/glm-5.4",
+    "task_id": "classical_hard_louvre_gallery",
+    "submitted_by_agent": false,
+    "provisional_scaffold_compliance": 0.0,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 2886,
+      "max_blocks": 6272,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 1,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 2,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 1.0,
+      "reachable_cells": 450,
+      "total_interior_cells": 450,
+      "inaccessible_component_count": 0
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 3.0,
+        "spatial_interpretation": 2.0,
+        "visual_architectural_similarity": 2.0,
+        "completeness": 4.0,
+        "multi_view_coherence": 5.0
+      },
+      "unweighted_mean_1_to_10": 3.2,
+      "detected_failure_modes": [
+        "empty_box",
+        "heuristic_or_inaccurate_objects",
+        "missing_primary_elements"
+      ],
+      "strengths": [
+        "Basic layout follows the axial promenade concept"
+      ],
+      "defects": [
+        "Complete absence of curved geometry (barrel vault)",
+        "Extreme oversimplification of architectural details",
+        "Use of generic block placeholders for complex art and furniture",
+        "Lack of material fidelity (cobblestone instead of marble)",
+        "Flat, boxy spatial interpretation"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a basic rectangular room with white pillars, a flat ceiling with a blue glass section, and purple wool blocks as a substitute for the banquette."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Close-up reveals the 'paintings' are just multicolored wool blocks in brown frames and the walls are flat grey."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Confirms the lack of architectural detail; pillars are simple white blocks with a single gold block on top."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows the repetition of the same low-detail elements and the flat, non-vaulted ceiling."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals a simple rectangular box layout with no barrel vaulting or complex spatial depth."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the build is a basic shell with flat walls and a flat roof, completely missing the monumental scale and curvature of the reference."
+        }
+      ],
+      "rationale": "The candidate provided a very primitive 'box' interpretation of the reference. It completely failed to capture the defining architectural feature\u2014the barrel vault\u2014and replaced all detailed classical elements (columns, paintings, parquet) with generic Minecraft heuristics. While it is a coherent 3D space, it lacks almost all the visual and structural complexity of the Beaux-Arts gallery.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 2886,
+    "max_blocks": 6272,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 1,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 2,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        9,
+        1,
+        25
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 450,
+      "total_interior_cells": 450,
+      "reachable_cells": 450,
+      "unreachable_cells": 0,
+      "reachable_coverage_ratio": 1.0,
+      "inaccessible_component_count": 0,
+      "largest_inaccessible_component_cells": 0,
+      "inaccessible_bboxes": [],
+      "compute_ms": 21.291
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 11,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 51,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 138,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          9.5,
+          2.62,
+          25.5
+        ],
+        "look_at": [
+          9.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 33
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          18.5,
+          2.62,
+          20.5
+        ],
+        "look_at": [
+          14.268,
+          2.201,
+          24.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          8.5,
+          2.62,
+          1.5
+        ],
+        "look_at": [
+          12.732,
+          2.201,
+          5.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          2.5,
+          2.62,
+          1.5
+        ],
+        "look_at": [
+          6.732,
+          2.201,
+          5.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          10.0,
+          38.2,
+          14.5
+        ],
+        "look_at": [
+          10.0,
+          1.0,
+          14.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          47.0,
+          41.0,
+          55.0
+        ],
+        "look_at": [
+          10.0,
+          2.0,
+          14.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 5623.12,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/classical_hard_louvre_gallery/renders/01_reference_aligned.png",
+        "bytes": 605853,
+        "capture_ms": 296.06,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/classical_hard_louvre_gallery/renders/02_interior_coverage_1.png",
+        "bytes": 500181,
+        "capture_ms": 257.19,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/classical_hard_louvre_gallery/renders/03_interior_coverage_2.png",
+        "bytes": 588500,
+        "capture_ms": 249.53,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/classical_hard_louvre_gallery/renders/04_interior_coverage_3.png",
+        "bytes": 650820,
+        "capture_ms": 287.24,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/classical_hard_louvre_gallery/renders/05_top_down_cutaway.png",
+        "bytes": 317677,
+        "capture_ms": 206.46,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/classical_hard_louvre_gallery/renders/06_isometric_cutaway.png",
+        "bytes": 372808,
+        "capture_ms": 625.96,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 20.16,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 4274,
+      "completion_tokens": 1085,
+      "total_tokens": 5359
+    },
+    "individual_scores": {
+      "compositional_fidelity": 3.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 5.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a basic rectangular room with white pillars, a flat ceiling with a blue glass section, and purple wool blocks as a substitute for the banquette."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Close-up reveals the 'paintings' are just multicolored wool blocks in brown frames and the walls are flat grey."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Confirms the lack of architectural detail; pillars are simple white blocks with a single gold block on top."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows the repetition of the same low-detail elements and the flat, non-vaulted ceiling."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals a simple rectangular box layout with no barrel vaulting or complex spatial depth."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the build is a basic shell with flat walls and a flat roof, completely missing the monumental scale and curvature of the reference."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Barrel-vaulted ceiling with gridded skylight",
+          "candidate_representation": "Flat white ceiling with a flat blue glass rectangle",
+          "verdict": "inaccurate",
+          "notes": "Completely misses the curvature and architectural complexity of the vault."
+        },
+        {
+          "reference_object": "Paired veined marble columns with gilded Corinthian capitals",
+          "candidate_representation": "Single white pillars with one gold block on top",
+          "verdict": "heuristic_substitute",
+          "notes": "Extremely simplified representation that ignores the pairing and classical detail."
+        },
+        {
+          "reference_object": "Banded chevron/herringbone oak parquet flooring",
+          "candidate_representation": "Checkerboard pattern of two different wood planks",
+          "verdict": "heuristic_substitute",
+          "notes": "Generic block pattern that does not resemble herringbone parquet."
+        },
+        {
+          "reference_object": "Deep-burgundy tufted circular banquette",
+          "candidate_representation": "Rectangular blocks of purple wool",
+          "verdict": "heuristic_substitute",
+          "notes": "Lacks the circular form, tufting, and correct color of the reference furniture."
+        },
+        {
+          "reference_object": "Framed Renaissance paintings",
+          "candidate_representation": "Brown wool frames with random colored wool blocks inside",
+          "verdict": "heuristic_substitute",
+          "notes": "Abstract placeholders rather than representations of paintings."
+        },
+        {
+          "reference_object": "Brown veined marble dado/baseboard",
+          "candidate_representation": "Grey cobblestone/stone strip",
+          "verdict": "inaccurate",
+          "notes": "Wrong material and lacks the refined look of marble."
+        },
+        {
+          "reference_object": "Classical niches and pilasters",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "Walls are entirely flat."
+        }
+      ],
+      "strengths": [
+        "Basic layout follows the axial promenade concept"
+      ],
+      "defects": [
+        "Complete absence of curved geometry (barrel vault)",
+        "Extreme oversimplification of architectural details",
+        "Use of generic block placeholders for complex art and furniture",
+        "Lack of material fidelity (cobblestone instead of marble)",
+        "Flat, boxy spatial interpretation"
+      ],
+      "detected_failure_modes": [
+        "empty_box",
+        "heuristic_or_inaccurate_objects",
+        "missing_primary_elements"
+      ],
+      "compositional_fidelity": 3.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 5.0,
+      "rationale": "The candidate provided a very primitive 'box' interpretation of the reference. It completely failed to capture the defining architectural feature\u2014the barrel vault\u2014and replaced all detailed classical elements (columns, paintings, parquet) with generic Minecraft heuristics. While it is a coherent 3D space, it lacks almost all the visual and structural complexity of the Beaux-Arts gallery."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 346.351,
+    "total_pipeline_s": 375.453
+  },
+  "inference_cost": {
+    "agent_model": "z-ai/glm-5.4",
+    "agent_cost_usd": 0.213341,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001218,
+    "total_estimated_cost_usd": 0.214559
+  }
+}

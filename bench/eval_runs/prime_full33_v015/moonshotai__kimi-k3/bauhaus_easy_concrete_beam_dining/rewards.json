@@ -1,0 +1,83 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "moonshotai/kimi-k3",
+  "task_id": "bauhaus_easy_concrete_beam_dining",
+  "submitted_by_agent": false,
+  "provisional_scaffold_compliance": 0.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 1384,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.9965,
+    "reachable_cells": 286,
+    "total_interior_cells": 287,
+    "inaccessible_component_count": 1
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 7.0,
+      "spatial_interpretation": 8.0,
+      "visual_architectural_similarity": 5.0,
+      "completeness": 8.0,
+      "multi_view_coherence": 9.0
+    },
+    "unweighted_mean_1_to_10": 7.4,
+    "detected_failure_modes": [
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Correct overall spatial layout",
+      "Accurate material choice for walls and ceiling beams",
+      "Correct placement of the primary long table"
+    ],
+    "defects": [
+      "Furniture is reduced to primitive block shapes",
+      "Missing critical color accents (red chair legs)",
+      "Sofa color is incorrect (purple instead of grey)",
+      "Lack of detailing on pendant lights and cabinetry"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Captures the basic layout with the long table, yellow lights, and wood wall, but the furniture is blocky and lacks detail."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Shows the table from the opposite side; reveals the 'chairs' are just wooden blocks and the sofa is represented by dark purple blocks."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "A view of a blank corner showing plain white walls and floor with no architectural detail."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows the wood wall and white cabinetry area; the cabinetry is represented by simple white blocks with a red line."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Confirms the spatial layout; the 'sofa' and 'chairs' are scattered dark blocks, and the dining chairs are simple block protrusions."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Shows the overall shell; the concrete beam is a single thick grey slab and the interior is largely empty of detailed furniture."
+      }
+    ],
+    "rationale": "The candidate successfully reconstructed the architectural shell and spatial layout of the room. However, the interior furnishing is extremely poor, relying on generic block heuristics (cubes for chairs and lamps) and incorrect colors for the sofa. While the 3D coherence is high, the visual fidelity of the objects is very low.",
+    "error": null
+  }
+}

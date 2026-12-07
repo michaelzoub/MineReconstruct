@@ -1,0 +1,85 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "z-ai/glm-5.4",
+  "task_id": "contemporary_medium_vesterheim_oculus",
+  "submitted_by_agent": true,
+  "provisional_scaffold_compliance": 0.9,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 1566,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 1,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 1.0,
+    "reachable_cells": 356,
+    "total_interior_cells": 356,
+    "inaccessible_component_count": 0
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 4.0,
+      "spatial_interpretation": 5.0,
+      "visual_architectural_similarity": 3.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 6.0
+    },
+    "unweighted_mean_1_to_10": 4.4,
+    "detected_failure_modes": [
+      "heuristic_or_inaccurate_objects",
+      "unfinished_interior",
+      "empty_box"
+    ],
+    "strengths": [
+      "Correct basic layout of columns and window",
+      "Attempt to recreate the ceiling oculus feature"
+    ],
+    "defects": [
+      "Severe lack of architectural detail",
+      "Use of lava as a lighting substitute for cove lighting",
+      "Missing all wall art and gallery fixtures",
+      "Generic material palette lacking texture fidelity",
+      "Empty, sterile interior"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic room with a window, wooden columns, and a crude attempt at a ceiling oculus using lava/glowstone."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals a largely empty room with generic wooden benches and a lack of wall art or detailing."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows a plain white wall with a white quartz rectangle, failing to capture the gallery's texture or art."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Confirms the lack of architectural detail on the walls and the simplistic nature of the window frame."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Shows a simple rectangular box with four columns and a basic ceiling; lacks the complex spatial layout of the reference."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the build is a basic shell with no interior depth, missing the concrete wall bays and gallery partitions."
+      }
+    ],
+    "rationale": "The candidate captured the basic spatial arrangement (columns, window, ceiling hole) but failed significantly on architectural detailing. The 'oculus' is a crude heuristic using lava, and the gallery walls are completely devoid of the art and material textures (concrete vs. white) that define the reference. The result is a sterile, empty box rather than a reconstructed architectural space.",
+    "error": null
+  }
+}

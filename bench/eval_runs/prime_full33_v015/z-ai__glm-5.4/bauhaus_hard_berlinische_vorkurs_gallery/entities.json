@@ -1,0 +1,115 @@
+[
+  {
+    "entity_type": "minecraft:text_display",
+    "x": 15.5,
+    "y": 4.0,
+    "z": 8.6,
+    "facing": "north",
+    "properties": {
+      "text": "Werkurs macht Bauhaus The Preliminary Course",
+      "billboard": "center",
+      "scale": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "yaw": 180.0,
+      "pitch": 0.0
+    }
+  },
+  {
+    "entity_type": "minecraft:text_display",
+    "x": 20.5,
+    "y": 4.0,
+    "z": 12.0,
+    "facing": "north",
+    "properties": {
+      "text": "Der vorbildliche Lehrer The Model Teacher",
+      "billboard": "center",
+      "scale": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "yaw": 180.0,
+      "pitch": 0.0
+    }
+  },
+  {
+    "entity_type": "minecraft:block_display",
+    "x": 8.6,
+    "y": 6.5,
+    "z": 13.6,
+    "facing": "north",
+    "properties": {
+      "block_state": "minecraft:gray_concrete",
+      "scale": [
+        0.6,
+        0.4,
+        0.6
+      ],
+      "yaw": 180.0,
+      "pitch": 0.0
+    }
+  },
+  {
+    "entity_type": "minecraft:item_frame",
+    "x": 10.0,
+    "y": 4.0,
+    "z": 0.0,
+    "facing": "south",
+    "properties": {
+      "rotation": 0,
+      "invisible": false,
+      "fixed": true
+    }
+  },
+  {
+    "entity_type": "minecraft:item_frame",
+    "x": 13.0,
+    "y": 4.0,
+    "z": 0.0,
+    "facing": "south",
+    "properties": {
+      "rotation": 0,
+      "invisible": false,
+      "fixed": true
+    }
+  },
+  {
+    "entity_type": "minecraft:item_frame",
+    "x": 16.0,
+    "y": 4.0,
+    "z": 0.0,
+    "facing": "south",
+    "properties": {
+      "rotation": 0,
+      "invisible": false,
+      "fixed": true
+    }
+  },
+  {
+    "entity_type": "minecraft:item_frame",
+    "x": 22.0,
+    "y": 4.0,
+    "z": 8.0,
+    "facing": "west",
+    "properties": {
+      "rotation": 0,
+      "invisible": false,
+      "fixed": true
+    }
+  },
+  {
+    "entity_type": "minecraft:item_frame",
+    "x": 22.0,
+    "y": 4.0,
+    "z": 15.0,
+    "facing": "west",
+    "properties": {
+      "rotation": 0,
+      "invisible": false,
+      "fixed": true
+    }
+  }
+]

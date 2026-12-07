@@ -1,0 +1,85 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "z-ai/glm-5.4",
+  "task_id": "popular_interiors_easy_dune_arrakeen_chamber",
+  "submitted_by_agent": true,
+  "provisional_scaffold_compliance": 1.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 1538,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.9599,
+    "reachable_cells": 263,
+    "total_interior_cells": 274,
+    "inaccessible_component_count": 3
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 5.0,
+      "spatial_interpretation": 4.0,
+      "visual_architectural_similarity": 3.0,
+      "completeness": 6.0,
+      "multi_view_coherence": 7.0
+    },
+    "unweighted_mean_1_to_10": 5.0,
+    "detected_failure_modes": [
+      "heuristic_or_inaccurate_objects",
+      "empty_box"
+    ],
+    "strengths": [
+      "Correct general layout of primary zones",
+      "Consistent color palette of greys and browns"
+    ],
+    "defects": [
+      "Extreme lack of architectural detail",
+      "Ceiling is flat and striped instead of textured and angled",
+      "Walls are simple stripes instead of ribbed stone",
+      "Furniture is reduced to basic blocky shapes",
+      "Incorrect object types (barrels instead of chests)",
+      "Lack of lighting atmosphere"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic interpretation of the room with a central table, a bed alcove, and striped walls. The ceiling is flat with stripes rather than the textured concrete slabs of the reference."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals the left side of the room; walls are simple grey/dark-grey stripes. Random barrels are placed in the corner, which are not in the reference."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows a floating block structure on the wall and a doorway. The wall texture remains a simple two-tone stripe."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows a corner with a simple grey block and the continuation of the striped wall pattern."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Confirms a very simplistic layout. The 'rug' is a blocky pattern of brown and tan. The bed area is a basic cutout."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Shows the overall volume. The room is a basic box with no architectural depth or the complex cantilevered ceiling of the reference."
+      }
+    ],
+    "rationale": "The candidate captured the basic floor plan but failed almost entirely on architectural execution. The complex brutalist textures (ribbed walls, board-formed concrete) were replaced by simple two-tone stripes, and the monumental furniture was reduced to generic Minecraft block heuristics. While the build is coherent across views, it is an empty, simplistic box that lacks the visual weight and detail of the reference.",
+    "error": null
+  }
+}

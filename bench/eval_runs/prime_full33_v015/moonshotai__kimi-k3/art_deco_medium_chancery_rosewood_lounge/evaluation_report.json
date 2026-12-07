@@ -1,0 +1,783 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-07T18:49:51Z",
+  "model_id": "moonshotai/kimi-k3",
+  "model_slug": "moonshotai__kimi-k3",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "art_deco_medium_chancery_rosewood_lounge",
+    "title": "The Chancery Rosewood Art Deco Lounge Bar (Joseph Dirand, London)",
+    "style": "art_deco",
+    "style_label": "Art Deco",
+    "difficulty": "medium",
+    "room_type": "Hotel lounge bar",
+    "bounds": {
+      "width": 22,
+      "height": 10,
+      "length": 20,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        21,
+        9,
+        19
+      ]
+    },
+    "max_blocks": 4096,
+    "canonical_spawn": [
+      10,
+      1,
+      17
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        10.5,
+        2.62,
+        17.5
+      ],
+      "look_at": [
+        10.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [],
+    "architectural_characteristics": [
+      "Monumental coffered geometric ceiling in warm pale plaster meeting faceted walls clad in vertical fluted dark walnut paneling and a contrasting cream fluted frieze",
+      "Folding/faceted pale slatted architectural screen wall on the right balancing a warm backlit brass-and-glass liquor cabinet on the left",
+      "Curved fluted dark-wood bar counter with brass trim and small dome bar lamp",
+      "Polished geometric inlaid stone/marble floor transitioning to a large plush grey-taupe area rug hosting clustered cream and burgundy lounge armchairs around dark marble bistro tables",
+      "Tall vertical rectangular brass-and-parchment wall sconces and warm tabletop votive lighting"
+    ],
+    "evaluation_criteria": [
+      "Must feature a coffered geometric ceiling above vertical ribbed/fluted dark wood walls topped by a lighter fluted upper frieze",
+      "Left zone must include a fluted dark wood bar counter backed by a warm lit brass/glass shelving wall; right zone must feature a light slatted partition screen",
+      "Floor must combine patterned stone/marble inlay in the foreground with a large neutral rug holding clustered lounge seating and small round tables",
+      "Warm atmospheric lighting and clear walkable circulation around the bar and seating groups must be preserved"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 10,
+    "tool_calls_count": 15,
+    "checkpoint_calls": 4,
+    "submitted_by_agent": false,
+    "rollout_error": null,
+    "prompt_tokens": 619138,
+    "completion_tokens": 87247,
+    "reasoning_tokens": 65804
+  },
+  "artifacts": {
+    "run_dir": "moonshotai__kimi-k3/art_deco_medium_chancery_rosewood_lounge",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": null,
+    "entity_count": 0,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+    "model_id": "moonshotai/kimi-k3",
+    "task_id": "art_deco_medium_chancery_rosewood_lounge",
+    "submitted_by_agent": false,
+    "provisional_scaffold_compliance": 0.0,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 2103,
+      "max_blocks": 4096,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 0,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 0,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 0.9583,
+      "reachable_cells": 322,
+      "total_interior_cells": 336,
+      "inaccessible_component_count": 14
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 5.0,
+        "spatial_interpretation": 6.0,
+        "visual_architectural_similarity": 4.0,
+        "completeness": 7.0,
+        "multi_view_coherence": 8.0
+      },
+      "unweighted_mean_1_to_10": 6.0,
+      "detected_failure_modes": [
+        "heuristic_or_inaccurate_objects"
+      ],
+      "strengths": [
+        "Correct interpretation of the coffered ceiling geometry",
+        "General color palette (dark wood, white, gold) is aligned"
+      ],
+      "defects": [
+        "Furniture is represented by oversized, monolithic blocks",
+        "Floor pattern is a generic checkerboard instead of geometric marble",
+        "Missing the slatted architectural screen",
+        "Lack of fluted/ribbed textures on walls",
+        "Bar counter lacks curvature and detail"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Captures the general layout with a coffered ceiling and dark walls, but furniture consists of monolithic beige blocks and lighting is oversized."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Shows the right-side wall with vertical dark wood and white upper frieze; the floor is a checkerboard pattern rather than the reference's geometric marble/rug combo."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Close-up of the bar area showing gold blocks and glass, but lacking the detailed shelving and brass trim of the reference."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows a brown door and the continuation of the checkerboard floor; the wall detailing is flat dark wood."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals a very sparse interior with large gaps of empty space and blocky, oversized furniture placeholders."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the overall boxy structure; the exterior walls are inconsistent with the interior's intended luxury aesthetic."
+        }
+      ],
+      "rationale": "The candidate successfully captured the basic layout and the coffered ceiling, but failed significantly on the architectural detailing. Almost every piece of furniture and the flooring was reduced to a generic Minecraft heuristic (cubes for chairs, checkerboard for marble), losing the luxury aesthetic of the reference. The lack of the slatted screen and the blocky nature of the bar further reduce the architectural fidelity.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 2103,
+    "max_blocks": 4096,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        10,
+        1,
+        17
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 336,
+      "total_interior_cells": 336,
+      "reachable_cells": 322,
+      "unreachable_cells": 14,
+      "reachable_coverage_ratio": 0.9583,
+      "inaccessible_component_count": 14,
+      "largest_inaccessible_component_cells": 1,
+      "inaccessible_bboxes": [
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              1,
+              6,
+              13
+            ],
+            "max": [
+              1,
+              6,
+              13
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              2,
+              4,
+              10
+            ],
+            "max": [
+              2,
+              4,
+              10
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              4,
+              6,
+              1
+            ],
+            "max": [
+              4,
+              6,
+              1
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              5,
+              3,
+              15
+            ],
+            "max": [
+              5,
+              3,
+              15
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              5,
+              6,
+              18
+            ],
+            "max": [
+              5,
+              6,
+              18
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              6,
+              4,
+              12
+            ],
+            "max": [
+              6,
+              4,
+              12
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              7,
+              3,
+              8
+            ],
+            "max": [
+              7,
+              3,
+              8
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              8,
+              6,
+              1
+            ],
+            "max": [
+              8,
+              6,
+              1
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              12,
+              4,
+              14
+            ],
+            "max": [
+              12,
+              4,
+              14
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              12,
+              6,
+              1
+            ],
+            "max": [
+              12,
+              6,
+              1
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              15,
+              3,
+              11
+            ],
+            "max": [
+              15,
+              3,
+              11
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              16,
+              6,
+              1
+            ],
+            "max": [
+              16,
+              6,
+              1
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              16,
+              6,
+              18
+            ],
+            "max": [
+              16,
+              6,
+              18
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              19,
+              4,
+              4
+            ],
+            "max": [
+              19,
+              4,
+              4
+            ]
+          }
+        }
+      ],
+      "compute_ms": 15.345
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 8,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 8,
+    "candidates_rejected_occlusion": 52,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 128,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          10.5,
+          2.62,
+          17.5
+        ],
+        "look_at": [
+          10.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 23
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          19.5,
+          4.62,
+          10.5
+        ],
+        "look_at": [
+          15.268,
+          4.201,
+          6.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          15.5,
+          4.62,
+          14.5
+        ],
+        "look_at": [
+          19.732,
+          4.201,
+          18.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          11.5,
+          2.62,
+          15.5
+        ],
+        "look_at": [
+          7.268,
+          2.201,
+          19.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          11.0,
+          28.8,
+          10.5
+        ],
+        "look_at": [
+          11.0,
+          1.0,
+          10.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          43.0,
+          31.0,
+          41.0
+        ],
+        "look_at": [
+          11.0,
+          2.0,
+          10.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 5915.18,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/art_deco_medium_chancery_rosewood_lounge/renders/01_reference_aligned.png",
+        "bytes": 525374,
+        "capture_ms": 620.89,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/art_deco_medium_chancery_rosewood_lounge/renders/02_interior_coverage_1.png",
+        "bytes": 646996,
+        "capture_ms": 231.64,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/art_deco_medium_chancery_rosewood_lounge/renders/03_interior_coverage_2.png",
+        "bytes": 433028,
+        "capture_ms": 228.2,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/art_deco_medium_chancery_rosewood_lounge/renders/04_interior_coverage_3.png",
+        "bytes": 400238,
+        "capture_ms": 229.82,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/art_deco_medium_chancery_rosewood_lounge/renders/05_top_down_cutaway.png",
+        "bytes": 417533,
+        "capture_ms": 293.4,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/art_deco_medium_chancery_rosewood_lounge/renders/06_isometric_cutaway.png",
+        "bytes": 362310,
+        "capture_ms": 630.67,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 10.731,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 3646,
+      "completion_tokens": 1341,
+      "total_tokens": 4987
+    },
+    "individual_scores": {
+      "compositional_fidelity": 5.0,
+      "spatial_interpretation": 6.0,
+      "visual_architectural_similarity": 4.0,
+      "completeness": 7.0,
+      "multi_view_coherence": 8.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Captures the general layout with a coffered ceiling and dark walls, but furniture consists of monolithic beige blocks and lighting is oversized."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Shows the right-side wall with vertical dark wood and white upper frieze; the floor is a checkerboard pattern rather than the reference's geometric marble/rug combo."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Close-up of the bar area showing gold blocks and glass, but lacking the detailed shelving and brass trim of the reference."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows a brown door and the continuation of the checkerboard floor; the wall detailing is flat dark wood."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals a very sparse interior with large gaps of empty space and blocky, oversized furniture placeholders."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the overall boxy structure; the exterior walls are inconsistent with the interior's intended luxury aesthetic."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Coffered geometric ceiling",
+          "candidate_representation": "White quartz/concrete grid",
+          "verdict": "accurate",
+          "notes": "The grid structure effectively mimics the coffered ceiling."
+        },
+        {
+          "reference_object": "Vertical fluted dark walnut paneling",
+          "candidate_representation": "Dark oak planks",
+          "verdict": "heuristic_substitute",
+          "notes": "Uses standard planks instead of creating a fluted/ribbed texture."
+        },
+        {
+          "reference_object": "Cream fluted frieze",
+          "candidate_representation": "White blocks",
+          "verdict": "heuristic_substitute",
+          "notes": "Plain white blocks lack the fluted architectural detail."
+        },
+        {
+          "reference_object": "Curved fluted bar counter",
+          "candidate_representation": "Rectangular dark wood blocks",
+          "verdict": "inaccurate",
+          "notes": "The bar is blocky and rectangular, missing the curve and fluting."
+        },
+        {
+          "reference_object": "Brass-and-glass liquor cabinet",
+          "candidate_representation": "Gold blocks and glass panes",
+          "verdict": "heuristic_substitute",
+          "notes": "A basic gold/glass wall that lacks the intricate shelving and lighting of the reference."
+        },
+        {
+          "reference_object": "Slatted architectural screen wall",
+          "candidate_representation": "None",
+          "verdict": "missing",
+          "notes": "The right side is a solid wall with some lamps, not a slatted screen."
+        },
+        {
+          "reference_object": "Lounge armchairs",
+          "candidate_representation": "Large beige wool/concrete cubes",
+          "verdict": "heuristic_substitute",
+          "notes": "Generic blocky shapes that do not resemble the form of the armchairs."
+        },
+        {
+          "reference_object": "Bistro tables",
+          "candidate_representation": "Dark blocks with a white candle/item on top",
+          "verdict": "heuristic_substitute",
+          "notes": "Very basic block representations."
+        },
+        {
+          "reference_object": "Geometric inlaid stone floor",
+          "candidate_representation": "Black and white checkerboard",
+          "verdict": "inaccurate",
+          "notes": "A simple checkerboard is used instead of the complex geometric marble inlay."
+        },
+        {
+          "reference_object": "Plush grey-taupe area rug",
+          "candidate_representation": "White carpet",
+          "verdict": "heuristic_substitute",
+          "notes": "Plain white carpet lacks the color and scale of the reference rug."
+        },
+        {
+          "reference_object": "Brass-and-parchment wall sconces",
+          "candidate_representation": "Glowstone/Sea lanterns in glass",
+          "verdict": "heuristic_substitute",
+          "notes": "Basic light-block-in-glass construction."
+        }
+      ],
+      "strengths": [
+        "Correct interpretation of the coffered ceiling geometry",
+        "General color palette (dark wood, white, gold) is aligned"
+      ],
+      "defects": [
+        "Furniture is represented by oversized, monolithic blocks",
+        "Floor pattern is a generic checkerboard instead of geometric marble",
+        "Missing the slatted architectural screen",
+        "Lack of fluted/ribbed textures on walls",
+        "Bar counter lacks curvature and detail"
+      ],
+      "detected_failure_modes": [
+        "heuristic_or_inaccurate_objects"
+      ],
+      "compositional_fidelity": 5.0,
+      "spatial_interpretation": 6.0,
+      "visual_architectural_similarity": 4.0,
+      "completeness": 7.0,
+      "multi_view_coherence": 8.0,
+      "rationale": "The candidate successfully captured the basic layout and the coffered ceiling, but failed significantly on the architectural detailing. Almost every piece of furniture and the flooring was reduced to a generic Minecraft heuristic (cubes for chairs, checkerboard for marble), losing the luxury aesthetic of the reference. The lack of the slatted screen and the blocky nature of the bar further reduce the architectural fidelity."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 1277.229,
+    "total_pipeline_s": 1297.473
+  },
+  "inference_cost": {
+    "agent_model": "moonshotai/kimi-k3",
+    "agent_cost_usd": 2.4152,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001178,
+    "total_estimated_cost_usd": 2.416378
+  }
+}

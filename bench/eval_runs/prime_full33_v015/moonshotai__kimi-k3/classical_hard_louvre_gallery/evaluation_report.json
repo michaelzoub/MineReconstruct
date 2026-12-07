@@ -1,0 +1,623 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-07T19:16:08Z",
+  "model_id": "moonshotai/kimi-k3",
+  "model_slug": "moonshotai__kimi-k3",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "classical_hard_louvre_gallery",
+    "title": "Mus\u00e9e du Louvre \u2014 Grande Galerie Section (Paris)",
+    "style": "classical",
+    "style_label": "Classical / Beaux-Arts",
+    "difficulty": "hard",
+    "room_type": "Grand museum gallery",
+    "bounds": {
+      "width": 20,
+      "height": 14,
+      "length": 28,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        19,
+        13,
+        27
+      ]
+    },
+    "max_blocks": 6272,
+    "canonical_spawn": [
+      9,
+      1,
+      25
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        9.5,
+        2.62,
+        25.5
+      ],
+      "look_at": [
+        9.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [
+      {
+        "file": "extra_references/perspective_01.jpg",
+        "description": "Tall architectural perspective emphasizing the full height of the arched gridded skylight vault, paired marbled columns with gilded capitals, and herringbone parquet axis."
+      },
+      {
+        "file": "extra_references/perspective_02.jpg",
+        "description": "Alternate bay along the Grande Galerie highlighting the warm marble column plinths, stone arch soffits, central sculptural benches, and rhythmic painting walls."
+      }
+    ],
+    "architectural_characteristics": [
+      "Monumental Beaux-Arts / Classical barrel-vaulted painting gallery divided into rhythmic bays by paired veined marble columns with gilded Corinthian capitals on warm stone pedestals",
+      "Continuous gridded arched glass skylight crowning the coffered stone barrel vault with gilded cornice moldings",
+      "Warm matte-grey paneled exhibition walls above a brown veined marble dado/baseboard, densely hung with framed Renaissance paintings and classical niches",
+      "Banded chevron/herringbone oak parquet flooring featuring a lighter central walkway runner",
+      "Centered deep-burgundy tufted circular banquette seating anchoring the grand axial promenade"
+    ],
+    "evaluation_criteria": [
+      "Must construct a monumental multi-bay axial gallery divided by paired freestanding light-marble columns with gold capital accents resting on square stone plinths",
+      "Ceiling must feature a true arched barrel vault incorporating gridded glazed skylight bays separated by stone transverse arches",
+      "Side walls must contrast matte-grey painting surfaces with a darker veined stone baseboard, classical wall pilasters/niches, and evenly arranged framed paintings",
+      "Floor must express warm wood parquetry with a distinct lighter central axial band and a centered crimson/burgundy circular museum banquette",
+      "Full length of the gallery promenade must remain wide, symmetrical, and cleanly navigable across all perspectives"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 10,
+    "tool_calls_count": 42,
+    "checkpoint_calls": 3,
+    "submitted_by_agent": true,
+    "rollout_error": null,
+    "prompt_tokens": 411573,
+    "completion_tokens": 52742,
+    "reasoning_tokens": 40503
+  },
+  "artifacts": {
+    "run_dir": "moonshotai__kimi-k3/classical_hard_louvre_gallery",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": "entities.json",
+    "entity_count": 35,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+    "model_id": "moonshotai/kimi-k3",
+    "task_id": "classical_hard_louvre_gallery",
+    "submitted_by_agent": true,
+    "provisional_scaffold_compliance": 1.0,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 2748,
+      "max_blocks": 6272,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 0,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 0,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 0.6239,
+      "reachable_cells": 443,
+      "total_interior_cells": 710,
+      "inaccessible_component_count": 4
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 4.0,
+        "spatial_interpretation": 3.0,
+        "visual_architectural_similarity": 3.0,
+        "completeness": 3.0,
+        "multi_view_coherence": 6.0
+      },
+      "unweighted_mean_1_to_10": 3.8,
+      "detected_failure_modes": [
+        "missing_ceiling",
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects"
+      ],
+      "strengths": [
+        "Correct basic color palette for walls and baseboards",
+        "Basic spatial layout of columns and central seating is present"
+      ],
+      "defects": [
+        "Complete absence of the barrel vault ceiling",
+        "Missing all artwork/paintings from the walls",
+        "Lack of architectural detail on columns (no capitals)",
+        "Floor pattern is overly simplified",
+        "Build is significantly shorter than the reference gallery"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a basic attempt at the gallery layout with a purple blocky sofa, grey walls, and gold-topped columns, but lacks the arched vault and painting details."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Close-up reveals flat grey walls with no paintings, simple white columns with gold blocks, and a basic brown baseboard."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Confirms the absence of wall art and the use of simple blocky geometry for architectural details."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows a random black and white block structure on the right, which does not exist in the reference."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals a completely flat ceiling (no barrel vault) and a very short, truncated version of the gallery."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the build is a shallow box with no architectural depth, missing the vaulted roof and the extensive length of the original gallery."
+        }
+      ],
+      "rationale": "The candidate captured the basic color scheme and the general placement of a few elements, but failed on almost every major architectural requirement. The most critical features\u2014the barrel vault, the skylight, and the paintings\u2014are either missing or reduced to primitive blocky substitutes. The result is a hollow, unfinished shell rather than a reconstruction of a monumental gallery.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 2748,
+    "max_blocks": 6272,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        9,
+        1,
+        25
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0625,
+      "total_standable_cells": 710,
+      "total_interior_cells": 710,
+      "reachable_cells": 443,
+      "unreachable_cells": 267,
+      "reachable_coverage_ratio": 0.6239,
+      "inaccessible_component_count": 4,
+      "largest_inaccessible_component_cells": 115,
+      "inaccessible_bboxes": [
+        {
+          "cell_count": 115,
+          "bbox": {
+            "min": [
+              1,
+              11,
+              4
+            ],
+            "max": [
+              5,
+              13,
+              26
+            ]
+          }
+        },
+        {
+          "cell_count": 115,
+          "bbox": {
+            "min": [
+              14,
+              11,
+              4
+            ],
+            "max": [
+              18,
+              13,
+              26
+            ]
+          }
+        },
+        {
+          "cell_count": 36,
+          "bbox": {
+            "min": [
+              1,
+              8,
+              1
+            ],
+            "max": [
+              18,
+              8,
+              2
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              17,
+              4,
+              12
+            ],
+            "max": [
+              17,
+              4,
+              12
+            ]
+          }
+        }
+      ],
+      "compute_ms": 54.54
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 9,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 56,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 134,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          9.5,
+          2.62,
+          25.5
+        ],
+        "look_at": [
+          9.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 29
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          12.5,
+          2.62,
+          17.5
+        ],
+        "look_at": [
+          16.732,
+          2.201,
+          21.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          6.5,
+          2.62,
+          11.5
+        ],
+        "look_at": [
+          2.268,
+          2.201,
+          15.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          13.5,
+          2.62,
+          4.5
+        ],
+        "look_at": [
+          17.732,
+          2.201,
+          8.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          10.0,
+          38.2,
+          14.5
+        ],
+        "look_at": [
+          10.0,
+          1.0,
+          14.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          47.0,
+          41.0,
+          55.0
+        ],
+        "look_at": [
+          10.0,
+          2.0,
+          14.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 6446.97,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/classical_hard_louvre_gallery/renders/01_reference_aligned.png",
+        "bytes": 565956,
+        "capture_ms": 255.93,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/classical_hard_louvre_gallery/renders/02_interior_coverage_1.png",
+        "bytes": 468546,
+        "capture_ms": 346.98,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/classical_hard_louvre_gallery/renders/03_interior_coverage_2.png",
+        "bytes": 511478,
+        "capture_ms": 278.21,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/classical_hard_louvre_gallery/renders/04_interior_coverage_3.png",
+        "bytes": 562627,
+        "capture_ms": 236.71,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/classical_hard_louvre_gallery/renders/05_top_down_cutaway.png",
+        "bytes": 339626,
+        "capture_ms": 208.74,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/classical_hard_louvre_gallery/renders/06_isometric_cutaway.png",
+        "bytes": 409075,
+        "capture_ms": 641.14,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 10.905,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 4277,
+      "completion_tokens": 1125,
+      "total_tokens": 5402
+    },
+    "individual_scores": {
+      "compositional_fidelity": 4.0,
+      "spatial_interpretation": 3.0,
+      "visual_architectural_similarity": 3.0,
+      "completeness": 3.0,
+      "multi_view_coherence": 6.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a basic attempt at the gallery layout with a purple blocky sofa, grey walls, and gold-topped columns, but lacks the arched vault and painting details."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Close-up reveals flat grey walls with no paintings, simple white columns with gold blocks, and a basic brown baseboard."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Confirms the absence of wall art and the use of simple blocky geometry for architectural details."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows a random black and white block structure on the right, which does not exist in the reference."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals a completely flat ceiling (no barrel vault) and a very short, truncated version of the gallery."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the build is a shallow box with no architectural depth, missing the vaulted roof and the extensive length of the original gallery."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Barrel-vaulted painting gallery",
+          "candidate_representation": "Flat ceiling with some white block overhangs",
+          "verdict": "inaccurate",
+          "notes": "The defining architectural feature of the room is completely missing; it is a flat box."
+        },
+        {
+          "reference_object": "Gridded arched glass skylight",
+          "candidate_representation": "Small blue glass panes in a flat ceiling",
+          "verdict": "heuristic_substitute",
+          "notes": "Reduced to a few flat blue blocks rather than a structural vaulted skylight."
+        },
+        {
+          "reference_object": "Paired veined marble columns with gilded capitals",
+          "candidate_representation": "Single white columns with gold blocks on top",
+          "verdict": "heuristic_substitute",
+          "notes": "Lacks the pairing, the veining, and the Corinthian detail; uses basic gold blocks."
+        },
+        {
+          "reference_object": "Framed Renaissance paintings",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "The walls are entirely bare grey blocks."
+        },
+        {
+          "reference_object": "Banded chevron/herringbone oak parquet flooring",
+          "candidate_representation": "Alternating light and dark wood planks",
+          "verdict": "heuristic_substitute",
+          "notes": "A generic striped floor that does not capture the chevron pattern or the specific axial runner."
+        },
+        {
+          "reference_object": "Deep-burgundy tufted circular banquette",
+          "candidate_representation": "Purple wool blocks in a rough shape",
+          "verdict": "heuristic_substitute",
+          "notes": "A low-detail blocky approximation that lacks the circular form and tufted texture."
+        },
+        {
+          "reference_object": "Brown veined marble dado/baseboard",
+          "candidate_representation": "Brown terracotta/clay blocks",
+          "verdict": "accurate",
+          "notes": "Captures the color and placement of the baseboard reasonably well."
+        }
+      ],
+      "strengths": [
+        "Correct basic color palette for walls and baseboards",
+        "Basic spatial layout of columns and central seating is present"
+      ],
+      "defects": [
+        "Complete absence of the barrel vault ceiling",
+        "Missing all artwork/paintings from the walls",
+        "Lack of architectural detail on columns (no capitals)",
+        "Floor pattern is overly simplified",
+        "Build is significantly shorter than the reference gallery"
+      ],
+      "detected_failure_modes": [
+        "missing_ceiling",
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects"
+      ],
+      "compositional_fidelity": 4.0,
+      "spatial_interpretation": 3.0,
+      "visual_architectural_similarity": 3.0,
+      "completeness": 3.0,
+      "multi_view_coherence": 6.0,
+      "rationale": "The candidate captured the basic color scheme and the general placement of a few elements, but failed on almost every major architectural requirement. The most critical features\u2014the barrel vault, the skylight, and the paintings\u2014are either missing or reduced to primitive blocky substitutes. The result is a hollow, unfinished shell rather than a reconstruction of a monumental gallery."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 854.139,
+    "total_pipeline_s": 874.98
+  },
+  "inference_cost": {
+    "agent_model": "moonshotai/kimi-k3",
+    "agent_cost_usd": 1.503717,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001232,
+    "total_estimated_cost_usd": 1.504949
+  }
+}

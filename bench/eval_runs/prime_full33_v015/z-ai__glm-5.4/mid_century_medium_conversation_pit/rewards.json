@@ -1,0 +1,85 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "z-ai/glm-5.4",
+  "task_id": "mid_century_medium_conversation_pit",
+  "submitted_by_agent": false,
+  "provisional_scaffold_compliance": 0.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 1492,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 3,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.9643,
+    "reachable_cells": 243,
+    "total_interior_cells": 252,
+    "inaccessible_component_count": 4
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 4.0,
+      "spatial_interpretation": 5.0,
+      "visual_architectural_similarity": 3.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 6.0
+    },
+    "unweighted_mean_1_to_10": 4.4,
+    "detected_failure_modes": [
+      "heuristic_or_inaccurate_objects",
+      "missing_primary_elements",
+      "unfinished_interior"
+    ],
+    "strengths": [
+      "Correct basic room dimensions",
+      "Correct placement of corner windows"
+    ],
+    "defects": [
+      "Missing stone fireplace wall",
+      "Lack of architectural detailing on the sunken pit",
+      "Use of random colored blocks as placeholders for furniture/decor",
+      "Absence of coping ledge and navigable steps",
+      "Overly simplistic material palette"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic attempt at a recessed area with a blue block and a note block, but lacks the architectural detail of the reference."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals plain wooden walls and large glass panes; the floor is a flat grey grid with a small potted plant."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows a colorful strip of blocks (red, white, black) on the floor, which does not correspond to any reference element."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows a flat wall of wood planks with a dark wood baseboard; completely lacks the stone fireplace wall from the reference."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Confirms a square recessed pit, but the 'seating' is just a ring of black blocks with random colored blocks on top; no coping ledge or integrated steps."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Shows the overall structure as a simple box with a hole in the floor; lacks all interior detailing, furniture, and the stone feature wall."
+      }
+    ],
+    "rationale": "The candidate captured the basic 'box with a hole' layout and window placement, but failed on almost every architectural detail. The stone fireplace wall is entirely missing, and the sophisticated sunken pit is reduced to a simple hole with generic block placeholders for seating and decor. The result is a primitive shell rather than a reconstruction of the reference interior.",
+    "error": null
+  }
+}

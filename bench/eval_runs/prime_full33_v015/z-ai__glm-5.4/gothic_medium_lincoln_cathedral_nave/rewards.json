@@ -1,0 +1,85 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "z-ai/glm-5.4",
+  "task_id": "gothic_medium_lincoln_cathedral_nave",
+  "submitted_by_agent": true,
+  "provisional_scaffold_compliance": 0.9,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 3435,
+    "max_blocks": 7884,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 1,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.8029,
+    "reachable_cells": 493,
+    "total_interior_cells": 614,
+    "inaccessible_component_count": 49
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 2.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 3.0,
+      "multi_view_coherence": 4.0
+    },
+    "unweighted_mean_1_to_10": 2.6,
+    "detected_failure_modes": [
+      "empty_box",
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Basic use of color for windows"
+    ],
+    "defects": [
+      "Complete absence of Gothic architectural language",
+      "Missing side aisles",
+      "Flat walls instead of clustered piers",
+      "Flat ceiling instead of ribbed vaults",
+      "Lack of verticality and scale",
+      "Over-simplified furniture"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic rectangular hall with a red carpet, grey block walls, and colorful glass windows. It lacks the Gothic arches, clustered piers, and vaulted ceiling of the reference."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals flat grey walls and a simple wooden box structure. No architectural detailing or Gothic elements are present."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows a gold block and grey block altar area. The scale is extremely small and lacks the complexity of the reference choir screen."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Confirms the use of flat walls and simple wooden block furniture. No evidence of the three-story arcade or triforium."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Reveals a simple rectangular box layout with a flat ceiling grid. The three-aisle nave structure is completely missing."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the build is a hollow rectangular shell with no internal architectural depth, no side aisles, and no vaulted ceiling."
+      }
+    ],
+    "rationale": "The candidate failed to reconstruct the fundamental architectural identity of the reference. Instead of a complex three-aisle Gothic cathedral with ribbed vaults and clustered piers, the candidate built a simple rectangular box with flat walls and a flat ceiling. Almost every primary architectural element is either missing or replaced by a generic blocky heuristic.",
+    "error": null
+  }
+}

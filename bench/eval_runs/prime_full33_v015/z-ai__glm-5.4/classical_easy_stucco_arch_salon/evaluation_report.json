@@ -1,0 +1,632 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-07T16:07:43Z",
+  "model_id": "z-ai/glm-5.4",
+  "model_slug": "z-ai__glm-5.4",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "classical_easy_stucco_arch_salon",
+    "title": "Neoclassical Stucco-Arch Salon & Study",
+    "style": "classical",
+    "style_label": "Classical / Beaux-Arts",
+    "difficulty": "easy",
+    "room_type": "Neoclassical salon & study",
+    "bounds": {
+      "width": 22,
+      "height": 11,
+      "length": 22,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        21,
+        10,
+        21
+      ]
+    },
+    "max_blocks": 4259,
+    "canonical_spawn": [
+      10,
+      1,
+      19
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        10.5,
+        2.62,
+        19.5
+      ],
+      "look_at": [
+        10.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [],
+    "architectural_characteristics": [
+      "Monochromatic warm cream-white plastered neoclassical salon divided by a grand centered semicircular archway flanked by carved relief arched niches and decorative pediment cornices",
+      "Axial vista through the central arch into a secondary study room featuring a carved pedimented wall niche over a mantel shelf and a wooden executive desk stacked with books",
+      "Tall deeply recessed casement window on the right wall flooding the pale plaster interior with soft directional daylight",
+      "Pale stone/plaster floor layered with three ornate antique patterned Persian rugs defining distinct functional zones",
+      "Left foreground salon seating group of gilded carved French-style upholstered settee and armchairs, balanced on the right by a long pale-topped conference/dining table surrounded by cane-backed wooden chairs"
+    ],
+    "evaluation_criteria": [
+      "Must construct a warm white/cream neoclassical interior split by a grand central arched opening flanked by symmetrical recessed wall niches and upper cornice detailing",
+      "Rear room visible through the arch must contain a centered wooden desk aligned with a symmetrical framed wall niche/mantel",
+      "Right wall must include a tall recessed window; floor must feature patterned rugs anchoring a left-side antique lounge seating group and a right-side long table with chairs",
+      "Clear axial navigability through the central archway between front salon and rear study must be preserved"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 9,
+    "tool_calls_count": 14,
+    "checkpoint_calls": 2,
+    "submitted_by_agent": true,
+    "rollout_error": null,
+    "prompt_tokens": 221265,
+    "completion_tokens": 36067,
+    "reasoning_tokens": 32984
+  },
+  "artifacts": {
+    "run_dir": "z-ai__glm-5.4/classical_easy_stucco_arch_salon",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": "entities.json",
+    "entity_count": 7,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+    "model_id": "z-ai/glm-5.4",
+    "task_id": "classical_easy_stucco_arch_salon",
+    "submitted_by_agent": true,
+    "provisional_scaffold_compliance": 1.0,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 2310,
+      "max_blocks": 4259,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 0,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 0,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 0.9757,
+      "reachable_cells": 361,
+      "total_interior_cells": 370,
+      "inaccessible_component_count": 5
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 3.0,
+        "spatial_interpretation": 4.0,
+        "visual_architectural_similarity": 2.0,
+        "completeness": 4.0,
+        "multi_view_coherence": 5.0
+      },
+      "unweighted_mean_1_to_10": 3.6,
+      "detected_failure_modes": [
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects",
+        "empty_box"
+      ],
+      "strengths": [
+        "Basic layout of furniture zones is vaguely attempted"
+      ],
+      "defects": [
+        "Complete absence of neoclassical architectural detailing",
+        "Furniture reduced to primitive colored cubes",
+        "No arch geometry",
+        "Flat walls with no depth or relief",
+        "Incorrect material palette (pinkish walls instead of cream plaster)"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a basic room with a red blocky sofa, a wooden table made of fences/slabs, and a white wall with a crude white block protrusion attempting to mimic the archway."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals a blue sky window and a yellow blocky structure; the room lacks any neoclassical detailing or architectural depth."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows plain pinkish walls and dark wood floors with no molding, cornices, or decorative elements."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Close-up of a plain wall and a wooden fence post, confirming the absence of any carved relief or architectural detail."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals a simple rectangular box with a few colored rugs and basic furniture blocks; the 'archway' is just a gap in a wall."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the build is a basic shell with no ceiling detail, no actual arch geometry, and extremely primitive furniture."
+        }
+      ],
+      "rationale": "The candidate failed to reconstruct any of the defining architectural features of the reference, such as the grand arch, the niches, or the cornices. Furniture is represented by generic colored wool blocks and basic wooden slabs, ignoring the French neoclassical style entirely. While the general placement of 'zones' is present, the visual and architectural execution is primitive and lacks any fidelity to the source.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 2310,
+    "max_blocks": 4259,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        10,
+        1,
+        19
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 370,
+      "total_interior_cells": 370,
+      "reachable_cells": 361,
+      "unreachable_cells": 9,
+      "reachable_coverage_ratio": 0.9757,
+      "inaccessible_component_count": 5,
+      "largest_inaccessible_component_cells": 4,
+      "inaccessible_bboxes": [
+        {
+          "cell_count": 4,
+          "bbox": {
+            "min": [
+              9,
+              4,
+              1
+            ],
+            "max": [
+              12,
+              4,
+              1
+            ]
+          }
+        },
+        {
+          "cell_count": 2,
+          "bbox": {
+            "min": [
+              16,
+              7,
+              5
+            ],
+            "max": [
+              17,
+              7,
+              5
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              8,
+              8,
+              1
+            ],
+            "max": [
+              8,
+              8,
+              1
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              13,
+              8,
+              1
+            ],
+            "max": [
+              13,
+              8,
+              1
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              17,
+              3,
+              5
+            ],
+            "max": [
+              17,
+              3,
+              5
+            ]
+          }
+        }
+      ],
+      "compute_ms": 16.802
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 9,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 67,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 134,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          10.5,
+          2.62,
+          19.5
+        ],
+        "look_at": [
+          10.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 33
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          10.5,
+          4.12,
+          2.5
+        ],
+        "look_at": [
+          6.268,
+          3.701,
+          6.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          7.5,
+          2.62,
+          7.5
+        ],
+        "look_at": [
+          3.268,
+          2.201,
+          11.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 33
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          15.5,
+          4.12,
+          16.5
+        ],
+        "look_at": [
+          19.732,
+          3.701,
+          20.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 33
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          11.0,
+          29.8,
+          11.5
+        ],
+        "look_at": [
+          11.0,
+          1.0,
+          11.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          43.0,
+          32.0,
+          43.0
+        ],
+        "look_at": [
+          11.0,
+          2.0,
+          11.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 6724.76,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/classical_easy_stucco_arch_salon/renders/01_reference_aligned.png",
+        "bytes": 522724,
+        "capture_ms": 277.35,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/classical_easy_stucco_arch_salon/renders/02_interior_coverage_1.png",
+        "bytes": 483515,
+        "capture_ms": 280.83,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/classical_easy_stucco_arch_salon/renders/03_interior_coverage_2.png",
+        "bytes": 427727,
+        "capture_ms": 243.29,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/classical_easy_stucco_arch_salon/renders/04_interior_coverage_3.png",
+        "bytes": 409196,
+        "capture_ms": 249.87,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/classical_easy_stucco_arch_salon/renders/05_top_down_cutaway.png",
+        "bytes": 498168,
+        "capture_ms": 258.21,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/classical_easy_stucco_arch_salon/renders/06_isometric_cutaway.png",
+        "bytes": 404761,
+        "capture_ms": 1694.69,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 22.025,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 3672,
+      "completion_tokens": 1131,
+      "total_tokens": 4803
+    },
+    "individual_scores": {
+      "compositional_fidelity": 3.0,
+      "spatial_interpretation": 4.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 5.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a basic room with a red blocky sofa, a wooden table made of fences/slabs, and a white wall with a crude white block protrusion attempting to mimic the archway."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals a blue sky window and a yellow blocky structure; the room lacks any neoclassical detailing or architectural depth."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows plain pinkish walls and dark wood floors with no molding, cornices, or decorative elements."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Close-up of a plain wall and a wooden fence post, confirming the absence of any carved relief or architectural detail."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals a simple rectangular box with a few colored rugs and basic furniture blocks; the 'archway' is just a gap in a wall."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the build is a basic shell with no ceiling detail, no actual arch geometry, and extremely primitive furniture."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Grand semicircular archway",
+          "candidate_representation": "A rectangular gap in the wall with some white blocks around it",
+          "verdict": "inaccurate",
+          "notes": "Completely fails to capture the semicircular form or the architectural grandeur."
+        },
+        {
+          "reference_object": "Carved relief arched niches",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "The walls are flat and devoid of any decorative niches."
+        },
+        {
+          "reference_object": "Decorative pediment cornices",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No ceiling or wall molding present."
+        },
+        {
+          "reference_object": "Wooden executive desk with books",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "The rear room is essentially empty except for a small brown block."
+        },
+        {
+          "reference_object": "Gilded French-style settee and armchairs",
+          "candidate_representation": "Red and yellow wool blocks",
+          "verdict": "heuristic_substitute",
+          "notes": "Generic colored cubes used as placeholders for complex furniture."
+        },
+        {
+          "reference_object": "Long pale-topped conference table and cane chairs",
+          "candidate_representation": "Wooden slabs and fences",
+          "verdict": "heuristic_substitute",
+          "notes": "Basic Minecraft furniture clich\u00e9s that do not resemble the reference style."
+        },
+        {
+          "reference_object": "Ornate antique Persian rugs",
+          "candidate_representation": "Solid red and white wool rectangles",
+          "verdict": "heuristic_substitute",
+          "notes": "Lacks any pattern or ornate detail."
+        },
+        {
+          "reference_object": "Tall recessed casement window",
+          "candidate_representation": "Flat blue hole in the wall",
+          "verdict": "inaccurate",
+          "notes": "Lacks the recess, the frame, and the architectural integration."
+        }
+      ],
+      "strengths": [
+        "Basic layout of furniture zones is vaguely attempted"
+      ],
+      "defects": [
+        "Complete absence of neoclassical architectural detailing",
+        "Furniture reduced to primitive colored cubes",
+        "No arch geometry",
+        "Flat walls with no depth or relief",
+        "Incorrect material palette (pinkish walls instead of cream plaster)"
+      ],
+      "detected_failure_modes": [
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects",
+        "empty_box"
+      ],
+      "compositional_fidelity": 3.0,
+      "spatial_interpretation": 4.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 5.0,
+      "rationale": "The candidate failed to reconstruct any of the defining architectural features of the reference, such as the grand arch, the niches, or the cornices. Furniture is represented by generic colored wool blocks and basic wooden slabs, ignoring the French neoclassical style entirely. While the general placement of 'zones' is present, the visual and architectural execution is primitive and lacks any fidelity to the source."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 366.872,
+    "total_pipeline_s": 404.686
+  },
+  "inference_cost": {
+    "agent_model": "z-ai/glm-5.4",
+    "agent_cost_usd": 0.260512,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001113,
+    "total_estimated_cost_usd": 0.261626
+  }
+}

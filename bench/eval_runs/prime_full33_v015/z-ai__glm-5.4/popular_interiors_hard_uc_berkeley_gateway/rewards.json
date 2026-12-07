@@ -1,0 +1,85 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "z-ai/glm-5.4",
+  "task_id": "popular_interiors_hard_uc_berkeley_gateway",
+  "submitted_by_agent": true,
+  "provisional_scaffold_compliance": 1.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 3754,
+    "max_blocks": 7372,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 1.0,
+    "reachable_cells": 1260,
+    "total_interior_cells": 1260,
+    "inaccessible_component_count": 0
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 2.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 2.0,
+      "multi_view_coherence": 4.0
+    },
+    "unweighted_mean_1_to_10": 2.2,
+    "detected_failure_modes": [
+      "empty_box",
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects",
+      "missing_ceiling"
+    ],
+    "strengths": [
+      "Correct color palette for the flooring"
+    ],
+    "defects": [
+      "Complete absence of multi-level atrium architecture",
+      "Lack of curved geometry",
+      "Missing primary structural elements (stairs, galleries, columns)",
+      "Use of floating glowstone as a lazy lighting substitute",
+      "Extreme lack of detail in furniture and fixtures"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a low-fidelity attempt at the sunken commons with orange/yellow striped flooring and blocky sandstone structures; the ceiling is a flat white plane with floating glowstone."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals a largely empty white void with a small sunken area and floating glowstone clusters; lacks any of the curved gallery architecture."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows the sunken area from a distance, confirming the lack of verticality and the absence of the sweeping staircase and upper balconies."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Displays a flat white floor and wall with basic blue glass panes and floating glowstone; no architectural detail or structural complexity."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Confirms the build is a simple rectangular box with a circular striped floor pattern in the center; completely misses the sinuous, organic layout of the reference."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Shows the entire structure as a shallow, single-story box with no upper levels, no atrium, and no curved galleries."
+      }
+    ],
+    "rationale": "The candidate failed to reconstruct the core architectural identity of the reference. It replaced a complex, multi-level organic atrium with a simple, single-story rectangular box. Almost all primary architectural elements\u2014the curved galleries, the sweeping stairs, and the oculus\u2014are entirely missing, leaving only a crude color-match of the floor.",
+    "error": null
+  }
+}

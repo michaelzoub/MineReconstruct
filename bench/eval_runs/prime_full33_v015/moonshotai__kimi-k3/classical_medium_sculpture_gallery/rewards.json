@@ -1,0 +1,85 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "moonshotai/kimi-k3",
+  "task_id": "classical_medium_sculpture_gallery",
+  "submitted_by_agent": false,
+  "provisional_scaffold_compliance": 0.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 2259,
+    "max_blocks": 4224,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.6029,
+    "reachable_cells": 290,
+    "total_interior_cells": 481,
+    "inaccessible_component_count": 16
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 3.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 5.0
+    },
+    "unweighted_mean_1_to_10": 3.2,
+    "detected_failure_modes": [
+      "empty_box",
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Basic color palette for floor and walls is acceptable"
+    ],
+    "defects": [
+      "Complete absence of vaulted ceilings",
+      "No arched architecture",
+      "Sculptures reduced to simple block pillars",
+      "Lack of architectural detailing on walls",
+      "Incorrect window geometry",
+      "Random brown block placement (dirt/wood) in gallery"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic room with a flat ceiling, some white and black pillars, and a grid floor. Lacks the vaulted architecture and sculpture detail of the reference."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Confirms a flat ceiling with a few blue glass inserts. Walls are plain sandstone without any architectural articulation."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows a simple rectangular window cutout in a flat wall; lacks the arched mullioned design of the reference."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Reveals a brown block (dirt/wood) placed randomly on a black pillar, indicating low attention to detail and material accuracy."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Reveals a simple rectangular box layout with a few scattered blocks. No barrel vaults, no enfilade sequence, and no complex geometry."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the build is a basic hollow shell with flat ceilings and walls, completely missing the monumental Neoclassical scale and form."
+      }
+    ],
+    "rationale": "The candidate failed to capture the defining architectural features of the reference, most notably the barrel vaults and semicircular arches. The complex sculptures were replaced with generic block pillars (heuristic substitutes), and the monumental scale was reduced to a simple rectangular box. While the build is consistent across views, it is a low-fidelity shell that ignores the primary architectural requirements.",
+    "error": null
+  }
+}

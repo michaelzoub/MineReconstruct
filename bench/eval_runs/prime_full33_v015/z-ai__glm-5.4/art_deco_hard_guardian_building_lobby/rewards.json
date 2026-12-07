@@ -1,0 +1,84 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "z-ai/glm-5.4",
+  "task_id": "art_deco_hard_guardian_building_lobby",
+  "submitted_by_agent": true,
+  "provisional_scaffold_compliance": 1.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 2912,
+    "max_blocks": 6406,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.8305,
+    "reachable_cells": 446,
+    "total_interior_cells": 537,
+    "inaccessible_component_count": 8
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 2.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 5.0
+    },
+    "unweighted_mean_1_to_10": 3.0,
+    "detected_failure_modes": [
+      "empty_box",
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Attempted to capture the general color palette of the ceiling"
+    ],
+    "defects": [
+      "Complete lack of vaulted geometry",
+      "Missing all Art Deco architectural detailing",
+      "Crude, blocky representations of complex furniture",
+      "Incorrect floor pattern",
+      "Flat walls lacking depth and corbeling"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic rectangular room with a flat, multicolored block ceiling and a simple blue void for the window. Lacks all Art Deco detailing and vaulting."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals flat, featureless walls with simple color banding. No architectural molding or stepped arches present."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows blocky orange pillars that do not match the reference's integrated wall architecture. Floor pattern is a crude approximation."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Confirms the absence of the barrel vault; the ceiling is a flat plane of colored blocks."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Confirms a simple rectangular box layout with no structural complexity or accurate floor geometry."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Shows the build is a hollow shell with flat walls and a flat ceiling, completely missing the soaring verticality and vaulted form of the reference."
+      }
+    ],
+    "rationale": "The candidate failed to capture the defining architectural essence of the Guardian Building. The soaring barrel vault was replaced by a flat ceiling, and the intricate Art Deco stepped detailing was replaced by generic blocky pillars. The result is a basic colored box that lacks the spatial complexity, material fidelity, and geometric sophistication of the reference.",
+    "error": null
+  }
+}

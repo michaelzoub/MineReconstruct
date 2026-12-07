@@ -1,0 +1,85 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "z-ai/glm-5.4",
+  "task_id": "gothic_easy_sainte_chapelle",
+  "submitted_by_agent": true,
+  "provisional_scaffold_compliance": 1.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": false,
+    "block_count": 2189,
+    "max_blocks": 5529,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.9788,
+    "reachable_cells": 323,
+    "total_interior_cells": 330,
+    "inaccessible_component_count": 3
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 2.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 5.0
+    },
+    "unweighted_mean_1_to_10": 3.0,
+    "detected_failure_modes": [
+      "empty_box",
+      "heuristic_or_inaccurate_objects",
+      "missing_primary_elements"
+    ],
+    "strengths": [
+      "Basic color palette (blue, gold, grey) is loosely aligned"
+    ],
+    "defects": [
+      "Complete lack of Gothic architectural geometry",
+      "Flat ceiling instead of ribbed vaults",
+      "Rectangular footprint instead of polygonal apse",
+      "Primitive blocky furniture",
+      "Lack of scale and verticality",
+      "Absence of intricate window tracery"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic rectangular room with blue glass walls and a gold-block altar. Lacks all Gothic architectural detailing, vaulting, and scale."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Confirms the walls are flat stone pillars with blue glass inserts; no tracery or lancet shapes."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Close-up of the altar showing it is a simple gold block arrangement with lanterns; lacks the intricate canopy shrine of the reference."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows a wooden door with gold blocks above it; does not resemble the monumental west portal or rose window area."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Reveals a simple rectangular floor plan with a flat ceiling; completely misses the polygonal apse and ribbed vaulting."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the build is a basic box. The 'rose window' is a small, flat 2D arrangement of colored glass on a flat wall."
+      }
+    ],
+    "rationale": "The candidate failed to capture any of the defining architectural characteristics of the High Gothic style. It replaced a complex, soaring cathedral interior with a simple rectangular box using primitive block heuristics for the altar and windows. The most critical elements\u2014the ribbed vaulting, the polygonal apse, and the intricate tracery\u2014are entirely absent.",
+    "error": null
+  }
+}

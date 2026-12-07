@@ -1,0 +1,84 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "z-ai/glm-5.4",
+  "task_id": "popular_interiors_hard_nypl_rose_reading_room",
+  "submitted_by_agent": true,
+  "provisional_scaffold_compliance": 1.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 3327,
+    "max_blocks": 7392,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 1.0,
+    "reachable_cells": 448,
+    "total_interior_cells": 448,
+    "inaccessible_component_count": 0
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 4.0,
+      "spatial_interpretation": 5.0,
+      "visual_architectural_similarity": 3.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 7.0
+    },
+    "unweighted_mean_1_to_10": 4.6,
+    "detected_failure_modes": [
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Maintains basic symmetry",
+      "Correct general layout of tables and central aisle"
+    ],
+    "defects": [
+      "Missing entire second level of bookshelves and gallery",
+      "Windows lack arched geometry",
+      "Ceiling lacks coffering and murals",
+      "Furniture is composed of generic block heuristics",
+      "Lack of architectural detail on walls"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a symmetrical hall with long tables, a red carpet, and a dark wood ceiling. The scale is significantly reduced compared to the reference."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals a single row of bookshelves with a fence railing on top; the second tier of bookshelves and the gallery walkway are missing."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows the side of the room with flat glass windows and basic table construction using stairs for seating."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Confirms the lack of architectural depth in the walls and the absence of the upper gallery."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Confirms a basic rectangular layout with a central red path and symmetrical table placement, but lacks the complex ceiling murals and structural depth."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Shows the build is a simple shell with flat walls and no upper-level architectural features."
+      }
+    ],
+    "rationale": "The candidate captured the basic floor plan and symmetry but failed on almost every major architectural detail. The most critical failures are the missing second tier of bookshelves/gallery and the lack of arched windows. The interior is filled with generic Minecraft heuristics (stair-chairs, lantern-lamps) rather than faithful reconstructions of the Beaux-Arts elements.",
+    "error": null
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "comparison_sheet": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/brutalism_easy_concrete_forest_living/comparison_eval_vs_showcase.png",
+  "evaluation_dir": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/brutalism_easy_concrete_forest_living/comparison_evaluation",
+  "showcase_dir": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/brutalism_easy_concrete_forest_living/comparison_showcase",
+  "showcase_available": false,
+  "compose_only": false,
+  "evaluation_captures": [
+    {
+      "name": "01_reference_aligned",
+      "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/brutalism_easy_concrete_forest_living/comparison_evaluation/01_reference_aligned.png",
+      "bytes": 439506,
+      "capture_ms": 288.25,
+      "role": "reference_aligned"
+    },
+    {
+      "name": "02_interior_coverage_1",
+      "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/brutalism_easy_concrete_forest_living/comparison_evaluation/02_interior_coverage_1.png",
+      "bytes": 404707,
+      "capture_ms": 281.54,
+      "role": "interior_coverage"
+    },
+    {
+      "name": "03_interior_coverage_2",
+      "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/brutalism_easy_concrete_forest_living/comparison_evaluation/03_interior_coverage_2.png",
+      "bytes": 420577,
+      "capture_ms": 259.68,
+      "role": "interior_coverage"
+    }
+  ],
+  "errors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

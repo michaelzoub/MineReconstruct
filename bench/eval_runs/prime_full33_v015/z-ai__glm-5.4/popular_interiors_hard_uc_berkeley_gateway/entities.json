@@ -1,0 +1,22 @@
+[
+  {
+    "entity_type": "minecraft:painting",
+    "x": 1.0,
+    "y": 4.0,
+    "z": 10.0,
+    "facing": "east",
+    "properties": {
+      "variant": "minecraft:kebab"
+    }
+  },
+  {
+    "entity_type": "minecraft:painting",
+    "x": 22.0,
+    "y": 4.0,
+    "z": 12.0,
+    "facing": "west",
+    "properties": {
+      "variant": "minecraft:kebab"
+    }
+  }
+]

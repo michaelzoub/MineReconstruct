@@ -1,0 +1,85 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "z-ai/glm-5.4",
+  "task_id": "brutalism_hard_wallace_chamber",
+  "submitted_by_agent": false,
+  "provisional_scaffold_compliance": 0.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 1400,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.9448,
+    "reachable_cells": 342,
+    "total_interior_cells": 362,
+    "inaccessible_component_count": 3
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 3.0,
+      "spatial_interpretation": 3.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 5.0
+    },
+    "unweighted_mean_1_to_10": 3.4,
+    "detected_failure_modes": [
+      "empty_box",
+      "heuristic_or_inaccurate_objects",
+      "missing_primary_elements"
+    ],
+    "strengths": [
+      "Basic axial symmetry attempted"
+    ],
+    "defects": [
+      "Extreme lack of architectural detail",
+      "Incorrect material palette",
+      "Furniture reduced to primitive block clusters",
+      "No cantilevered geometry",
+      "Flat lighting instead of recessed lightwell",
+      "Incorrect rug color"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic grey stone room with a glowstone ceiling patch and some dark block clusters; lacks the desk, chair, and refined brutalist detailing."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals the 'furniture' to be simple blocks of netherite/blackstone; the floor is a flat sand-colored patch."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows plain stone brick walls with random glowstone blocks embedded, failing to capture the paneled concrete aesthetic."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Confirms the repetitive use of stone bricks and a lack of architectural depth or detailing."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Shows a primitive layout: a sand rectangle for the rug and a few dark block clusters for the desk and plinths."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the build is a simple hollow box with basic block placements; no cantilevered elements or sculptural forms."
+      }
+    ],
+    "rationale": "The candidate provided a very primitive interpretation of the scene, reducing a complex brutalist interior to a basic stone box with blocky placeholders. Almost every key architectural element\u2014the cantilevered desk, the recessed lightwell, and the sculptural furniture\u2014was replaced by generic Minecraft heuristics or omitted entirely. While the build is consistent across views, it is an empty shell lacking any of the reference's sophisticated massing or material fidelity.",
+    "error": null
+  }
+}

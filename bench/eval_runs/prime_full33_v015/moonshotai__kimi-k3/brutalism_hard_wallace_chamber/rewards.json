@@ -1,0 +1,83 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "moonshotai/kimi-k3",
+  "task_id": "brutalism_hard_wallace_chamber",
+  "submitted_by_agent": true,
+  "provisional_scaffold_compliance": 1.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 1725,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 1.0,
+    "reachable_cells": 351,
+    "total_interior_cells": 351,
+    "inaccessible_component_count": 0
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 6.0,
+      "spatial_interpretation": 5.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 8.0,
+      "multi_view_coherence": 9.0
+    },
+    "unweighted_mean_1_to_10": 6.0,
+    "detected_failure_modes": [
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Correct basic spatial layout of furniture",
+      "Correct placement of the rug and ceiling aperture"
+    ],
+    "defects": [
+      "Complete failure of material palette (wood instead of concrete)",
+      "Incorrect architectural style (rustic instead of brutalist)",
+      "Light effects modeled as physical blocks",
+      "Lack of detail in sculptural furniture",
+      "Scale feels too small and cramped"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Captures the basic layout with a central desk, rug, and ceiling lightwell, but uses wood textures instead of concrete and replaces caustic light with random glowing blocks."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals the walls are made of dark wood planks and patterned wood, completely missing the brutalist concrete aesthetic."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows a corner with mismatched wood and stone blocks, lacking the crisp recessed joint lines of the reference."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Confirms the use of generic wood planks for the walls and floor, failing the material requirement."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Shows the room is a simple box; the 'caustic light' on the wall is just a random arrangement of yellow/white blocks."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the overall scale is too small and the material palette is entirely incorrect (wood instead of concrete)."
+      }
+    ],
+    "rationale": "While the candidate correctly placed the primary elements (desk, rug, lightwell), it failed fundamentally on the architectural identity. Replacing monolithic brutalist concrete with wood planks completely destroys the visual similarity. Furthermore, attempting to represent caustic light reflections as physical yellow blocks is a poor technical choice that results in a cluttered, inaccurate appearance.",
+    "error": null
+  }
+}

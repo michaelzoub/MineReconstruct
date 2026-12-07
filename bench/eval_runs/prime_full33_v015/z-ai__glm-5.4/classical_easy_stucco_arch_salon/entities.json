@@ -1,0 +1,104 @@
+[
+  {
+    "entity_type": "minecraft:painting",
+    "x": 9.0,
+    "y": 5.0,
+    "z": 1.0,
+    "facing": "south",
+    "properties": {
+      "variant": "minecraft:aztec"
+    }
+  },
+  {
+    "entity_type": "minecraft:painting",
+    "x": 12.0,
+    "y": 5.0,
+    "z": 1.0,
+    "facing": "south",
+    "properties": {
+      "variant": "minecraft:kebab"
+    }
+  },
+  {
+    "entity_type": "minecraft:painting",
+    "x": 1.0,
+    "y": 5.0,
+    "z": 10.0,
+    "facing": "east",
+    "properties": {
+      "variant": "minecraft:bust"
+    }
+  },
+  {
+    "entity_type": "minecraft:item_display",
+    "x": 10.5,
+    "y": 2.6,
+    "z": 1.5,
+    "facing": "north",
+    "properties": {
+      "item": "minecraft:book",
+      "item_display": "fixed",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "yaw": 180.0,
+      "pitch": 0.0
+    }
+  },
+  {
+    "entity_type": "minecraft:item_display",
+    "x": 11.5,
+    "y": 2.6,
+    "z": 1.5,
+    "facing": "north",
+    "properties": {
+      "item": "minecraft:paper",
+      "item_display": "fixed",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "yaw": 180.0,
+      "pitch": 0.0
+    }
+  },
+  {
+    "entity_type": "minecraft:item_display",
+    "x": 17.0,
+    "y": 2.6,
+    "z": 12.0,
+    "facing": "north",
+    "properties": {
+      "item": "minecraft:book",
+      "item_display": "fixed",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "yaw": 180.0,
+      "pitch": 0.0
+    }
+  },
+  {
+    "entity_type": "minecraft:item_display",
+    "x": 9.5,
+    "y": 4.6,
+    "z": 1.4,
+    "facing": "north",
+    "properties": {
+      "item": "minecraft:book",
+      "item_display": "fixed",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "yaw": 180.0,
+      "pitch": 0.0
+    }
+  }
+]

@@ -1,0 +1,86 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "z-ai/glm-5.4",
+  "task_id": "popular_interiors_medium_apple_fifth_avenue",
+  "submitted_by_agent": true,
+  "provisional_scaffold_compliance": 0.9,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 2291,
+    "max_blocks": 5068,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 1,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.7929,
+    "reachable_cells": 379,
+    "total_interior_cells": 478,
+    "inaccessible_component_count": 8
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 3.0,
+      "spatial_interpretation": 3.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 2.0,
+      "multi_view_coherence": 4.0
+    },
+    "unweighted_mean_1_to_10": 2.8,
+    "detected_failure_modes": [
+      "empty_box",
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Basic layout of tables follows the general grid of the reference"
+    ],
+    "defects": [
+      "Missing central staircase",
+      "Missing indoor trees and planters",
+      "Missing architectural columns",
+      "Missing living walls",
+      "Incorrect floor and wall materials",
+      "Lack of ceiling sculpting",
+      "Over-reliance on basic block heuristics for furniture"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic room with wooden tables and a black wall with blue/white blocks, attempting to mimic the Forum wall."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals plain grey stone brick walls and floors with no architectural detailing or texture variation."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows a flat wall with a single wooden door, lacking any of the reference's living walls or columns."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Confirms the repetitive use of basic wooden blocks for tables and a lack of ceiling detail."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Reveals a simple rectangular box layout with basic table placement; completely missing the central staircase and trees."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the build is a hollow shell with no complex geometry, missing the sculpted ceiling and all secondary architectural features."
+      }
+    ],
+    "rationale": "The candidate built a basic rectangular room that captures only the most superficial layout of the tables. It completely omitted the defining architectural features of the space, including the spiral staircase, trees, columns, and sculpted ceiling. The use of stone bricks for the floor and walls is a significant material failure, and the furniture consists of generic Minecraft heuristics.",
+    "error": null
+  }
+}

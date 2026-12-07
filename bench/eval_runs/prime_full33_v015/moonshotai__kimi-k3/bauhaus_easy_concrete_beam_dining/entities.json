@@ -1,0 +1,67 @@
+[
+  {
+    "entity_type": "minecraft:item_frame",
+    "x": 3.0,
+    "y": 1.0,
+    "z": 12.0,
+    "facing": "up",
+    "properties": {
+      "item": "minecraft:book",
+      "rotation": 0,
+      "invisible": false,
+      "fixed": true
+    }
+  },
+  {
+    "entity_type": "minecraft:item_frame",
+    "x": 4.0,
+    "y": 1.0,
+    "z": 12.0,
+    "facing": "up",
+    "properties": {
+      "item": "minecraft:paper",
+      "rotation": 0,
+      "invisible": false,
+      "fixed": true
+    }
+  },
+  {
+    "entity_type": "minecraft:item_frame",
+    "x": 3.0,
+    "y": 1.0,
+    "z": 13.0,
+    "facing": "up",
+    "properties": {
+      "item": "minecraft:book",
+      "rotation": 0,
+      "invisible": false,
+      "fixed": true
+    }
+  },
+  {
+    "entity_type": "minecraft:item_frame",
+    "x": 5.0,
+    "y": 2.0,
+    "z": 8.0,
+    "facing": "up",
+    "properties": {
+      "item": "minecraft:paper",
+      "rotation": 0,
+      "invisible": false,
+      "fixed": true
+    }
+  },
+  {
+    "entity_type": "minecraft:item_frame",
+    "x": 12.0,
+    "y": 3.0,
+    "z": 1.0,
+    "facing": "up",
+    "properties": {
+      "item": "minecraft:book",
+      "rotation": 0,
+      "invisible": false,
+      "fixed": true
+    }
+  }
+]

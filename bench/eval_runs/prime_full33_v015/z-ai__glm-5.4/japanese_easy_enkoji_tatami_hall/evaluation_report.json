@@ -1,0 +1,663 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-07T16:01:15Z",
+  "model_id": "z-ai/glm-5.4",
+  "model_slug": "z-ai__glm-5.4",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "japanese_easy_enkoji_tatami_hall",
+    "title": "Enk\u014d-ji Temple Tatami Guest Hall & Moss Garden (Kyoto)",
+    "style": "japanese",
+    "style_label": "Traditional Japanese",
+    "difficulty": "easy",
+    "room_type": "Temple tatami hall",
+    "bounds": {
+      "width": 20,
+      "height": 10,
+      "length": 18,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        19,
+        9,
+        17
+      ]
+    },
+    "max_blocks": 4096,
+    "canonical_spawn": [
+      9,
+      1,
+      15
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        9.5,
+        2.62,
+        15.5
+      ],
+      "look_at": [
+        9.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [
+      {
+        "file": "extra_references/perspective_01.jpg",
+        "description": "Exterior-oblique view along the timber engawa veranda, crimson carpet runner, white-plaster walls, overhanging tiled eaves, and stepping-stone moss garden."
+      }
+    ],
+    "architectural_characteristics": [
+      "Spacious, completely uncluttered traditional Japanese temple reception hall floored in tightly gridded woven tatami mats with dark brocade borders",
+      "Bold continuous crimson-red wool carpet runner spanning the open wooden engawa veranda threshold",
+      "Rhythmic dark-stained cedar structural posts and deep timber lintel beams topped by paired translucent white gridded shoji transom windows",
+      "Panoramic open-wall 'borrowed scenery' (shakkei) framing a lush Kyoto moss garden with Japanese maple trees, mossy boulders, and traditional stone lanterns"
+    ],
+    "evaluation_criteria": [
+      "Interior floor must feature a clean spacious grid of tan/straw tatami mats bordered by a distinct continuous bright crimson-red runner along the open garden edge",
+      "Open garden-facing facade must be divided by evenly spaced slender dark-wood posts beneath a heavy timber header beam and glowing white shoji transom panes",
+      "Exterior threshold must depict a rich green moss-and-maple garden with natural stone boulders and a stone lantern visible straight through the open bays",
+      "Space must remain serene, unobstructed, and fully navigable across the tatami hall and wooden veranda"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 10,
+    "tool_calls_count": 10,
+    "checkpoint_calls": 4,
+    "submitted_by_agent": false,
+    "rollout_error": null,
+    "prompt_tokens": 115955,
+    "completion_tokens": 11677,
+    "reasoning_tokens": 8887
+  },
+  "artifacts": {
+    "run_dir": "z-ai__glm-5.4/japanese_easy_enkoji_tatami_hall",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": null,
+    "entity_count": 0,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+    "model_id": "z-ai/glm-5.4",
+    "task_id": "japanese_easy_enkoji_tatami_hall",
+    "submitted_by_agent": false,
+    "provisional_scaffold_compliance": 0.0,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": false,
+      "block_count": 1541,
+      "max_blocks": 4096,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 0,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 1,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 0.9688,
+      "reachable_cells": 248,
+      "total_interior_cells": 256,
+      "inaccessible_component_count": 7
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 5.0,
+        "spatial_interpretation": 4.0,
+        "visual_architectural_similarity": 3.0,
+        "completeness": 6.0,
+        "multi_view_coherence": 8.0
+      },
+      "unweighted_mean_1_to_10": 5.2,
+      "detected_failure_modes": [
+        "heuristic_or_inaccurate_objects"
+      ],
+      "strengths": [
+        "Correct basic color palette (red, yellow, dark brown)",
+        "Correct spatial placement of the red runner"
+      ],
+      "defects": [
+        "Garden lacks 3D depth and is essentially a 2D wallpaper of leaves",
+        "Tatami mats are represented by a crude green/yellow checkerboard",
+        "Structural posts are disproportionately thick",
+        "Missing key garden elements like the stone lantern",
+        "Interior walls are plain and lack architectural detailing"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Captures the basic layout with a red runner and yellow-green floor, but the garden is a flat wall of leaves and the structural posts are overly thick."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Shows the red carpet runner and the use of spruce logs for pillars; the garden lacks depth and is composed of flat leaf blocks and blue vines."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Reveals a plain dark wood wall and a simple white window; the floor pattern is a checkerboard of green and yellow blocks."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows a two-tone wall (light and dark wood) and a basic window; the floor continues the inaccurate green/yellow pattern."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms a simple rectangular box layout with a red strip and a grid of yellow/green blocks; the garden is a thin layer of blocks outside the wall."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Shows the overall structure as a basic shell with minimal architectural detail; the 'garden' is merely a surface layer of leaves."
+        }
+      ],
+      "rationale": "The build captures the basic layout and color scheme but relies heavily on crude heuristics. The tatami mats are a simple color grid, the structural posts are too bulky, and the garden is a flat wall of leaves lacking the depth and specific elements (like the stone lantern) of the reference. While it is a coherent 3D box, it lacks the architectural refinement and detail of the original Japanese temple.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 1541,
+    "max_blocks": 4096,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": false,
+    "support_issues": [
+      "Floating standing lantern at (4,6,8) with air below",
+      "Floating standing lantern at (14,6,8) with air below",
+      "Floating standing lantern at (9,6,13) with air below",
+      "Floating standing lantern at (9,6,5) with air below"
+    ],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        9,
+        1,
+        15
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 616,
+      "total_interior_cells": 256,
+      "reachable_cells": 248,
+      "unreachable_cells": 8,
+      "reachable_coverage_ratio": 0.9688,
+      "inaccessible_component_count": 7,
+      "largest_inaccessible_component_cells": 2,
+      "inaccessible_bboxes": [
+        {
+          "cell_count": 2,
+          "bbox": {
+            "min": [
+              16,
+              1,
+              1
+            ],
+            "max": [
+              17,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              0,
+              1,
+              1
+            ],
+            "max": [
+              0,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              1,
+              1,
+              2
+            ],
+            "max": [
+              1,
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              2,
+              1,
+              1
+            ],
+            "max": [
+              2,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              7,
+              1,
+              1
+            ],
+            "max": [
+              7,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              13,
+              1,
+              2
+            ],
+            "max": [
+              13,
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              19,
+              1,
+              2
+            ],
+            "max": [
+              19,
+              1,
+              2
+            ]
+          }
+        }
+      ],
+      "compute_ms": 14.378
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 7,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 36,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 138,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          9.5,
+          2.62,
+          15.5
+        ],
+        "look_at": [
+          9.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 33
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          1.5,
+          2.62,
+          9.5
+        ],
+        "look_at": [
+          5.732,
+          2.201,
+          5.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          13.5,
+          2.62,
+          8.5
+        ],
+        "look_at": [
+          17.732,
+          2.201,
+          12.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          12.5,
+          2.62,
+          13.5
+        ],
+        "look_at": [
+          8.268,
+          2.201,
+          17.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          10.0,
+          27.0,
+          9.5
+        ],
+        "look_at": [
+          10.0,
+          1.0,
+          9.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          39.0,
+          29.0,
+          37.0
+        ],
+        "look_at": [
+          10.0,
+          2.0,
+          9.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 7336.73,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/japanese_easy_enkoji_tatami_hall/renders/01_reference_aligned.png",
+        "bytes": 570430,
+        "capture_ms": 1956.35,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/japanese_easy_enkoji_tatami_hall/renders/02_interior_coverage_1.png",
+        "bytes": 594697,
+        "capture_ms": 322.57,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/japanese_easy_enkoji_tatami_hall/renders/03_interior_coverage_2.png",
+        "bytes": 454787,
+        "capture_ms": 310.85,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/japanese_easy_enkoji_tatami_hall/renders/04_interior_coverage_3.png",
+        "bytes": 447935,
+        "capture_ms": 246.49,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/japanese_easy_enkoji_tatami_hall/renders/05_top_down_cutaway.png",
+        "bytes": 415289,
+        "capture_ms": 232.78,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/japanese_easy_enkoji_tatami_hall/renders/06_isometric_cutaway.png",
+        "bytes": 417891,
+        "capture_ms": 650.18,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 17.235,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 3932,
+      "completion_tokens": 1149,
+      "total_tokens": 5081
+    },
+    "individual_scores": {
+      "compositional_fidelity": 5.0,
+      "spatial_interpretation": 4.0,
+      "visual_architectural_similarity": 3.0,
+      "completeness": 6.0,
+      "multi_view_coherence": 8.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Captures the basic layout with a red runner and yellow-green floor, but the garden is a flat wall of leaves and the structural posts are overly thick."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Shows the red carpet runner and the use of spruce logs for pillars; the garden lacks depth and is composed of flat leaf blocks and blue vines."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Reveals a plain dark wood wall and a simple white window; the floor pattern is a checkerboard of green and yellow blocks."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows a two-tone wall (light and dark wood) and a basic window; the floor continues the inaccurate green/yellow pattern."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms a simple rectangular box layout with a red strip and a grid of yellow/green blocks; the garden is a thin layer of blocks outside the wall."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Shows the overall structure as a basic shell with minimal architectural detail; the 'garden' is merely a surface layer of leaves."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Tatami mats (gridded woven straw)",
+          "candidate_representation": "Yellow and green wool/concrete blocks in a grid",
+          "verdict": "heuristic_substitute",
+          "notes": "Uses a generic color-coded grid rather than attempting to model the texture or specific layout of tatami mats."
+        },
+        {
+          "reference_object": "Crimson-red carpet runner",
+          "candidate_representation": "Red wool strip",
+          "verdict": "accurate",
+          "notes": "Correct color and placement along the veranda edge."
+        },
+        {
+          "reference_object": "Dark-stained cedar structural posts",
+          "candidate_representation": "Thick spruce log pillars",
+          "verdict": "heuristic_substitute",
+          "notes": "Too thick and chunky compared to the slender, refined posts in the reference."
+        },
+        {
+          "reference_object": "Shoji transom windows",
+          "candidate_representation": "White glass panes with wood frames",
+          "verdict": "heuristic_substitute",
+          "notes": "Basic window construction that lacks the specific grid and translucency of shoji screens."
+        },
+        {
+          "reference_object": "Kyoto moss garden (maples, boulders, lanterns)",
+          "candidate_representation": "Flat wall of leaf blocks, blue vines, and a few stone blocks",
+          "verdict": "inaccurate",
+          "notes": "Lacks 3D depth, specific plant species (maples), and the stone lantern is missing."
+        },
+        {
+          "reference_object": "Stone lantern (Toro)",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "Not present in the garden area."
+        },
+        {
+          "reference_object": "Engawa (wooden veranda)",
+          "candidate_representation": "Red carpet on wood",
+          "verdict": "heuristic_substitute",
+          "notes": "The transition between interior and exterior is a flat plane rather than a stepped wooden veranda."
+        }
+      ],
+      "strengths": [
+        "Correct basic color palette (red, yellow, dark brown)",
+        "Correct spatial placement of the red runner"
+      ],
+      "defects": [
+        "Garden lacks 3D depth and is essentially a 2D wallpaper of leaves",
+        "Tatami mats are represented by a crude green/yellow checkerboard",
+        "Structural posts are disproportionately thick",
+        "Missing key garden elements like the stone lantern",
+        "Interior walls are plain and lack architectural detailing"
+      ],
+      "detected_failure_modes": [
+        "heuristic_or_inaccurate_objects"
+      ],
+      "compositional_fidelity": 5.0,
+      "spatial_interpretation": 4.0,
+      "visual_architectural_similarity": 3.0,
+      "completeness": 6.0,
+      "multi_view_coherence": 8.0,
+      "rationale": "The build captures the basic layout and color scheme but relies heavily on crude heuristics. The tatami mats are a simple color grid, the structural posts are too bulky, and the garden is a flat wall of leaves lacking the depth and specific elements (like the stone lantern) of the reference. While it is a coherent 3D box, it lacks the architectural refinement and detail of the original Japanese temple."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 319.702,
+    "total_pipeline_s": 356.598
+  },
+  "inference_cost": {
+    "agent_model": "z-ai/glm-5.4",
+    "agent_cost_usd": 0.095788,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001171,
+    "total_estimated_cost_usd": 0.096959
+  }
+}

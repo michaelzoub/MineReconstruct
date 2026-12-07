@@ -1,0 +1,85 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "moonshotai/kimi-k3",
+  "task_id": "brutalism_medium_kimbell_gallery",
+  "submitted_by_agent": false,
+  "provisional_scaffold_compliance": 0.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 2936,
+    "max_blocks": 4646,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.9636,
+    "reachable_cells": 424,
+    "total_interior_cells": 440,
+    "inaccessible_component_count": 1
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 3.0,
+      "spatial_interpretation": 3.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 6.0
+    },
+    "unweighted_mean_1_to_10": 3.6,
+    "detected_failure_modes": [
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects",
+      "empty_box"
+    ],
+    "strengths": [
+      "Correct basic floor material",
+      "Basic spatial layout of partitions"
+    ],
+    "defects": [
+      "Complete absence of curved vault geometry",
+      "Missing the courtyard and glazed lunette",
+      "Extremely low-effort 'paintings' using gold blocks",
+      "Missing floor detailing (stone bands)",
+      "Ceiling is a flat slab rather than a structural vault"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic room with a flat ceiling, wood floors, and gold-bordered 'paintings' made of colored blocks. A glass box is present but lacks a sculpture."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Confirms the ceiling is a flat slab with a central black strip and end rods, not a curved vault. Walls are plain sand-colored blocks."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Close-up of a 'painting' showing it is simply a 3x3 grid of gold blocks surrounding random colored blocks."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows a corner of the room; the ceiling is a simple stepped grey block structure, lacking any architectural curvature."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Reveals the layout is a simple rectangle. The 'vaults' are actually just flat grey slabs on the sides."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the build is a basic box. There is no glazed lunette, no courtyard, and no complex geometry."
+      }
+    ],
+    "rationale": "The candidate failed to reconstruct the defining architectural features of the reference, most notably the curved concrete vaults and the glazed courtyard end wall. The interior is reduced to a simple box with generic block substitutes for art and lighting. While the build is consistent across views, it is a low-fidelity shell that ignores the complex geometry and material transitions of the original space.",
+    "error": null
+  }
+}

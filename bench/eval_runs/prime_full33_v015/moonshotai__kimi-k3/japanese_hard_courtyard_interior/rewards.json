@@ -1,0 +1,82 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "moonshotai/kimi-k3",
+  "task_id": "japanese_hard_courtyard_interior",
+  "submitted_by_agent": false,
+  "provisional_scaffold_compliance": 0.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 2316,
+    "max_blocks": 4259,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 2,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.7351,
+    "reachable_cells": 358,
+    "total_interior_cells": 487,
+    "inaccessible_component_count": 15
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 6.5,
+      "spatial_interpretation": 7.0,
+      "visual_architectural_similarity": 4.0,
+      "completeness": 6.0,
+      "multi_view_coherence": 8.0
+    },
+    "unweighted_mean_1_to_10": 6.3,
+    "detected_failure_modes": [
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Correct basic spatial layout (U-shaped courtyard)",
+      "Successful implementation of the light/dark contrast between interior and exterior"
+    ],
+    "defects": [
+      "Incorrect material palette (random grey patterned walls)",
+      "Poor floor detailing (unexplained purple/grey stripes)",
+      "Over-reliance on basic block heuristics for complex organic and architectural elements",
+      "Lack of interior furniture or detailing in the pavilion"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Captures the basic layout of a courtyard with a wooden deck in the foreground and a glowing room in the back, but materials are blocky and lack the refined dark-timber aesthetic."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Shows a room with a large glowing window and wooden walls; the floor has random purple/grey stripes that do not exist in the reference."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Reveals a wall made of patterned grey blocks (possibly polished andesite or similar) which contradicts the dark wood paneling of the reference."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows the rear pavilion area; the 'glowing' effect is achieved with flat light-colored blocks rather than shoji screens, and the room is largely empty."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Confirms a basic U-shaped layout, but the courtyard is small and the 'garden' is a simplistic arrangement of sand and grass blocks."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Shows the overall structure is a simple box with a cutout; the right wall is a mismatched grey texture compared to the rest of the build."
+      }
+    ],
+    "rationale": "The candidate successfully captured the basic 3D layout and the core concept of a courtyard framing a glowing interior. However, the architectural execution is poor, relying on generic block heuristics for the garden and shoji screens, and introducing completely incorrect materials like the grey patterned walls and striped flooring. While structurally coherent across views, it lacks the material sophistication and detailing required to match the reference's traditional Japanese aesthetic.",
+    "error": null
+  }
+}

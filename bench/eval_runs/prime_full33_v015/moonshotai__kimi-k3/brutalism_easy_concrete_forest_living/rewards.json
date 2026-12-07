@@ -1,0 +1,84 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "moonshotai/kimi-k3",
+  "task_id": "brutalism_easy_concrete_forest_living",
+  "submitted_by_agent": true,
+  "provisional_scaffold_compliance": 1.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 1652,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.9457,
+    "reachable_cells": 331,
+    "total_interior_cells": 350,
+    "inaccessible_component_count": 9
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 6.5,
+      "spatial_interpretation": 7.0,
+      "visual_architectural_similarity": 4.0,
+      "completeness": 8.0,
+      "multi_view_coherence": 8.5
+    },
+    "unweighted_mean_1_to_10": 6.8,
+    "detected_failure_modes": [
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Correct overall spatial layout",
+      "Accurate placement of glass perimeter",
+      "Correct implementation of recessed ceiling lights"
+    ],
+    "defects": [
+      "Furniture is reduced to primitive block clusters (heuristic substitutes)",
+      "Lack of material texture and architectural detailing",
+      "Column is square instead of round",
+      "Sofa color is inaccurate",
+      "Bookshelf wall lacks integrated design"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Captures the general layout with a wood wall on the left and glass on the right, but furniture is blocky and lacks detail."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Shows the grey tiled floor and concrete ceiling; reveals the furniture as simple block clusters."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Close-up of the glass wall and a lamp made of glowstone and fences; confirms the lack of architectural detailing."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows the intersection of the wood wall and the grey concrete wall; the 'cove lighting' is a simple line of glowstone."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Confirms the open plan layout, but reveals the furniture as scattered, disconnected block groups."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Shows the overall shell; the structure is a basic box with glass walls and a flat ceiling."
+      }
+    ],
+    "rationale": "The candidate successfully reconstructed the basic spatial shell and layout of the room, including the glass walls and ceiling lights. However, the interior detailing is very poor, relying almost entirely on generic Minecraft block heuristics for complex furniture (chairs, tables, sofa). The lack of architectural refinement and the use of primitive shapes for high-end furniture significantly lower the visual similarity score.",
+    "error": null
+  }
+}

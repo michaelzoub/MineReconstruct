@@ -1,0 +1,85 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "moonshotai/kimi-k3",
+  "task_id": "biophilic_hard_tropical_residence",
+  "submitted_by_agent": false,
+  "provisional_scaffold_compliance": 0.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 2360,
+    "max_blocks": 4576,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.899,
+    "reachable_cells": 445,
+    "total_interior_cells": 495,
+    "inaccessible_component_count": 12
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 2.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 3.0,
+      "multi_view_coherence": 4.0
+    },
+    "unweighted_mean_1_to_10": 2.6,
+    "detected_failure_modes": [
+      "heuristic_or_inaccurate_objects",
+      "missing_primary_elements",
+      "empty_box"
+    ],
+    "strengths": [
+      "Basic attempt to include greenery"
+    ],
+    "defects": [
+      "Complete failure of architectural scale",
+      "Bookshelf reduced to colored wool blocks",
+      "Missing primary furniture (hammock, lantern)",
+      "Incorrect window geometry",
+      "Lack of material fidelity (concrete vs plain grey blocks)",
+      "Poor spatial interpretation of the recessed planter"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "A fragmented attempt at the bookshelf wall using colored wool blocks and random floating cubes; lacks the structural grid and depth of the reference."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Shows a wooden floor and a tree that is not recessed into the floor; the walls are plain grey blocks with no architectural detail."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "A simple vertical window in a plain grey wall, failing to capture the low horizontal ribbon window of the reference."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Reveals the 'bookshelf' is actually just colored wool blocks placed on a flat wooden wall."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Shows a disjointed layout with a wooden platform and a grey grid floor; the spatial arrangement does not match the open-plan living hall."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the build is a basic box with minimal interior detailing and a complete lack of the reference's architectural sophistication."
+      }
+    ],
+    "rationale": "The candidate failed to capture almost every architectural and interior detail of the reference. The complex timber shelving was reduced to a flat wall of colored wool, the signature hammock and lighting are missing, and the spatial layout is a generic box that ignores the double-height modernist design. While the build is coherent across views, it is coherent only as a very low-fidelity approximation.",
+    "error": null
+  }
+}

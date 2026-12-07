@@ -1,0 +1,84 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "z-ai/glm-5.4",
+  "task_id": "art_deco_medium_chancery_rosewood_lounge",
+  "submitted_by_agent": true,
+  "provisional_scaffold_compliance": 0.9,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 1974,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 1,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.9884,
+    "reachable_cells": 341,
+    "total_interior_cells": 345,
+    "inaccessible_component_count": 4
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 3.0,
+      "spatial_interpretation": 4.0,
+      "visual_architectural_similarity": 3.0,
+      "completeness": 5.0,
+      "multi_view_coherence": 7.0
+    },
+    "unweighted_mean_1_to_10": 4.4,
+    "detected_failure_modes": [
+      "heuristic_or_inaccurate_objects",
+      "missing_primary_elements"
+    ],
+    "strengths": [
+      "Correct basic color palette (gold, dark wood, white)",
+      "Basic attempt at the coffered ceiling structure"
+    ],
+    "defects": [
+      "Extreme lack of architectural detail",
+      "Heavy reliance on blocky heuristics for furniture",
+      "Missing primary architectural elements (screen wall, rug, tables)",
+      "Incorrect interpretation of the wall frieze as vertical stripes",
+      "Lack of curved geometry for the bar"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic interpretation of the room with a white coffered ceiling, striped walls, and blocky white shapes representing seating."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals the 'bar' area as a gold block wall and the 'sconces' as floating white blocks with candles."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Close-up of the gold block wall and floating white block placeholders on the dark wood wall."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows the striped wall pattern and the blocky white seating shapes."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Confirms the layout is a simple box with a grid ceiling; seating is represented by disconnected white block clusters."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Shows the overall shell is a basic cube with striped walls and a grid ceiling, lacking any architectural complexity or curved elements."
+      }
+    ],
+    "rationale": "The build is a very primitive interpretation of the reference. It replaces complex architectural fluting and furniture with basic blocky heuristics (e.g., gold blocks for a cabinet, white cubes for chairs). Major elements like the slatted screen and the area rug are missing, and the sophisticated wall treatment is reduced to simple vertical stripes.",
+    "error": null
+  }
+}

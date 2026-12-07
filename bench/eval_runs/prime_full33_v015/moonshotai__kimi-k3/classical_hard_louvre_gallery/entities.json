@@ -1,0 +1,403 @@
+[
+  {
+    "entity_type": "minecraft:painting",
+    "x": 1.0,
+    "y": 2.0,
+    "z": 7.0,
+    "facing": "east",
+    "properties": {
+      "variant": "minecraft:bust"
+    }
+  },
+  {
+    "entity_type": "minecraft:painting",
+    "x": 1.0,
+    "y": 3.0,
+    "z": 9.0,
+    "facing": "east",
+    "properties": {
+      "variant": "minecraft:alban"
+    }
+  },
+  {
+    "entity_type": "minecraft:painting",
+    "x": 1.0,
+    "y": 2.0,
+    "z": 12.0,
+    "facing": "east",
+    "properties": {
+      "variant": "minecraft:courbet"
+    }
+  },
+  {
+    "entity_type": "minecraft:painting",
+    "x": 1.0,
+    "y": 4.0,
+    "z": 13.0,
+    "facing": "east",
+    "properties": {
+      "variant": "minecraft:kebab"
+    }
+  },
+  {
+    "entity_type": "minecraft:painting",
+    "x": 1.0,
+    "y": 3.0,
+    "z": 19.0,
+    "facing": "east",
+    "properties": {
+      "variant": "minecraft:plant"
+    }
+  },
+  {
+    "entity_type": "minecraft:painting",
+    "x": 1.0,
+    "y": 2.0,
+    "z": 22.0,
+    "facing": "east",
+    "properties": {
+      "variant": "minecraft:match"
+    }
+  },
+  {
+    "entity_type": "minecraft:painting",
+    "x": 1.0,
+    "y": 3.0,
+    "z": 26.0,
+    "facing": "east",
+    "properties": {
+      "variant": "minecraft:wasteland"
+    }
+  },
+  {
+    "entity_type": "minecraft:painting",
+    "x": 1.0,
+    "y": 3.0,
+    "z": 4.0,
+    "facing": "east",
+    "properties": {
+      "variant": "minecraft:aztec2"
+    }
+  },
+  {
+    "entity_type": "minecraft:painting",
+    "x": 18.0,
+    "y": 2.0,
+    "z": 7.0,
+    "facing": "west",
+    "properties": {
+      "variant": "minecraft:stage"
+    }
+  },
+  {
+    "entity_type": "minecraft:painting",
+    "x": 18.0,
+    "y": 2.0,
+    "z": 17.0,
+    "facing": "west",
+    "properties": {
+      "variant": "minecraft:skull_and_roses"
+    }
+  },
+  {
+    "entity_type": "minecraft:painting",
+    "x": 18.0,
+    "y": 3.0,
+    "z": 19.0,
+    "facing": "west",
+    "properties": {
+      "variant": "minecraft:bomb"
+    }
+  },
+  {
+    "entity_type": "minecraft:painting",
+    "x": 18.0,
+    "y": 2.0,
+    "z": 22.0,
+    "facing": "west",
+    "properties": {
+      "variant": "minecraft:void"
+    }
+  },
+  {
+    "entity_type": "minecraft:painting",
+    "x": 18.0,
+    "y": 3.0,
+    "z": 24.0,
+    "facing": "west",
+    "properties": {
+      "variant": "minecraft:aztec"
+    }
+  },
+  {
+    "entity_type": "minecraft:painting",
+    "x": 18.0,
+    "y": 3.0,
+    "z": 26.0,
+    "facing": "west",
+    "properties": {
+      "variant": "minecraft:graham"
+    }
+  },
+  {
+    "entity_type": "minecraft:painting",
+    "x": 9.0,
+    "y": 2.0,
+    "z": 1.0,
+    "facing": "south",
+    "properties": {
+      "variant": "minecraft:wither"
+    }
+  },
+  {
+    "entity_type": "minecraft:item_frame",
+    "x": 1.0,
+    "y": 1.0,
+    "z": 7.0,
+    "facing": "east",
+    "properties": {
+      "item": "minecraft:paper",
+      "rotation": 0,
+      "invisible": true,
+      "fixed": true
+    }
+  },
+  {
+    "entity_type": "minecraft:item_frame",
+    "x": 1.0,
+    "y": 1.0,
+    "z": 12.0,
+    "facing": "east",
+    "properties": {
+      "item": "minecraft:paper",
+      "rotation": 0,
+      "invisible": true,
+      "fixed": true
+    }
+  },
+  {
+    "entity_type": "minecraft:item_frame",
+    "x": 1.0,
+    "y": 1.0,
+    "z": 22.0,
+    "facing": "east",
+    "properties": {
+      "item": "minecraft:paper",
+      "rotation": 0,
+      "invisible": true,
+      "fixed": true
+    }
+  },
+  {
+    "entity_type": "minecraft:item_frame",
+    "x": 18.0,
+    "y": 1.0,
+    "z": 7.0,
+    "facing": "west",
+    "properties": {
+      "item": "minecraft:paper",
+      "rotation": 0,
+      "invisible": true,
+      "fixed": true
+    }
+  },
+  {
+    "entity_type": "minecraft:item_frame",
+    "x": 18.0,
+    "y": 1.0,
+    "z": 17.0,
+    "facing": "west",
+    "properties": {
+      "item": "minecraft:paper",
+      "rotation": 0,
+      "invisible": true,
+      "fixed": true
+    }
+  },
+  {
+    "entity_type": "minecraft:item_frame",
+    "x": 18.0,
+    "y": 1.0,
+    "z": 22.0,
+    "facing": "west",
+    "properties": {
+      "item": "minecraft:paper",
+      "rotation": 0,
+      "invisible": true,
+      "fixed": true
+    }
+  },
+  {
+    "entity_type": "minecraft:item_frame",
+    "x": 9.0,
+    "y": 1.0,
+    "z": 1.0,
+    "facing": "south",
+    "properties": {
+      "item": "minecraft:paper",
+      "rotation": 0,
+      "invisible": true,
+      "fixed": true
+    }
+  },
+  {
+    "entity_type": "minecraft:armor_stand",
+    "x": 12.0,
+    "y": 1.0,
+    "z": 17.0,
+    "facing": "east",
+    "properties": {
+      "yaw": 270.0,
+      "small": false,
+      "show_arms": false,
+      "no_base_plate": false,
+      "invisible": false,
+      "no_gravity": true,
+      "chest_item": "minecraft:netherite_chestplate"
+    }
+  },
+  {
+    "entity_type": "minecraft:armor_stand",
+    "x": 7.0,
+    "y": 1.0,
+    "z": 21.0,
+    "facing": "west",
+    "properties": {
+      "yaw": 90.0,
+      "small": false,
+      "show_arms": false,
+      "no_base_plate": false,
+      "invisible": false,
+      "no_gravity": true,
+      "chest_item": "minecraft:netherite_chestplate"
+    }
+  },
+  {
+    "entity_type": "minecraft:armor_stand",
+    "x": 10.0,
+    "y": 1.0,
+    "z": 8.0,
+    "facing": "north",
+    "properties": {
+      "yaw": 180.0,
+      "small": false,
+      "show_arms": false,
+      "no_base_plate": false,
+      "invisible": false,
+      "no_gravity": true,
+      "chest_item": "minecraft:leather_chestplate"
+    }
+  },
+  {
+    "entity_type": "minecraft:painting",
+    "x": 1.0,
+    "y": 4.0,
+    "z": 7.0,
+    "facing": "east",
+    "properties": {
+      "variant": "minecraft:sea"
+    }
+  },
+  {
+    "entity_type": "minecraft:painting",
+    "x": 1.0,
+    "y": 3.0,
+    "z": 24.0,
+    "facing": "east",
+    "properties": {
+      "variant": "minecraft:alban"
+    }
+  },
+  {
+    "entity_type": "minecraft:painting",
+    "x": 1.0,
+    "y": 2.0,
+    "z": 26.0,
+    "facing": "east",
+    "properties": {
+      "variant": "minecraft:bomb"
+    }
+  },
+  {
+    "entity_type": "minecraft:painting",
+    "x": 1.0,
+    "y": 2.0,
+    "z": 4.0,
+    "facing": "east",
+    "properties": {
+      "variant": "minecraft:kebab"
+    }
+  },
+  {
+    "entity_type": "minecraft:painting",
+    "x": 18.0,
+    "y": 4.0,
+    "z": 7.0,
+    "facing": "west",
+    "properties": {
+      "variant": "minecraft:pool"
+    }
+  },
+  {
+    "entity_type": "minecraft:painting",
+    "x": 18.0,
+    "y": 2.0,
+    "z": 19.0,
+    "facing": "west",
+    "properties": {
+      "variant": "minecraft:kebab"
+    }
+  },
+  {
+    "entity_type": "minecraft:painting",
+    "x": 18.0,
+    "y": 2.0,
+    "z": 26.0,
+    "facing": "west",
+    "properties": {
+      "variant": "minecraft:plant"
+    }
+  },
+  {
+    "entity_type": "minecraft:painting",
+    "x": 18.0,
+    "y": 3.0,
+    "z": 4.0,
+    "facing": "west",
+    "properties": {
+      "variant": "minecraft:alban"
+    }
+  },
+  {
+    "entity_type": "minecraft:armor_stand",
+    "x": 13.0,
+    "y": 1.0,
+    "z": 9.0,
+    "facing": "north",
+    "properties": {
+      "yaw": 180.0,
+      "small": false,
+      "show_arms": false,
+      "no_base_plate": false,
+      "invisible": false,
+      "no_gravity": true,
+      "chest_item": "minecraft:netherite_chestplate"
+    }
+  },
+  {
+    "entity_type": "minecraft:armor_stand",
+    "x": 6.0,
+    "y": 1.0,
+    "z": 12.0,
+    "facing": "east",
+    "properties": {
+      "yaw": 270.0,
+      "small": false,
+      "show_arms": false,
+      "no_base_plate": false,
+      "invisible": false,
+      "no_gravity": true,
+      "chest_item": "minecraft:leather_chestplate"
+    }
+  }
+]

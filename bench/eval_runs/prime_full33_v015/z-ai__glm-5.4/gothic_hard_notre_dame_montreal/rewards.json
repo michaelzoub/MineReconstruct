@@ -1,0 +1,86 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "z-ai/glm-5.4",
+  "task_id": "gothic_hard_notre_dame_montreal",
+  "submitted_by_agent": true,
+  "provisional_scaffold_compliance": 1.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": false,
+    "block_count": 3852,
+    "max_blocks": 9139,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.4404,
+    "reachable_cells": 436,
+    "total_interior_cells": 990,
+    "inaccessible_component_count": 42
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 3.0,
+      "spatial_interpretation": 3.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 5.0
+    },
+    "unweighted_mean_1_to_10": 3.4,
+    "detected_failure_modes": [
+      "empty_box",
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Correct basic layout of the nave and aisle",
+      "Appropriate use of blue and gold colors for the floor"
+    ],
+    "defects": [
+      "Complete absence of Gothic architectural language",
+      "Flat ceiling instead of ribbed vaults",
+      "Lack of tiered galleries",
+      "Missing pipe organ and rear architecture",
+      "Over-reliance on raw gold blocks as a substitute for gilded carving",
+      "Plain sandstone used for complex polychrome columns"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic nave with a blue carpet aisle, wooden block pews, and a gold block altar area. Lacks all Gothic detailing, ribbing, and the complex reredos."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals plain sandstone pillars and a grey stone brick wall. No carved galleries or polychrome detailing present."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows the side of the nave; pews are simple dark wood blocks. The 'galleries' are just gold blocks floating on a ledge."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Confirms the use of plain sandstone for columns and a lack of any architectural depth or Gothic ornamentation."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Reveals a simple rectangular box layout. The ceiling is a flat plane of dark blocks, completely missing the ribbed vaulting."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the build is a hollow shell with no structural complexity, missing the organ loft, the tiered galleries, and the vaulted ceiling."
+      }
+    ],
+    "rationale": "The candidate built a basic rectangular shell that captures the general layout of a church but fails entirely to reconstruct the Gothic architectural complexity of the reference. The vaulted ceilings, tiered galleries, and ornate reredos are replaced by flat planes and generic gold blocks. While the 3D coherence is stable (it is a consistent box), it is an 'empty box' failure mode that lacks almost all the defining architectural features of the basilica.",
+    "error": null
+  }
+}

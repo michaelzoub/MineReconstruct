@@ -1,0 +1,603 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-07T16:20:16Z",
+  "model_id": "z-ai/glm-5.4",
+  "model_slug": "z-ai__glm-5.4",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "popular_interiors_easy_dune_arrakeen_chamber",
+    "title": "Dune (2021) \u2014 Paul Atreides' Arrakeen Palace Chamber (Patrice Vermette)",
+    "style": "popular_interiors",
+    "style_label": "Popular Interiors",
+    "difficulty": "easy",
+    "room_type": "Palace bedroom",
+    "bounds": {
+      "width": 20,
+      "height": 10,
+      "length": 18,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        19,
+        9,
+        17
+      ]
+    },
+    "max_blocks": 4096,
+    "canonical_spawn": [
+      9,
+      1,
+      15
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        9.5,
+        2.62,
+        15.5
+      ],
+      "look_at": [
+        9.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [],
+    "architectural_characteristics": [
+      "Oppressive brutalist desert-fortress bedroom with deeply textured angled board-formed concrete ceiling slabs and horizontally ribbed stone walls",
+      "Monumental cantilevered stone-and-concrete alcove canopy housing a low platform bed framed against a wide carved silver-grey relief mural and warm recessed overhead slit lighting",
+      "Massive intricately patterned geometric metal blast door recessed into the right stone wall, balanced by a deep shadowed stone doorway on the left",
+      "Large richly patterned dark earth-toned geometric woven rug centered on dark stone flooring, anchored by a low dark octagonal table and dark wooden storage chests"
+    ],
+    "evaluation_criteria": [
+      "Must construct a windowless monumental grey concrete/stone chamber with angled or stepped heavy ceiling massing and textured horizontal/fluted wall bands",
+      "Central back wall must feature the deeply recessed cantilevered stone canopy enclosing the low platform bed, its wide horizontal carved relief headboard panel, and warm linear recessed illumination",
+      "Right wall must include a prominent recessed geometric dark metal door, balanced by a deep recessed stone doorway corridor on the left",
+      "Center floor must feature a large patterned dark brown/taupe rectangular rug with a low octagonal centerpiece table and clean open circulation around the room"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 7,
+    "tool_calls_count": 8,
+    "checkpoint_calls": 2,
+    "submitted_by_agent": true,
+    "rollout_error": null,
+    "prompt_tokens": 76399,
+    "completion_tokens": 12664,
+    "reasoning_tokens": 10239
+  },
+  "artifacts": {
+    "run_dir": "z-ai__glm-5.4/popular_interiors_easy_dune_arrakeen_chamber",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": "entities.json",
+    "entity_count": 1,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+    "model_id": "z-ai/glm-5.4",
+    "task_id": "popular_interiors_easy_dune_arrakeen_chamber",
+    "submitted_by_agent": true,
+    "provisional_scaffold_compliance": 1.0,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 1538,
+      "max_blocks": 4096,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 0,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 0,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 0.9599,
+      "reachable_cells": 263,
+      "total_interior_cells": 274,
+      "inaccessible_component_count": 3
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 5.0,
+        "spatial_interpretation": 4.0,
+        "visual_architectural_similarity": 3.0,
+        "completeness": 6.0,
+        "multi_view_coherence": 7.0
+      },
+      "unweighted_mean_1_to_10": 5.0,
+      "detected_failure_modes": [
+        "heuristic_or_inaccurate_objects",
+        "empty_box"
+      ],
+      "strengths": [
+        "Correct general layout of primary zones",
+        "Consistent color palette of greys and browns"
+      ],
+      "defects": [
+        "Extreme lack of architectural detail",
+        "Ceiling is flat and striped instead of textured and angled",
+        "Walls are simple stripes instead of ribbed stone",
+        "Furniture is reduced to basic blocky shapes",
+        "Incorrect object types (barrels instead of chests)",
+        "Lack of lighting atmosphere"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a basic interpretation of the room with a central table, a bed alcove, and striped walls. The ceiling is flat with stripes rather than the textured concrete slabs of the reference."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals the left side of the room; walls are simple grey/dark-grey stripes. Random barrels are placed in the corner, which are not in the reference."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows a floating block structure on the wall and a doorway. The wall texture remains a simple two-tone stripe."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows a corner with a simple grey block and the continuation of the striped wall pattern."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms a very simplistic layout. The 'rug' is a blocky pattern of brown and tan. The bed area is a basic cutout."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Shows the overall volume. The room is a basic box with no architectural depth or the complex cantilevered ceiling of the reference."
+        }
+      ],
+      "rationale": "The candidate captured the basic floor plan but failed almost entirely on architectural execution. The complex brutalist textures (ribbed walls, board-formed concrete) were replaced by simple two-tone stripes, and the monumental furniture was reduced to generic Minecraft block heuristics. While the build is coherent across views, it is an empty, simplistic box that lacks the visual weight and detail of the reference.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 1538,
+    "max_blocks": 4096,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        9,
+        1,
+        15
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 578,
+      "total_interior_cells": 274,
+      "reachable_cells": 263,
+      "unreachable_cells": 11,
+      "reachable_coverage_ratio": 0.9599,
+      "inaccessible_component_count": 3,
+      "largest_inaccessible_component_cells": 8,
+      "inaccessible_bboxes": [
+        {
+          "cell_count": 8,
+          "bbox": {
+            "min": [
+              5,
+              7,
+              2
+            ],
+            "max": [
+              8,
+              7,
+              3
+            ]
+          }
+        },
+        {
+          "cell_count": 2,
+          "bbox": {
+            "min": [
+              2,
+              4,
+              7
+            ],
+            "max": [
+              2,
+              4,
+              8
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              2,
+              3,
+              13
+            ],
+            "max": [
+              2,
+              3,
+              13
+            ]
+          }
+        }
+      ],
+      "compute_ms": 37.131
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 7,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 57,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 137,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          9.5,
+          2.62,
+          15.5
+        ],
+        "look_at": [
+          9.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 33
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          17.5,
+          3.62,
+          8.5
+        ],
+        "look_at": [
+          13.268,
+          3.201,
+          12.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          7.5,
+          3.62,
+          5.5
+        ],
+        "look_at": [
+          3.268,
+          3.201,
+          9.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          7.5,
+          2.62,
+          13.5
+        ],
+        "look_at": [
+          11.732,
+          2.201,
+          17.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 34
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          10.0,
+          27.0,
+          9.5
+        ],
+        "look_at": [
+          10.0,
+          1.0,
+          9.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          39.0,
+          29.0,
+          37.0
+        ],
+        "look_at": [
+          10.0,
+          2.0,
+          9.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 10175.69,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/popular_interiors_easy_dune_arrakeen_chamber/renders/01_reference_aligned.png",
+        "bytes": 443463,
+        "capture_ms": 2113.35,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/popular_interiors_easy_dune_arrakeen_chamber/renders/02_interior_coverage_1.png",
+        "bytes": 410388,
+        "capture_ms": 2438.52,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/popular_interiors_easy_dune_arrakeen_chamber/renders/03_interior_coverage_2.png",
+        "bytes": 365050,
+        "capture_ms": 440.8,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/popular_interiors_easy_dune_arrakeen_chamber/renders/04_interior_coverage_3.png",
+        "bytes": 276336,
+        "capture_ms": 327.25,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/popular_interiors_easy_dune_arrakeen_chamber/renders/05_top_down_cutaway.png",
+        "bytes": 332466,
+        "capture_ms": 231.25,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/popular_interiors_easy_dune_arrakeen_chamber/renders/06_isometric_cutaway.png",
+        "bytes": 289512,
+        "capture_ms": 675.96,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 13.89,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 3637,
+      "completion_tokens": 1170,
+      "total_tokens": 4807
+    },
+    "individual_scores": {
+      "compositional_fidelity": 5.0,
+      "spatial_interpretation": 4.0,
+      "visual_architectural_similarity": 3.0,
+      "completeness": 6.0,
+      "multi_view_coherence": 7.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a basic interpretation of the room with a central table, a bed alcove, and striped walls. The ceiling is flat with stripes rather than the textured concrete slabs of the reference."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals the left side of the room; walls are simple grey/dark-grey stripes. Random barrels are placed in the corner, which are not in the reference."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows a floating block structure on the wall and a doorway. The wall texture remains a simple two-tone stripe."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows a corner with a simple grey block and the continuation of the striped wall pattern."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms a very simplistic layout. The 'rug' is a blocky pattern of brown and tan. The bed area is a basic cutout."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Shows the overall volume. The room is a basic box with no architectural depth or the complex cantilevered ceiling of the reference."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "board-formed concrete ceiling slabs",
+          "candidate_representation": "flat grey and dark-grey stripes",
+          "verdict": "heuristic_substitute",
+          "notes": "Replaced complex architectural texture with simple color stripes."
+        },
+        {
+          "reference_object": "cantilevered stone alcove canopy",
+          "candidate_representation": "simple floating grey block overhang",
+          "verdict": "heuristic_substitute",
+          "notes": "Lacks the monumental scale and integrated architectural flow of the reference."
+        },
+        {
+          "reference_object": "silver-grey relief mural headboard",
+          "candidate_representation": "sandstone-colored blocks",
+          "verdict": "inaccurate",
+          "notes": "Wrong color and lacks any representation of the intricate relief carving."
+        },
+        {
+          "reference_object": "geometric metal blast door",
+          "candidate_representation": "white/grey block pattern on wall",
+          "verdict": "heuristic_substitute",
+          "notes": "A flat pattern of blocks that does not resemble a recessed metal blast door."
+        },
+        {
+          "reference_object": "dark earth-toned geometric woven rug",
+          "candidate_representation": "brown and tan wool/concrete blocks",
+          "verdict": "heuristic_substitute",
+          "notes": "A very basic blocky approximation of a rug."
+        },
+        {
+          "reference_object": "low dark octagonal table",
+          "candidate_representation": "black obsidian/dark block cube",
+          "verdict": "heuristic_substitute",
+          "notes": "A simple square block mass instead of a low octagonal table."
+        },
+        {
+          "reference_object": "recessed stone doorway (left)",
+          "candidate_representation": "black void/hole in wall",
+          "verdict": "accurate",
+          "notes": "Correct placement of the opening."
+        },
+        {
+          "reference_object": "dark wooden storage chests",
+          "candidate_representation": "wooden barrels",
+          "verdict": "inaccurate",
+          "notes": "Used barrels instead of the low chests seen in the reference."
+        }
+      ],
+      "strengths": [
+        "Correct general layout of primary zones",
+        "Consistent color palette of greys and browns"
+      ],
+      "defects": [
+        "Extreme lack of architectural detail",
+        "Ceiling is flat and striped instead of textured and angled",
+        "Walls are simple stripes instead of ribbed stone",
+        "Furniture is reduced to basic blocky shapes",
+        "Incorrect object types (barrels instead of chests)",
+        "Lack of lighting atmosphere"
+      ],
+      "detected_failure_modes": [
+        "heuristic_or_inaccurate_objects",
+        "empty_box"
+      ],
+      "compositional_fidelity": 5.0,
+      "spatial_interpretation": 4.0,
+      "visual_architectural_similarity": 3.0,
+      "completeness": 6.0,
+      "multi_view_coherence": 7.0,
+      "rationale": "The candidate captured the basic floor plan but failed almost entirely on architectural execution. The complex brutalist textures (ribbed walls, board-formed concrete) were replaced by simple two-tone stripes, and the monumental furniture was reduced to generic Minecraft block heuristics. While the build is coherent across views, it is an empty, simplistic box that lacks the visual weight and detail of the reference."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 124.988,
+    "total_pipeline_s": 156.777
+  },
+  "inference_cost": {
+    "agent_model": "z-ai/glm-5.4",
+    "agent_cost_usd": 0.084695,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001119,
+    "total_estimated_cost_usd": 0.085814
+  }
+}

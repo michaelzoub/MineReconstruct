@@ -1,0 +1,85 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "z-ai/glm-5.4",
+  "task_id": "japanese_medium_tatami_residence",
+  "submitted_by_agent": true,
+  "provisional_scaffold_compliance": 1.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 1224,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 1.0,
+    "reachable_cells": 288,
+    "total_interior_cells": 288,
+    "inaccessible_component_count": 0
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 2.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 2.0,
+      "multi_view_coherence": 4.0
+    },
+    "unweighted_mean_1_to_10": 2.2,
+    "detected_failure_modes": [
+      "single_viewpoint_facade",
+      "empty_box",
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Basic color palette alignment (brown, white, beige)"
+    ],
+    "defects": [
+      "Complete lack of architectural depth",
+      "Window is a 2D painting rather than a structural opening",
+      "Missing entire sections of the residence (engawa, garden)",
+      "Shoji screens reduced to flat white walls",
+      "No furniture or interior detailing"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic room with a grid floor and a crude pixel-art attempt at a window/garden on a flat white wall."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals a completely empty room with plain white walls and a dark wood lower border; no architectural detail."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Close-up of the pixel-art 'window' which is actually just blocks placed against a flat wall, confirming it is not a real opening."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows a bare corner with no shoji screens, no furniture, and no depth."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Confirms the build is a simple hollow box with a grid floor and no actual architectural complexity or separate rooms."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the 'window' is a flat 2D decoration on a wall and the structure is a basic shell."
+      }
+    ],
+    "rationale": "The candidate built a hollow box that mimics the colors of the reference but fails entirely on architectural execution. The signature circular window is a flat 2D block painting, the shoji screens are just white walls, and the entire engawa veranda and garden are missing. It is a 'Potemkin' build that lacks any real 3D spatial understanding of the Japanese residence.",
+    "error": null
+  }
+}

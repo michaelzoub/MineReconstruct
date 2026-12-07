@@ -1,0 +1,83 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "z-ai/glm-5.4",
+  "task_id": "japanese_easy_enkoji_tatami_hall",
+  "submitted_by_agent": false,
+  "provisional_scaffold_compliance": 0.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": false,
+    "block_count": 1541,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.9688,
+    "reachable_cells": 248,
+    "total_interior_cells": 256,
+    "inaccessible_component_count": 7
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 5.0,
+      "spatial_interpretation": 4.0,
+      "visual_architectural_similarity": 3.0,
+      "completeness": 6.0,
+      "multi_view_coherence": 8.0
+    },
+    "unweighted_mean_1_to_10": 5.2,
+    "detected_failure_modes": [
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Correct basic color palette (red, yellow, dark brown)",
+      "Correct spatial placement of the red runner"
+    ],
+    "defects": [
+      "Garden lacks 3D depth and is essentially a 2D wallpaper of leaves",
+      "Tatami mats are represented by a crude green/yellow checkerboard",
+      "Structural posts are disproportionately thick",
+      "Missing key garden elements like the stone lantern",
+      "Interior walls are plain and lack architectural detailing"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Captures the basic layout with a red runner and yellow-green floor, but the garden is a flat wall of leaves and the structural posts are overly thick."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Shows the red carpet runner and the use of spruce logs for pillars; the garden lacks depth and is composed of flat leaf blocks and blue vines."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Reveals a plain dark wood wall and a simple white window; the floor pattern is a checkerboard of green and yellow blocks."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows a two-tone wall (light and dark wood) and a basic window; the floor continues the inaccurate green/yellow pattern."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Confirms a simple rectangular box layout with a red strip and a grid of yellow/green blocks; the garden is a thin layer of blocks outside the wall."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Shows the overall structure as a basic shell with minimal architectural detail; the 'garden' is merely a surface layer of leaves."
+      }
+    ],
+    "rationale": "The build captures the basic layout and color scheme but relies heavily on crude heuristics. The tatami mats are a simple color grid, the structural posts are too bulky, and the garden is a flat wall of leaves lacking the depth and specific elements (like the stone lantern) of the reference. While it is a coherent 3D box, it lacks the architectural refinement and detail of the original Japanese temple.",
+    "error": null
+  }
+}

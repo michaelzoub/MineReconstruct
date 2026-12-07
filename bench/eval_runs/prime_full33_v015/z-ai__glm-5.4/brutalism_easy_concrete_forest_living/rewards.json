@@ -1,0 +1,84 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "z-ai/glm-5.4",
+  "task_id": "brutalism_easy_concrete_forest_living",
+  "submitted_by_agent": true,
+  "provisional_scaffold_compliance": 1.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 1610,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.9501,
+    "reachable_cells": 343,
+    "total_interior_cells": 361,
+    "inaccessible_component_count": 11
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 5.0,
+      "spatial_interpretation": 6.0,
+      "visual_architectural_similarity": 3.0,
+      "completeness": 5.0,
+      "multi_view_coherence": 8.0
+    },
+    "unweighted_mean_1_to_10": 5.4,
+    "detected_failure_modes": [
+      "heuristic_or_inaccurate_objects",
+      "missing_primary_elements"
+    ],
+    "strengths": [
+      "Correct basic room layout",
+      "Correct placement of glass walls"
+    ],
+    "defects": [
+      "Extreme reliance on primitive block heuristics for all furniture",
+      "Lack of architectural detail in the ceiling and walls",
+      "Missing dining furniture",
+      "Poor representation of exterior foliage",
+      "Incorrect color palette for the sofa"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic layout with a wood wall, glass walls, and blocky furniture approximations. The ceiling is a flat grey plane with glowstone."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals a large white blocky mass in the center and a lack of detail in the furniture; the floor is a simple grid of light grey blocks."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows the black blocky representation of the lounge chair and the red blocky coffee table; the glass walls are simple panes."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows a standard Minecraft bookshelf block against the wood wall, which is a generic heuristic for the built-in walnut shelving."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Confirms the spatial layout is a simple box; furniture consists of primitive block clusters with no organic shaping."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Shows the overall shell; the 'forest' is just a few leaf blocks behind the glass, and the interior is sparsely populated with primitive shapes."
+      }
+    ],
+    "rationale": "The build captures the basic spatial layout and the perimeter glass walls, but fails significantly in architectural detailing. Every piece of furniture is a generic blocky heuristic that lacks the form and material fidelity of the reference. Key elements like the dining set are missing, and the 'forest' is barely present.",
+    "error": null
+  }
+}

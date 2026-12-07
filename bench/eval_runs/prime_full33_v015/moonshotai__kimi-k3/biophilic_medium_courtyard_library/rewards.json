@@ -1,0 +1,85 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "moonshotai/kimi-k3",
+  "task_id": "biophilic_medium_courtyard_library",
+  "submitted_by_agent": true,
+  "provisional_scaffold_compliance": 1.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 1948,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.6062,
+    "reachable_cells": 157,
+    "total_interior_cells": 259,
+    "inaccessible_component_count": 10
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 6.0,
+      "spatial_interpretation": 5.0,
+      "visual_architectural_similarity": 4.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 6.0
+    },
+    "unweighted_mean_1_to_10": 5.0,
+    "detected_failure_modes": [
+      "missing_ceiling",
+      "heuristic_or_inaccurate_objects",
+      "unfinished_interior"
+    ],
+    "strengths": [
+      "Correct general linear layout",
+      "Successful implementation of the glass curtain wall"
+    ],
+    "defects": [
+      "Bookshelves are floating pockets rather than a structural grid",
+      "Roof/skylight is largely missing or incomplete",
+      "Floor material is checkered instead of polished concrete",
+      "Lack of ceiling closure in multiple views",
+      "Generic blocky furniture substitutes"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Captures the general layout with a glass wall, long desk, and bookshelves, but the bookshelves are floating inset pockets rather than a continuous grid."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Shows the cabinetry side; the 'countertop' is a thin layer of blocks and the cabinetry consists of repetitive wooden patterns."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Reveals a large blank white wall section and a lack of ceiling/roof structure in the upper left area."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows the rear wall; the bookshelves are sparse and the black void (likely a TV or hole) is an unplanned architectural gap."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Confirms the linear layout but shows the 'desk' is a series of disconnected blocks and the roof is largely missing or incomplete."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Reveals the build is an open shell with no proper roof/skylight system and significant gaps in the exterior envelope."
+      }
+    ],
+    "rationale": "The candidate captured the basic linear arrangement and the glass wall, but failed significantly on architectural detailing. The bookshelves are lazy heuristic substitutes (floating pockets) rather than a grid, the floor is the wrong pattern, and the roof/skylight is largely missing, as evidenced by the cutaway views. The result is a basic shell rather than a faithful architectural reconstruction.",
+    "error": null
+  }
+}

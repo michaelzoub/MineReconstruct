@@ -1,0 +1,83 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "moonshotai/kimi-k3",
+  "task_id": "art_deco_medium_chancery_rosewood_lounge",
+  "submitted_by_agent": false,
+  "provisional_scaffold_compliance": 0.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 2103,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.9583,
+    "reachable_cells": 322,
+    "total_interior_cells": 336,
+    "inaccessible_component_count": 14
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 5.0,
+      "spatial_interpretation": 6.0,
+      "visual_architectural_similarity": 4.0,
+      "completeness": 7.0,
+      "multi_view_coherence": 8.0
+    },
+    "unweighted_mean_1_to_10": 6.0,
+    "detected_failure_modes": [
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Correct interpretation of the coffered ceiling geometry",
+      "General color palette (dark wood, white, gold) is aligned"
+    ],
+    "defects": [
+      "Furniture is represented by oversized, monolithic blocks",
+      "Floor pattern is a generic checkerboard instead of geometric marble",
+      "Missing the slatted architectural screen",
+      "Lack of fluted/ribbed textures on walls",
+      "Bar counter lacks curvature and detail"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Captures the general layout with a coffered ceiling and dark walls, but furniture consists of monolithic beige blocks and lighting is oversized."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Shows the right-side wall with vertical dark wood and white upper frieze; the floor is a checkerboard pattern rather than the reference's geometric marble/rug combo."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Close-up of the bar area showing gold blocks and glass, but lacking the detailed shelving and brass trim of the reference."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows a brown door and the continuation of the checkerboard floor; the wall detailing is flat dark wood."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Reveals a very sparse interior with large gaps of empty space and blocky, oversized furniture placeholders."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the overall boxy structure; the exterior walls are inconsistent with the interior's intended luxury aesthetic."
+      }
+    ],
+    "rationale": "The candidate successfully captured the basic layout and the coffered ceiling, but failed significantly on the architectural detailing. Almost every piece of furniture and the flooring was reduced to a generic Minecraft heuristic (cubes for chairs, checkerboard for marble), losing the luxury aesthetic of the reference. The lack of the slatted screen and the blocky nature of the bar further reduce the architectural fidelity.",
+    "error": null
+  }
+}

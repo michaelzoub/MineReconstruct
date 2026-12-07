@@ -1,0 +1,84 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "z-ai/glm-5.4",
+  "task_id": "mid_century_easy_living_room",
+  "submitted_by_agent": true,
+  "provisional_scaffold_compliance": 1.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": false,
+    "block_count": 1154,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.7617,
+    "reachable_cells": 147,
+    "total_interior_cells": 193,
+    "inaccessible_component_count": 5
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 4.0,
+      "spatial_interpretation": 5.0,
+      "visual_architectural_similarity": 3.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 6.0
+    },
+    "unweighted_mean_1_to_10": 4.4,
+    "detected_failure_modes": [
+      "heuristic_or_inaccurate_objects",
+      "unfinished_interior",
+      "missing_primary_elements"
+    ],
+    "strengths": [
+      "Correct basic spatial arrangement of primary masses"
+    ],
+    "defects": [
+      "Extreme lack of detail",
+      "Use of generic block placeholders for complex furniture",
+      "Missing window frames and glass",
+      "Flat ceiling instead of sloped",
+      "Missing entire sections of the room (kitchenette/desk area)"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Basic layout is present with a white block mass for the fireplace and a red block for the chair, but lacks all fine detailing and material texture."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Shows the red chair as a crude blocky L-shape and the ceiling as simple planks; the walls are flat wood without the architectural depth of the reference."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Reveals the 'windows' are simply holes in the wall with no frames or glass, and the daybed is a flat black block mass."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "The coffee table is a crude glass box on fence posts, lacking the sculptural organic shape of the reference table."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Confirms a very simplistic rectangular room layout with basic block placements; no complex millwork or architectural zoning."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Shows the build is a basic shell; the 'windows' are open gaps, and the interior is sparsely populated with blocky approximations."
+      }
+    ],
+    "rationale": "The candidate captured the basic 'zoning' of the room but failed significantly on architectural execution. Every piece of furniture is a generic blocky heuristic, the windows are merely holes in the wall, and the sophisticated mid-century modern detailing is entirely absent. The build is a low-fidelity shell rather than a reconstruction.",
+    "error": null
+  }
+}

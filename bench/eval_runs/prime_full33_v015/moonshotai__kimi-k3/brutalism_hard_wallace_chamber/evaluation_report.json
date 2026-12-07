@@ -1,0 +1,560 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-07T17:08:16Z",
+  "model_id": "moonshotai/kimi-k3",
+  "model_slug": "moonshotai__kimi-k3",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "brutalism_hard_wallace_chamber",
+    "title": "Wallace Corporation Brutalist Chamber (Blade Runner 2049, Dennis Gassner)",
+    "style": "brutalism",
+    "style_label": "Brutalism",
+    "difficulty": "hard",
+    "room_type": "Executive chamber",
+    "bounds": {
+      "width": 22,
+      "height": 11,
+      "length": 20,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        21,
+        10,
+        19
+      ]
+    },
+    "max_blocks": 4096,
+    "canonical_spawn": [
+      10,
+      1,
+      17
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        10.5,
+        2.62,
+        17.5
+      ],
+      "look_at": [
+        10.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [
+      {
+        "file": "extra_references/perspective_01.jpg",
+        "description": "Wide architectural angle of the Wallace Corporation brutalist sanctum showing the monolithic floating platform surrounded by dark reflective water, stepping-stone walkway, warm golden caustic light rippling across the textured concrete walls, and circular overhead light aperture."
+      }
+    ],
+    "architectural_characteristics": [
+      "Monolithic windowless brutalist chamber enclosed by large-format paneled concrete/rammed-stone walls with crisp recessed joint lines",
+      "Centered deeply recessed square ceiling lightwell flooding the chamber with warm amber caustic light reflections",
+      "Two symmetrical monolithic block plinths flanking the rear wall, each topped with a slender vertical sculptural monolith",
+      "Wide cantilevered dark monolithic executive desk centered on a dark rectangular rug, paired with a sculptural pale chair behind and a curved lounge chair in the foreground corner",
+      "Stark symmetrical axial composition emphasizing negative space, heavy massing, and dramatic overhead warm illumination"
+    ],
+    "evaluation_criteria": [
+      "Must construct a grand single-level rectilinear monolithic chamber with seamless paneled stone/concrete walls and zero exterior windows",
+      "Ceiling must feature a centered deeply recessed rectangular skylight/lightwell serving as the primary warm amber light source",
+      "Rear wall must include the two symmetrical stepped concrete/stone corner plinths framing the central axial space",
+      "Central furniture ensemble must include the wide cantilevered dark executive desk resting over a dark rectangular floor rug with seating behind it and an accent chair in the foreground corner",
+      "Warm amber/ochre architectural lighting and dark monolithic proportions must remain cohesive and fully navigable across interior and cutaway views"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 9,
+    "tool_calls_count": 8,
+    "checkpoint_calls": 3,
+    "submitted_by_agent": true,
+    "rollout_error": null,
+    "prompt_tokens": 473179,
+    "completion_tokens": 72453,
+    "reasoning_tokens": 56586
+  },
+  "artifacts": {
+    "run_dir": "moonshotai__kimi-k3/brutalism_hard_wallace_chamber",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": null,
+    "entity_count": 0,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+    "model_id": "moonshotai/kimi-k3",
+    "task_id": "brutalism_hard_wallace_chamber",
+    "submitted_by_agent": true,
+    "provisional_scaffold_compliance": 1.0,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 1725,
+      "max_blocks": 4096,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 0,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 1,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 1.0,
+      "reachable_cells": 351,
+      "total_interior_cells": 351,
+      "inaccessible_component_count": 0
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 6.0,
+        "spatial_interpretation": 5.0,
+        "visual_architectural_similarity": 2.0,
+        "completeness": 8.0,
+        "multi_view_coherence": 9.0
+      },
+      "unweighted_mean_1_to_10": 6.0,
+      "detected_failure_modes": [
+        "heuristic_or_inaccurate_objects"
+      ],
+      "strengths": [
+        "Correct basic spatial layout of furniture",
+        "Correct placement of the rug and ceiling aperture"
+      ],
+      "defects": [
+        "Complete failure of material palette (wood instead of concrete)",
+        "Incorrect architectural style (rustic instead of brutalist)",
+        "Light effects modeled as physical blocks",
+        "Lack of detail in sculptural furniture",
+        "Scale feels too small and cramped"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Captures the basic layout with a central desk, rug, and ceiling lightwell, but uses wood textures instead of concrete and replaces caustic light with random glowing blocks."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals the walls are made of dark wood planks and patterned wood, completely missing the brutalist concrete aesthetic."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows a corner with mismatched wood and stone blocks, lacking the crisp recessed joint lines of the reference."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Confirms the use of generic wood planks for the walls and floor, failing the material requirement."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Shows the room is a simple box; the 'caustic light' on the wall is just a random arrangement of yellow/white blocks."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the overall scale is too small and the material palette is entirely incorrect (wood instead of concrete)."
+        }
+      ],
+      "rationale": "While the candidate correctly placed the primary elements (desk, rug, lightwell), it failed fundamentally on the architectural identity. Replacing monolithic brutalist concrete with wood planks completely destroys the visual similarity. Furthermore, attempting to represent caustic light reflections as physical yellow blocks is a poor technical choice that results in a cluttered, inaccurate appearance.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 1725,
+    "max_blocks": 4096,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        10,
+        1,
+        17
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 751,
+      "total_interior_cells": 351,
+      "reachable_cells": 351,
+      "unreachable_cells": 0,
+      "reachable_coverage_ratio": 1.0,
+      "inaccessible_component_count": 0,
+      "largest_inaccessible_component_cells": 0,
+      "inaccessible_bboxes": [],
+      "compute_ms": 27.755
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 8,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 46,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 138,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          10.5,
+          2.62,
+          17.5
+        ],
+        "look_at": [
+          10.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 33
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          11.5,
+          3.62,
+          1.5
+        ],
+        "look_at": [
+          15.732,
+          3.201,
+          5.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          15.5,
+          3.62,
+          13.5
+        ],
+        "look_at": [
+          19.732,
+          3.201,
+          17.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          6.5,
+          2.62,
+          15.5
+        ],
+        "look_at": [
+          2.268,
+          2.201,
+          19.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          11.0,
+          29.8,
+          10.5
+        ],
+        "look_at": [
+          11.0,
+          1.0,
+          10.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          43.0,
+          32.0,
+          41.0
+        ],
+        "look_at": [
+          11.0,
+          2.0,
+          10.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 6832.5,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/brutalism_hard_wallace_chamber/renders/01_reference_aligned.png",
+        "bytes": 476453,
+        "capture_ms": 645.23,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/brutalism_hard_wallace_chamber/renders/02_interior_coverage_1.png",
+        "bytes": 480517,
+        "capture_ms": 234.18,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/brutalism_hard_wallace_chamber/renders/03_interior_coverage_2.png",
+        "bytes": 357040,
+        "capture_ms": 225.43,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/brutalism_hard_wallace_chamber/renders/04_interior_coverage_3.png",
+        "bytes": 342417,
+        "capture_ms": 234.66,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/brutalism_hard_wallace_chamber/renders/05_top_down_cutaway.png",
+        "bytes": 431185,
+        "capture_ms": 241.17,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/brutalism_hard_wallace_chamber/renders/06_isometric_cutaway.png",
+        "bytes": 403918,
+        "capture_ms": 641.18,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 12.394,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 3941,
+      "completion_tokens": 1122,
+      "total_tokens": 5063
+    },
+    "individual_scores": {
+      "compositional_fidelity": 6.0,
+      "spatial_interpretation": 5.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 8.0,
+      "multi_view_coherence": 9.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Captures the basic layout with a central desk, rug, and ceiling lightwell, but uses wood textures instead of concrete and replaces caustic light with random glowing blocks."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals the walls are made of dark wood planks and patterned wood, completely missing the brutalist concrete aesthetic."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows a corner with mismatched wood and stone blocks, lacking the crisp recessed joint lines of the reference."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Confirms the use of generic wood planks for the walls and floor, failing the material requirement."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Shows the room is a simple box; the 'caustic light' on the wall is just a random arrangement of yellow/white blocks."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the overall scale is too small and the material palette is entirely incorrect (wood instead of concrete)."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Paneled concrete/rammed-stone walls",
+          "candidate_representation": "Dark wood planks and patterned wood blocks",
+          "verdict": "inaccurate",
+          "notes": "Used wood instead of concrete/stone, completely changing the architectural style from brutalist to rustic."
+        },
+        {
+          "reference_object": "Recessed square ceiling lightwell",
+          "candidate_representation": "Recessed area filled with yellow blocks",
+          "verdict": "heuristic_substitute",
+          "notes": "Basic block filling rather than a light source creating an atmospheric glow."
+        },
+        {
+          "reference_object": "Symmetrical monolithic block plinths",
+          "candidate_representation": "Small yellow block clusters",
+          "verdict": "inaccurate",
+          "notes": "Lack the scale, form, and monolithic presence of the reference plinths."
+        },
+        {
+          "reference_object": "Cantilevered dark executive desk",
+          "candidate_representation": "Wooden table with legs",
+          "verdict": "heuristic_substitute",
+          "notes": "A generic wooden table instead of a dark, heavy, cantilevered monolithic slab."
+        },
+        {
+          "reference_object": "Dark rectangular rug",
+          "candidate_representation": "Black wool/concrete floor area",
+          "verdict": "accurate",
+          "notes": "Correct placement and color."
+        },
+        {
+          "reference_object": "Sculptural pale chair",
+          "candidate_representation": "White block cluster",
+          "verdict": "heuristic_substitute",
+          "notes": "A crude blocky approximation that lacks the sculptural curve of the reference."
+        },
+        {
+          "reference_object": "Curved lounge chair",
+          "candidate_representation": "White block cluster",
+          "verdict": "heuristic_substitute",
+          "notes": "Generic blocky shape."
+        },
+        {
+          "reference_object": "Caustic light reflections on walls",
+          "candidate_representation": "Randomly placed yellow and white blocks",
+          "verdict": "inaccurate",
+          "notes": "Attempted to model light as physical blocks rather than using lighting/texture."
+        }
+      ],
+      "strengths": [
+        "Correct basic spatial layout of furniture",
+        "Correct placement of the rug and ceiling aperture"
+      ],
+      "defects": [
+        "Complete failure of material palette (wood instead of concrete)",
+        "Incorrect architectural style (rustic instead of brutalist)",
+        "Light effects modeled as physical blocks",
+        "Lack of detail in sculptural furniture",
+        "Scale feels too small and cramped"
+      ],
+      "detected_failure_modes": [
+        "heuristic_or_inaccurate_objects"
+      ],
+      "compositional_fidelity": 6.0,
+      "spatial_interpretation": 5.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 8.0,
+      "multi_view_coherence": 9.0,
+      "rationale": "While the candidate correctly placed the primary elements (desk, rug, lightwell), it failed fundamentally on the architectural identity. Replacing monolithic brutalist concrete with wood planks completely destroys the visual similarity. Furthermore, attempting to represent caustic light reflections as physical yellow blocks is a poor technical choice that results in a cluttered, inaccurate appearance."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 963.036,
+    "total_pipeline_s": 986.002
+  },
+  "inference_cost": {
+    "agent_model": "moonshotai/kimi-k3",
+    "agent_cost_usd": 1.926702,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001164,
+    "total_estimated_cost_usd": 1.927866
+  }
+}

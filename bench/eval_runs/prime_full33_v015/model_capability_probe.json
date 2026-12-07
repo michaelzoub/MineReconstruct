@@ -1,0 +1,80 @@
+{
+  "timestamp": "2026-12-07T15:45:38Z",
+  "endpoint": "https://api.pinference.ai/api/v1/",
+  "models": {
+    "z-ai/glm-5.3-flash": {
+      "in_catalog": false,
+      "serving": null,
+      "pricing": null,
+      "catalog_input_modalities": null,
+      "ok": false,
+      "image_supported": false,
+      "tool_call_emitted": false,
+      "error": "Error code: 404 - {'error': {'message': 'The model does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'param': None, 'code': 'model_not_found'}, 'request_id': 'b61078fa-b16b-4406-96c1-a4502a38728e', 'inference_id': 'b61078fa-b16b-4406-96c1-a4502a38728e'}",
+      "latency_s": 0.387
+    },
+    "z-ai/glm-5.3": {
+      "in_catalog": true,
+      "serving": "gateway",
+      "pricing": {
+        "input_usd_per_mtok": 1.4,
+        "output_usd_per_mtok": 4.4,
+        "cache_read_usd_per_mtok": null,
+        "cache_write_usd_per_mtok": null,
+        "effective_at": null
+      },
+      "catalog_input_modalities": null,
+      "ok": false,
+      "image_supported": false,
+      "tool_call_emitted": false,
+      "error": "Error code: 404 - {'error': {'message': 'No endpoints found that support image input', 'type': 'not_found_error', 'param': None, 'code': 'not_found'}, 'request_id': 'cc2289b8-de76-4db9-bdab-aa4b21bd0c3a', 'inference_id': 'cc2289b8-de76-4db9-bdab-aa4b21bd0c3a'}",
+      "latency_s": 0.115
+    },
+    "z-ai/glm-5.4": {
+      "in_catalog": true,
+      "serving": "hosted",
+      "pricing": {
+        "input_usd_per_mtok": 1.2,
+        "output_usd_per_mtok": 4,
+        "cache_read_usd_per_mtok": 0.22,
+        "cache_write_usd_per_mtok": 1.2,
+        "effective_at": null
+      },
+      "catalog_input_modalities": [
+        "text",
+        "image"
+      ],
+      "ok": true,
+      "image_supported": true,
+      "tool_call_emitted": false,
+      "tool_calls": [],
+      "content_preview": "I don't see an image attached to your message, so I can't determine the dominant color of the square. Could you please attach the image? Once it's uploaded, I'll call the `report_color` tool with the ",
+      "finish_reason": "stop",
+      "latency_s": 7.735
+    },
+    "moonshotai/kimi-k3": {
+      "in_catalog": true,
+      "serving": "gateway",
+      "pricing": {
+        "input_usd_per_mtok": 3.45,
+        "output_usd_per_mtok": 17.25,
+        "cache_read_usd_per_mtok": null,
+        "cache_write_usd_per_mtok": null,
+        "effective_at": null
+      },
+      "catalog_input_modalities": null,
+      "ok": true,
+      "image_supported": true,
+      "tool_call_emitted": true,
+      "tool_calls": [
+        {
+          "name": "report_color",
+          "arguments": "{\"color\": \"red\"}"
+        }
+      ],
+      "content_preview": "",
+      "finish_reason": "tool_calls",
+      "latency_s": 2.571
+    }
+  }
+}

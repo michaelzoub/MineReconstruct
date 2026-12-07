@@ -1,0 +1,85 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "moonshotai/kimi-k3",
+  "task_id": "bauhaus_hard_berlinische_vorkurs_gallery",
+  "submitted_by_agent": false,
+  "provisional_scaffold_compliance": 0.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 2773,
+    "max_blocks": 5990,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 1,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 2,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.8494,
+    "reachable_cells": 530,
+    "total_interior_cells": 624,
+    "inaccessible_component_count": 6
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 3.0,
+      "spatial_interpretation": 3.0,
+      "visual_architectural_similarity": 3.0,
+      "completeness": 2.0,
+      "multi_view_coherence": 5.0
+    },
+    "unweighted_mean_1_to_10": 3.2,
+    "detected_failure_modes": [
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects",
+      "empty_box",
+      "unfinished_interior"
+    ],
+    "strengths": [
+      "Correct basic color palette (white, orange, black)"
+    ],
+    "defects": [
+      "Missing entire second-floor mezzanine",
+      "Missing all glass elements (railings, balustrades)",
+      "Tables are bulky and lack the slender frame of the reference",
+      "Interior is an empty shell with minimal architectural detail",
+      "Lack of artwork and typographic elements on walls"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic attempt at the orange tables and white walls, but the tables are oversized wooden slabs and the layout is imprecise."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals a mostly empty white void with some black ceiling beams and a single white column; lacks the mezzanine and gallery detail."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows a plain white wall and a very basic staircase structure without railings or architectural detail."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows the orange tables from another angle; they appear as thick wooden blocks on dark legs, lacking the slender steel frame of the reference."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Confirms a very sparse interior; the 'gallery' is just a flat ceiling with no actual second-floor walkway or structural depth."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Reveals the build is essentially a hollow white box with a few floating elements and no mezzanine floor or complex architectural layering."
+      }
+    ],
+    "rationale": "The candidate failed to reconstruct the primary architectural feature of the reference: the double-height space with a mezzanine gallery. The build is essentially a hollow white box with oversized, blocky interpretations of the orange tables and a total absence of glass railings and exhibition details. While the color palette is roughly correct, the spatial complexity and architectural fidelity are extremely low.",
+    "error": null
+  }
+}

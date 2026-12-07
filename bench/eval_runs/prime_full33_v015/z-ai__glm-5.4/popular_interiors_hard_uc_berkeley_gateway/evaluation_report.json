@@ -1,0 +1,557 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-07T16:23:15Z",
+  "model_id": "z-ai/glm-5.4",
+  "model_slug": "z-ai__glm-5.4",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "popular_interiors_hard_uc_berkeley_gateway",
+    "title": "UC Berkeley \u2014 Barbara & Gerson Bakar Gateway Atrium (WEISS/MANFREDI + Gensler)",
+    "style": "popular_interiors",
+    "style_label": "Popular Interiors",
+    "difficulty": "hard",
+    "room_type": "University atrium",
+    "bounds": {
+      "width": 24,
+      "height": 16,
+      "length": 24,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        23,
+        15,
+        23
+      ]
+    },
+    "max_blocks": 7372,
+    "canonical_spawn": [
+      11,
+      1,
+      21
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        11.5,
+        2.62,
+        21.5
+      ],
+      "look_at": [
+        11.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [],
+    "architectural_characteristics": [
+      "Sculptural sinuous white curved atrium galleries with sleek vertical white metal balustrades rising toward an organic glazed ceiling skylight oculus",
+      "Sunken warm collaborative commons floored in bold horizontal stripes of amber, ochre, and burnt-orange tones, furnished with round pale-wood study tables and a sweeping curved orange banquette against warm timber paneling",
+      "Wide sweeping curved architectural stair cascading smoothly along the left edge from the ground concourse down into the sunken commons",
+      "Curved floor-to-ceiling glass curtain wall along the main concourse looking out to campus trees, contrasted with warm vertical wood wall cladding and cylindrical grey concrete columns"
+    ],
+    "evaluation_criteria": [
+      "Must construct a dramatic open central atrium framed by sinuous curved white upper gallery balconies with light railings beneath a bright curved overhead skylight",
+      "Lower sunken commons must feature warm striped orange/amber flooring, curved timber wall backing with an orange wraparound bench, and grouped round light-wood study tables",
+      "A sweeping stepped staircase must cleanly connect the main glazed concourse level down to the sunken commons floor",
+      "Main concourse perimeter must combine warm wood paneling, grey cylindrical columns, and a curved floor-to-ceiling glass window wall, with navigable stairs and galleries"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 8,
+    "tool_calls_count": 8,
+    "checkpoint_calls": 3,
+    "submitted_by_agent": true,
+    "rollout_error": null,
+    "prompt_tokens": 160541,
+    "completion_tokens": 24330,
+    "reasoning_tokens": 17968
+  },
+  "artifacts": {
+    "run_dir": "z-ai__glm-5.4/popular_interiors_hard_uc_berkeley_gateway",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": "entities.json",
+    "entity_count": 2,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+    "model_id": "z-ai/glm-5.4",
+    "task_id": "popular_interiors_hard_uc_berkeley_gateway",
+    "submitted_by_agent": true,
+    "provisional_scaffold_compliance": 1.0,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 3754,
+      "max_blocks": 7372,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 0,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 1,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 1.0,
+      "reachable_cells": 1260,
+      "total_interior_cells": 1260,
+      "inaccessible_component_count": 0
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 2.0,
+        "spatial_interpretation": 1.0,
+        "visual_architectural_similarity": 2.0,
+        "completeness": 2.0,
+        "multi_view_coherence": 4.0
+      },
+      "unweighted_mean_1_to_10": 2.2,
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects",
+        "missing_ceiling"
+      ],
+      "strengths": [
+        "Correct color palette for the flooring"
+      ],
+      "defects": [
+        "Complete absence of multi-level atrium architecture",
+        "Lack of curved geometry",
+        "Missing primary structural elements (stairs, galleries, columns)",
+        "Use of floating glowstone as a lazy lighting substitute",
+        "Extreme lack of detail in furniture and fixtures"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a low-fidelity attempt at the sunken commons with orange/yellow striped flooring and blocky sandstone structures; the ceiling is a flat white plane with floating glowstone."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals a largely empty white void with a small sunken area and floating glowstone clusters; lacks any of the curved gallery architecture."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows the sunken area from a distance, confirming the lack of verticality and the absence of the sweeping staircase and upper balconies."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Displays a flat white floor and wall with basic blue glass panes and floating glowstone; no architectural detail or structural complexity."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms the build is a simple rectangular box with a circular striped floor pattern in the center; completely misses the sinuous, organic layout of the reference."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Shows the entire structure as a shallow, single-story box with no upper levels, no atrium, and no curved galleries."
+        }
+      ],
+      "rationale": "The candidate failed to reconstruct the core architectural identity of the reference. It replaced a complex, multi-level organic atrium with a simple, single-story rectangular box. Almost all primary architectural elements\u2014the curved galleries, the sweeping stairs, and the oculus\u2014are entirely missing, leaving only a crude color-match of the floor.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 3754,
+    "max_blocks": 7372,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        11,
+        1,
+        21
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 1260,
+      "total_interior_cells": 1260,
+      "reachable_cells": 1260,
+      "unreachable_cells": 0,
+      "reachable_coverage_ratio": 1.0,
+      "inaccessible_component_count": 0,
+      "largest_inaccessible_component_cells": 0,
+      "inaccessible_bboxes": [],
+      "compute_ms": 74.037
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 3,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 58,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 137,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          11.5,
+          2.62,
+          21.5
+        ],
+        "look_at": [
+          11.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 33
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          22.5,
+          6.62,
+          21.5
+        ],
+        "look_at": [
+          18.268,
+          6.201,
+          17.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          22.5,
+          2.62,
+          1.5
+        ],
+        "look_at": [
+          18.268,
+          2.201,
+          5.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          14.5,
+          6.62,
+          1.5
+        ],
+        "look_at": [
+          10.268,
+          6.201,
+          5.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 34
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          12.0,
+          36.6,
+          12.5
+        ],
+        "look_at": [
+          12.0,
+          1.0,
+          12.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          47.0,
+          39.0,
+          47.0
+        ],
+        "look_at": [
+          12.0,
+          2.0,
+          12.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 7775.82,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/popular_interiors_hard_uc_berkeley_gateway/renders/01_reference_aligned.png",
+        "bytes": 596403,
+        "capture_ms": 1988.14,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/popular_interiors_hard_uc_berkeley_gateway/renders/02_interior_coverage_1.png",
+        "bytes": 462941,
+        "capture_ms": 329.25,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/popular_interiors_hard_uc_berkeley_gateway/renders/03_interior_coverage_2.png",
+        "bytes": 443522,
+        "capture_ms": 251.07,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/popular_interiors_hard_uc_berkeley_gateway/renders/04_interior_coverage_3.png",
+        "bytes": 469094,
+        "capture_ms": 334.97,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/popular_interiors_hard_uc_berkeley_gateway/renders/05_top_down_cutaway.png",
+        "bytes": 329190,
+        "capture_ms": 210.12,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/popular_interiors_hard_uc_berkeley_gateway/renders/06_isometric_cutaway.png",
+        "bytes": 376381,
+        "capture_ms": 636.28,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 18.066,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 3644,
+      "completion_tokens": 1161,
+      "total_tokens": 4805
+    },
+    "individual_scores": {
+      "compositional_fidelity": 2.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 2.0,
+      "multi_view_coherence": 4.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a low-fidelity attempt at the sunken commons with orange/yellow striped flooring and blocky sandstone structures; the ceiling is a flat white plane with floating glowstone."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals a largely empty white void with a small sunken area and floating glowstone clusters; lacks any of the curved gallery architecture."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows the sunken area from a distance, confirming the lack of verticality and the absence of the sweeping staircase and upper balconies."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Displays a flat white floor and wall with basic blue glass panes and floating glowstone; no architectural detail or structural complexity."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms the build is a simple rectangular box with a circular striped floor pattern in the center; completely misses the sinuous, organic layout of the reference."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Shows the entire structure as a shallow, single-story box with no upper levels, no atrium, and no curved galleries."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Sinuous white curved atrium galleries",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "The build is a single-story box; the entire multi-level gallery system is absent."
+        },
+        {
+          "reference_object": "Organic glazed ceiling skylight oculus",
+          "candidate_representation": "flat white ceiling with glowstone",
+          "verdict": "inaccurate",
+          "notes": "Replaced a complex organic skylight with a flat ceiling and floating light blocks."
+        },
+        {
+          "reference_object": "Sunken warm collaborative commons (striped flooring)",
+          "candidate_representation": "orange and yellow wool/concrete stripes",
+          "verdict": "heuristic_substitute",
+          "notes": "Captures the color but lacks the scale, depth, and architectural integration of the sunken area."
+        },
+        {
+          "reference_object": "Curved orange banquette",
+          "candidate_representation": "orange block strip",
+          "verdict": "heuristic_substitute",
+          "notes": "A simple line of orange blocks instead of a curved architectural bench."
+        },
+        {
+          "reference_object": "Round pale-wood study tables",
+          "candidate_representation": "sandstone cross-shapes",
+          "verdict": "inaccurate",
+          "notes": "Used blocky sandstone crosses that do not resemble round wooden tables."
+        },
+        {
+          "reference_object": "Sweeping curved architectural stair",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No staircase exists to connect levels, as there are no levels."
+        },
+        {
+          "reference_object": "Curved floor-to-ceiling glass curtain wall",
+          "candidate_representation": "flat blue glass panes",
+          "verdict": "inaccurate",
+          "notes": "Flat walls of blue glass instead of a curved, high-ceiling curtain wall."
+        },
+        {
+          "reference_object": "Cylindrical grey concrete columns",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No structural columns are present."
+        }
+      ],
+      "strengths": [
+        "Correct color palette for the flooring"
+      ],
+      "defects": [
+        "Complete absence of multi-level atrium architecture",
+        "Lack of curved geometry",
+        "Missing primary structural elements (stairs, galleries, columns)",
+        "Use of floating glowstone as a lazy lighting substitute",
+        "Extreme lack of detail in furniture and fixtures"
+      ],
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects",
+        "missing_ceiling"
+      ],
+      "compositional_fidelity": 2.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 2.0,
+      "multi_view_coherence": 4.0,
+      "rationale": "The candidate failed to reconstruct the core architectural identity of the reference. It replaced a complex, multi-level organic atrium with a simple, single-story rectangular box. Almost all primary architectural elements\u2014the curved galleries, the sweeping stairs, and the oculus\u2014are entirely missing, leaving only a crude color-match of the floor."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 183.592,
+    "total_pipeline_s": 214.53
+  },
+  "inference_cost": {
+    "agent_model": "z-ai/glm-5.4",
+    "agent_cost_usd": 0.161581,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001118,
+    "total_estimated_cost_usd": 0.162699
+  }
+}

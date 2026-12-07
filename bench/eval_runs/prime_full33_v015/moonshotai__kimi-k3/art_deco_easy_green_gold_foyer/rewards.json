@@ -1,0 +1,84 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "moonshotai/kimi-k3",
+  "task_id": "art_deco_easy_green_gold_foyer",
+  "submitted_by_agent": false,
+  "provisional_scaffold_compliance": 0.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 1762,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.9019,
+    "reachable_cells": 193,
+    "total_interior_cells": 214,
+    "inaccessible_component_count": 6
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 2.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 3.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 5.0
+    },
+    "unweighted_mean_1_to_10": 3.2,
+    "detected_failure_modes": [
+      "empty_box",
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Correct basic color palette (gold, green, white)"
+    ],
+    "defects": [
+      "Complete absence of arched architecture",
+      "Lack of furniture detail",
+      "Failure to replicate geometric wall motifs",
+      "Over-reliance on solid gold blocks for ceiling and trim",
+      "Simplistic boxy room geometry"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a room with white floors, gold block ceilings, and green block accents. A central table is made of black and gold blocks. No arches are present."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals a brown wooden wall section and a white/green grid wall. The gold and green color scheme is applied as flat bands rather than architectural detailing."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Close-up of a wall with a single brown block (possibly a mushroom or plant) as a placeholder for the sunburst motif. The table is a blocky black/gold mass."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows a corner with a green pillar and grid-like walls. The floor border is a simple line of gold and green blocks."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Confirms the room is a simple rectangular box with no arched colonnades or complex spatial depth. The layout is a basic perimeter of blocks."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Shows the overall structure as a hollow gold cube with a white interior. The architectural complexity of the reference is entirely missing."
+      }
+    ],
+    "rationale": "The candidate failed to capture any of the primary architectural features of the reference, most notably the arches and the intricate sunburst wall motifs. The build is essentially a hollow box with a basic color scheme, using generic block clusters as heuristic substitutes for all furniture and lighting. While the views are coherent, they consistently show a lack of architectural ambition and fidelity.",
+    "error": null
+  }
+}

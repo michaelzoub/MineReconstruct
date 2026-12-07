@@ -1,0 +1,84 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "z-ai/glm-5.4",
+  "task_id": "classical_easy_stucco_arch_salon",
+  "submitted_by_agent": true,
+  "provisional_scaffold_compliance": 1.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 2310,
+    "max_blocks": 4259,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.9757,
+    "reachable_cells": 361,
+    "total_interior_cells": 370,
+    "inaccessible_component_count": 5
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 3.0,
+      "spatial_interpretation": 4.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 5.0
+    },
+    "unweighted_mean_1_to_10": 3.6,
+    "detected_failure_modes": [
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects",
+      "empty_box"
+    ],
+    "strengths": [
+      "Basic layout of furniture zones is vaguely attempted"
+    ],
+    "defects": [
+      "Complete absence of neoclassical architectural detailing",
+      "Furniture reduced to primitive colored cubes",
+      "No arch geometry",
+      "Flat walls with no depth or relief",
+      "Incorrect material palette (pinkish walls instead of cream plaster)"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic room with a red blocky sofa, a wooden table made of fences/slabs, and a white wall with a crude white block protrusion attempting to mimic the archway."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals a blue sky window and a yellow blocky structure; the room lacks any neoclassical detailing or architectural depth."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows plain pinkish walls and dark wood floors with no molding, cornices, or decorative elements."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Close-up of a plain wall and a wooden fence post, confirming the absence of any carved relief or architectural detail."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Reveals a simple rectangular box with a few colored rugs and basic furniture blocks; the 'archway' is just a gap in a wall."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the build is a basic shell with no ceiling detail, no actual arch geometry, and extremely primitive furniture."
+      }
+    ],
+    "rationale": "The candidate failed to reconstruct any of the defining architectural features of the reference, such as the grand arch, the niches, or the cornices. Furniture is represented by generic colored wool blocks and basic wooden slabs, ignoring the French neoclassical style entirely. While the general placement of 'zones' is present, the visual and architectural execution is primitive and lacks any fidelity to the source.",
+    "error": null
+  }
+}

@@ -1,0 +1,576 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-07T17:08:58Z",
+  "model_id": "moonshotai/kimi-k3",
+  "model_slug": "moonshotai__kimi-k3",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "bauhaus_easy_concrete_beam_dining",
+    "title": "Concrete-Beam & Primary-Accent Bauhaus Dining Studio",
+    "style": "bauhaus",
+    "style_label": "Bauhaus",
+    "difficulty": "easy",
+    "room_type": "Minimalist dining studio",
+    "bounds": {
+      "width": 20,
+      "height": 9,
+      "length": 18,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        19,
+        8,
+        17
+      ]
+    },
+    "max_blocks": 4096,
+    "canonical_spawn": [
+      9,
+      1,
+      15
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        9.5,
+        2.62,
+        15.5
+      ],
+      "look_at": [
+        9.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [],
+    "architectural_characteristics": [
+      "Crisp white minimalist interior crossed overhead by heavy exposed raw-concrete structural ceiling beams",
+      "Warm vertical oak-paneled left wall contrasting against seamless matte white storage cabinetry and a recessed wall niche on the back wall",
+      "Long continuous pale-wood cantilevered table spanning from work-desk zone to dining zone, paired with wooden chairs featuring bold primary-red legs",
+      "Two vibrant primary-yellow conical pendant lamps suspended symmetrically over the dining end of the long table",
+      "Seamless white floor with a low grey sofa, sculptural low coffee table, and two sleek black-shell accent chairs in the foreground"
+    ],
+    "evaluation_criteria": [
+      "Must construct a bright white room with exposed grey concrete ceiling beams and a warm wood accent wall on the left",
+      "Centerpiece must be a long continuous light-wood table with red-accented dining chairs on the right and a desk chair on the left",
+      "Two yellow hanging pendant lights must be suspended over the dining section of the table",
+      "Foreground seating (grey sofa, low coffee table, black chairs) and open white floor circulation must be clean and navigable"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 10,
+    "tool_calls_count": 8,
+    "checkpoint_calls": 3,
+    "submitted_by_agent": false,
+    "rollout_error": null,
+    "prompt_tokens": 504747,
+    "completion_tokens": 70536,
+    "reasoning_tokens": 61161
+  },
+  "artifacts": {
+    "run_dir": "moonshotai__kimi-k3/bauhaus_easy_concrete_beam_dining",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": "entities.json",
+    "entity_count": 5,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+    "model_id": "moonshotai/kimi-k3",
+    "task_id": "bauhaus_easy_concrete_beam_dining",
+    "submitted_by_agent": false,
+    "provisional_scaffold_compliance": 0.0,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 1384,
+      "max_blocks": 4096,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 0,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 0,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 0.9965,
+      "reachable_cells": 286,
+      "total_interior_cells": 287,
+      "inaccessible_component_count": 1
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 7.0,
+        "spatial_interpretation": 8.0,
+        "visual_architectural_similarity": 5.0,
+        "completeness": 8.0,
+        "multi_view_coherence": 9.0
+      },
+      "unweighted_mean_1_to_10": 7.4,
+      "detected_failure_modes": [
+        "heuristic_or_inaccurate_objects"
+      ],
+      "strengths": [
+        "Correct overall spatial layout",
+        "Accurate material choice for walls and ceiling beams",
+        "Correct placement of the primary long table"
+      ],
+      "defects": [
+        "Furniture is reduced to primitive block shapes",
+        "Missing critical color accents (red chair legs)",
+        "Sofa color is incorrect (purple instead of grey)",
+        "Lack of detailing on pendant lights and cabinetry"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Captures the basic layout with the long table, yellow lights, and wood wall, but the furniture is blocky and lacks detail."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Shows the table from the opposite side; reveals the 'chairs' are just wooden blocks and the sofa is represented by dark purple blocks."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "A view of a blank corner showing plain white walls and floor with no architectural detail."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows the wood wall and white cabinetry area; the cabinetry is represented by simple white blocks with a red line."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms the spatial layout; the 'sofa' and 'chairs' are scattered dark blocks, and the dining chairs are simple block protrusions."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Shows the overall shell; the concrete beam is a single thick grey slab and the interior is largely empty of detailed furniture."
+        }
+      ],
+      "rationale": "The candidate successfully reconstructed the architectural shell and spatial layout of the room. However, the interior furnishing is extremely poor, relying on generic block heuristics (cubes for chairs and lamps) and incorrect colors for the sofa. While the 3D coherence is high, the visual fidelity of the objects is very low.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 1384,
+    "max_blocks": 4096,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        9,
+        1,
+        15
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 287,
+      "total_interior_cells": 287,
+      "reachable_cells": 286,
+      "unreachable_cells": 1,
+      "reachable_coverage_ratio": 0.9965,
+      "inaccessible_component_count": 1,
+      "largest_inaccessible_component_cells": 1,
+      "inaccessible_bboxes": [
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              12,
+              5,
+              1
+            ],
+            "max": [
+              12,
+              5,
+              1
+            ]
+          }
+        }
+      ],
+      "compute_ms": 12.168
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 7,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 54,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 135,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          9.5,
+          2.62,
+          15.5
+        ],
+        "look_at": [
+          9.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 32
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          2.5,
+          2.62,
+          1.5
+        ],
+        "look_at": [
+          6.732,
+          2.201,
+          5.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          13.5,
+          2.62,
+          12.5
+        ],
+        "look_at": [
+          17.732,
+          2.201,
+          16.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          14.5,
+          2.62,
+          5.5
+        ],
+        "look_at": [
+          10.268,
+          2.201,
+          1.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 33
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          10.0,
+          26.0,
+          9.5
+        ],
+        "look_at": [
+          10.0,
+          1.0,
+          9.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          39.0,
+          28.0,
+          37.0
+        ],
+        "look_at": [
+          10.0,
+          2.0,
+          9.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 7200.09,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/bauhaus_easy_concrete_beam_dining/renders/01_reference_aligned.png",
+        "bytes": 405030,
+        "capture_ms": 1900.43,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/bauhaus_easy_concrete_beam_dining/renders/02_interior_coverage_1.png",
+        "bytes": 421896,
+        "capture_ms": 298.2,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/bauhaus_easy_concrete_beam_dining/renders/03_interior_coverage_2.png",
+        "bytes": 251342,
+        "capture_ms": 231.35,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/bauhaus_easy_concrete_beam_dining/renders/04_interior_coverage_3.png",
+        "bytes": 388420,
+        "capture_ms": 234.58,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/bauhaus_easy_concrete_beam_dining/renders/05_top_down_cutaway.png",
+        "bytes": 390728,
+        "capture_ms": 231.58,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/bauhaus_easy_concrete_beam_dining/renders/06_isometric_cutaway.png",
+        "bytes": 312704,
+        "capture_ms": 619.84,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 19.133,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 3616,
+      "completion_tokens": 1115,
+      "total_tokens": 4731
+    },
+    "individual_scores": {
+      "compositional_fidelity": 7.0,
+      "spatial_interpretation": 8.0,
+      "visual_architectural_similarity": 5.0,
+      "completeness": 8.0,
+      "multi_view_coherence": 9.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Captures the basic layout with the long table, yellow lights, and wood wall, but the furniture is blocky and lacks detail."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Shows the table from the opposite side; reveals the 'chairs' are just wooden blocks and the sofa is represented by dark purple blocks."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "A view of a blank corner showing plain white walls and floor with no architectural detail."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows the wood wall and white cabinetry area; the cabinetry is represented by simple white blocks with a red line."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms the spatial layout; the 'sofa' and 'chairs' are scattered dark blocks, and the dining chairs are simple block protrusions."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Shows the overall shell; the concrete beam is a single thick grey slab and the interior is largely empty of detailed furniture."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "exposed raw-concrete ceiling beams",
+          "candidate_representation": "grey concrete blocks",
+          "verdict": "accurate",
+          "notes": "Correctly placed and colored."
+        },
+        {
+          "reference_object": "vertical oak-paneled left wall",
+          "candidate_representation": "oak planks",
+          "verdict": "accurate",
+          "notes": "Correct material and placement."
+        },
+        {
+          "reference_object": "long continuous pale-wood table",
+          "candidate_representation": "oak planks",
+          "verdict": "accurate",
+          "notes": "Correct scale and placement."
+        },
+        {
+          "reference_object": "wooden chairs with red legs",
+          "candidate_representation": "oak block protrusions",
+          "verdict": "heuristic_substitute",
+          "notes": "Generic blocky shapes; red legs are completely missing."
+        },
+        {
+          "reference_object": "yellow conical pendant lamps",
+          "candidate_representation": "yellow concrete/wool blocks",
+          "verdict": "heuristic_substitute",
+          "notes": "Simple cubes instead of conical lamps."
+        },
+        {
+          "reference_object": "grey sofa",
+          "candidate_representation": "dark purple/black blocks",
+          "verdict": "inaccurate",
+          "notes": "Wrong color and lacks any sofa-like form."
+        },
+        {
+          "reference_object": "black-shell accent chairs",
+          "candidate_representation": "single black blocks",
+          "verdict": "heuristic_substitute",
+          "notes": "Represented by single blocks on the floor."
+        },
+        {
+          "reference_object": "low sculptural coffee table",
+          "candidate_representation": "grey block platform",
+          "verdict": "heuristic_substitute",
+          "notes": "A simple flat grey rectangle."
+        },
+        {
+          "reference_object": "white storage cabinetry/niche",
+          "candidate_representation": "white blocks with red accents",
+          "verdict": "heuristic_substitute",
+          "notes": "Very basic block representation."
+        }
+      ],
+      "strengths": [
+        "Correct overall spatial layout",
+        "Accurate material choice for walls and ceiling beams",
+        "Correct placement of the primary long table"
+      ],
+      "defects": [
+        "Furniture is reduced to primitive block shapes",
+        "Missing critical color accents (red chair legs)",
+        "Sofa color is incorrect (purple instead of grey)",
+        "Lack of detailing on pendant lights and cabinetry"
+      ],
+      "detected_failure_modes": [
+        "heuristic_or_inaccurate_objects"
+      ],
+      "compositional_fidelity": 7.0,
+      "spatial_interpretation": 8.0,
+      "visual_architectural_similarity": 5.0,
+      "completeness": 8.0,
+      "multi_view_coherence": 9.0,
+      "rationale": "The candidate successfully reconstructed the architectural shell and spatial layout of the room. However, the interior furnishing is extremely poor, relying on generic block heuristics (cubes for chairs and lamps) and incorrect colors for the sofa. While the 3D coherence is high, the visual fidelity of the objects is very low."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 959.864,
+    "total_pipeline_s": 991.019
+  },
+  "inference_cost": {
+    "agent_model": "moonshotai/kimi-k3",
+    "agent_cost_usd": 2.081776,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001097,
+    "total_estimated_cost_usd": 2.082872
+  }
+}

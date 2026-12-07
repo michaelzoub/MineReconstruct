@@ -1,0 +1,83 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "moonshotai/kimi-k3",
+  "task_id": "japanese_easy_enkoji_tatami_hall",
+  "submitted_by_agent": false,
+  "provisional_scaffold_compliance": 0.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 1656,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 1,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 2,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.8,
+    "reachable_cells": 244,
+    "total_interior_cells": 305,
+    "inaccessible_component_count": 6
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 4.0,
+      "spatial_interpretation": 4.0,
+      "visual_architectural_similarity": 3.0,
+      "completeness": 5.0,
+      "multi_view_coherence": 6.0
+    },
+    "unweighted_mean_1_to_10": 4.4,
+    "detected_failure_modes": [
+      "heuristic_or_inaccurate_objects",
+      "empty_box"
+    ],
+    "strengths": [
+      "Basic spatial layout of posts is maintained"
+    ],
+    "defects": [
+      "Incorrect color palette for flooring (bright green instead of straw)",
+      "Lack of architectural detail in walls and ceilings",
+      "Garden is a flat, low-effort wall of leaves",
+      "Missing key decorative elements like stone lanterns",
+      "Over-reliance on basic block heuristics"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic attempt at the layout with red carpet and green flooring, but the materials are fundamentally wrong and the garden is a wall of leaves."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals plain wooden plank walls and a generic flower pot; the flooring is a checkerboard of lime green and gray blocks."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Confirms the interior is a simple wooden box with minimal detailing and a single floating light source."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows the red carpet runner is just a strip of red wool and the 'garden' is a flat layer of leaf blocks."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Reveals a very simplistic grid of logs and planks; the floor pattern is haphazard and does not resemble tatami."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the build is a basic enclosed box with no architectural depth or complexity."
+      }
+    ],
+    "rationale": "The candidate captured the basic 'room with posts' layout but failed significantly on material fidelity and architectural detail. The tatami was replaced with an jarring lime-green checkerboard, and the garden is a generic wall of leaves lacking any of the reference's curated landscaping. The result is a primitive wooden box rather than a sophisticated Japanese temple interior.",
+    "error": null
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "moonshotai/kimi-k3",
+  "task_id": "mid_century_medium_conversation_pit",
+  "submitted_by_agent": false,
+  "provisional_scaffold_compliance": 0.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 1454,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.9961,
+    "reachable_cells": 253,
+    "total_interior_cells": 254,
+    "inaccessible_component_count": 1
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 5.0,
+      "spatial_interpretation": 6.0,
+      "visual_architectural_similarity": 4.0,
+      "completeness": 5.0,
+      "multi_view_coherence": 7.0
+    },
+    "unweighted_mean_1_to_10": 5.4,
+    "detected_failure_modes": [
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Correct basic layout of the sunken pit",
+      "Good interpretation of the slatted ceiling pattern"
+    ],
+    "defects": [
+      "Missing primary architectural feature (stone fireplace wall)",
+      "Chaotic and inconsistent material choice for the perimeter ledge",
+      "Over-reliance on generic Minecraft heuristics (bookshelves, single-block table)",
+      "Lack of detail in furniture modeling"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic attempt at the sunken pit and wood ceiling, but the scale is off and the 'coping ledge' is a jumbled mix of white and grey blocks."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals the sunken pit is a simple hole with black blocks for seating; the perimeter ledge is inconsistent and lacks a clean architectural line."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows a plain wood wall with a standard Minecraft bookshelf, completely missing the stone fireplace wall from the reference."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Confirms the lack of the fireplace wall and the use of generic bookshelves as a substitute for the reference's curated book stacks."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Shows the square geometry of the pit, but the surrounding floor is a chaotic checkerboard of grey/white blocks rather than a cohesive stone floor."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the build is a simple box; the fireplace wall is entirely missing, replaced by a flat wood wall with a bookshelf."
+      }
+    ],
+    "rationale": "The candidate successfully captured the basic spatial layout of the sunken pit and the ceiling pattern. However, it failed significantly on architectural detail, completely omitting the stone fireplace wall and replacing the sophisticated ledge and book arrangements with generic Minecraft heuristics and a messy block palette. While the 3D structure is coherent across views, it is an oversimplified version of the reference.",
+    "error": null
+  }
+}

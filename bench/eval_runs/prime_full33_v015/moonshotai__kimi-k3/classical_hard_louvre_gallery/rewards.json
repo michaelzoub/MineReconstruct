@@ -1,0 +1,85 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "moonshotai/kimi-k3",
+  "task_id": "classical_hard_louvre_gallery",
+  "submitted_by_agent": true,
+  "provisional_scaffold_compliance": 1.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 2748,
+    "max_blocks": 6272,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.6239,
+    "reachable_cells": 443,
+    "total_interior_cells": 710,
+    "inaccessible_component_count": 4
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 4.0,
+      "spatial_interpretation": 3.0,
+      "visual_architectural_similarity": 3.0,
+      "completeness": 3.0,
+      "multi_view_coherence": 6.0
+    },
+    "unweighted_mean_1_to_10": 3.8,
+    "detected_failure_modes": [
+      "missing_ceiling",
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Correct basic color palette for walls and baseboards",
+      "Basic spatial layout of columns and central seating is present"
+    ],
+    "defects": [
+      "Complete absence of the barrel vault ceiling",
+      "Missing all artwork/paintings from the walls",
+      "Lack of architectural detail on columns (no capitals)",
+      "Floor pattern is overly simplified",
+      "Build is significantly shorter than the reference gallery"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic attempt at the gallery layout with a purple blocky sofa, grey walls, and gold-topped columns, but lacks the arched vault and painting details."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Close-up reveals flat grey walls with no paintings, simple white columns with gold blocks, and a basic brown baseboard."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Confirms the absence of wall art and the use of simple blocky geometry for architectural details."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows a random black and white block structure on the right, which does not exist in the reference."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Reveals a completely flat ceiling (no barrel vault) and a very short, truncated version of the gallery."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the build is a shallow box with no architectural depth, missing the vaulted roof and the extensive length of the original gallery."
+      }
+    ],
+    "rationale": "The candidate captured the basic color scheme and the general placement of a few elements, but failed on almost every major architectural requirement. The most critical features\u2014the barrel vault, the skylight, and the paintings\u2014are either missing or reduced to primitive blocky substitutes. The result is a hollow, unfinished shell rather than a reconstruction of a monumental gallery.",
+    "error": null
+  }
+}

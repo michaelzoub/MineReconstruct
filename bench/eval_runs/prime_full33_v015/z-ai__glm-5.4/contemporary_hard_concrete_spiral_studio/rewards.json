@@ -1,0 +1,84 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "z-ai/glm-5.4",
+  "task_id": "contemporary_hard_concrete_spiral_studio",
+  "submitted_by_agent": false,
+  "provisional_scaffold_compliance": 0.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 1967,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 4,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.9471,
+    "reachable_cells": 215,
+    "total_interior_cells": 227,
+    "inaccessible_component_count": 8
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 3.0,
+      "spatial_interpretation": 3.0,
+      "visual_architectural_similarity": 3.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 6.0
+    },
+    "unweighted_mean_1_to_10": 3.8,
+    "detected_failure_modes": [
+      "heuristic_or_inaccurate_objects",
+      "missing_primary_elements"
+    ],
+    "strengths": [
+      "Correct basic color palette (grey, light wood, green)",
+      "Included plants in pots"
+    ],
+    "defects": [
+      "Complete lack of curved geometry",
+      "Spiral stairs are non-functional and non-spiral",
+      "Desk is a flat line instead of U-shaped",
+      "Heavy reliance on block-placeholders (wool for electronics)",
+      "Missing architectural detailing (shelves, mullions)"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic room with glass walls, a grey pillar, and a very simplified desk area. Lacks the curved architecture and complex spiral stairs of the reference."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Close-up of the desk area showing colored wool blocks as a placeholder for equipment and a simple wooden stair block as a chair."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows potted plants (leaf blocks in terracotta) along a flat glass wall."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows a grey pillar and some floating wooden planks attempting to represent stairs, but they are disconnected and linear rather than spiral."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Reveals a mostly empty room with a square layout, failing to capture the curved perimeter and the specific U-shaped desk arrangement."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the build is a simple box with a few interior elements; the 'spiral' stairs are just a few floating planks."
+      }
+    ],
+    "rationale": "The candidate failed to capture the defining architectural features of the reference, most notably the curved walls and the complex spiral staircase. The interior is reduced to a basic box with generic placeholders (wool blocks for a monitor, a stair for a chair) and lacks the sophisticated composition of the original studio. While the build is consistent across views, it is a very low-fidelity interpretation.",
+    "error": null
+  }
+}

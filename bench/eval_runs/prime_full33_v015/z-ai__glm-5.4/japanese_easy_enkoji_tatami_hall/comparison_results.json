@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "comparison_sheet": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/japanese_easy_enkoji_tatami_hall/comparison_eval_vs_showcase.png",
+  "evaluation_dir": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/japanese_easy_enkoji_tatami_hall/comparison_evaluation",
+  "showcase_dir": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/japanese_easy_enkoji_tatami_hall/comparison_showcase",
+  "showcase_available": false,
+  "compose_only": false,
+  "evaluation_captures": [
+    {
+      "name": "01_reference_aligned",
+      "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/japanese_easy_enkoji_tatami_hall/comparison_evaluation/01_reference_aligned.png",
+      "bytes": 570430,
+      "capture_ms": 1971.36,
+      "role": "reference_aligned"
+    },
+    {
+      "name": "02_interior_coverage_1",
+      "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/japanese_easy_enkoji_tatami_hall/comparison_evaluation/02_interior_coverage_1.png",
+      "bytes": 594697,
+      "capture_ms": 334.72,
+      "role": "interior_coverage"
+    },
+    {
+      "name": "03_interior_coverage_2",
+      "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/japanese_easy_enkoji_tatami_hall/comparison_evaluation/03_interior_coverage_2.png",
+      "bytes": 454787,
+      "capture_ms": 314.6,
+      "role": "interior_coverage"
+    }
+  ],
+  "errors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

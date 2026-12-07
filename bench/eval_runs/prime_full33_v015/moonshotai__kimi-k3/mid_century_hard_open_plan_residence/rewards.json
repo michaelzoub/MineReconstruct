@@ -1,0 +1,84 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "moonshotai/kimi-k3",
+  "task_id": "mid_century_hard_open_plan_residence",
+  "submitted_by_agent": false,
+  "provisional_scaffold_compliance": 0.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 1715,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.9721,
+    "reachable_cells": 348,
+    "total_interior_cells": 358,
+    "inaccessible_component_count": 6
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 5.0,
+      "spatial_interpretation": 6.0,
+      "visual_architectural_similarity": 4.0,
+      "completeness": 5.0,
+      "multi_view_coherence": 7.0
+    },
+    "unweighted_mean_1_to_10": 5.4,
+    "detected_failure_modes": [
+      "heuristic_or_inaccurate_objects",
+      "unfinished_interior"
+    ],
+    "strengths": [
+      "Correct basic zoning of dining and living areas",
+      "Successful implementation of the large glass perimeter"
+    ],
+    "defects": [
+      "Furniture is overly bulky and lacks architectural detail",
+      "Walls are flat grey with no texture or paneling",
+      "Dining table is rectangular instead of circular",
+      "Large areas of the room are completely empty and devoid of detail",
+      "Lack of ceiling detail beyond simple recessed lights"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic layout with glass walls and some furniture, but the scale is off and the bookshelf is barely visible on the far right."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals a large, mostly empty wooden floor area and a dining table that is overly bulky and lacks the circular form of the reference."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Close-up of the bookshelf showing a mix of bookshelves and solid blocks; the structural integration with the wall is poor."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows a completely bare corner with a single door, indicating a lack of architectural detail in the rear of the room."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Confirms a very sparse layout; the 'open plan' is mostly empty space with poorly proportioned furniture clusters."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Shows the overall shell; the walls are flat grey and the interior lacks the sophisticated mid-century detailing of the reference."
+      }
+    ],
+    "rationale": "The candidate captures the basic layout and the glass walls, but fails significantly on the architectural detailing. Almost all furniture consists of generic Minecraft heuristics (blocky chairs/tables) that ignore the slim, elegant mid-century modern aesthetic of the reference. The interior is largely an empty shell with flat grey walls, lacking the warmth and material richness of the original teak and walnut interior.",
+    "error": null
+  }
+}

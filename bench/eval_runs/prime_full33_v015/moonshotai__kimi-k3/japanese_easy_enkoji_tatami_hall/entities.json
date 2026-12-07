@@ -1,0 +1,12 @@
+[
+  {
+    "entity_type": "minecraft:painting",
+    "x": 9.0,
+    "y": 3.0,
+    "z": 16.0,
+    "facing": "north",
+    "properties": {
+      "variant": "minecraft:wanderer"
+    }
+  }
+]

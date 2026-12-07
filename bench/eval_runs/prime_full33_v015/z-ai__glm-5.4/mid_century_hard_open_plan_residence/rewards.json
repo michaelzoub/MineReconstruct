@@ -1,0 +1,84 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "z-ai/glm-5.4",
+  "task_id": "mid_century_hard_open_plan_residence",
+  "submitted_by_agent": true,
+  "provisional_scaffold_compliance": 0.8,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 1772,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 2,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.9193,
+    "reachable_cells": 353,
+    "total_interior_cells": 384,
+    "inaccessible_component_count": 6
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 4.5,
+      "spatial_interpretation": 5.0,
+      "visual_architectural_similarity": 3.5,
+      "completeness": 4.0,
+      "multi_view_coherence": 7.0
+    },
+    "unweighted_mean_1_to_10": 4.8,
+    "detected_failure_modes": [
+      "heuristic_or_inaccurate_objects",
+      "missing_primary_elements"
+    ],
+    "strengths": [
+      "Correct general layout of the open-plan space",
+      "Successful implementation of the glass perimeter walls"
+    ],
+    "defects": [
+      "Oversized and incorrectly shaped dining table",
+      "Missing dining chairs and lighting fixtures",
+      "Lack of furniture detail (heuristic substitutes used for all seating)",
+      "Missing wall decor and accessories",
+      "Poor scale of interior furniture relative to the room"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a dining table in the foreground and glass walls in the background; the scale of the table is oversized and blocky."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals the bookshelf wall and a low wooden bench/sofa; the room feels cavernous and lacks the detailed furniture of the reference."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows the glass perimeter and a low wooden seat; the black framing around the windows is overly thick and lacks the slim mullions of the reference."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows a white wall and the dining table; confirms the lack of wall decor or architectural detailing on the side walls."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Confirms a very sparse layout with a few blocky furniture clusters and a large empty floor area."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Shows the overall shell; the room is a basic box with a bookshelf wall and glass walls, lacking the sophisticated mid-century interior design."
+      }
+    ],
+    "rationale": "The candidate captures the basic shell and layout of the room, including the glass walls and bookshelf area. However, the interior is severely lacking in detail, relying on blocky heuristic substitutes for furniture and omitting key elements like chairs, the lamp, and wall art. The dining table is particularly inaccurate in both shape and scale.",
+    "error": null
+  }
+}

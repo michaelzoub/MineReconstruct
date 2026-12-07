@@ -1,0 +1,588 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-07T17:04:49Z",
+  "model_id": "moonshotai/kimi-k3",
+  "model_slug": "moonshotai__kimi-k3",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "brutalism_medium_kimbell_gallery",
+    "title": "Kimbell Art Museum Vaulted Concrete Gallery (Louis I. Kahn, Fort Worth, 1972)",
+    "style": "brutalism",
+    "style_label": "Brutalism",
+    "difficulty": "medium",
+    "room_type": "Vaulted concrete gallery",
+    "bounds": {
+      "width": 22,
+      "height": 11,
+      "length": 24,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        21,
+        10,
+        23
+      ]
+    },
+    "max_blocks": 4646,
+    "canonical_spawn": [
+      10,
+      1,
+      21
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        10.5,
+        2.62,
+        21.5
+      ],
+      "look_at": [
+        10.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [
+      {
+        "file": "extra_references/perspective_01.jpg",
+        "description": "Perpendicular gallery view showing the travertine floor walkway channels, freestanding white partition panels, glazed sculpture pedestal, and repeating cycloid concrete vaults."
+      },
+      {
+        "file": "extra_references/perspective_02.jpg",
+        "description": "Axial view along a concrete vault bay terminating in a semicircular glass lunette and floor-to-ceiling windows framing a green courtyard with sculpture."
+      }
+    ],
+    "architectural_characteristics": [
+      "Parallel cycloid raw-concrete barrel vaults split continuously down the crown by narrow linear skylights fitted with perforated aluminum daylight diffusers",
+      "Warm Roman travertine stone infill walls and flat concrete ceiling channels separating adjacent vaulted gallery bays",
+      "Warm white-oak wood strip gallery flooring bordered cleanly by travertine stone circulation bands beneath the structural channels",
+      "Minimalist freestanding exhibition partitions, solitary glass-capped sculpture pedestals, and a glazed arched end wall opening onto a tranquil green sculpture courtyard"
+    ],
+    "evaluation_criteria": [
+      "Ceiling must consist of true curved raw grey concrete barrel vaults featuring continuous linear skylight channels down the apex",
+      "Walls must pair pale warm travertine/limestone masonry with crisp freestanding exhibition partitions and minimal framed paintings",
+      "Floor must combine warm oak planks inside the gallery bays with pale grey-beige stone borders along the structural bay lines",
+      "Gallery must include a glazed lunette/courtyard end opening and wide, serene, uncluttered circulation across multiple bays"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 10,
+    "tool_calls_count": 16,
+    "checkpoint_calls": 3,
+    "submitted_by_agent": false,
+    "rollout_error": null,
+    "prompt_tokens": 547767,
+    "completion_tokens": 83108,
+    "reasoning_tokens": 67037
+  },
+  "artifacts": {
+    "run_dir": "moonshotai__kimi-k3/brutalism_medium_kimbell_gallery",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": "entities.json",
+    "entity_count": 10,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+    "model_id": "moonshotai/kimi-k3",
+    "task_id": "brutalism_medium_kimbell_gallery",
+    "submitted_by_agent": false,
+    "provisional_scaffold_compliance": 0.0,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 2936,
+      "max_blocks": 4646,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 0,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 0,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 0.9636,
+      "reachable_cells": 424,
+      "total_interior_cells": 440,
+      "inaccessible_component_count": 1
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 3.0,
+        "spatial_interpretation": 3.0,
+        "visual_architectural_similarity": 2.0,
+        "completeness": 4.0,
+        "multi_view_coherence": 6.0
+      },
+      "unweighted_mean_1_to_10": 3.6,
+      "detected_failure_modes": [
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects",
+        "empty_box"
+      ],
+      "strengths": [
+        "Correct basic floor material",
+        "Basic spatial layout of partitions"
+      ],
+      "defects": [
+        "Complete absence of curved vault geometry",
+        "Missing the courtyard and glazed lunette",
+        "Extremely low-effort 'paintings' using gold blocks",
+        "Missing floor detailing (stone bands)",
+        "Ceiling is a flat slab rather than a structural vault"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a basic room with a flat ceiling, wood floors, and gold-bordered 'paintings' made of colored blocks. A glass box is present but lacks a sculpture."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Confirms the ceiling is a flat slab with a central black strip and end rods, not a curved vault. Walls are plain sand-colored blocks."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Close-up of a 'painting' showing it is simply a 3x3 grid of gold blocks surrounding random colored blocks."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows a corner of the room; the ceiling is a simple stepped grey block structure, lacking any architectural curvature."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals the layout is a simple rectangle. The 'vaults' are actually just flat grey slabs on the sides."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the build is a basic box. There is no glazed lunette, no courtyard, and no complex geometry."
+        }
+      ],
+      "rationale": "The candidate failed to reconstruct the defining architectural features of the reference, most notably the curved concrete vaults and the glazed courtyard end wall. The interior is reduced to a simple box with generic block substitutes for art and lighting. While the build is consistent across views, it is a low-fidelity shell that ignores the complex geometry and material transitions of the original space.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 2936,
+    "max_blocks": 4646,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        10,
+        1,
+        21
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 440,
+      "total_interior_cells": 440,
+      "reachable_cells": 424,
+      "unreachable_cells": 16,
+      "reachable_coverage_ratio": 0.9636,
+      "inaccessible_component_count": 1,
+      "largest_inaccessible_component_cells": 16,
+      "inaccessible_bboxes": [
+        {
+          "cell_count": 16,
+          "bbox": {
+            "min": [
+              7,
+              4,
+              4
+            ],
+            "max": [
+              9,
+              5,
+              11
+            ]
+          }
+        }
+      ],
+      "compute_ms": 21.138
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 7,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 43,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 138,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          10.5,
+          2.62,
+          21.5
+        ],
+        "look_at": [
+          10.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 33
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          20.5,
+          2.62,
+          1.5
+        ],
+        "look_at": [
+          16.268,
+          2.201,
+          5.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          11.5,
+          2.62,
+          11.5
+        ],
+        "look_at": [
+          15.732,
+          2.201,
+          15.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          6.5,
+          2.62,
+          17.5
+        ],
+        "look_at": [
+          2.268,
+          2.201,
+          21.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          11.0,
+          31.6,
+          12.5
+        ],
+        "look_at": [
+          11.0,
+          1.0,
+          12.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          45.0,
+          34.0,
+          47.0
+        ],
+        "look_at": [
+          11.0,
+          2.0,
+          12.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 7582.77,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/brutalism_medium_kimbell_gallery/renders/01_reference_aligned.png",
+        "bytes": 484510,
+        "capture_ms": 1871.81,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/brutalism_medium_kimbell_gallery/renders/02_interior_coverage_1.png",
+        "bytes": 550554,
+        "capture_ms": 291.45,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/brutalism_medium_kimbell_gallery/renders/03_interior_coverage_2.png",
+        "bytes": 483599,
+        "capture_ms": 298.81,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/brutalism_medium_kimbell_gallery/renders/04_interior_coverage_3.png",
+        "bytes": 371690,
+        "capture_ms": 225.22,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/brutalism_medium_kimbell_gallery/renders/05_top_down_cutaway.png",
+        "bytes": 257868,
+        "capture_ms": 230.45,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/brutalism_medium_kimbell_gallery/renders/06_isometric_cutaway.png",
+        "bytes": 362519,
+        "capture_ms": 623.58,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 24.295,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 4201,
+      "completion_tokens": 1205,
+      "total_tokens": 5406
+    },
+    "individual_scores": {
+      "compositional_fidelity": 3.0,
+      "spatial_interpretation": 3.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 6.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a basic room with a flat ceiling, wood floors, and gold-bordered 'paintings' made of colored blocks. A glass box is present but lacks a sculpture."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Confirms the ceiling is a flat slab with a central black strip and end rods, not a curved vault. Walls are plain sand-colored blocks."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Close-up of a 'painting' showing it is simply a 3x3 grid of gold blocks surrounding random colored blocks."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows a corner of the room; the ceiling is a simple stepped grey block structure, lacking any architectural curvature."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals the layout is a simple rectangle. The 'vaults' are actually just flat grey slabs on the sides."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the build is a basic box. There is no glazed lunette, no courtyard, and no complex geometry."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Cycloid raw-concrete barrel vaults",
+          "candidate_representation": "Flat grey stone slabs with stepped edges",
+          "verdict": "inaccurate",
+          "notes": "Completely fails to capture the curved geometry of the vaults."
+        },
+        {
+          "reference_object": "Linear skylights with diffusers",
+          "candidate_representation": "Black strip with end rods/white blocks",
+          "verdict": "heuristic_substitute",
+          "notes": "A generic linear placeholder that does not resemble the architectural lighting system."
+        },
+        {
+          "reference_object": "Travertine stone walls",
+          "candidate_representation": "Sandstone/beige blocks",
+          "verdict": "heuristic_substitute",
+          "notes": "Generic block choice for a light-colored wall."
+        },
+        {
+          "reference_object": "White-oak wood strip flooring",
+          "candidate_representation": "Oak planks",
+          "verdict": "accurate",
+          "notes": "Standard Minecraft oak planks are a reasonable match for the wood flooring."
+        },
+        {
+          "reference_object": "Travertine circulation bands (floor)",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "The floor is a uniform wood surface with no stone borders."
+        },
+        {
+          "reference_object": "Framed paintings",
+          "candidate_representation": "Gold blocks surrounding colored blocks",
+          "verdict": "heuristic_substitute",
+          "notes": "Extremely lazy representation of art using gold blocks as frames."
+        },
+        {
+          "reference_object": "Glass-capped sculpture pedestals",
+          "candidate_representation": "White block base with glass panes",
+          "verdict": "heuristic_substitute",
+          "notes": "Basic box with glass; missing the actual sculpture inside."
+        },
+        {
+          "reference_object": "Glazed arched end wall / Courtyard",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "The build is a closed box; the primary architectural focal point is omitted."
+        },
+        {
+          "reference_object": "Freestanding exhibition partitions",
+          "candidate_representation": "White block wall",
+          "verdict": "accurate",
+          "notes": "Simple white wall used as a partition."
+        }
+      ],
+      "strengths": [
+        "Correct basic floor material",
+        "Basic spatial layout of partitions"
+      ],
+      "defects": [
+        "Complete absence of curved vault geometry",
+        "Missing the courtyard and glazed lunette",
+        "Extremely low-effort 'paintings' using gold blocks",
+        "Missing floor detailing (stone bands)",
+        "Ceiling is a flat slab rather than a structural vault"
+      ],
+      "detected_failure_modes": [
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects",
+        "empty_box"
+      ],
+      "compositional_fidelity": 3.0,
+      "spatial_interpretation": 3.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 6.0,
+      "rationale": "The candidate failed to reconstruct the defining architectural features of the reference, most notably the curved concrete vaults and the glazed courtyard end wall. The interior is reduced to a simple box with generic block substitutes for art and lighting. While the build is consistent across views, it is a low-fidelity shell that ignores the complex geometry and material transitions of the original space."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 1094.435,
+    "total_pipeline_s": 1131.278
+  },
+  "inference_cost": {
+    "agent_model": "moonshotai/kimi-k3",
+    "agent_cost_usd": 2.142123,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001244,
+    "total_estimated_cost_usd": 2.143367
+  }
+}

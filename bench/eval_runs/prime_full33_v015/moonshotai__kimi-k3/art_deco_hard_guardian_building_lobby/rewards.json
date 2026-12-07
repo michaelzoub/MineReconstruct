@@ -1,0 +1,84 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "moonshotai/kimi-k3",
+  "task_id": "art_deco_hard_guardian_building_lobby",
+  "submitted_by_agent": false,
+  "provisional_scaffold_compliance": 0.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 3431,
+    "max_blocks": 6406,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 3,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.9189,
+    "reachable_cells": 419,
+    "total_interior_cells": 456,
+    "inaccessible_component_count": 20
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 3.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 3.0,
+      "completeness": 5.0,
+      "multi_view_coherence": 6.0
+    },
+    "unweighted_mean_1_to_10": 3.8,
+    "detected_failure_modes": [
+      "empty_box",
+      "heuristic_or_inaccurate_objects",
+      "missing_primary_elements"
+    ],
+    "strengths": [
+      "Basic color palette alignment for the walls and ceiling"
+    ],
+    "defects": [
+      "Complete absence of barrel vault geometry",
+      "Lack of 3D depth in architectural elements (flat walls)",
+      "Crude blocky approximations of complex Art Deco curves and steps",
+      "Generic furniture substitutes",
+      "Simplified floor pattern"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic rectangular room with a flat, multicolored block ceiling and a simplified floor pattern. The arched window is replaced by a blocky, stepped black shape."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals flat walls with basic light-blue glass panes and a lack of the complex stepped Art Deco architectural detailing."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows a simple wooden stair/slab structure as a substitute for the marble security desk and a flat multicolored wall section."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows a large blue and purple block area attempting to represent the mosaic panel, but it lacks all detail and geometric form."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Confirms the room is a simple rectangular box with a flat ceiling, completely missing the barrel vault geometry."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the lack of architectural depth; the 'arches' are merely flat colored blocks on a flat wall."
+      }
+    ],
+    "rationale": "The candidate failed to interpret the most critical architectural feature: the barrel vault. The build is essentially a flat-ceilinged box with 2D color patterns applied to the walls, replacing complex Art Deco geometry with crude blocky heuristics. While the overall color scheme is vaguely present, the spatial and architectural fidelity is extremely low.",
+    "error": null
+  }
+}

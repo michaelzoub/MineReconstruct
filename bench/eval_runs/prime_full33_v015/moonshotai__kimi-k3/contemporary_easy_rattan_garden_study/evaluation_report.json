@@ -1,0 +1,599 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-07T19:33:21Z",
+  "model_id": "moonshotai/kimi-k3",
+  "model_slug": "moonshotai__kimi-k3",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "contemporary_easy_rattan_garden_study",
+    "title": "Woven-Rattan Ceiling Contemporary Garden Study",
+    "style": "contemporary",
+    "style_label": "Contemporary Architecture",
+    "difficulty": "easy",
+    "room_type": "Garden study",
+    "bounds": {
+      "width": 16,
+      "height": 9,
+      "length": 14,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        15,
+        8,
+        13
+      ]
+    },
+    "max_blocks": 4096,
+    "canonical_spawn": [
+      7,
+      1,
+      11
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        7.5,
+        2.62,
+        11.5
+      ],
+      "look_at": [
+        7.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [],
+    "architectural_characteristics": [
+      "Warm textured woven-rattan / cane ceiling framed by slim dark-green/black structural perimeter steel beams",
+      "Crisp matte-white rear feature wall fitted with three horizontal dark-bracketed wall shelves displaying books on the left and sculptural earth-toned ceramics on the right",
+      "Wide dark-framed floor-to-ceiling sliding glass doors on both opposing side walls opening onto lush green trees",
+      "Clear dual-zone layout pairing a walnut writing desk with leather swivel chair on warm wood planks (left) and a low cream linen sofa over a pale woven rug (right)"
+    ],
+    "evaluation_criteria": [
+      "Ceiling must feature a distinct warm woven/textured tan plane framed by dark perimeter trim beams",
+      "Rear white wall must feature three long horizontal floating shelves populated with colorful books (left) and ceramic vessels (right)",
+      "Left and right side walls must incorporate tall dark-framed glass sliding doors opening onto outdoor greenery",
+      "Room must cleanly pair the wood desk + chair workspace on the left with a cream sofa on a pale rug on the right, preserving wide navigable floor space"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 7,
+    "tool_calls_count": 11,
+    "checkpoint_calls": 2,
+    "submitted_by_agent": true,
+    "rollout_error": null,
+    "prompt_tokens": 306589,
+    "completion_tokens": 55868,
+    "reasoning_tokens": 44102
+  },
+  "artifacts": {
+    "run_dir": "moonshotai__kimi-k3/contemporary_easy_rattan_garden_study",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": "entities.json",
+    "entity_count": 1,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+    "model_id": "moonshotai/kimi-k3",
+    "task_id": "contemporary_easy_rattan_garden_study",
+    "submitted_by_agent": true,
+    "provisional_scaffold_compliance": 1.0,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 1238,
+      "max_blocks": 4096,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 0,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 0,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 0.9756,
+      "reachable_cells": 120,
+      "total_interior_cells": 123,
+      "inaccessible_component_count": 3
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 7.0,
+        "spatial_interpretation": 7.0,
+        "visual_architectural_similarity": 5.0,
+        "completeness": 9.0,
+        "multi_view_coherence": 9.0
+      },
+      "unweighted_mean_1_to_10": 7.4,
+      "detected_failure_modes": [
+        "heuristic_or_inaccurate_objects"
+      ],
+      "strengths": [
+        "Correct spatial zoning of desk and sofa",
+        "Accurate color palette for the walls and rug",
+        "Successful implementation of the three-tier shelving layout"
+      ],
+      "defects": [
+        "Furniture is represented by primitive block masses (heuristic substitutes)",
+        "Wall construction is too heavy (wood planks instead of slim frames)",
+        "Lack of architectural detail in the ceiling beams",
+        "Exterior leaf coverage is an addition not present in the reference"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Captures the general layout with the white wall, shelves, and sofa, but uses blocky, oversized representations for furniture."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Shows the side walls are made of dark wood planks with glass panes, which contradicts the reference's dark-framed sliding glass doors."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Reveals a ceiling with yellow-tan blocks and dark beams, and confirms the white sofa is a simple white block mass."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows the desk area and the white wall; the desk is a basic brown block construction."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms the room is a simple rectangular box with a white rug and basic furniture placement."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Shows the exterior walls are entirely covered in leaves, which is not in the reference."
+        }
+      ],
+      "rationale": "The candidate successfully mapped the layout and color scheme of the room, but relied heavily on generic Minecraft heuristics for all furniture and architectural details. The 'sliding glass doors' were interpreted as windows in thick wooden walls, and the furniture consists of simple block masses rather than modeled pieces. While structurally coherent across all views, it lacks the architectural refinement of the reference.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 1238,
+    "max_blocks": 4096,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        7,
+        1,
+        11
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 123,
+      "total_interior_cells": 123,
+      "reachable_cells": 120,
+      "unreachable_cells": 3,
+      "reachable_coverage_ratio": 0.9756,
+      "inaccessible_component_count": 3,
+      "largest_inaccessible_component_cells": 1,
+      "inaccessible_bboxes": [
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              2,
+              4,
+              8
+            ],
+            "max": [
+              2,
+              4,
+              8
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              7,
+              4,
+              3
+            ],
+            "max": [
+              7,
+              4,
+              3
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              13,
+              4,
+              10
+            ],
+            "max": [
+              13,
+              4,
+              10
+            ]
+          }
+        }
+      ],
+      "compute_ms": 8.406
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 7,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 55,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 128,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          7.5,
+          2.62,
+          11.5
+        ],
+        "look_at": [
+          7.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 30
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          7.5,
+          2.62,
+          8.5
+        ],
+        "look_at": [
+          3.268,
+          2.201,
+          12.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          4.5,
+          4.62,
+          4.5
+        ],
+        "look_at": [
+          10.485,
+          4.201,
+          4.5
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 33
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          2.5,
+          4.62,
+          5.5
+        ],
+        "look_at": [
+          8.485,
+          4.201,
+          5.5
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 30
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          8.0,
+          22.4,
+          7.5
+        ],
+        "look_at": [
+          8.0,
+          1.0,
+          7.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          31.0,
+          24.0,
+          29.0
+        ],
+        "look_at": [
+          8.0,
+          2.0,
+          7.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 5649.66,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/contemporary_easy_rattan_garden_study/renders/01_reference_aligned.png",
+        "bytes": 576221,
+        "capture_ms": 251.87,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/contemporary_easy_rattan_garden_study/renders/02_interior_coverage_1.png",
+        "bytes": 622640,
+        "capture_ms": 266.7,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/contemporary_easy_rattan_garden_study/renders/03_interior_coverage_2.png",
+        "bytes": 628088,
+        "capture_ms": 266.68,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/contemporary_easy_rattan_garden_study/renders/04_interior_coverage_3.png",
+        "bytes": 670463,
+        "capture_ms": 266.56,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/contemporary_easy_rattan_garden_study/renders/05_top_down_cutaway.png",
+        "bytes": 503306,
+        "capture_ms": 262.08,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/contemporary_easy_rattan_garden_study/renders/06_isometric_cutaway.png",
+        "bytes": 508089,
+        "capture_ms": 618.24,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 123.232,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 3627,
+      "completion_tokens": 1147,
+      "total_tokens": 4774
+    },
+    "individual_scores": {
+      "compositional_fidelity": 7.0,
+      "spatial_interpretation": 7.0,
+      "visual_architectural_similarity": 5.0,
+      "completeness": 9.0,
+      "multi_view_coherence": 9.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Captures the general layout with the white wall, shelves, and sofa, but uses blocky, oversized representations for furniture."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Shows the side walls are made of dark wood planks with glass panes, which contradicts the reference's dark-framed sliding glass doors."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Reveals a ceiling with yellow-tan blocks and dark beams, and confirms the white sofa is a simple white block mass."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows the desk area and the white wall; the desk is a basic brown block construction."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms the room is a simple rectangular box with a white rug and basic furniture placement."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Shows the exterior walls are entirely covered in leaves, which is not in the reference."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Woven-rattan ceiling with dark perimeter beams",
+          "candidate_representation": "Yellow-tan blocks with dark wood beams",
+          "verdict": "heuristic_substitute",
+          "notes": "Uses basic colored blocks to suggest the color scheme rather than attempting to model the texture or slim profile of the beams."
+        },
+        {
+          "reference_object": "White feature wall with three horizontal shelves",
+          "candidate_representation": "White wall with three rows of blocks/slabs",
+          "verdict": "accurate",
+          "notes": "Correctly placed and colored, though the shelves are thick blocks."
+        },
+        {
+          "reference_object": "Books and ceramics on shelves",
+          "candidate_representation": "Bookshelves and colored wool/concrete blocks",
+          "verdict": "heuristic_substitute",
+          "notes": "Uses standard Minecraft bookshelves and solid colored blocks as placeholders for ceramics."
+        },
+        {
+          "reference_object": "Floor-to-ceiling sliding glass doors",
+          "candidate_representation": "Glass panes set into dark wood plank walls",
+          "verdict": "inaccurate",
+          "notes": "The reference has thin frames and massive glass panels; the candidate built thick wooden walls with windows."
+        },
+        {
+          "reference_object": "Walnut writing desk",
+          "candidate_representation": "Brown wood block assembly",
+          "verdict": "heuristic_substitute",
+          "notes": "A generic blocky table that lacks the slim legs and profile of the walnut desk."
+        },
+        {
+          "reference_object": "Leather swivel chair",
+          "candidate_representation": "Brown block/stair assembly",
+          "verdict": "heuristic_substitute",
+          "notes": "Generic Minecraft chair heuristic."
+        },
+        {
+          "reference_object": "Cream linen sofa",
+          "candidate_representation": "White wool/quartz block mass",
+          "verdict": "heuristic_substitute",
+          "notes": "A simple white rectangular block mass instead of a modeled sofa."
+        },
+        {
+          "reference_object": "Pale woven rug",
+          "candidate_representation": "White carpet/wool area",
+          "verdict": "accurate",
+          "notes": "Correct placement and color."
+        }
+      ],
+      "strengths": [
+        "Correct spatial zoning of desk and sofa",
+        "Accurate color palette for the walls and rug",
+        "Successful implementation of the three-tier shelving layout"
+      ],
+      "defects": [
+        "Furniture is represented by primitive block masses (heuristic substitutes)",
+        "Wall construction is too heavy (wood planks instead of slim frames)",
+        "Lack of architectural detail in the ceiling beams",
+        "Exterior leaf coverage is an addition not present in the reference"
+      ],
+      "detected_failure_modes": [
+        "heuristic_or_inaccurate_objects"
+      ],
+      "compositional_fidelity": 7.0,
+      "spatial_interpretation": 7.0,
+      "visual_architectural_similarity": 5.0,
+      "completeness": 9.0,
+      "multi_view_coherence": 9.0,
+      "rationale": "The candidate successfully mapped the layout and color scheme of the room, but relied heavily on generic Minecraft heuristics for all furniture and architectural details. The 'sliding glass doors' were interpreted as windows in thick wooden walls, and the furniture consists of simple block masses rather than modeled pieces. While structurally coherent across all views, it lacks the architectural refinement of the reference."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 818.47,
+    "total_pipeline_s": 954.813
+  },
+  "inference_cost": {
+    "agent_model": "moonshotai/kimi-k3",
+    "agent_cost_usd": 1.376311,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.00111,
+    "total_estimated_cost_usd": 1.377421
+  }
+}

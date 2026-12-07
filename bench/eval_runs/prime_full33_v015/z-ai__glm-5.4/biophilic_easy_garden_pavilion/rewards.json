@@ -1,0 +1,84 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "z-ai/glm-5.4",
+  "task_id": "biophilic_easy_garden_pavilion",
+  "submitted_by_agent": false,
+  "provisional_scaffold_compliance": 0.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 1164,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.9817,
+    "reachable_cells": 214,
+    "total_interior_cells": 218,
+    "inaccessible_component_count": 4
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 4.0,
+      "spatial_interpretation": 3.0,
+      "visual_architectural_similarity": 3.0,
+      "completeness": 5.0,
+      "multi_view_coherence": 7.0
+    },
+    "unweighted_mean_1_to_10": 4.4,
+    "detected_failure_modes": [
+      "heuristic_or_inaccurate_objects",
+      "missing_primary_elements"
+    ],
+    "strengths": [
+      "Correct basic room proportions",
+      "Correct placement of rear slit windows"
+    ],
+    "defects": [
+      "Missing gable roof geometry",
+      "Missing king-post truss structure",
+      "Incorrect pool color and geometry",
+      "Lack of exterior environment",
+      "Generic blocky substitutes for architectural details (niches, doors)"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic room with a blue pool, white walls, and a flat ceiling with wooden beams. Lacks the gable roof and king-post truss."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Confirms the absence of the pitched roof; the ceiling is flat. The pool is a simple blue rectangle without the stepped jade-green design."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows a plain white wall and a wooden block section, lacking any architectural detailing or the specific window/niche layout."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows blue glass blocks used for windows, but they are simple holes in the wall rather than French doors opening to a garden."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Reveals a simple rectangular box layout. The pool is a single deep blue pit without the complex stepped geometry of the reference."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the build is a flat-roofed box. The 'truss' is just a horizontal beam. No gable structure exists."
+      }
+    ],
+    "rationale": "The candidate failed to capture the most defining architectural feature of the reference: the pitched gable roof and king-post truss, opting instead for a flat-roofed box. While the basic layout and window placement are present, the interior details (pool steps, arched niches, French doors) are reduced to generic Minecraft heuristics. The lack of an exterior environment further diminishes the spatial fidelity.",
+    "error": null
+  }
+}

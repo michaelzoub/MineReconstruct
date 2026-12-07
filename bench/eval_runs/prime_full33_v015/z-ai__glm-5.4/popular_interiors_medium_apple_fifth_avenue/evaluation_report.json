@@ -1,0 +1,691 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-07T16:19:41Z",
+  "model_id": "z-ai/glm-5.4",
+  "model_slug": "z-ai__glm-5.4",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "popular_interiors_medium_apple_fifth_avenue",
+    "title": "Apple Fifth Avenue Flagship Hall (Foster + Partners, New York)",
+    "style": "popular_interiors",
+    "style_label": "Popular Interiors",
+    "difficulty": "medium",
+    "room_type": "Flagship retail hall",
+    "bounds": {
+      "width": 24,
+      "height": 11,
+      "length": 24,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        23,
+        10,
+        23
+      ]
+    },
+    "max_blocks": 5068,
+    "canonical_spawn": [
+      11,
+      1,
+      21
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        11.5,
+        2.62,
+        21.5
+      ],
+      "look_at": [
+        11.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [
+      {
+        "file": "extra_references/perspective_01.jpg",
+        "description": "Symmetrical axial view from the main floor showing the central spiral glass-and-steel staircase descending through the square skylight, flanked by indoor ficus trees, cylindrical columns, living green walls, and circular ceiling Sky Lenses."
+      }
+    ],
+    "architectural_characteristics": [
+      "Luminous subterranean flagship hall crowned by a sculpted white backlit ceiling punctured with symmetrical circular mirrored skylight oculi ('Sky Lenses') and a central square glass skylight",
+      "Monumental Forum wall clad in warm pale limestone hosting a huge flush black video screen fronted by grouped wooden cube Forum stools",
+      "Parallel rows of signature pale oak display tables arranged across a seamless bright cream terrazzo floor",
+      "Central spiral stainless-steel and glass staircase, paired indoor ficus trees in circular bench planters, brushed steel columns, and recessed living-plant side walls (visible across perspectives)"
+    ],
+    "evaluation_criteria": [
+      "Hall must feature pale warm-grey limestone walls with a prominent recessed black Forum display wall and wooden cube stools arranged cleanly in front",
+      "Seamless pale terrazzo floor must be organized with symmetrical parallel rows of minimalist light-oak display tables and wide navigable aisles",
+      "White ceiling must incorporate bright uniform illumination with circular skylight oculi and the central glass stairwell aperture",
+      "Secondary elements visible across perspectives (indoor trees in circular planters, sleek metallic columns, sculptural staircase) should integrate cohesively without cluttering floor circulation"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 7,
+    "tool_calls_count": 7,
+    "checkpoint_calls": 2,
+    "submitted_by_agent": true,
+    "rollout_error": null,
+    "prompt_tokens": 54936,
+    "completion_tokens": 8424,
+    "reasoning_tokens": 3521
+  },
+  "artifacts": {
+    "run_dir": "z-ai__glm-5.4/popular_interiors_medium_apple_fifth_avenue",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": "entities.json",
+    "entity_count": 28,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+    "model_id": "z-ai/glm-5.4",
+    "task_id": "popular_interiors_medium_apple_fifth_avenue",
+    "submitted_by_agent": true,
+    "provisional_scaffold_compliance": 0.9,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 2291,
+      "max_blocks": 5068,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 1,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 1,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 0.7929,
+      "reachable_cells": 379,
+      "total_interior_cells": 478,
+      "inaccessible_component_count": 8
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 3.0,
+        "spatial_interpretation": 3.0,
+        "visual_architectural_similarity": 2.0,
+        "completeness": 2.0,
+        "multi_view_coherence": 4.0
+      },
+      "unweighted_mean_1_to_10": 2.8,
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects"
+      ],
+      "strengths": [
+        "Basic layout of tables follows the general grid of the reference"
+      ],
+      "defects": [
+        "Missing central staircase",
+        "Missing indoor trees and planters",
+        "Missing architectural columns",
+        "Missing living walls",
+        "Incorrect floor and wall materials",
+        "Lack of ceiling sculpting",
+        "Over-reliance on basic block heuristics for furniture"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a basic room with wooden tables and a black wall with blue/white blocks, attempting to mimic the Forum wall."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals plain grey stone brick walls and floors with no architectural detailing or texture variation."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows a flat wall with a single wooden door, lacking any of the reference's living walls or columns."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Confirms the repetitive use of basic wooden blocks for tables and a lack of ceiling detail."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals a simple rectangular box layout with basic table placement; completely missing the central staircase and trees."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the build is a hollow shell with no complex geometry, missing the sculpted ceiling and all secondary architectural features."
+        }
+      ],
+      "rationale": "The candidate built a basic rectangular room that captures only the most superficial layout of the tables. It completely omitted the defining architectural features of the space, including the spiral staircase, trees, columns, and sculpted ceiling. The use of stone bricks for the floor and walls is a significant material failure, and the furniture consists of generic Minecraft heuristics.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 2291,
+    "max_blocks": 5068,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 1,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        11,
+        1,
+        21
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 478,
+      "total_interior_cells": 478,
+      "reachable_cells": 379,
+      "unreachable_cells": 99,
+      "reachable_coverage_ratio": 0.7929,
+      "inaccessible_component_count": 8,
+      "largest_inaccessible_component_cells": 22,
+      "inaccessible_bboxes": [
+        {
+          "cell_count": 22,
+          "bbox": {
+            "min": [
+              2,
+              3,
+              3
+            ],
+            "max": [
+              7,
+              3,
+              9
+            ]
+          }
+        },
+        {
+          "cell_count": 22,
+          "bbox": {
+            "min": [
+              15,
+              3,
+              3
+            ],
+            "max": [
+              20,
+              3,
+              9
+            ]
+          }
+        },
+        {
+          "cell_count": 12,
+          "bbox": {
+            "min": [
+              3,
+              3,
+              13
+            ],
+            "max": [
+              4,
+              3,
+              18
+            ]
+          }
+        },
+        {
+          "cell_count": 12,
+          "bbox": {
+            "min": [
+              9,
+              3,
+              4
+            ],
+            "max": [
+              10,
+              3,
+              9
+            ]
+          }
+        },
+        {
+          "cell_count": 12,
+          "bbox": {
+            "min": [
+              9,
+              3,
+              13
+            ],
+            "max": [
+              10,
+              3,
+              18
+            ]
+          }
+        },
+        {
+          "cell_count": 12,
+          "bbox": {
+            "min": [
+              16,
+              3,
+              13
+            ],
+            "max": [
+              17,
+              3,
+              18
+            ]
+          }
+        },
+        {
+          "cell_count": 5,
+          "bbox": {
+            "min": [
+              22,
+              6,
+              15
+            ],
+            "max": [
+              22,
+              6,
+              19
+            ]
+          }
+        },
+        {
+          "cell_count": 2,
+          "bbox": {
+            "min": [
+              20,
+              7,
+              1
+            ],
+            "max": [
+              21,
+              7,
+              1
+            ]
+          }
+        }
+      ],
+      "compute_ms": 27.269
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 9,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 68,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 134,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          11.5,
+          2.62,
+          21.5
+        ],
+        "look_at": [
+          11.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 29
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          18.5,
+          2.62,
+          17.5
+        ],
+        "look_at": [
+          22.732,
+          2.201,
+          21.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          18.5,
+          3.12,
+          7.5
+        ],
+        "look_at": [
+          24.485,
+          2.701,
+          7.5
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          7.5,
+          2.62,
+          22.5
+        ],
+        "look_at": [
+          3.268,
+          2.201,
+          18.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          12.0,
+          31.6,
+          12.5
+        ],
+        "look_at": [
+          12.0,
+          1.0,
+          12.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          47.0,
+          34.0,
+          47.0
+        ],
+        "look_at": [
+          12.0,
+          2.0,
+          12.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 8800.65,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/popular_interiors_medium_apple_fifth_avenue/renders/01_reference_aligned.png",
+        "bytes": 412102,
+        "capture_ms": 2277.17,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/popular_interiors_medium_apple_fifth_avenue/renders/02_interior_coverage_1.png",
+        "bytes": 248621,
+        "capture_ms": 448.7,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/popular_interiors_medium_apple_fifth_avenue/renders/03_interior_coverage_2.png",
+        "bytes": 154966,
+        "capture_ms": 425.8,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/popular_interiors_medium_apple_fifth_avenue/renders/04_interior_coverage_3.png",
+        "bytes": 361096,
+        "capture_ms": 358.72,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/popular_interiors_medium_apple_fifth_avenue/renders/05_top_down_cutaway.png",
+        "bytes": 436578,
+        "capture_ms": 243.04,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/popular_interiors_medium_apple_fifth_avenue/renders/06_isometric_cutaway.png",
+        "bytes": 328875,
+        "capture_ms": 788,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 12.756,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 3943,
+      "completion_tokens": 1145,
+      "total_tokens": 5088
+    },
+    "individual_scores": {
+      "compositional_fidelity": 3.0,
+      "spatial_interpretation": 3.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 2.0,
+      "multi_view_coherence": 4.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a basic room with wooden tables and a black wall with blue/white blocks, attempting to mimic the Forum wall."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals plain grey stone brick walls and floors with no architectural detailing or texture variation."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows a flat wall with a single wooden door, lacking any of the reference's living walls or columns."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Confirms the repetitive use of basic wooden blocks for tables and a lack of ceiling detail."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals a simple rectangular box layout with basic table placement; completely missing the central staircase and trees."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the build is a hollow shell with no complex geometry, missing the sculpted ceiling and all secondary architectural features."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Sculpted white backlit ceiling with Sky Lenses",
+          "candidate_representation": "Flat white ceiling with blue glass panes",
+          "verdict": "heuristic_substitute",
+          "notes": "Generic flat ceiling with basic blocks instead of sculpted geometry and circular oculi."
+        },
+        {
+          "reference_object": "Forum wall with black video screen",
+          "candidate_representation": "Black wool/concrete wall with blue/white blocks",
+          "verdict": "heuristic_substitute",
+          "notes": "A flat black wall with colored blocks is a lazy placeholder for a high-tech screen."
+        },
+        {
+          "reference_object": "Wooden cube Forum stools",
+          "candidate_representation": "Single wooden blocks",
+          "verdict": "heuristic_substitute",
+          "notes": "Basic blocks used as placeholders for designed furniture."
+        },
+        {
+          "reference_object": "Pale oak display tables",
+          "candidate_representation": "Planks on fence/block legs",
+          "verdict": "heuristic_substitute",
+          "notes": "Generic Minecraft table construction lacking the sleek, minimalist profile of the reference."
+        },
+        {
+          "reference_object": "Central spiral stainless-steel and glass staircase",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "The most prominent architectural feature is entirely omitted."
+        },
+        {
+          "reference_object": "Indoor ficus trees in circular planters",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "Completely omitted."
+        },
+        {
+          "reference_object": "Brushed steel columns",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "Completely omitted."
+        },
+        {
+          "reference_object": "Recessed living-plant side walls",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "Walls are plain stone bricks."
+        },
+        {
+          "reference_object": "Cream terrazzo floor",
+          "candidate_representation": "Grey stone bricks",
+          "verdict": "inaccurate",
+          "notes": "Wrong material and color; lacks the seamless, bright appearance of terrazzo."
+        }
+      ],
+      "strengths": [
+        "Basic layout of tables follows the general grid of the reference"
+      ],
+      "defects": [
+        "Missing central staircase",
+        "Missing indoor trees and planters",
+        "Missing architectural columns",
+        "Missing living walls",
+        "Incorrect floor and wall materials",
+        "Lack of ceiling sculpting",
+        "Over-reliance on basic block heuristics for furniture"
+      ],
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects"
+      ],
+      "compositional_fidelity": 3.0,
+      "spatial_interpretation": 3.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 2.0,
+      "multi_view_coherence": 4.0,
+      "rationale": "The candidate built a basic rectangular room that captures only the most superficial layout of the tables. It completely omitted the defining architectural features of the space, including the spiral staircase, trees, columns, and sculpted ceiling. The use of stone bricks for the floor and walls is a significant material failure, and the furniture consists of generic Minecraft heuristics."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 70.051,
+    "total_pipeline_s": 103.196
+  },
+  "inference_cost": {
+    "agent_model": "z-ai/glm-5.4",
+    "agent_cost_usd": 0.057848,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001172,
+    "total_estimated_cost_usd": 0.05902
+  }
+}

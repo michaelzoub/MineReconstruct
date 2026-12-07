@@ -1,0 +1,680 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-07T16:00:58Z",
+  "model_id": "z-ai/glm-5.4",
+  "model_slug": "z-ai__glm-5.4",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "art_deco_hard_guardian_building_lobby",
+    "title": "Guardian Building Art Deco Lobby (Wirt C. Rowland, Detroit, 1929)",
+    "style": "art_deco",
+    "style_label": "Art Deco",
+    "difficulty": "hard",
+    "room_type": "Cathedral of Finance lobby",
+    "bounds": {
+      "width": 22,
+      "height": 14,
+      "length": 26,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        21,
+        13,
+        25
+      ]
+    },
+    "max_blocks": 6406,
+    "canonical_spawn": [
+      10,
+      1,
+      23
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        10.5,
+        2.62,
+        23.5
+      ],
+      "look_at": [
+        10.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [
+      {
+        "file": "extra_references/perspective_01.jpg",
+        "description": "Lateral elevation of the Guardian Building lobby showing the stepped Pewabic blue-and-gold mosaic dedication panel, flanking Aztec stepped tile arches, dark red-brown marble security desk, and wide stone staircase."
+      },
+      {
+        "file": "extra_references/perspective_02.jpg",
+        "description": "Wider axial view down the barrel-vaulted polychrome tile lobby showing the full rhythm of stepped Art Deco arches along both travertine side walls and the tall arched geometric window above the Griswold Street entrance."
+      }
+    ],
+    "architectural_characteristics": [
+      "Soaring barrel-vaulted Art Deco lobby crowned by a vibrant polychrome Rookwood/Pewabic geometric ceramic tile ceiling in diamond and chevron patterns of red, orange, yellow, green, and blue",
+      "Warm tan Mankato travertine side walls punctuated by deeply corbeled Aztec-inspired stepped polychrome tile arches and glowing uplight coves along the vault springing line",
+      "Monumental round-arched end window filled with a dark geometric hexagonal/octagonal metal grille, framed by concentric stepped polychrome tile bands above red-marble-columned entrance doors",
+      "Stepped cobalt-blue and gold Pewabic tile mosaic dedication panel on the right wall above a dark red-brown marble security desk",
+      "Polished geometric inlaid cream-and-tan marble floor with repeating octagonal and cross motifs and wide open navigable circulation"
+    ],
+    "evaluation_criteria": [
+      "Must construct a tall barrel-vaulted hall with a richly patterned polychrome geometric ceiling (reds, yellows, blues, greens, oranges) springing from warm tan stone walls",
+      "End wall must feature a tall arched window with a dark geometric lattice grille framed by colorful stepped bands above dark red-columned entrance doors",
+      "Side walls must incorporate stepped Aztec-style polychrome arches, a blue-and-gold mosaic accent panel, and a dark marble reception desk on the right",
+      "Floor must feature a geometric tan-and-cream inlaid stone pattern with clean navigable circulation down the central axis"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 10,
+    "tool_calls_count": 10,
+    "checkpoint_calls": 3,
+    "submitted_by_agent": true,
+    "rollout_error": null,
+    "prompt_tokens": 188110,
+    "completion_tokens": 19783,
+    "reasoning_tokens": 14423
+  },
+  "artifacts": {
+    "run_dir": "z-ai__glm-5.4/art_deco_hard_guardian_building_lobby",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": "entities.json",
+    "entity_count": 1,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+    "model_id": "z-ai/glm-5.4",
+    "task_id": "art_deco_hard_guardian_building_lobby",
+    "submitted_by_agent": true,
+    "provisional_scaffold_compliance": 1.0,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 2912,
+      "max_blocks": 6406,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 0,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 1,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 0.8305,
+      "reachable_cells": 446,
+      "total_interior_cells": 537,
+      "inaccessible_component_count": 8
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 2.0,
+        "spatial_interpretation": 2.0,
+        "visual_architectural_similarity": 2.0,
+        "completeness": 4.0,
+        "multi_view_coherence": 5.0
+      },
+      "unweighted_mean_1_to_10": 3.0,
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects"
+      ],
+      "strengths": [
+        "Attempted to capture the general color palette of the ceiling"
+      ],
+      "defects": [
+        "Complete lack of vaulted geometry",
+        "Missing all Art Deco architectural detailing",
+        "Crude, blocky representations of complex furniture",
+        "Incorrect floor pattern",
+        "Flat walls lacking depth and corbeling"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a basic rectangular room with a flat, multicolored block ceiling and a simple blue void for the window. Lacks all Art Deco detailing and vaulting."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals flat, featureless walls with simple color banding. No architectural molding or stepped arches present."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows blocky orange pillars that do not match the reference's integrated wall architecture. Floor pattern is a crude approximation."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Confirms the absence of the barrel vault; the ceiling is a flat plane of colored blocks."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms a simple rectangular box layout with no structural complexity or accurate floor geometry."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Shows the build is a hollow shell with flat walls and a flat ceiling, completely missing the soaring verticality and vaulted form of the reference."
+        }
+      ],
+      "rationale": "The candidate failed to capture the defining architectural essence of the Guardian Building. The soaring barrel vault was replaced by a flat ceiling, and the intricate Art Deco stepped detailing was replaced by generic blocky pillars. The result is a basic colored box that lacks the spatial complexity, material fidelity, and geometric sophistication of the reference.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 2912,
+    "max_blocks": 6406,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        10,
+        1,
+        23
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 537,
+      "total_interior_cells": 537,
+      "reachable_cells": 446,
+      "unreachable_cells": 91,
+      "reachable_coverage_ratio": 0.8305,
+      "inaccessible_component_count": 8,
+      "largest_inaccessible_component_cells": 17,
+      "inaccessible_bboxes": [
+        {
+          "cell_count": 17,
+          "bbox": {
+            "min": [
+              1,
+              7,
+              8
+            ],
+            "max": [
+              2,
+              9,
+              16
+            ]
+          }
+        },
+        {
+          "cell_count": 17,
+          "bbox": {
+            "min": [
+              19,
+              7,
+              8
+            ],
+            "max": [
+              20,
+              9,
+              16
+            ]
+          }
+        },
+        {
+          "cell_count": 15,
+          "bbox": {
+            "min": [
+              17,
+              3,
+              13
+            ],
+            "max": [
+              20,
+              5,
+              17
+            ]
+          }
+        },
+        {
+          "cell_count": 10,
+          "bbox": {
+            "min": [
+              6,
+              5,
+              1
+            ],
+            "max": [
+              15,
+              6,
+              1
+            ]
+          }
+        },
+        {
+          "cell_count": 8,
+          "bbox": {
+            "min": [
+              1,
+              8,
+              3
+            ],
+            "max": [
+              2,
+              9,
+              6
+            ]
+          }
+        },
+        {
+          "cell_count": 8,
+          "bbox": {
+            "min": [
+              1,
+              8,
+              18
+            ],
+            "max": [
+              2,
+              9,
+              21
+            ]
+          }
+        },
+        {
+          "cell_count": 8,
+          "bbox": {
+            "min": [
+              19,
+              8,
+              3
+            ],
+            "max": [
+              20,
+              9,
+              6
+            ]
+          }
+        },
+        {
+          "cell_count": 8,
+          "bbox": {
+            "min": [
+              19,
+              8,
+              18
+            ],
+            "max": [
+              20,
+              9,
+              21
+            ]
+          }
+        }
+      ],
+      "compute_ms": 69.903
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 12,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 57,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 138,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          10.5,
+          2.62,
+          23.5
+        ],
+        "look_at": [
+          10.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 33
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          20.5,
+          2.62,
+          21.5
+        ],
+        "look_at": [
+          16.268,
+          2.201,
+          25.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          12.5,
+          2.62,
+          11.5
+        ],
+        "look_at": [
+          16.732,
+          2.201,
+          7.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          10.5,
+          2.62,
+          1.5
+        ],
+        "look_at": [
+          6.268,
+          2.201,
+          5.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          11.0,
+          36.4,
+          13.5
+        ],
+        "look_at": [
+          11.0,
+          1.0,
+          13.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          47.0,
+          39.0,
+          51.0
+        ],
+        "look_at": [
+          11.0,
+          2.0,
+          13.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 6668.5,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/art_deco_hard_guardian_building_lobby/renders/01_reference_aligned.png",
+        "bytes": 586509,
+        "capture_ms": 268.16,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/art_deco_hard_guardian_building_lobby/renders/02_interior_coverage_1.png",
+        "bytes": 334482,
+        "capture_ms": 338.71,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/art_deco_hard_guardian_building_lobby/renders/03_interior_coverage_2.png",
+        "bytes": 447470,
+        "capture_ms": 231.81,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/art_deco_hard_guardian_building_lobby/renders/04_interior_coverage_3.png",
+        "bytes": 539944,
+        "capture_ms": 234.54,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/art_deco_hard_guardian_building_lobby/renders/05_top_down_cutaway.png",
+        "bytes": 306179,
+        "capture_ms": 222.78,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/art_deco_hard_guardian_building_lobby/renders/06_isometric_cutaway.png",
+        "bytes": 386577,
+        "capture_ms": 674.18,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 12.924,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 4327,
+      "completion_tokens": 1062,
+      "total_tokens": 5389
+    },
+    "individual_scores": {
+      "compositional_fidelity": 2.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 5.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a basic rectangular room with a flat, multicolored block ceiling and a simple blue void for the window. Lacks all Art Deco detailing and vaulting."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals flat, featureless walls with simple color banding. No architectural molding or stepped arches present."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows blocky orange pillars that do not match the reference's integrated wall architecture. Floor pattern is a crude approximation."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Confirms the absence of the barrel vault; the ceiling is a flat plane of colored blocks."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms a simple rectangular box layout with no structural complexity or accurate floor geometry."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Shows the build is a hollow shell with flat walls and a flat ceiling, completely missing the soaring verticality and vaulted form of the reference."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Barrel-vaulted polychrome ceiling",
+          "candidate_representation": "Flat plane of multicolored wool/concrete blocks",
+          "verdict": "inaccurate",
+          "notes": "Completely misses the vaulted geometry and the specific geometric patterns."
+        },
+        {
+          "reference_object": "Stepped Aztec-inspired polychrome arches",
+          "candidate_representation": "Plain orange block pillars",
+          "verdict": "heuristic_substitute",
+          "notes": "Replaced complex architectural detailing with generic blocky columns."
+        },
+        {
+          "reference_object": "Round-arched end window with geometric grille",
+          "candidate_representation": "Rectangular blue void with black border",
+          "verdict": "inaccurate",
+          "notes": "Lacks the arch shape, the grille, and the surrounding stepped tile bands."
+        },
+        {
+          "reference_object": "Blue-and-gold mosaic dedication panel",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "Completely omitted from the walls."
+        },
+        {
+          "reference_object": "Dark red-brown marble security desk",
+          "candidate_representation": "Brown block rectangle",
+          "verdict": "heuristic_substitute",
+          "notes": "A basic blocky placeholder that lacks the scale and material fidelity of the marble desk."
+        },
+        {
+          "reference_object": "Inlaid cream-and-tan marble floor",
+          "candidate_representation": "White and black checkered pattern with yellow center",
+          "verdict": "inaccurate",
+          "notes": "Does not follow the octagonal/cross motif of the reference."
+        },
+        {
+          "reference_object": "Mankato travertine side walls",
+          "candidate_representation": "Tan and green colored blocks",
+          "verdict": "heuristic_substitute",
+          "notes": "Simple color blocks instead of textured stone walls."
+        }
+      ],
+      "strengths": [
+        "Attempted to capture the general color palette of the ceiling"
+      ],
+      "defects": [
+        "Complete lack of vaulted geometry",
+        "Missing all Art Deco architectural detailing",
+        "Crude, blocky representations of complex furniture",
+        "Incorrect floor pattern",
+        "Flat walls lacking depth and corbeling"
+      ],
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects"
+      ],
+      "compositional_fidelity": 2.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 5.0,
+      "rationale": "The candidate failed to capture the defining architectural essence of the Guardian Building. The soaring barrel vault was replaced by a flat ceiling, and the intricate Art Deco stepped detailing was replaced by generic blocky pillars. The result is a basic colored box that lacks the spatial complexity, material fidelity, and geometric sophistication of the reference."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 347.299,
+    "total_pipeline_s": 370.392
+  },
+  "inference_cost": {
+    "agent_model": "z-ai/glm-5.4",
+    "agent_cost_usd": 0.148628,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001221,
+    "total_estimated_cost_usd": 0.14985
+  }
+}

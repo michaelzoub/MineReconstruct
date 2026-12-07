@@ -1,0 +1,647 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-07T18:45:09Z",
+  "model_id": "moonshotai/kimi-k3",
+  "model_slug": "moonshotai__kimi-k3",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "art_deco_easy_green_gold_foyer",
+    "title": "Green & Gold Marble Art Deco Arched Foyer",
+    "style": "art_deco",
+    "style_label": "Art Deco",
+    "difficulty": "easy",
+    "room_type": "Arched marble foyer",
+    "bounds": {
+      "width": 18,
+      "height": 11,
+      "length": 18,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        17,
+        10,
+        17
+      ]
+    },
+    "max_blocks": 4096,
+    "canonical_spawn": [
+      8,
+      1,
+      15
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        8.5,
+        2.62,
+        15.5
+      ],
+      "look_at": [
+        8.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [],
+    "architectural_characteristics": [
+      "Cream limestone and deep emerald-green marble arched colonnade with crisp brass trim bands and dark green marble plinth bases",
+      "Recessed arched wall niches lined with radiating golden sunburst/fan motifs set into dark green marble panels",
+      "Polished cream marble floor inlaid with geometric dark-green marble borders and thin brass strips",
+      "Centered round dark-green marble coffee table on a fluted brass drum pedestal, flanked by a built-in cream upholstered banquette and a console table",
+      "Warm crystal tiered chandelier and vertical brass wall sconces complemented by tall arched daylight windows with sheer curtains"
+    ],
+    "evaluation_criteria": [
+      "Must construct cream stone/marble arched openings with dark-green marble bases and gold/brass trim accents",
+      "Rear and side niches must feature contrasting dark-green wall panels with geometric gold/yellow sunburst or fan detailing",
+      "Floor must be light cream marble/stone with dark-green geometric border inlays and open navigable circulation",
+      "Centerpiece must include a round dark-green and gold pedestal table, with a side console and cushioned banquette along the niche wall"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 10,
+    "tool_calls_count": 9,
+    "checkpoint_calls": 4,
+    "submitted_by_agent": false,
+    "rollout_error": null,
+    "prompt_tokens": 498187,
+    "completion_tokens": 66649,
+    "reasoning_tokens": 49971
+  },
+  "artifacts": {
+    "run_dir": "moonshotai__kimi-k3/art_deco_easy_green_gold_foyer",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": null,
+    "entity_count": 0,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+    "model_id": "moonshotai/kimi-k3",
+    "task_id": "art_deco_easy_green_gold_foyer",
+    "submitted_by_agent": false,
+    "provisional_scaffold_compliance": 0.0,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 1762,
+      "max_blocks": 4096,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 0,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 1,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 0.9019,
+      "reachable_cells": 193,
+      "total_interior_cells": 214,
+      "inaccessible_component_count": 6
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 2.0,
+        "spatial_interpretation": 2.0,
+        "visual_architectural_similarity": 3.0,
+        "completeness": 4.0,
+        "multi_view_coherence": 5.0
+      },
+      "unweighted_mean_1_to_10": 3.2,
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects"
+      ],
+      "strengths": [
+        "Correct basic color palette (gold, green, white)"
+      ],
+      "defects": [
+        "Complete absence of arched architecture",
+        "Lack of furniture detail",
+        "Failure to replicate geometric wall motifs",
+        "Over-reliance on solid gold blocks for ceiling and trim",
+        "Simplistic boxy room geometry"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a room with white floors, gold block ceilings, and green block accents. A central table is made of black and gold blocks. No arches are present."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals a brown wooden wall section and a white/green grid wall. The gold and green color scheme is applied as flat bands rather than architectural detailing."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Close-up of a wall with a single brown block (possibly a mushroom or plant) as a placeholder for the sunburst motif. The table is a blocky black/gold mass."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows a corner with a green pillar and grid-like walls. The floor border is a simple line of gold and green blocks."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms the room is a simple rectangular box with no arched colonnades or complex spatial depth. The layout is a basic perimeter of blocks."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Shows the overall structure as a hollow gold cube with a white interior. The architectural complexity of the reference is entirely missing."
+        }
+      ],
+      "rationale": "The candidate failed to capture any of the primary architectural features of the reference, most notably the arches and the intricate sunburst wall motifs. The build is essentially a hollow box with a basic color scheme, using generic block clusters as heuristic substitutes for all furniture and lighting. While the views are coherent, they consistently show a lack of architectural ambition and fidelity.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 1762,
+    "max_blocks": 4096,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        8,
+        1,
+        15
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 438,
+      "total_interior_cells": 214,
+      "reachable_cells": 193,
+      "unreachable_cells": 21,
+      "reachable_coverage_ratio": 0.9019,
+      "inaccessible_component_count": 6,
+      "largest_inaccessible_component_cells": 8,
+      "inaccessible_bboxes": [
+        {
+          "cell_count": 8,
+          "bbox": {
+            "min": [
+              5,
+              8,
+              10
+            ],
+            "max": [
+              7,
+              8,
+              12
+            ]
+          }
+        },
+        {
+          "cell_count": 5,
+          "bbox": {
+            "min": [
+              2,
+              3,
+              11
+            ],
+            "max": [
+              4,
+              3,
+              13
+            ]
+          }
+        },
+        {
+          "cell_count": 5,
+          "bbox": {
+            "min": [
+              8,
+              1,
+              1
+            ],
+            "max": [
+              12,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              8,
+              3,
+              2
+            ],
+            "max": [
+              8,
+              3,
+              2
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              10,
+              5,
+              2
+            ],
+            "max": [
+              10,
+              5,
+              2
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              12,
+              3,
+              2
+            ],
+            "max": [
+              12,
+              3,
+              2
+            ]
+          }
+        }
+      ],
+      "compute_ms": 12.048
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 8,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 59,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 137,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          8.5,
+          2.62,
+          15.5
+        ],
+        "look_at": [
+          8.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 33
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          9.5,
+          4.62,
+          9.5
+        ],
+        "look_at": [
+          5.268,
+          4.201,
+          13.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          13.5,
+          4.62,
+          6.5
+        ],
+        "look_at": [
+          13.5,
+          4.201,
+          0.515
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          6.5,
+          2.62,
+          6.5
+        ],
+        "look_at": [
+          2.268,
+          2.201,
+          2.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 34
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          9.0,
+          26.2,
+          9.5
+        ],
+        "look_at": [
+          9.0,
+          1.0,
+          9.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          35.0,
+          28.0,
+          35.0
+        ],
+        "look_at": [
+          9.0,
+          2.0,
+          9.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 7233.08,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/art_deco_easy_green_gold_foyer/renders/01_reference_aligned.png",
+        "bytes": 472819,
+        "capture_ms": 1910.09,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/art_deco_easy_green_gold_foyer/renders/02_interior_coverage_1.png",
+        "bytes": 563247,
+        "capture_ms": 295.45,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/art_deco_easy_green_gold_foyer/renders/03_interior_coverage_2.png",
+        "bytes": 404644,
+        "capture_ms": 232.16,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/art_deco_easy_green_gold_foyer/renders/04_interior_coverage_3.png",
+        "bytes": 468145,
+        "capture_ms": 237.76,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/art_deco_easy_green_gold_foyer/renders/05_top_down_cutaway.png",
+        "bytes": 445855,
+        "capture_ms": 286.79,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/art_deco_easy_green_gold_foyer/renders/06_isometric_cutaway.png",
+        "bytes": 376331,
+        "capture_ms": 623.23,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 12.752,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 3617,
+      "completion_tokens": 1150,
+      "total_tokens": 4767
+    },
+    "individual_scores": {
+      "compositional_fidelity": 2.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 3.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 5.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a room with white floors, gold block ceilings, and green block accents. A central table is made of black and gold blocks. No arches are present."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals a brown wooden wall section and a white/green grid wall. The gold and green color scheme is applied as flat bands rather than architectural detailing."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Close-up of a wall with a single brown block (possibly a mushroom or plant) as a placeholder for the sunburst motif. The table is a blocky black/gold mass."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows a corner with a green pillar and grid-like walls. The floor border is a simple line of gold and green blocks."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms the room is a simple rectangular box with no arched colonnades or complex spatial depth. The layout is a basic perimeter of blocks."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Shows the overall structure as a hollow gold cube with a white interior. The architectural complexity of the reference is entirely missing."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Arched colonnade",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "The build consists of flat walls and square pillars; no arches were attempted."
+        },
+        {
+          "reference_object": "Sunburst/fan motifs in niches",
+          "candidate_representation": "single brown blocks",
+          "verdict": "heuristic_substitute",
+          "notes": "Used a single block as a lazy placeholder for a complex geometric wall pattern."
+        },
+        {
+          "reference_object": "Round dark-green marble coffee table with brass pedestal",
+          "candidate_representation": "black and gold block cluster",
+          "verdict": "heuristic_substitute",
+          "notes": "A generic blocky shape that lacks the roundness and elegance of the reference table."
+        },
+        {
+          "reference_object": "Cream upholstered banquette",
+          "candidate_representation": "white block ledge",
+          "verdict": "heuristic_substitute",
+          "notes": "A simple white block strip used as a placeholder for furniture."
+        },
+        {
+          "reference_object": "Crystal tiered chandelier",
+          "candidate_representation": "gold block ceiling protrusion",
+          "verdict": "inaccurate",
+          "notes": "A solid gold block mass that does not resemble a crystal chandelier."
+        },
+        {
+          "reference_object": "Brass wall sconces",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No wall lighting fixtures are present."
+        },
+        {
+          "reference_object": "Geometric floor inlays",
+          "candidate_representation": "gold and green block lines",
+          "verdict": "heuristic_substitute",
+          "notes": "Simplified to basic straight lines of blocks rather than the reference's intricate geometric pattern."
+        },
+        {
+          "reference_object": "Console table",
+          "candidate_representation": "green block ledge",
+          "verdict": "heuristic_substitute",
+          "notes": "A basic block extension rather than a modeled piece of furniture."
+        }
+      ],
+      "strengths": [
+        "Correct basic color palette (gold, green, white)"
+      ],
+      "defects": [
+        "Complete absence of arched architecture",
+        "Lack of furniture detail",
+        "Failure to replicate geometric wall motifs",
+        "Over-reliance on solid gold blocks for ceiling and trim",
+        "Simplistic boxy room geometry"
+      ],
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects"
+      ],
+      "compositional_fidelity": 2.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 3.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 5.0,
+      "rationale": "The candidate failed to capture any of the primary architectural features of the reference, most notably the arches and the intricate sunburst wall motifs. The build is essentially a hollow box with a basic color scheme, using generic block clusters as heuristic substitutes for all furniture and lighting. While the views are coherent, they consistently show a lack of architectural ambition and fidelity."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 990.71,
+    "total_pipeline_s": 1015.541
+  },
+  "inference_cost": {
+    "agent_model": "moonshotai/kimi-k3",
+    "agent_cost_usd": 1.810162,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001109,
+    "total_estimated_cost_usd": 1.811271
+  }
+}

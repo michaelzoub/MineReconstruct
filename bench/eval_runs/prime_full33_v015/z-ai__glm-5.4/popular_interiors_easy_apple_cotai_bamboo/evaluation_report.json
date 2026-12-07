@@ -1,0 +1,1379 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-07T16:18:52Z",
+  "model_id": "z-ai/glm-5.4",
+  "model_slug": "z-ai__glm-5.4",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "popular_interiors_easy_apple_cotai_bamboo",
+    "title": "Apple Cotai Central \u2014 Bamboo Grove Flagship (Foster + Partners, Macau)",
+    "style": "popular_interiors",
+    "style_label": "Popular Interiors",
+    "difficulty": "easy",
+    "room_type": "Flagship retail pavilion",
+    "bounds": {
+      "width": 22,
+      "height": 11,
+      "length": 22,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        21,
+        10,
+        21
+      ]
+    },
+    "max_blocks": 4259,
+    "canonical_spawn": [
+      10,
+      1,
+      19
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        10.5,
+        2.62,
+        19.5
+      ],
+      "look_at": [
+        10.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [],
+    "architectural_characteristics": [
+      "Minimalist symmetrical retail pavilion anchored by a towering central square sky-lightwell filled with illuminated live green bamboo groves rising from crisp white rectangular planters",
+      "Continuous floor-to-ceiling perimeter glass curtain walls backed by a lush backlit bamboo garden beneath an upper band of pale translucent stone-composite panels",
+      "Smooth matte-white ceiling plane cut with a dramatic centered square skylight opening and crisp recessed black perimeter track lines",
+      "Signature warm light-oak Apple display tables arranged neatly on the left and a cluster of minimalist wooden cube Forum stools arranged on the right over a seamless pale terrazzo/concrete floor"
+    ],
+    "evaluation_criteria": [
+      "Must feature a centered tall square skylight opening in a smooth white ceiling with dense illuminated green bamboo stalks rising straight through from white floor planters",
+      "Perimeter walls must combine floor-to-ceiling glass revealing continuous exterior bamboo greenery topped by a clean upper stone/concrete frieze band",
+      "Floor must be pale seamless polished stone/concrete organized with signature light-oak product tables (left) and grouped wooden cube Forum stools (right)",
+      "Circulation around the central bamboo sanctuary and between the tables and stools must remain wide, open, and fully navigable"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 8,
+    "tool_calls_count": 8,
+    "checkpoint_calls": 3,
+    "submitted_by_agent": true,
+    "rollout_error": null,
+    "prompt_tokens": 87902,
+    "completion_tokens": 11771,
+    "reasoning_tokens": 7408
+  },
+  "artifacts": {
+    "run_dir": "z-ai__glm-5.4/popular_interiors_easy_apple_cotai_bamboo",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": null,
+    "entity_count": 0,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+    "model_id": "z-ai/glm-5.4",
+    "task_id": "popular_interiors_easy_apple_cotai_bamboo",
+    "submitted_by_agent": true,
+    "provisional_scaffold_compliance": 1.0,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 2223,
+      "max_blocks": 4259,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 0,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 1,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 0.7597,
+      "reachable_cells": 294,
+      "total_interior_cells": 387,
+      "inaccessible_component_count": 55
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 6.0,
+        "spatial_interpretation": 5.0,
+        "visual_architectural_similarity": 4.0,
+        "completeness": 7.0,
+        "multi_view_coherence": 8.0
+      },
+      "unweighted_mean_1_to_10": 6.0,
+      "detected_failure_modes": [
+        "heuristic_or_inaccurate_objects"
+      ],
+      "strengths": [
+        "Correct overall symmetrical layout",
+        "Successful implementation of the glass perimeter"
+      ],
+      "defects": [
+        "Ceiling architecture is completely wrong (small holes instead of one large skylight)",
+        "Furniture is represented by generic Minecraft heuristics",
+        "Perimeter bamboo is messy with visible dirt blocks on the floor",
+        "Floor texture is too grid-like and not seamless",
+        "Lack of lighting detail to match the 'illuminated' feel of the reference"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a central bamboo grove and basic furniture; however, the ceiling is flat with small holes rather than a large square skylight, and the floor is a grid of tiles rather than seamless concrete."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals chunky wooden tables made of planks and fences, lacking the refined minimalist profile of the reference tables."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows the perimeter glass walls; the bamboo is represented by floating vertical lines of leaves/vines with dirt blocks placed on the interior floor, creating a messy look."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Duplicate of view 03, confirming the repetitive and simplistic nature of the perimeter greenery."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms a symmetrical but overly simplistic layout; the central planter is a basic white box with dirt inside."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Shows the overall shell is a simple box with glass walls; the ceiling lacks the dramatic architectural void of the reference."
+        }
+      ],
+      "rationale": "The candidate captured the basic layout and the glass perimeter, but failed significantly on the key architectural statement: the central skylight. The furniture and greenery are handled with generic Minecraft heuristics that lack the minimalist sophistication of the reference. While the build is coherent across views, it is a simplistic approximation rather than a faithful architectural reconstruction.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 2223,
+    "max_blocks": 4259,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        10,
+        1,
+        19
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 387,
+      "total_interior_cells": 387,
+      "reachable_cells": 294,
+      "unreachable_cells": 93,
+      "reachable_coverage_ratio": 0.7597,
+      "inaccessible_component_count": 55,
+      "largest_inaccessible_component_cells": 9,
+      "inaccessible_bboxes": [
+        {
+          "cell_count": 9,
+          "bbox": {
+            "min": [
+              16,
+              1,
+              8
+            ],
+            "max": [
+              20,
+              3,
+              9
+            ]
+          }
+        },
+        {
+          "cell_count": 9,
+          "bbox": {
+            "min": [
+              16,
+              1,
+              13
+            ],
+            "max": [
+              20,
+              3,
+              14
+            ]
+          }
+        },
+        {
+          "cell_count": 8,
+          "bbox": {
+            "min": [
+              2,
+              3,
+              8
+            ],
+            "max": [
+              5,
+              3,
+              9
+            ]
+          }
+        },
+        {
+          "cell_count": 8,
+          "bbox": {
+            "min": [
+              6,
+              3,
+              3
+            ],
+            "max": [
+              9,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "cell_count": 8,
+          "bbox": {
+            "min": [
+              12,
+              3,
+              3
+            ],
+            "max": [
+              15,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "cell_count": 2,
+          "bbox": {
+            "min": [
+              1,
+              8,
+              1
+            ],
+            "max": [
+              2,
+              8,
+              2
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              1,
+              1,
+              1
+            ],
+            "max": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              1,
+              1,
+              9
+            ],
+            "max": [
+              1,
+              1,
+              9
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              1,
+              7,
+              4
+            ],
+            "max": [
+              1,
+              7,
+              4
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              1,
+              7,
+              8
+            ],
+            "max": [
+              1,
+              7,
+              8
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              1,
+              7,
+              12
+            ],
+            "max": [
+              1,
+              7,
+              12
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              1,
+              7,
+              16
+            ],
+            "max": [
+              1,
+              7,
+              16
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              1,
+              8,
+              6
+            ],
+            "max": [
+              1,
+              8,
+              6
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              1,
+              8,
+              10
+            ],
+            "max": [
+              1,
+              8,
+              10
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              1,
+              8,
+              14
+            ],
+            "max": [
+              1,
+              8,
+              14
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              1,
+              8,
+              18
+            ],
+            "max": [
+              1,
+              8,
+              18
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              2,
+              8,
+              20
+            ],
+            "max": [
+              2,
+              8,
+              20
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              4,
+              7,
+              1
+            ],
+            "max": [
+              4,
+              7,
+              1
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              4,
+              7,
+              20
+            ],
+            "max": [
+              4,
+              7,
+              20
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              6,
+              8,
+              1
+            ],
+            "max": [
+              6,
+              8,
+              1
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              6,
+              8,
+              20
+            ],
+            "max": [
+              6,
+              8,
+              20
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              8,
+              7,
+              1
+            ],
+            "max": [
+              8,
+              7,
+              1
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              8,
+              7,
+              20
+            ],
+            "max": [
+              8,
+              7,
+              20
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              8,
+              10,
+              8
+            ],
+            "max": [
+              8,
+              10,
+              8
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              8,
+              10,
+              10
+            ],
+            "max": [
+              8,
+              10,
+              10
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              9,
+              10,
+              7
+            ],
+            "max": [
+              9,
+              10,
+              7
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              9,
+              10,
+              9
+            ],
+            "max": [
+              9,
+              10,
+              9
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              9,
+              10,
+              11
+            ],
+            "max": [
+              9,
+              10,
+              11
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              10,
+              8,
+              1
+            ],
+            "max": [
+              10,
+              8,
+              1
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              10,
+              8,
+              20
+            ],
+            "max": [
+              10,
+              8,
+              20
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              10,
+              10,
+              8
+            ],
+            "max": [
+              10,
+              10,
+              8
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              10,
+              10,
+              10
+            ],
+            "max": [
+              10,
+              10,
+              10
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              11,
+              10,
+              7
+            ],
+            "max": [
+              11,
+              10,
+              7
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              11,
+              10,
+              9
+            ],
+            "max": [
+              11,
+              10,
+              9
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              11,
+              10,
+              11
+            ],
+            "max": [
+              11,
+              10,
+              11
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              12,
+              7,
+              1
+            ],
+            "max": [
+              12,
+              7,
+              1
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              12,
+              7,
+              20
+            ],
+            "max": [
+              12,
+              7,
+              20
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              12,
+              10,
+              8
+            ],
+            "max": [
+              12,
+              10,
+              8
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              12,
+              10,
+              10
+            ],
+            "max": [
+              12,
+              10,
+              10
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              14,
+              3,
+              13
+            ],
+            "max": [
+              14,
+              3,
+              13
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              14,
+              8,
+              1
+            ],
+            "max": [
+              14,
+              8,
+              1
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              14,
+              8,
+              20
+            ],
+            "max": [
+              14,
+              8,
+              20
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              16,
+              7,
+              1
+            ],
+            "max": [
+              16,
+              7,
+              1
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              16,
+              7,
+              20
+            ],
+            "max": [
+              16,
+              7,
+              20
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              18,
+              8,
+              1
+            ],
+            "max": [
+              18,
+              8,
+              1
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              18,
+              8,
+              20
+            ],
+            "max": [
+              18,
+              8,
+              20
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              20,
+              7,
+              4
+            ],
+            "max": [
+              20,
+              7,
+              4
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              20,
+              7,
+              8
+            ],
+            "max": [
+              20,
+              7,
+              8
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              20,
+              7,
+              12
+            ],
+            "max": [
+              20,
+              7,
+              12
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              20,
+              7,
+              16
+            ],
+            "max": [
+              20,
+              7,
+              16
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              20,
+              8,
+              2
+            ],
+            "max": [
+              20,
+              8,
+              2
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              20,
+              8,
+              6
+            ],
+            "max": [
+              20,
+              8,
+              6
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              20,
+              8,
+              10
+            ],
+            "max": [
+              20,
+              8,
+              10
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              20,
+              8,
+              14
+            ],
+            "max": [
+              20,
+              8,
+              14
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              20,
+              8,
+              18
+            ],
+            "max": [
+              20,
+              8,
+              18
+            ]
+          }
+        }
+      ],
+      "compute_ms": 40.379
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 9,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 95,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 138,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          10.5,
+          2.62,
+          19.5
+        ],
+        "look_at": [
+          10.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 33
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          2.5,
+          2.62,
+          2.5
+        ],
+        "look_at": [
+          6.732,
+          2.201,
+          6.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          6.5,
+          2.62,
+          16.5
+        ],
+        "look_at": [
+          2.268,
+          2.201,
+          20.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          16.5,
+          2.62,
+          16.5
+        ],
+        "look_at": [
+          20.732,
+          2.201,
+          20.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          11.0,
+          29.8,
+          11.5
+        ],
+        "look_at": [
+          11.0,
+          1.0,
+          11.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          43.0,
+          32.0,
+          43.0
+        ],
+        "look_at": [
+          11.0,
+          2.0,
+          11.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 6801.84,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/popular_interiors_easy_apple_cotai_bamboo/renders/01_reference_aligned.png",
+        "bytes": 559985,
+        "capture_ms": 286.93,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/popular_interiors_easy_apple_cotai_bamboo/renders/02_interior_coverage_1.png",
+        "bytes": 558267,
+        "capture_ms": 260.85,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/popular_interiors_easy_apple_cotai_bamboo/renders/03_interior_coverage_2.png",
+        "bytes": 428853,
+        "capture_ms": 206.65,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/popular_interiors_easy_apple_cotai_bamboo/renders/04_interior_coverage_3.png",
+        "bytes": 411550,
+        "capture_ms": 212.54,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/popular_interiors_easy_apple_cotai_bamboo/renders/05_top_down_cutaway.png",
+        "bytes": 541501,
+        "capture_ms": 252.91,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/popular_interiors_easy_apple_cotai_bamboo/renders/06_isometric_cutaway.png",
+        "bytes": 454137,
+        "capture_ms": 1871.73,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 11.919,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 3637,
+      "completion_tokens": 1146,
+      "total_tokens": 4783
+    },
+    "individual_scores": {
+      "compositional_fidelity": 6.0,
+      "spatial_interpretation": 5.0,
+      "visual_architectural_similarity": 4.0,
+      "completeness": 7.0,
+      "multi_view_coherence": 8.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a central bamboo grove and basic furniture; however, the ceiling is flat with small holes rather than a large square skylight, and the floor is a grid of tiles rather than seamless concrete."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals chunky wooden tables made of planks and fences, lacking the refined minimalist profile of the reference tables."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows the perimeter glass walls; the bamboo is represented by floating vertical lines of leaves/vines with dirt blocks placed on the interior floor, creating a messy look."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Duplicate of view 03, confirming the repetitive and simplistic nature of the perimeter greenery."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms a symmetrical but overly simplistic layout; the central planter is a basic white box with dirt inside."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Shows the overall shell is a simple box with glass walls; the ceiling lacks the dramatic architectural void of the reference."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Central square sky-lightwell",
+          "candidate_representation": "Small scattered square holes in a white ceiling",
+          "verdict": "inaccurate",
+          "notes": "Failed to capture the single, large, dramatic central opening."
+        },
+        {
+          "reference_object": "Illuminated bamboo groves",
+          "candidate_representation": "Vertical columns of leaf blocks",
+          "verdict": "heuristic_substitute",
+          "notes": "Generic leaf columns lack the slender, organic form of bamboo."
+        },
+        {
+          "reference_object": "White rectangular planters",
+          "candidate_representation": "White block borders with dirt interiors",
+          "verdict": "accurate",
+          "notes": "Basic but captures the form and color."
+        },
+        {
+          "reference_object": "Floor-to-ceiling glass curtain walls",
+          "candidate_representation": "Glass block/pane walls",
+          "verdict": "accurate",
+          "notes": "Correctly implements the transparent perimeter."
+        },
+        {
+          "reference_object": "Upper stone-composite panels (frieze)",
+          "candidate_representation": "Plain white block band",
+          "verdict": "heuristic_substitute",
+          "notes": "Lacks the material texture and depth of the reference frieze."
+        },
+        {
+          "reference_object": "Light-oak display tables",
+          "candidate_representation": "Plank blocks on fence posts",
+          "verdict": "heuristic_substitute",
+          "notes": "Standard Minecraft 'table' heuristic; too chunky and lacks the sleek minimalist design."
+        },
+        {
+          "reference_object": "Wooden cube Forum stools",
+          "candidate_representation": "Single wooden blocks/slabs",
+          "verdict": "heuristic_substitute",
+          "notes": "Generic cubes that lack the specific scale and arrangement of the Forum stools."
+        },
+        {
+          "reference_object": "Pale terrazzo/concrete floor",
+          "candidate_representation": "Grey tiled blocks",
+          "verdict": "inaccurate",
+          "notes": "The grid pattern is too prominent, failing to evoke a seamless polished floor."
+        }
+      ],
+      "strengths": [
+        "Correct overall symmetrical layout",
+        "Successful implementation of the glass perimeter"
+      ],
+      "defects": [
+        "Ceiling architecture is completely wrong (small holes instead of one large skylight)",
+        "Furniture is represented by generic Minecraft heuristics",
+        "Perimeter bamboo is messy with visible dirt blocks on the floor",
+        "Floor texture is too grid-like and not seamless",
+        "Lack of lighting detail to match the 'illuminated' feel of the reference"
+      ],
+      "detected_failure_modes": [
+        "heuristic_or_inaccurate_objects"
+      ],
+      "compositional_fidelity": 6.0,
+      "spatial_interpretation": 5.0,
+      "visual_architectural_similarity": 4.0,
+      "completeness": 7.0,
+      "multi_view_coherence": 8.0,
+      "rationale": "The candidate captured the basic layout and the glass perimeter, but failed significantly on the key architectural statement: the central skylight. The furniture and greenery are handled with generic Minecraft heuristics that lack the minimalist sophistication of the reference. While the build is coherent across views, it is a simplistic approximation rather than a faithful architectural reconstruction."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 110.545,
+    "total_pipeline_s": 132.829
+  },
+  "inference_cost": {
+    "agent_model": "z-ai/glm-5.4",
+    "agent_cost_usd": 0.084202,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001111,
+    "total_estimated_cost_usd": 0.085313
+  }
+}

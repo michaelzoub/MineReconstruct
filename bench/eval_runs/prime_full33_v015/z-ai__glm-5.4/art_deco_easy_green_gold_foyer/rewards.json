@@ -1,0 +1,84 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "z-ai/glm-5.4",
+  "task_id": "art_deco_easy_green_gold_foyer",
+  "submitted_by_agent": false,
+  "provisional_scaffold_compliance": 0.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": false,
+    "block_count": 1328,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 2,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.8661,
+    "reachable_cells": 220,
+    "total_interior_cells": 254,
+    "inaccessible_component_count": 5
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 2.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 3.0,
+      "multi_view_coherence": 5.0
+    },
+    "unweighted_mean_1_to_10": 2.8,
+    "detected_failure_modes": [
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects",
+      "empty_box"
+    ],
+    "strengths": [
+      "Basic color palette alignment (green, gold, cream)"
+    ],
+    "defects": [
+      "Complete absence of arched architecture",
+      "Lack of furniture detail",
+      "Flat, featureless walls",
+      "Crude blocky representations of elegant furniture",
+      "Missing primary interior elements (banquette, chandelier, console)"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic room with a central table and a back wall with gold and green blocks; lacks all architectural arches and detailing."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals flat walls with simple horizontal bands of gold and green; no molding, niches, or architectural depth."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Confirms the lack of any wall detailing or architectural features in the corners."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows the central table from another angle, confirming it is a crude blocky assembly rather than a round pedestal table."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Reveals a simple rectangular box layout with no arched openings or structural complexity."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the build is a basic shell with flat walls and no attempt at the reference's arched colonnade or recessed niches."
+      }
+    ],
+    "rationale": "The candidate failed to capture any of the complex architectural elements of the reference, specifically the arches and recessed niches. The build is essentially an empty box with a few blocky placeholders for furniture and basic color-coded stripes on the walls. While it is internally consistent as a simple room, it lacks almost all the visual and structural fidelity required.",
+    "error": null
+  }
+}

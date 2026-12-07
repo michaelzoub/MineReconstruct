@@ -1,0 +1,86 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "z-ai/glm-5.4",
+  "task_id": "classical_medium_sculpture_gallery",
+  "submitted_by_agent": true,
+  "provisional_scaffold_compliance": 1.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 2530,
+    "max_blocks": 4224,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.8898,
+    "reachable_cells": 315,
+    "total_interior_cells": 354,
+    "inaccessible_component_count": 9
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 3.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 5.0
+    },
+    "unweighted_mean_1_to_10": 3.2,
+    "detected_failure_modes": [
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects",
+      "floating_or_broken_geometry",
+      "unfinished_interior"
+    ],
+    "strengths": [
+      "Floor color palette is appropriate"
+    ],
+    "defects": [
+      "Complete absence of curved architecture (vaults and arches)",
+      "Sculptures reduced to primitive blocks",
+      "Ceiling is fragmented and structurally nonsensical",
+      "Walls lack all architectural detailing and molding",
+      "Floating geometry in corners",
+      "Window is drastically undersized and lacks form"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a central hall with white pillars and a grey tiled floor; however, the vaulted ceiling is replaced by a fragmented, blocky overhang and the axial window is a small, flat glass pane."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals a lack of architectural detail on the walls, which are plain yellow-beige blocks, and a ceiling that consists of disconnected white slabs."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Confirms the use of simple rectangular pillars and a complete absence of the curved masonry arches seen in the reference."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows a corner with a floating block of sandstone, indicating broken geometry and a lack of structural coherence."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Reveals a very basic floor plan with a few white blocks acting as placeholders for sculptures, lacking the enfilade depth of the reference."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Exposes the build as a shallow shell with flat walls and a fragmented ceiling, failing to capture the volumetric essence of the vaulted halls."
+      }
+    ],
+    "rationale": "The candidate failed to capture the defining architectural features of the reference, most notably the barrel vaults and semicircular arches. The sculptures are represented by generic block placeholders, and the ceiling is a fragmented mess of slabs rather than a cohesive structure. While the floor is acceptable, the overall build is a primitive approximation that lacks any sense of Neoclassical grandeur.",
+    "error": null
+  }
+}

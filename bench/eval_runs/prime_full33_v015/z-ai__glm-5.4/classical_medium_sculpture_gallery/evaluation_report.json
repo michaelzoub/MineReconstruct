@@ -1,0 +1,692 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-07T16:07:30Z",
+  "model_id": "z-ai/glm-5.4",
+  "model_slug": "z-ai__glm-5.4",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "classical_medium_sculpture_gallery",
+    "title": "Glyptothek Vaulted Classical Sculpture Hall (Leo von Klenze, Munich, 1830)",
+    "style": "classical",
+    "style_label": "Classical / Beaux-Arts",
+    "difficulty": "medium",
+    "room_type": "Sculpture gallery",
+    "bounds": {
+      "width": 20,
+      "height": 12,
+      "length": 22,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        19,
+        11,
+        21
+      ]
+    },
+    "max_blocks": 4224,
+    "canonical_spawn": [
+      9,
+      1,
+      19
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        9.5,
+        2.62,
+        19.5
+      ],
+      "look_at": [
+        9.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [
+      {
+        "file": "extra_references/perspective_01.jpg",
+        "description": "Adjacent vaulted sculpture hall looking through a tall rectangular limestone portal toward a sunlit gallery with freestanding classical statues and carved reliefs on plinths."
+      },
+      {
+        "file": "extra_references/perspective_02.jpg",
+        "description": "Axial enfilade perspective through sequential coffered barrel-vaulted masonry rooms terminating at a tall round-arched garden window."
+      }
+    ],
+    "architectural_characteristics": [
+      "Monumental Neoclassical sculpture museum halls built in pale lime-washed brick and sandstone masonry",
+      "High barrel-vaulted ceilings articulated with recessed geometric coffers and broad semicircular archways",
+      "Axial enfilade connecting sequential vaulted rooms down to a tall round-arched mullioned courtyard window",
+      "Large-format grey limestone/slate stone slab floor supporting freestanding pale stone pedestals displaying classical marble sculptures and stelae"
+    ],
+    "evaluation_criteria": [
+      "Must construct a sequence of at least two interconnected pale stone/brick gallery bays linked by a prominent semicircular masonry archway",
+      "Ceilings must form true curved barrel vaults with recessed coffer detailing rather than a flat ceiling slab",
+      "Floor must be paved in large grey stone tiles supporting multiple freestanding light stone plinths with sculptural vertical accents arranged with clear viewing space around them",
+      "Far axial wall must terminate in a tall arched mullioned window admitting natural daylight down the gallery axis"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 10,
+    "tool_calls_count": 10,
+    "checkpoint_calls": 4,
+    "submitted_by_agent": true,
+    "rollout_error": null,
+    "prompt_tokens": 210014,
+    "completion_tokens": 27375,
+    "reasoning_tokens": 21766
+  },
+  "artifacts": {
+    "run_dir": "z-ai__glm-5.4/classical_medium_sculpture_gallery",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": "entities.json",
+    "entity_count": 12,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+    "model_id": "z-ai/glm-5.4",
+    "task_id": "classical_medium_sculpture_gallery",
+    "submitted_by_agent": true,
+    "provisional_scaffold_compliance": 1.0,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 2530,
+      "max_blocks": 4224,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 0,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 0,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 0.8898,
+      "reachable_cells": 315,
+      "total_interior_cells": 354,
+      "inaccessible_component_count": 9
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 3.0,
+        "spatial_interpretation": 2.0,
+        "visual_architectural_similarity": 2.0,
+        "completeness": 4.0,
+        "multi_view_coherence": 5.0
+      },
+      "unweighted_mean_1_to_10": 3.2,
+      "detected_failure_modes": [
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects",
+        "floating_or_broken_geometry",
+        "unfinished_interior"
+      ],
+      "strengths": [
+        "Floor color palette is appropriate"
+      ],
+      "defects": [
+        "Complete absence of curved architecture (vaults and arches)",
+        "Sculptures reduced to primitive blocks",
+        "Ceiling is fragmented and structurally nonsensical",
+        "Walls lack all architectural detailing and molding",
+        "Floating geometry in corners",
+        "Window is drastically undersized and lacks form"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a central hall with white pillars and a grey tiled floor; however, the vaulted ceiling is replaced by a fragmented, blocky overhang and the axial window is a small, flat glass pane."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals a lack of architectural detail on the walls, which are plain yellow-beige blocks, and a ceiling that consists of disconnected white slabs."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Confirms the use of simple rectangular pillars and a complete absence of the curved masonry arches seen in the reference."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows a corner with a floating block of sandstone, indicating broken geometry and a lack of structural coherence."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals a very basic floor plan with a few white blocks acting as placeholders for sculptures, lacking the enfilade depth of the reference."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Exposes the build as a shallow shell with flat walls and a fragmented ceiling, failing to capture the volumetric essence of the vaulted halls."
+        }
+      ],
+      "rationale": "The candidate failed to capture the defining architectural features of the reference, most notably the barrel vaults and semicircular arches. The sculptures are represented by generic block placeholders, and the ceiling is a fragmented mess of slabs rather than a cohesive structure. While the floor is acceptable, the overall build is a primitive approximation that lacks any sense of Neoclassical grandeur.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 2530,
+    "max_blocks": 4224,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        9,
+        1,
+        19
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 354,
+      "total_interior_cells": 354,
+      "reachable_cells": 315,
+      "unreachable_cells": 39,
+      "reachable_coverage_ratio": 0.8898,
+      "inaccessible_component_count": 9,
+      "largest_inaccessible_component_cells": 12,
+      "inaccessible_bboxes": [
+        {
+          "cell_count": 12,
+          "bbox": {
+            "min": [
+              4,
+              8,
+              1
+            ],
+            "max": [
+              15,
+              8,
+              1
+            ]
+          }
+        },
+        {
+          "cell_count": 12,
+          "bbox": {
+            "min": [
+              4,
+              8,
+              20
+            ],
+            "max": [
+              15,
+              8,
+              20
+            ]
+          }
+        },
+        {
+          "cell_count": 5,
+          "bbox": {
+            "min": [
+              8,
+              5,
+              12
+            ],
+            "max": [
+              10,
+              6,
+              14
+            ]
+          }
+        },
+        {
+          "cell_count": 3,
+          "bbox": {
+            "min": [
+              3,
+              6,
+              10
+            ],
+            "max": [
+              5,
+              6,
+              11
+            ]
+          }
+        },
+        {
+          "cell_count": 3,
+          "bbox": {
+            "min": [
+              14,
+              6,
+              10
+            ],
+            "max": [
+              16,
+              6,
+              11
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              4,
+              6,
+              15
+            ],
+            "max": [
+              4,
+              6,
+              15
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              6,
+              6,
+              4
+            ],
+            "max": [
+              6,
+              6,
+              4
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              13,
+              6,
+              4
+            ],
+            "max": [
+              13,
+              6,
+              4
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              15,
+              6,
+              15
+            ],
+            "max": [
+              15,
+              6,
+              15
+            ]
+          }
+        }
+      ],
+      "compute_ms": 39.489
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 9,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 71,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 138,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          9.5,
+          2.62,
+          19.5
+        ],
+        "look_at": [
+          9.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 33
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          1.5,
+          2.62,
+          20.5
+        ],
+        "look_at": [
+          5.732,
+          2.201,
+          16.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          9.5,
+          2.62,
+          1.5
+        ],
+        "look_at": [
+          13.732,
+          2.201,
+          5.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          5.5,
+          2.62,
+          2.5
+        ],
+        "look_at": [
+          1.268,
+          2.201,
+          6.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          10.0,
+          30.8,
+          11.5
+        ],
+        "look_at": [
+          10.0,
+          1.0,
+          11.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          41.0,
+          33.0,
+          43.0
+        ],
+        "look_at": [
+          10.0,
+          2.0,
+          11.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 7384.44,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/classical_medium_sculpture_gallery/renders/01_reference_aligned.png",
+        "bytes": 406890,
+        "capture_ms": 273.8,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/classical_medium_sculpture_gallery/renders/02_interior_coverage_1.png",
+        "bytes": 482516,
+        "capture_ms": 250.36,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/classical_medium_sculpture_gallery/renders/03_interior_coverage_2.png",
+        "bytes": 436315,
+        "capture_ms": 260.12,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/classical_medium_sculpture_gallery/renders/04_interior_coverage_3.png",
+        "bytes": 391027,
+        "capture_ms": 249.18,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/classical_medium_sculpture_gallery/renders/05_top_down_cutaway.png",
+        "bytes": 296755,
+        "capture_ms": 289.7,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/classical_medium_sculpture_gallery/renders/06_isometric_cutaway.png",
+        "bytes": 340786,
+        "capture_ms": 1683.4,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 19.357,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 4203,
+      "completion_tokens": 1052,
+      "total_tokens": 5255
+    },
+    "individual_scores": {
+      "compositional_fidelity": 3.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 5.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a central hall with white pillars and a grey tiled floor; however, the vaulted ceiling is replaced by a fragmented, blocky overhang and the axial window is a small, flat glass pane."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals a lack of architectural detail on the walls, which are plain yellow-beige blocks, and a ceiling that consists of disconnected white slabs."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Confirms the use of simple rectangular pillars and a complete absence of the curved masonry arches seen in the reference."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows a corner with a floating block of sandstone, indicating broken geometry and a lack of structural coherence."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals a very basic floor plan with a few white blocks acting as placeholders for sculptures, lacking the enfilade depth of the reference."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Exposes the build as a shallow shell with flat walls and a fragmented ceiling, failing to capture the volumetric essence of the vaulted halls."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Barrel-vaulted ceilings with coffers",
+          "candidate_representation": "Fragmented white slabs and blocks",
+          "verdict": "inaccurate",
+          "notes": "The curved, recessed geometry is entirely missing, replaced by random block placements."
+        },
+        {
+          "reference_object": "Semicircular masonry archways",
+          "candidate_representation": "Rectangular openings/pillars",
+          "verdict": "missing",
+          "notes": "No curved arches were constructed to link the spaces."
+        },
+        {
+          "reference_object": "Classical marble sculptures on plinths",
+          "candidate_representation": "Plain white blocks/slabs",
+          "verdict": "heuristic_substitute",
+          "notes": "Generic white blocks are used as lazy placeholders for complex sculptures."
+        },
+        {
+          "reference_object": "Tall round-arched mullioned window",
+          "candidate_representation": "Small flat glass panes",
+          "verdict": "inaccurate",
+          "notes": "Lacks the scale, shape, and architectural detail of the reference window."
+        },
+        {
+          "reference_object": "Grey limestone slab floor",
+          "candidate_representation": "Grey and light grey block grid",
+          "verdict": "accurate",
+          "notes": "The floor pattern is the only element that reasonably approximates the reference."
+        },
+        {
+          "reference_object": "Pale lime-washed brick/sandstone walls",
+          "candidate_representation": "Solid yellow-beige blocks",
+          "verdict": "heuristic_substitute",
+          "notes": "Plain blocks fail to capture the masonry texture and architectural articulation."
+        }
+      ],
+      "strengths": [
+        "Floor color palette is appropriate"
+      ],
+      "defects": [
+        "Complete absence of curved architecture (vaults and arches)",
+        "Sculptures reduced to primitive blocks",
+        "Ceiling is fragmented and structurally nonsensical",
+        "Walls lack all architectural detailing and molding",
+        "Floating geometry in corners",
+        "Window is drastically undersized and lacks form"
+      ],
+      "detected_failure_modes": [
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects",
+        "floating_or_broken_geometry",
+        "unfinished_interior"
+      ],
+      "compositional_fidelity": 3.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 5.0,
+      "rationale": "The candidate failed to capture the defining architectural features of the reference, most notably the barrel vaults and semicircular arches. The sculptures are represented by generic block placeholders, and the ceiling is a fragmented mess of slabs rather than a cohesive structure. While the floor is acceptable, the overall build is a primitive approximation that lacks any sense of Neoclassical grandeur."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 345.579,
+    "total_pipeline_s": 375.757
+  },
+  "inference_cost": {
+    "agent_model": "z-ai/glm-5.4",
+    "agent_cost_usd": 0.221212,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001193,
+    "total_estimated_cost_usd": 0.222405
+  }
+}

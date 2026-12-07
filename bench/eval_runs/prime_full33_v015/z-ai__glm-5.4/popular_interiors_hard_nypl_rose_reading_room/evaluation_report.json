@@ -1,0 +1,565 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-07T16:21:46Z",
+  "model_id": "z-ai/glm-5.4",
+  "model_slug": "z-ai__glm-5.4",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "popular_interiors_hard_nypl_rose_reading_room",
+    "title": "New York Public Library \u2014 Rose Main Reading Room (Carr\u00e8re & Hastings, 1911)",
+    "style": "popular_interiors",
+    "style_label": "Popular Interiors",
+    "difficulty": "hard",
+    "room_type": "Grand reading room",
+    "bounds": {
+      "width": 22,
+      "height": 15,
+      "length": 28,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        21,
+        14,
+        27
+      ]
+    },
+    "max_blocks": 7392,
+    "canonical_spawn": [
+      10,
+      1,
+      25
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        10.5,
+        2.62,
+        25.5
+      ],
+      "look_at": [
+        10.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [
+      {
+        "file": "extra_references/perspective_01.jpg",
+        "description": "Side-aisle perspective running along the two-tier oak perimeter bookshelves and balcony balustrade looking across the long oak tables and chandeliers."
+      },
+      {
+        "file": "extra_references/perspective_02.jpg",
+        "description": "Oblique view highlighting the towering semicircular arched mullioned windows, stone pilasters, upper gallery railing, and glowing brass chandeliers."
+      }
+    ],
+    "architectural_characteristics": [
+      "Monumental Beaux-Arts reading hall crowned by a deeply coffered dark-wood and gilded ceiling inset with painted sky-and-cloud ceiling murals",
+      "Towering symmetrical rows of tall semicircular arched mullioned clerestory windows lining both pale limestone side walls",
+      "Continuous two-tier warm oak perimeter bookcases with an upper balustraded gallery walkway beneath the tall arched windows",
+      "Dual rows of grand bronze-and-crystal chandeliers suspended high above long parallel oak reading tables outfitted with glowing brass banker's lamps and wooden chairs",
+      "Wide central wood-and-stone axial promenade leading to the central carved oak book-delivery screen at the far end"
+    ],
+    "evaluation_criteria": [
+      "Must construct a grand symmetrical tall hall topped by a deeply coffered dark-wood and gold ceiling featuring bright pale-blue/cloud mural panels along the central spine",
+      "Both long side walls must pair continuous two-tier wood bookshelves and upper narrow gallery rail beneath towering arched mullioned windows",
+      "Two symmetrical rows of long wooden reading tables with chairs and warm glowing desk lamps must flank a wide central walkway leading to the central wood delivery desk",
+      "Suspended glowing chandeliers must hang rhythmically in two parallel rows down the length of the hall while keeping all floor aisles cleanly navigable"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 6,
+    "tool_calls_count": 7,
+    "checkpoint_calls": 2,
+    "submitted_by_agent": true,
+    "rollout_error": null,
+    "prompt_tokens": 86762,
+    "completion_tokens": 15286,
+    "reasoning_tokens": 12619
+  },
+  "artifacts": {
+    "run_dir": "z-ai__glm-5.4/popular_interiors_hard_nypl_rose_reading_room",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": "entities.json",
+    "entity_count": 2,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+    "model_id": "z-ai/glm-5.4",
+    "task_id": "popular_interiors_hard_nypl_rose_reading_room",
+    "submitted_by_agent": true,
+    "provisional_scaffold_compliance": 1.0,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 3327,
+      "max_blocks": 7392,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 0,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 0,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 1.0,
+      "reachable_cells": 448,
+      "total_interior_cells": 448,
+      "inaccessible_component_count": 0
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 4.0,
+        "spatial_interpretation": 5.0,
+        "visual_architectural_similarity": 3.0,
+        "completeness": 4.0,
+        "multi_view_coherence": 7.0
+      },
+      "unweighted_mean_1_to_10": 4.6,
+      "detected_failure_modes": [
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects"
+      ],
+      "strengths": [
+        "Maintains basic symmetry",
+        "Correct general layout of tables and central aisle"
+      ],
+      "defects": [
+        "Missing entire second level of bookshelves and gallery",
+        "Windows lack arched geometry",
+        "Ceiling lacks coffering and murals",
+        "Furniture is composed of generic block heuristics",
+        "Lack of architectural detail on walls"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a symmetrical hall with long tables, a red carpet, and a dark wood ceiling. The scale is significantly reduced compared to the reference."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals a single row of bookshelves with a fence railing on top; the second tier of bookshelves and the gallery walkway are missing."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows the side of the room with flat glass windows and basic table construction using stairs for seating."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Confirms the lack of architectural depth in the walls and the absence of the upper gallery."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms a basic rectangular layout with a central red path and symmetrical table placement, but lacks the complex ceiling murals and structural depth."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Shows the build is a simple shell with flat walls and no upper-level architectural features."
+        }
+      ],
+      "rationale": "The candidate captured the basic floor plan and symmetry but failed on almost every major architectural detail. The most critical failures are the missing second tier of bookshelves/gallery and the lack of arched windows. The interior is filled with generic Minecraft heuristics (stair-chairs, lantern-lamps) rather than faithful reconstructions of the Beaux-Arts elements.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 3327,
+    "max_blocks": 7392,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        10,
+        1,
+        25
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 1064,
+      "total_interior_cells": 448,
+      "reachable_cells": 448,
+      "unreachable_cells": 0,
+      "reachable_coverage_ratio": 1.0,
+      "inaccessible_component_count": 0,
+      "largest_inaccessible_component_cells": 0,
+      "inaccessible_bboxes": [],
+      "compute_ms": 25.189
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 11,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 60,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 137,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          10.5,
+          2.62,
+          25.5
+        ],
+        "look_at": [
+          10.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 33
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          16.5,
+          4.62,
+          23.5
+        ],
+        "look_at": [
+          20.732,
+          4.201,
+          19.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          6.5,
+          4.62,
+          4.5
+        ],
+        "look_at": [
+          12.485,
+          4.201,
+          4.5
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          13.5,
+          4.62,
+          11.5
+        ],
+        "look_at": [
+          9.268,
+          4.201,
+          15.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 34
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          11.0,
+          39.2,
+          14.5
+        ],
+        "look_at": [
+          11.0,
+          1.0,
+          14.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          49.0,
+          42.0,
+          55.0
+        ],
+        "look_at": [
+          11.0,
+          2.0,
+          14.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 5611.29,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/popular_interiors_hard_nypl_rose_reading_room/renders/01_reference_aligned.png",
+        "bytes": 626552,
+        "capture_ms": 282.42,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/popular_interiors_hard_nypl_rose_reading_room/renders/02_interior_coverage_1.png",
+        "bytes": 550380,
+        "capture_ms": 241.15,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/popular_interiors_hard_nypl_rose_reading_room/renders/03_interior_coverage_2.png",
+        "bytes": 565543,
+        "capture_ms": 266.07,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/popular_interiors_hard_nypl_rose_reading_room/renders/04_interior_coverage_3.png",
+        "bytes": 690514,
+        "capture_ms": 240.28,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/popular_interiors_hard_nypl_rose_reading_room/renders/05_top_down_cutaway.png",
+        "bytes": 485885,
+        "capture_ms": 230.68,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/popular_interiors_hard_nypl_rose_reading_room/renders/06_isometric_cutaway.png",
+        "bytes": 455461,
+        "capture_ms": 614.48,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 10.68,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 4251,
+      "completion_tokens": 1150,
+      "total_tokens": 5401
+    },
+    "individual_scores": {
+      "compositional_fidelity": 4.0,
+      "spatial_interpretation": 5.0,
+      "visual_architectural_similarity": 3.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 7.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a symmetrical hall with long tables, a red carpet, and a dark wood ceiling. The scale is significantly reduced compared to the reference."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals a single row of bookshelves with a fence railing on top; the second tier of bookshelves and the gallery walkway are missing."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows the side of the room with flat glass windows and basic table construction using stairs for seating."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Confirms the lack of architectural depth in the walls and the absence of the upper gallery."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms a basic rectangular layout with a central red path and symmetrical table placement, but lacks the complex ceiling murals and structural depth."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Shows the build is a simple shell with flat walls and no upper-level architectural features."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Deeply coffered dark-wood and gilded ceiling with murals",
+          "candidate_representation": "Flat dark wood ceiling with occasional yellow blocks",
+          "verdict": "heuristic_substitute",
+          "notes": "Lacks the depth of coffering and the specific painted mural panels."
+        },
+        {
+          "reference_object": "Two-tier perimeter bookcases",
+          "candidate_representation": "Single row of bookshelves",
+          "verdict": "inaccurate",
+          "notes": "Completely missing the second tier of shelving."
+        },
+        {
+          "reference_object": "Upper balustraded gallery walkway",
+          "candidate_representation": "Fence posts on top of the first-tier bookshelves",
+          "verdict": "heuristic_substitute",
+          "notes": "The fence acts as a railing, but there is no actual walkway or floor for a gallery."
+        },
+        {
+          "reference_object": "Semicircular arched mullioned windows",
+          "candidate_representation": "Rectangular flat glass panes",
+          "verdict": "inaccurate",
+          "notes": "The windows are simple rectangles and lack the iconic arched tops."
+        },
+        {
+          "reference_object": "Bronze-and-crystal chandeliers",
+          "candidate_representation": "Sea lanterns with lanterns hanging below",
+          "verdict": "heuristic_substitute",
+          "notes": "Generic blocky lighting that does not capture the ornate crystal form."
+        },
+        {
+          "reference_object": "Long oak reading tables with banker's lamps",
+          "candidate_representation": "Dark wood slabs/planks with lanterns",
+          "verdict": "heuristic_substitute",
+          "notes": "Basic table shapes; lanterns are used as a generic substitute for brass lamps."
+        },
+        {
+          "reference_object": "Wooden chairs",
+          "candidate_representation": "Sandstone stairs",
+          "verdict": "heuristic_substitute",
+          "notes": "Generic stair-block chairs in a color that doesn't match the wood."
+        },
+        {
+          "reference_object": "Central carved oak book-delivery screen",
+          "candidate_representation": "Flat blue glass wall",
+          "verdict": "inaccurate",
+          "notes": "The focal point at the end of the hall is replaced by a blue glass pane."
+        }
+      ],
+      "strengths": [
+        "Maintains basic symmetry",
+        "Correct general layout of tables and central aisle"
+      ],
+      "defects": [
+        "Missing entire second level of bookshelves and gallery",
+        "Windows lack arched geometry",
+        "Ceiling lacks coffering and murals",
+        "Furniture is composed of generic block heuristics",
+        "Lack of architectural detail on walls"
+      ],
+      "detected_failure_modes": [
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects"
+      ],
+      "compositional_fidelity": 4.0,
+      "spatial_interpretation": 5.0,
+      "visual_architectural_similarity": 3.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 7.0,
+      "rationale": "The candidate captured the basic floor plan and symmetry but failed on almost every major architectural detail. The most critical failures are the missing second tier of bookshelves/gallery and the lack of arched windows. The interior is filled with generic Minecraft heuristics (stair-chairs, lantern-lamps) rather than faithful reconstructions of the Beaux-Arts elements."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 118.854,
+    "total_pipeline_s": 138.471
+  },
+  "inference_cost": {
+    "agent_model": "z-ai/glm-5.4",
+    "agent_cost_usd": 0.100908,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001235,
+    "total_estimated_cost_usd": 0.102143
+  }
+}

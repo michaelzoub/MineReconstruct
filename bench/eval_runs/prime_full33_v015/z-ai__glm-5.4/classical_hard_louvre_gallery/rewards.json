@@ -1,0 +1,84 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "z-ai/glm-5.4",
+  "task_id": "classical_hard_louvre_gallery",
+  "submitted_by_agent": false,
+  "provisional_scaffold_compliance": 0.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 2886,
+    "max_blocks": 6272,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 1,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 2,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 1.0,
+    "reachable_cells": 450,
+    "total_interior_cells": 450,
+    "inaccessible_component_count": 0
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 3.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 5.0
+    },
+    "unweighted_mean_1_to_10": 3.2,
+    "detected_failure_modes": [
+      "empty_box",
+      "heuristic_or_inaccurate_objects",
+      "missing_primary_elements"
+    ],
+    "strengths": [
+      "Basic layout follows the axial promenade concept"
+    ],
+    "defects": [
+      "Complete absence of curved geometry (barrel vault)",
+      "Extreme oversimplification of architectural details",
+      "Use of generic block placeholders for complex art and furniture",
+      "Lack of material fidelity (cobblestone instead of marble)",
+      "Flat, boxy spatial interpretation"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic rectangular room with white pillars, a flat ceiling with a blue glass section, and purple wool blocks as a substitute for the banquette."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Close-up reveals the 'paintings' are just multicolored wool blocks in brown frames and the walls are flat grey."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Confirms the lack of architectural detail; pillars are simple white blocks with a single gold block on top."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows the repetition of the same low-detail elements and the flat, non-vaulted ceiling."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Reveals a simple rectangular box layout with no barrel vaulting or complex spatial depth."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the build is a basic shell with flat walls and a flat roof, completely missing the monumental scale and curvature of the reference."
+      }
+    ],
+    "rationale": "The candidate provided a very primitive 'box' interpretation of the reference. It completely failed to capture the defining architectural feature\u2014the barrel vault\u2014and replaced all detailed classical elements (columns, paintings, parquet) with generic Minecraft heuristics. While it is a coherent 3D space, it lacks almost all the visual and structural complexity of the Beaux-Arts gallery.",
+    "error": null
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "comparison_sheet": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/contemporary_medium_vesterheim_oculus/comparison_eval_vs_showcase.png",
+  "evaluation_dir": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/contemporary_medium_vesterheim_oculus/comparison_evaluation",
+  "showcase_dir": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/contemporary_medium_vesterheim_oculus/comparison_showcase",
+  "showcase_available": false,
+  "compose_only": false,
+  "evaluation_captures": [
+    {
+      "name": "01_reference_aligned",
+      "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/contemporary_medium_vesterheim_oculus/comparison_evaluation/01_reference_aligned.png",
+      "bytes": 477243,
+      "capture_ms": 981.82,
+      "role": "reference_aligned"
+    },
+    {
+      "name": "02_interior_coverage_1",
+      "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/contemporary_medium_vesterheim_oculus/comparison_evaluation/02_interior_coverage_1.png",
+      "bytes": 489438,
+      "capture_ms": 514.59,
+      "role": "interior_coverage"
+    },
+    {
+      "name": "03_interior_coverage_2",
+      "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/contemporary_medium_vesterheim_oculus/comparison_evaluation/03_interior_coverage_2.png",
+      "bytes": 284826,
+      "capture_ms": 428.35,
+      "role": "interior_coverage"
+    }
+  ],
+  "errors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "entity_type": "minecraft:painting",
+    "x": 20.0,
+    "y": 4.0,
+    "z": 17.0,
+    "facing": "west",
+    "properties": {
+      "variant": "minecraft:aztec"
+    }
+  },
+  {
+    "entity_type": "minecraft:painting",
+    "x": 20.0,
+    "y": 4.0,
+    "z": 2.0,
+    "facing": "west",
+    "properties": {
+      "variant": "minecraft:aztec"
+    }
+  }
+]

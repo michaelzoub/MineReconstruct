@@ -1,0 +1,85 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "moonshotai/kimi-k3",
+  "task_id": "classical_easy_stucco_arch_salon",
+  "submitted_by_agent": true,
+  "provisional_scaffold_compliance": 1.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": false,
+    "block_count": 2538,
+    "max_blocks": 4259,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.8415,
+    "reachable_cells": 276,
+    "total_interior_cells": 328,
+    "inaccessible_component_count": 25
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 4.0,
+      "spatial_interpretation": 3.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 5.0
+    },
+    "unweighted_mean_1_to_10": 3.6,
+    "detected_failure_modes": [
+      "single_viewpoint_facade",
+      "heuristic_or_inaccurate_objects",
+      "unfinished_interior"
+    ],
+    "strengths": [
+      "Correct general placement of furniture zones",
+      "Attempt to use a light-colored palette for walls"
+    ],
+    "defects": [
+      "Complete loss of neoclassical architectural language (arches replaced by rectangles)",
+      "Lack of depth in the secondary room (Potemkin facade)",
+      "Use of garish primary colors for rugs",
+      "Furniture reduced to basic colored cubes",
+      "Missing window scale and detail"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "The view attempts to mimic the reference layout but replaces the grand semicircular arch with a rectangular opening and uses brightly colored wool for rugs."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Shows a corner of the room with a wooden block structure and a plain sand-colored wall; lacks architectural detail."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Reveals the room is a basic box with rectangular wall niches and a central opening that leads to a flat wall rather than a secondary room."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Close-up of a wall niche and a door-like structure that does not match the reference's open axial vista."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Confirms the layout is a single room with a shallow alcove; the 'secondary room' is merely a thin indentation in the back wall."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Shows the build is a hollow shell with very basic geometry and no actual depth or architectural complexity in the rear section."
+      }
+    ],
+    "rationale": "The candidate failed to capture the neoclassical essence of the reference, replacing all elegant curves and arches with primitive rectangular blocks. The 'secondary room' is a shallow facade rather than a functional space, and the furniture and rugs are represented by low-effort colored wool heuristics. While the general layout of objects is roughly correct, the architectural execution is poor.",
+    "error": null
+  }
+}

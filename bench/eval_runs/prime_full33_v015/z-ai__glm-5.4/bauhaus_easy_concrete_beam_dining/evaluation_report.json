@@ -1,0 +1,574 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-07T15:53:57Z",
+  "model_id": "z-ai/glm-5.4",
+  "model_slug": "z-ai__glm-5.4",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "bauhaus_easy_concrete_beam_dining",
+    "title": "Concrete-Beam & Primary-Accent Bauhaus Dining Studio",
+    "style": "bauhaus",
+    "style_label": "Bauhaus",
+    "difficulty": "easy",
+    "room_type": "Minimalist dining studio",
+    "bounds": {
+      "width": 20,
+      "height": 9,
+      "length": 18,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        19,
+        8,
+        17
+      ]
+    },
+    "max_blocks": 4096,
+    "canonical_spawn": [
+      9,
+      1,
+      15
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        9.5,
+        2.62,
+        15.5
+      ],
+      "look_at": [
+        9.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [],
+    "architectural_characteristics": [
+      "Crisp white minimalist interior crossed overhead by heavy exposed raw-concrete structural ceiling beams",
+      "Warm vertical oak-paneled left wall contrasting against seamless matte white storage cabinetry and a recessed wall niche on the back wall",
+      "Long continuous pale-wood cantilevered table spanning from work-desk zone to dining zone, paired with wooden chairs featuring bold primary-red legs",
+      "Two vibrant primary-yellow conical pendant lamps suspended symmetrically over the dining end of the long table",
+      "Seamless white floor with a low grey sofa, sculptural low coffee table, and two sleek black-shell accent chairs in the foreground"
+    ],
+    "evaluation_criteria": [
+      "Must construct a bright white room with exposed grey concrete ceiling beams and a warm wood accent wall on the left",
+      "Centerpiece must be a long continuous light-wood table with red-accented dining chairs on the right and a desk chair on the left",
+      "Two yellow hanging pendant lights must be suspended over the dining section of the table",
+      "Foreground seating (grey sofa, low coffee table, black chairs) and open white floor circulation must be clean and navigable"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 9,
+    "tool_calls_count": 9,
+    "checkpoint_calls": 2,
+    "submitted_by_agent": true,
+    "rollout_error": null,
+    "prompt_tokens": 75514,
+    "completion_tokens": 8561,
+    "reasoning_tokens": 4851
+  },
+  "artifacts": {
+    "run_dir": "z-ai__glm-5.4/bauhaus_easy_concrete_beam_dining",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": null,
+    "entity_count": 0,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+    "model_id": "z-ai/glm-5.4",
+    "task_id": "bauhaus_easy_concrete_beam_dining",
+    "submitted_by_agent": true,
+    "provisional_scaffold_compliance": 0.9,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 1382,
+      "max_blocks": 4096,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 1,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 3,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 0.9898,
+      "reachable_cells": 290,
+      "total_interior_cells": 293,
+      "inaccessible_component_count": 1
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 4.0,
+        "spatial_interpretation": 5.0,
+        "visual_architectural_similarity": 3.0,
+        "completeness": 4.0,
+        "multi_view_coherence": 6.0
+      },
+      "unweighted_mean_1_to_10": 4.4,
+      "detected_failure_modes": [
+        "heuristic_or_inaccurate_objects",
+        "unfinished_interior"
+      ],
+      "strengths": [
+        "Correct basic layout of the main table and accent wall"
+      ],
+      "defects": [
+        "Furniture is represented by primitive cubes (obsidian for chairs)",
+        "Back wall detail replaced by random colored blocks",
+        "Lack of architectural refinement",
+        "Empty zones in interior coverage views"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a basic attempt at the layout with a long wooden table, yellow hanging blocks, and a wood wall, but the foreground chairs are represented by large, chunky obsidian blocks."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Shows a completely empty white corner with no architectural detail or furniture."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows a white wall and a random cluster of colored wool blocks on the floor, appearing as a palette test rather than a built room."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows the long table and wood wall, but reveals the 'decor' on the back wall to be random colored blocks."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals a very sparse interior with large gaps, floating blocks, and a lack of cohesive furniture modeling."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the build is a basic shell with primitive block representations of furniture and a lack of ceiling/wall detail."
+        }
+      ],
+      "rationale": "The candidate captured the basic spatial arrangement of the room but failed significantly on object fidelity. The use of obsidian blocks for sleek chairs and random colored wool for cabinetry is unacceptable. While the layout is coherent across views, the execution is primitive and lacks any architectural detail.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 1382,
+    "max_blocks": 4096,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 1,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 3,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        9,
+        1,
+        15
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 293,
+      "total_interior_cells": 293,
+      "reachable_cells": 290,
+      "unreachable_cells": 3,
+      "reachable_coverage_ratio": 0.9898,
+      "inaccessible_component_count": 1,
+      "largest_inaccessible_component_cells": 3,
+      "inaccessible_bboxes": [
+        {
+          "cell_count": 3,
+          "bbox": {
+            "min": [
+              8,
+              5,
+              1
+            ],
+            "max": [
+              10,
+              6,
+              1
+            ]
+          }
+        }
+      ],
+      "compute_ms": 12.404
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 7,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 50,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 135,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          9.5,
+          2.62,
+          15.5
+        ],
+        "look_at": [
+          9.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 30
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          14.5,
+          2.62,
+          12.5
+        ],
+        "look_at": [
+          18.732,
+          2.201,
+          16.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          10.5,
+          4.62,
+          12.5
+        ],
+        "look_at": [
+          6.268,
+          4.201,
+          16.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          7.5,
+          3.62,
+          10.5
+        ],
+        "look_at": [
+          7.5,
+          3.201,
+          4.515
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          10.0,
+          26.0,
+          9.5
+        ],
+        "look_at": [
+          10.0,
+          1.0,
+          9.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          39.0,
+          28.0,
+          37.0
+        ],
+        "look_at": [
+          10.0,
+          2.0,
+          9.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 7792.98,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/bauhaus_easy_concrete_beam_dining/renders/01_reference_aligned.png",
+        "bytes": 475035,
+        "capture_ms": 2170.22,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/bauhaus_easy_concrete_beam_dining/renders/02_interior_coverage_1.png",
+        "bytes": 250889,
+        "capture_ms": 338.53,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/bauhaus_easy_concrete_beam_dining/renders/03_interior_coverage_2.png",
+        "bytes": 340132,
+        "capture_ms": 281.16,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/bauhaus_easy_concrete_beam_dining/renders/04_interior_coverage_3.png",
+        "bytes": 404397,
+        "capture_ms": 337.65,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/bauhaus_easy_concrete_beam_dining/renders/05_top_down_cutaway.png",
+        "bytes": 385696,
+        "capture_ms": 258.36,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/bauhaus_easy_concrete_beam_dining/renders/06_isometric_cutaway.png",
+        "bytes": 312812,
+        "capture_ms": 674.81,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 10.944,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 3616,
+      "completion_tokens": 1104,
+      "total_tokens": 4720
+    },
+    "individual_scores": {
+      "compositional_fidelity": 4.0,
+      "spatial_interpretation": 5.0,
+      "visual_architectural_similarity": 3.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 6.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a basic attempt at the layout with a long wooden table, yellow hanging blocks, and a wood wall, but the foreground chairs are represented by large, chunky obsidian blocks."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Shows a completely empty white corner with no architectural detail or furniture."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows a white wall and a random cluster of colored wool blocks on the floor, appearing as a palette test rather than a built room."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows the long table and wood wall, but reveals the 'decor' on the back wall to be random colored blocks."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals a very sparse interior with large gaps, floating blocks, and a lack of cohesive furniture modeling."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the build is a basic shell with primitive block representations of furniture and a lack of ceiling/wall detail."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Exposed concrete ceiling beams",
+          "candidate_representation": "Dark grey solid blocks",
+          "verdict": "heuristic_substitute",
+          "notes": "Generic dark blocks used instead of concrete texture; lacks structural integration."
+        },
+        {
+          "reference_object": "Oak-paneled left wall",
+          "candidate_representation": "Oak planks",
+          "verdict": "accurate",
+          "notes": "Correct material and placement."
+        },
+        {
+          "reference_object": "Long cantilevered wood table",
+          "candidate_representation": "Oak plank slab/block line",
+          "verdict": "accurate",
+          "notes": "Correct placement and general form."
+        },
+        {
+          "reference_object": "Dining chairs with red legs",
+          "candidate_representation": "Red blocks under wood blocks",
+          "verdict": "heuristic_substitute",
+          "notes": "Very primitive blocky representation; lacks the form of a chair."
+        },
+        {
+          "reference_object": "Yellow conical pendant lamps",
+          "candidate_representation": "Yellow blocks hanging from fences",
+          "verdict": "heuristic_substitute",
+          "notes": "Basic blocky approximation."
+        },
+        {
+          "reference_object": "Grey sofa",
+          "candidate_representation": "Grey blocks",
+          "verdict": "heuristic_substitute",
+          "notes": "Simple grey block rectangle."
+        },
+        {
+          "reference_object": "Black-shell accent chairs",
+          "candidate_representation": "Obsidian blocks",
+          "verdict": "inaccurate",
+          "notes": "Represented as large, chunky obsidian cubes that bear no resemblance to sleek chairs."
+        },
+        {
+          "reference_object": "Low sculptural coffee table",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "Not clearly identifiable in the scene."
+        },
+        {
+          "reference_object": "White storage cabinetry/niche",
+          "candidate_representation": "Random colored wool blocks",
+          "verdict": "inaccurate",
+          "notes": "Replaced by a random assortment of red, blue, and yellow blocks."
+        }
+      ],
+      "strengths": [
+        "Correct basic layout of the main table and accent wall"
+      ],
+      "defects": [
+        "Furniture is represented by primitive cubes (obsidian for chairs)",
+        "Back wall detail replaced by random colored blocks",
+        "Lack of architectural refinement",
+        "Empty zones in interior coverage views"
+      ],
+      "detected_failure_modes": [
+        "heuristic_or_inaccurate_objects",
+        "unfinished_interior"
+      ],
+      "compositional_fidelity": 4.0,
+      "spatial_interpretation": 5.0,
+      "visual_architectural_similarity": 3.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 6.0,
+      "rationale": "The candidate captured the basic spatial arrangement of the room but failed significantly on object fidelity. The use of obsidian blocks for sleek chairs and random colored wool for cabinetry is unacceptable. While the layout is coherent across views, the execution is primitive and lacks any architectural detail."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 114.084,
+    "total_pipeline_s": 139.571
+  },
+  "inference_cost": {
+    "agent_model": "z-ai/glm-5.4",
+    "agent_cost_usd": 0.092685,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001093,
+    "total_estimated_cost_usd": 0.093778
+  }
+}

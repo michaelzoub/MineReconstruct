@@ -1,0 +1,961 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-07T19:01:33Z",
+  "model_id": "moonshotai/kimi-k3",
+  "model_slug": "moonshotai__kimi-k3",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "classical_easy_stucco_arch_salon",
+    "title": "Neoclassical Stucco-Arch Salon & Study",
+    "style": "classical",
+    "style_label": "Classical / Beaux-Arts",
+    "difficulty": "easy",
+    "room_type": "Neoclassical salon & study",
+    "bounds": {
+      "width": 22,
+      "height": 11,
+      "length": 22,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        21,
+        10,
+        21
+      ]
+    },
+    "max_blocks": 4259,
+    "canonical_spawn": [
+      10,
+      1,
+      19
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        10.5,
+        2.62,
+        19.5
+      ],
+      "look_at": [
+        10.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [],
+    "architectural_characteristics": [
+      "Monochromatic warm cream-white plastered neoclassical salon divided by a grand centered semicircular archway flanked by carved relief arched niches and decorative pediment cornices",
+      "Axial vista through the central arch into a secondary study room featuring a carved pedimented wall niche over a mantel shelf and a wooden executive desk stacked with books",
+      "Tall deeply recessed casement window on the right wall flooding the pale plaster interior with soft directional daylight",
+      "Pale stone/plaster floor layered with three ornate antique patterned Persian rugs defining distinct functional zones",
+      "Left foreground salon seating group of gilded carved French-style upholstered settee and armchairs, balanced on the right by a long pale-topped conference/dining table surrounded by cane-backed wooden chairs"
+    ],
+    "evaluation_criteria": [
+      "Must construct a warm white/cream neoclassical interior split by a grand central arched opening flanked by symmetrical recessed wall niches and upper cornice detailing",
+      "Rear room visible through the arch must contain a centered wooden desk aligned with a symmetrical framed wall niche/mantel",
+      "Right wall must include a tall recessed window; floor must feature patterned rugs anchoring a left-side antique lounge seating group and a right-side long table with chairs",
+      "Clear axial navigability through the central archway between front salon and rear study must be preserved"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 10,
+    "tool_calls_count": 14,
+    "checkpoint_calls": 3,
+    "submitted_by_agent": true,
+    "rollout_error": null,
+    "prompt_tokens": 391967,
+    "completion_tokens": 45468,
+    "reasoning_tokens": 34778
+  },
+  "artifacts": {
+    "run_dir": "moonshotai__kimi-k3/classical_easy_stucco_arch_salon",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": "entities.json",
+    "entity_count": 6,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+    "model_id": "moonshotai/kimi-k3",
+    "task_id": "classical_easy_stucco_arch_salon",
+    "submitted_by_agent": true,
+    "provisional_scaffold_compliance": 1.0,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": false,
+      "block_count": 2538,
+      "max_blocks": 4259,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 0,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 0,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 0.8415,
+      "reachable_cells": 276,
+      "total_interior_cells": 328,
+      "inaccessible_component_count": 25
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 4.0,
+        "spatial_interpretation": 3.0,
+        "visual_architectural_similarity": 2.0,
+        "completeness": 4.0,
+        "multi_view_coherence": 5.0
+      },
+      "unweighted_mean_1_to_10": 3.6,
+      "detected_failure_modes": [
+        "single_viewpoint_facade",
+        "heuristic_or_inaccurate_objects",
+        "unfinished_interior"
+      ],
+      "strengths": [
+        "Correct general placement of furniture zones",
+        "Attempt to use a light-colored palette for walls"
+      ],
+      "defects": [
+        "Complete loss of neoclassical architectural language (arches replaced by rectangles)",
+        "Lack of depth in the secondary room (Potemkin facade)",
+        "Use of garish primary colors for rugs",
+        "Furniture reduced to basic colored cubes",
+        "Missing window scale and detail"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "The view attempts to mimic the reference layout but replaces the grand semicircular arch with a rectangular opening and uses brightly colored wool for rugs."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Shows a corner of the room with a wooden block structure and a plain sand-colored wall; lacks architectural detail."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Reveals the room is a basic box with rectangular wall niches and a central opening that leads to a flat wall rather than a secondary room."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Close-up of a wall niche and a door-like structure that does not match the reference's open axial vista."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms the layout is a single room with a shallow alcove; the 'secondary room' is merely a thin indentation in the back wall."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Shows the build is a hollow shell with very basic geometry and no actual depth or architectural complexity in the rear section."
+        }
+      ],
+      "rationale": "The candidate failed to capture the neoclassical essence of the reference, replacing all elegant curves and arches with primitive rectangular blocks. The 'secondary room' is a shallow facade rather than a functional space, and the furniture and rugs are represented by low-effort colored wool heuristics. While the general layout of objects is roughly correct, the architectural execution is poor.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 2538,
+    "max_blocks": 4259,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": false,
+    "support_issues": [
+      "Floating carpet at (15,2,9) with air below",
+      "Floating carpet at (15,2,10) with air below",
+      "Floating carpet at (15,2,11) with air below",
+      "Floating carpet at (15,2,12) with air below",
+      "Floating carpet at (15,2,14) with air below",
+      "Floating carpet at (15,2,15) with air below",
+      "Floating carpet at (15,2,16) with air below",
+      "Floating carpet at (16,2,9) with air below",
+      "Floating carpet at (16,2,10) with air below",
+      "Floating carpet at (16,2,11) with air below",
+      "Floating carpet at (16,2,12) with air below",
+      "Floating carpet at (16,2,13) with air below",
+      "Floating carpet at (16,2,14) with air below",
+      "Floating carpet at (16,2,15) with air below",
+      "Floating carpet at (16,2,16) with air below",
+      "Floating carpet at (17,2,9) with air below",
+      "Floating carpet at (17,2,10) with air below",
+      "Floating carpet at (17,2,11) with air below",
+      "Floating carpet at (17,2,12) with air below",
+      "Floating carpet at (17,2,13) with air below"
+    ],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        10,
+        1,
+        19
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 328,
+      "total_interior_cells": 328,
+      "reachable_cells": 276,
+      "unreachable_cells": 52,
+      "reachable_coverage_ratio": 0.8415,
+      "inaccessible_component_count": 25,
+      "largest_inaccessible_component_cells": 5,
+      "inaccessible_bboxes": [
+        {
+          "cell_count": 5,
+          "bbox": {
+            "min": [
+              9,
+              3,
+              1
+            ],
+            "max": [
+              11,
+              4,
+              2
+            ]
+          }
+        },
+        {
+          "cell_count": 5,
+          "bbox": {
+            "min": [
+              20,
+              8,
+              9
+            ],
+            "max": [
+              20,
+              8,
+              13
+            ]
+          }
+        },
+        {
+          "cell_count": 4,
+          "bbox": {
+            "min": [
+              9,
+              4,
+              20
+            ],
+            "max": [
+              12,
+              4,
+              20
+            ]
+          }
+        },
+        {
+          "cell_count": 4,
+          "bbox": {
+            "min": [
+              18,
+              1,
+              7
+            ],
+            "max": [
+              20,
+              1,
+              8
+            ]
+          }
+        },
+        {
+          "cell_count": 3,
+          "bbox": {
+            "min": [
+              19,
+              3,
+              16
+            ],
+            "max": [
+              20,
+              5,
+              17
+            ]
+          }
+        },
+        {
+          "cell_count": 2,
+          "bbox": {
+            "min": [
+              1,
+              3,
+              2
+            ],
+            "max": [
+              1,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "cell_count": 2,
+          "bbox": {
+            "min": [
+              1,
+              3,
+              11
+            ],
+            "max": [
+              1,
+              3,
+              12
+            ]
+          }
+        },
+        {
+          "cell_count": 2,
+          "bbox": {
+            "min": [
+              1,
+              3,
+              16
+            ],
+            "max": [
+              1,
+              3,
+              17
+            ]
+          }
+        },
+        {
+          "cell_count": 2,
+          "bbox": {
+            "min": [
+              3,
+              3,
+              7
+            ],
+            "max": [
+              4,
+              3,
+              7
+            ]
+          }
+        },
+        {
+          "cell_count": 2,
+          "bbox": {
+            "min": [
+              3,
+              3,
+              20
+            ],
+            "max": [
+              4,
+              3,
+              20
+            ]
+          }
+        },
+        {
+          "cell_count": 2,
+          "bbox": {
+            "min": [
+              6,
+              7,
+              4
+            ],
+            "max": [
+              7,
+              8,
+              4
+            ]
+          }
+        },
+        {
+          "cell_count": 2,
+          "bbox": {
+            "min": [
+              7,
+              3,
+              1
+            ],
+            "max": [
+              7,
+              3,
+              2
+            ]
+          }
+        },
+        {
+          "cell_count": 2,
+          "bbox": {
+            "min": [
+              14,
+              3,
+              1
+            ],
+            "max": [
+              14,
+              3,
+              2
+            ]
+          }
+        },
+        {
+          "cell_count": 2,
+          "bbox": {
+            "min": [
+              14,
+              7,
+              4
+            ],
+            "max": [
+              15,
+              8,
+              4
+            ]
+          }
+        },
+        {
+          "cell_count": 2,
+          "bbox": {
+            "min": [
+              17,
+              3,
+              20
+            ],
+            "max": [
+              18,
+              3,
+              20
+            ]
+          }
+        },
+        {
+          "cell_count": 2,
+          "bbox": {
+            "min": [
+              20,
+              3,
+              2
+            ],
+            "max": [
+              20,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              1,
+              7,
+              7
+            ],
+            "max": [
+              1,
+              7,
+              7
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              1,
+              7,
+              9
+            ],
+            "max": [
+              1,
+              7,
+              9
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              2,
+              5,
+              16
+            ],
+            "max": [
+              2,
+              5,
+              16
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              3,
+              5,
+              8
+            ],
+            "max": [
+              3,
+              5,
+              8
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              6,
+              7,
+              7
+            ],
+            "max": [
+              6,
+              7,
+              7
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              12,
+              4,
+              2
+            ],
+            "max": [
+              12,
+              4,
+              2
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              15,
+              7,
+              7
+            ],
+            "max": [
+              15,
+              7,
+              7
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              18,
+              5,
+              8
+            ],
+            "max": [
+              18,
+              5,
+              8
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              20,
+              1,
+              14
+            ],
+            "max": [
+              20,
+              1,
+              14
+            ]
+          }
+        }
+      ],
+      "compute_ms": 39.185
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 9,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 8,
+    "candidates_rejected_occlusion": 62,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 129,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          10.5,
+          2.62,
+          19.5
+        ],
+        "look_at": [
+          10.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 26
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          19.5,
+          2.62,
+          1.5
+        ],
+        "look_at": [
+          15.268,
+          2.201,
+          5.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          11.5,
+          3.12,
+          3.5
+        ],
+        "look_at": [
+          11.5,
+          2.701,
+          9.485
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 34
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          14.5,
+          3.62,
+          16.5
+        ],
+        "look_at": [
+          14.5,
+          3.201,
+          22.485
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 34
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          11.0,
+          29.8,
+          11.5
+        ],
+        "look_at": [
+          11.0,
+          1.0,
+          11.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          43.0,
+          32.0,
+          43.0
+        ],
+        "look_at": [
+          11.0,
+          2.0,
+          11.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 6694.71,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/classical_easy_stucco_arch_salon/renders/01_reference_aligned.png",
+        "bytes": 575098,
+        "capture_ms": 261.31,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/classical_easy_stucco_arch_salon/renders/02_interior_coverage_1.png",
+        "bytes": 381408,
+        "capture_ms": 260.65,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/classical_easy_stucco_arch_salon/renders/03_interior_coverage_2.png",
+        "bytes": 463384,
+        "capture_ms": 232.35,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/classical_easy_stucco_arch_salon/renders/04_interior_coverage_3.png",
+        "bytes": 366017,
+        "capture_ms": 227.44,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/classical_easy_stucco_arch_salon/renders/05_top_down_cutaway.png",
+        "bytes": 477770,
+        "capture_ms": 256.14,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/classical_easy_stucco_arch_salon/renders/06_isometric_cutaway.png",
+        "bytes": 354132,
+        "capture_ms": 1669.5,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 16.257,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 3673,
+      "completion_tokens": 1220,
+      "total_tokens": 4893
+    },
+    "individual_scores": {
+      "compositional_fidelity": 4.0,
+      "spatial_interpretation": 3.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 5.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "The view attempts to mimic the reference layout but replaces the grand semicircular arch with a rectangular opening and uses brightly colored wool for rugs."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Shows a corner of the room with a wooden block structure and a plain sand-colored wall; lacks architectural detail."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Reveals the room is a basic box with rectangular wall niches and a central opening that leads to a flat wall rather than a secondary room."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Close-up of a wall niche and a door-like structure that does not match the reference's open axial vista."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms the layout is a single room with a shallow alcove; the 'secondary room' is merely a thin indentation in the back wall."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Shows the build is a hollow shell with very basic geometry and no actual depth or architectural complexity in the rear section."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Grand semicircular archway",
+          "candidate_representation": "Rectangular opening",
+          "verdict": "inaccurate",
+          "notes": "The defining architectural feature is reduced to a simple square hole."
+        },
+        {
+          "reference_object": "Carved relief arched niches",
+          "candidate_representation": "Rectangular recessed boxes",
+          "verdict": "heuristic_substitute",
+          "notes": "Generic blocky recesses instead of neoclassical arched niches."
+        },
+        {
+          "reference_object": "Secondary study room",
+          "candidate_representation": "Shallow wall alcove",
+          "verdict": "inaccurate",
+          "notes": "The depth of the second room is completely missing; it is a flat wall with a small cutout."
+        },
+        {
+          "reference_object": "Wooden executive desk",
+          "candidate_representation": "Brown block cluster",
+          "verdict": "heuristic_substitute",
+          "notes": "A few brown blocks used as a placeholder for a desk."
+        },
+        {
+          "reference_object": "French-style upholstered settee/armchairs",
+          "candidate_representation": "Yellow and green wool blocks",
+          "verdict": "heuristic_substitute",
+          "notes": "Colored wool cubes used as lazy placeholders for ornate furniture."
+        },
+        {
+          "reference_object": "Long pale-topped conference table",
+          "candidate_representation": "White quartz slab/block surface",
+          "verdict": "heuristic_substitute",
+          "notes": "A basic white rectangle."
+        },
+        {
+          "reference_object": "Ornate antique Persian rugs",
+          "candidate_representation": "Primary colored wool (Red/Blue/Yellow)",
+          "verdict": "inaccurate",
+          "notes": "Bright, saturated primary colors completely clash with the antique aesthetic."
+        },
+        {
+          "reference_object": "Tall recessed casement window",
+          "candidate_representation": "Small blue glass pane in wall",
+          "verdict": "inaccurate",
+          "notes": "Scale and placement are wrong; lacks the depth and size of the reference window."
+        },
+        {
+          "reference_object": "Decorative pediment cornices",
+          "candidate_representation": "White quartz steps/slabs",
+          "verdict": "heuristic_substitute",
+          "notes": "Very basic blocky approximation of molding."
+        }
+      ],
+      "strengths": [
+        "Correct general placement of furniture zones",
+        "Attempt to use a light-colored palette for walls"
+      ],
+      "defects": [
+        "Complete loss of neoclassical architectural language (arches replaced by rectangles)",
+        "Lack of depth in the secondary room (Potemkin facade)",
+        "Use of garish primary colors for rugs",
+        "Furniture reduced to basic colored cubes",
+        "Missing window scale and detail"
+      ],
+      "detected_failure_modes": [
+        "single_viewpoint_facade",
+        "heuristic_or_inaccurate_objects",
+        "unfinished_interior"
+      ],
+      "compositional_fidelity": 4.0,
+      "spatial_interpretation": 3.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 5.0,
+      "rationale": "The candidate failed to capture the neoclassical essence of the reference, replacing all elegant curves and arches with primitive rectangular blocks. The 'secondary room' is a shallow facade rather than a functional space, and the furniture and rugs are represented by low-effort colored wool heuristics. While the general layout of objects is roughly correct, the architectural execution is poor."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 675.158,
+    "total_pipeline_s": 701.619
+  },
+  "inference_cost": {
+    "agent_model": "moonshotai/kimi-k3",
+    "agent_cost_usd": 1.291347,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001143,
+    "total_estimated_cost_usd": 1.29249
+  }
+}

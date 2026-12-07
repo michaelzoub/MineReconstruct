@@ -1,0 +1,88 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "moonshotai/kimi-k3",
+  "task_id": "biophilic_easy_garden_pavilion",
+  "submitted_by_agent": false,
+  "provisional_scaffold_compliance": 0.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 1329,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 1.0,
+    "reachable_cells": 195,
+    "total_interior_cells": 195,
+    "inaccessible_component_count": 0
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 4.0,
+      "spatial_interpretation": 3.0,
+      "visual_architectural_similarity": 3.0,
+      "completeness": 3.0,
+      "multi_view_coherence": 5.0
+    },
+    "unweighted_mean_1_to_10": 3.6,
+    "detected_failure_modes": [
+      "missing_ceiling",
+      "heuristic_or_inaccurate_objects",
+      "unfinished_interior",
+      "empty_box"
+    ],
+    "strengths": [
+      "Correct basic rectangular footprint",
+      "Correct placement of the rear slit windows"
+    ],
+    "defects": [
+      "Missing pitched roof geometry",
+      "Missing king-post truss structure",
+      "Incorrect pool color and lack of internal steps",
+      "Lack of window/door framing (flat blue planes)",
+      "Missing arched wall niches",
+      "Missing exterior environment",
+      "Lack of ceiling in cutaway views"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic rectangular pool and a wooden beam across the ceiling; lacks the pitched roof and king-post truss structure."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals flat blue walls/windows and a lack of architectural detail on the right wall."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows large, blocky black and blue sections that fail to represent the French doors or the tropical exterior."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Confirms the use of large flat blue planes for windows/doors, lacking any mullions or frames."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Shows a simple rectangular shell with a pool; the roof is entirely missing in the cutaway, and the layout is a basic box."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the build is a shallow shell with no ceiling or roof structure, and the 'windows' are just holes in the wall."
+      }
+    ],
+    "rationale": "The candidate captured the basic layout and the rear windows but failed on almost every major architectural detail. The complex gable roof and king-post truss were replaced by a flat ceiling and a single beam, the pool is the wrong color and lacks detail, and the French doors are represented by flat blue planes. The build is essentially an empty white box with a blue hole in the floor.",
+    "error": null
+  }
+}

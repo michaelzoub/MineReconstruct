@@ -1,0 +1,654 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-07T15:51:00Z",
+  "model_id": "z-ai/glm-5.4",
+  "model_slug": "z-ai__glm-5.4",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "mid_century_hard_open_plan_residence",
+    "title": "Richard Neutra Open-Plan Hillside Residence (Brentwood)",
+    "style": "mid_century",
+    "style_label": "Mid-century modern",
+    "difficulty": "hard",
+    "room_type": "Open-plan residence",
+    "bounds": {
+      "width": 24,
+      "height": 10,
+      "length": 20,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        23,
+        9,
+        19
+      ]
+    },
+    "max_blocks": 4096,
+    "canonical_spawn": [
+      11,
+      1,
+      17
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        11.5,
+        2.62,
+        17.5
+      ],
+      "look_at": [
+        11.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [],
+    "architectural_characteristics": [
+      "Expansive open-plan dining and living volume without dividing interior partition walls",
+      "Continuous floor-to-ceiling mitered glass curtain wall with slim vertical mullions framing hillside views",
+      "Full-height built-in teak bookshelf wall anchoring the interior structural core",
+      "Coordinated mid-century walnut/teak furnishings: circular dining table with chairs, floating credenza, low armchairs, and glass coffee table",
+      "Neutral light flat ceiling and seamless floor plane unifying the dining and living zones"
+    ],
+    "evaluation_criteria": [
+      "Must form a unified open-plan space containing distinct yet visually connected dining (foreground) and living (background) zones",
+      "Panoramic corner/perimeter glazing must span near floor-to-ceiling height across at least two walls",
+      "Full-height built-in bookshelf partition/wall must anchor the right-center core between zones",
+      "Both dining ensemble (table + surrounding chairs + credenza) and lounge ensemble (chairs + low table) must be clearly distinguishable and scaled realistically",
+      "Sightlines and walkable circulation must flow smoothly between dining, bookshelf core, and window-side lounge"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 7,
+    "tool_calls_count": 9,
+    "checkpoint_calls": 2,
+    "submitted_by_agent": true,
+    "rollout_error": null,
+    "prompt_tokens": 72776,
+    "completion_tokens": 10146,
+    "reasoning_tokens": 7763
+  },
+  "artifacts": {
+    "run_dir": "z-ai__glm-5.4/mid_century_hard_open_plan_residence",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": "entities.json",
+    "entity_count": 2,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+    "model_id": "z-ai/glm-5.4",
+    "task_id": "mid_century_hard_open_plan_residence",
+    "submitted_by_agent": true,
+    "provisional_scaffold_compliance": 0.8,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 1772,
+      "max_blocks": 4096,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 2,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 0,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 0.9193,
+      "reachable_cells": 353,
+      "total_interior_cells": 384,
+      "inaccessible_component_count": 6
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 4.5,
+        "spatial_interpretation": 5.0,
+        "visual_architectural_similarity": 3.5,
+        "completeness": 4.0,
+        "multi_view_coherence": 7.0
+      },
+      "unweighted_mean_1_to_10": 4.8,
+      "detected_failure_modes": [
+        "heuristic_or_inaccurate_objects",
+        "missing_primary_elements"
+      ],
+      "strengths": [
+        "Correct general layout of the open-plan space",
+        "Successful implementation of the glass perimeter walls"
+      ],
+      "defects": [
+        "Oversized and incorrectly shaped dining table",
+        "Missing dining chairs and lighting fixtures",
+        "Lack of furniture detail (heuristic substitutes used for all seating)",
+        "Missing wall decor and accessories",
+        "Poor scale of interior furniture relative to the room"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a dining table in the foreground and glass walls in the background; the scale of the table is oversized and blocky."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals the bookshelf wall and a low wooden bench/sofa; the room feels cavernous and lacks the detailed furniture of the reference."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows the glass perimeter and a low wooden seat; the black framing around the windows is overly thick and lacks the slim mullions of the reference."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows a white wall and the dining table; confirms the lack of wall decor or architectural detailing on the side walls."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms a very sparse layout with a few blocky furniture clusters and a large empty floor area."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Shows the overall shell; the room is a basic box with a bookshelf wall and glass walls, lacking the sophisticated mid-century interior design."
+        }
+      ],
+      "rationale": "The candidate captures the basic shell and layout of the room, including the glass walls and bookshelf area. However, the interior is severely lacking in detail, relying on blocky heuristic substitutes for furniture and omitting key elements like chairs, the lamp, and wall art. The dining table is particularly inaccurate in both shape and scale.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 1772,
+    "max_blocks": 4096,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 2,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        11,
+        1,
+        17
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 864,
+      "total_interior_cells": 384,
+      "reachable_cells": 353,
+      "unreachable_cells": 31,
+      "reachable_coverage_ratio": 0.9193,
+      "inaccessible_component_count": 6,
+      "largest_inaccessible_component_cells": 11,
+      "inaccessible_bboxes": [
+        {
+          "cell_count": 11,
+          "bbox": {
+            "min": [
+              2,
+              3,
+              15
+            ],
+            "max": [
+              4,
+              3,
+              18
+            ]
+          }
+        },
+        {
+          "cell_count": 9,
+          "bbox": {
+            "min": [
+              4,
+              2,
+              8
+            ],
+            "max": [
+              6,
+              2,
+              10
+            ]
+          }
+        },
+        {
+          "cell_count": 8,
+          "bbox": {
+            "min": [
+              20,
+              3,
+              14
+            ],
+            "max": [
+              21,
+              4,
+              18
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              2,
+              4,
+              2
+            ],
+            "max": [
+              2,
+              4,
+              2
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              3,
+              6,
+              16
+            ],
+            "max": [
+              3,
+              6,
+              16
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              20,
+              5,
+              15
+            ],
+            "max": [
+              20,
+              5,
+              15
+            ]
+          }
+        }
+      ],
+      "compute_ms": 55.042
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 7,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 55,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 136,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          11.5,
+          2.62,
+          17.5
+        ],
+        "look_at": [
+          11.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 31
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          4.5,
+          2.62,
+          1.5
+        ],
+        "look_at": [
+          8.732,
+          2.201,
+          5.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          10.5,
+          4.12,
+          11.5
+        ],
+        "look_at": [
+          10.5,
+          3.701,
+          5.515
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          19.5,
+          2.62,
+          9.5
+        ],
+        "look_at": [
+          15.268,
+          2.201,
+          13.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          12.0,
+          30.6,
+          10.5
+        ],
+        "look_at": [
+          12.0,
+          1.0,
+          10.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          47.0,
+          33.0,
+          43.0
+        ],
+        "look_at": [
+          12.0,
+          2.0,
+          10.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 7630.91,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/mid_century_hard_open_plan_residence/renders/01_reference_aligned.png",
+        "bytes": 520024,
+        "capture_ms": 699.58,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/mid_century_hard_open_plan_residence/renders/02_interior_coverage_1.png",
+        "bytes": 548152,
+        "capture_ms": 413.83,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/mid_century_hard_open_plan_residence/renders/03_interior_coverage_2.png",
+        "bytes": 449763,
+        "capture_ms": 259.04,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/mid_century_hard_open_plan_residence/renders/04_interior_coverage_3.png",
+        "bytes": 452279,
+        "capture_ms": 265.55,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/mid_century_hard_open_plan_residence/renders/05_top_down_cutaway.png",
+        "bytes": 388969,
+        "capture_ms": 258.85,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/z-ai__glm-5.4/mid_century_hard_open_plan_residence/renders/06_isometric_cutaway.png",
+        "bytes": 342525,
+        "capture_ms": 677.74,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 13.083,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 3620,
+      "completion_tokens": 1173,
+      "total_tokens": 4793
+    },
+    "individual_scores": {
+      "compositional_fidelity": 4.5,
+      "spatial_interpretation": 5.0,
+      "visual_architectural_similarity": 3.5,
+      "completeness": 4.0,
+      "multi_view_coherence": 7.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a dining table in the foreground and glass walls in the background; the scale of the table is oversized and blocky."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals the bookshelf wall and a low wooden bench/sofa; the room feels cavernous and lacks the detailed furniture of the reference."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows the glass perimeter and a low wooden seat; the black framing around the windows is overly thick and lacks the slim mullions of the reference."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows a white wall and the dining table; confirms the lack of wall decor or architectural detailing on the side walls."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms a very sparse layout with a few blocky furniture clusters and a large empty floor area."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Shows the overall shell; the room is a basic box with a bookshelf wall and glass walls, lacking the sophisticated mid-century interior design."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Circular dining table",
+          "candidate_representation": "Large, chunky rectangular wooden block structure",
+          "verdict": "inaccurate",
+          "notes": "Wrong shape (rectangular instead of circular) and vastly oversized scale."
+        },
+        {
+          "reference_object": "Dining chairs",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No chairs are present around the dining table."
+        },
+        {
+          "reference_object": "Full-height built-in bookshelf",
+          "candidate_representation": "Wall of bookshelf blocks",
+          "verdict": "heuristic_substitute",
+          "notes": "Uses the generic Minecraft bookshelf block as a wall rather than modeling a built-in unit."
+        },
+        {
+          "reference_object": "Mid-century armchairs",
+          "candidate_representation": "Low wooden slab/bench",
+          "verdict": "heuristic_substitute",
+          "notes": "Generic wooden slabs used as a placeholder for specific furniture design."
+        },
+        {
+          "reference_object": "Glass coffee table",
+          "candidate_representation": "Brown blocky table on a white rug",
+          "verdict": "inaccurate",
+          "notes": "Lacks the glass top and slim legs of the reference."
+        },
+        {
+          "reference_object": "Floating credenza",
+          "candidate_representation": "Wooden block platform",
+          "verdict": "heuristic_substitute",
+          "notes": "A simple blocky platform that lacks the legs and cabinetry detail of the reference."
+        },
+        {
+          "reference_object": "Floor-to-ceiling glass curtain wall",
+          "candidate_representation": "Glass blocks with thick black borders",
+          "verdict": "accurate",
+          "notes": "Captures the general placement and scale of the glazing."
+        },
+        {
+          "reference_object": "Lamp with large shade",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "The prominent foreground lamp is completely omitted."
+        },
+        {
+          "reference_object": "Wall art/painting",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "The painting on the right wall is missing."
+        }
+      ],
+      "strengths": [
+        "Correct general layout of the open-plan space",
+        "Successful implementation of the glass perimeter walls"
+      ],
+      "defects": [
+        "Oversized and incorrectly shaped dining table",
+        "Missing dining chairs and lighting fixtures",
+        "Lack of furniture detail (heuristic substitutes used for all seating)",
+        "Missing wall decor and accessories",
+        "Poor scale of interior furniture relative to the room"
+      ],
+      "detected_failure_modes": [
+        "heuristic_or_inaccurate_objects",
+        "missing_primary_elements"
+      ],
+      "compositional_fidelity": 4.5,
+      "spatial_interpretation": 5.0,
+      "visual_architectural_similarity": 3.5,
+      "completeness": 4.0,
+      "multi_view_coherence": 7.0,
+      "rationale": "The candidate captures the basic shell and layout of the room, including the glass walls and bookshelf area. However, the interior is severely lacking in detail, relying on blocky heuristic substitutes for furniture and omitting key elements like chairs, the lamp, and wall art. The dining table is particularly inaccurate in both shape and scale."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 206.59,
+    "total_pipeline_s": 231.506
+  },
+  "inference_cost": {
+    "agent_model": "z-ai/glm-5.4",
+    "agent_cost_usd": 0.073035,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001117,
+    "total_estimated_cost_usd": 0.074152
+  }
+}

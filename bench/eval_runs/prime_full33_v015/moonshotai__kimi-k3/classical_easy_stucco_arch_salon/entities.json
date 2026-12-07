@@ -1,0 +1,92 @@
+[
+  {
+    "entity_type": "minecraft:item_frame",
+    "x": 9.0,
+    "y": 5.0,
+    "z": 2.0,
+    "facing": "south",
+    "properties": {
+      "item": "minecraft:paper",
+      "rotation": 0,
+      "invisible": false,
+      "fixed": true
+    }
+  },
+  {
+    "entity_type": "minecraft:item_frame",
+    "x": 12.0,
+    "y": 5.0,
+    "z": 2.0,
+    "facing": "south",
+    "properties": {
+      "item": "minecraft:paper",
+      "rotation": 0,
+      "invisible": false,
+      "fixed": true
+    }
+  },
+  {
+    "entity_type": "minecraft:painting",
+    "x": 20.0,
+    "y": 6.0,
+    "z": 8.0,
+    "facing": "west",
+    "properties": {
+      "variant": "minecraft:alban"
+    }
+  },
+  {
+    "entity_type": "minecraft:item_display",
+    "x": 10.5,
+    "y": 1.55,
+    "z": 3.5,
+    "facing": "north",
+    "properties": {
+      "item": "minecraft:book",
+      "item_display": "fixed",
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "yaw": 180.0,
+      "pitch": 90.0
+    }
+  },
+  {
+    "entity_type": "minecraft:item_display",
+    "x": 16.5,
+    "y": 2.1,
+    "z": 11.5,
+    "facing": "north",
+    "properties": {
+      "item": "minecraft:paper",
+      "item_display": "fixed",
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "yaw": 180.0,
+      "pitch": 90.0
+    }
+  },
+  {
+    "entity_type": "minecraft:item_display",
+    "x": 17.5,
+    "y": 2.1,
+    "z": 14.5,
+    "facing": "north",
+    "properties": {
+      "item": "minecraft:paper",
+      "item_display": "fixed",
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "yaw": 40.0,
+      "pitch": 90.0
+    }
+  }
+]

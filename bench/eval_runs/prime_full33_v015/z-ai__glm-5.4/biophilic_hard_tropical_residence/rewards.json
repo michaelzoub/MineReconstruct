@@ -1,0 +1,85 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "z-ai/glm-5.4",
+  "task_id": "biophilic_hard_tropical_residence",
+  "submitted_by_agent": true,
+  "provisional_scaffold_compliance": 1.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 2294,
+    "max_blocks": 4576,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.799,
+    "reachable_cells": 314,
+    "total_interior_cells": 393,
+    "inaccessible_component_count": 12
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 3.0,
+      "spatial_interpretation": 3.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 5.0
+    },
+    "unweighted_mean_1_to_10": 3.4,
+    "detected_failure_modes": [
+      "empty_box",
+      "heuristic_or_inaccurate_objects",
+      "missing_primary_elements"
+    ],
+    "strengths": [
+      "Included basic elements like greenery and a bookshelf wall"
+    ],
+    "defects": [
+      "Complete failure of architectural material (concrete replaced by white/glass)",
+      "Hammock represented as a solid block wall",
+      "Incorrect window geometry (full walls instead of ribbon window)",
+      "Lack of structural depth and double-height hall feel",
+      "Presence of random black cross-shaped geometry not in reference",
+      "Generic tree used instead of specific palm species"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic attempt at the bookshelf wall and a tree, but the 'hammock' is represented by a red and white striped blocky wall/barrier and the floor is a flat red/brown carpet."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals a large grey concrete slab that is not in the reference, blocking the view of the lower shelving and creating a disjointed spatial layout."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows massive floor-to-ceiling glass walls with wooden pillars that completely replace the raw concrete architecture of the reference."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Confirms the use of generic white walls and large glass panes, lacking the board-formed concrete texture and structural depth of the reference."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Shows a black cross-shaped structure floating in the center of the room and a very simplistic layout that ignores the reference's open-plan circulation."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the build is a simple box with glass walls, lacking the double-height concrete hall and the specific architectural integration of the reference."
+      }
+    ],
+    "rationale": "The candidate failed to capture the core architectural essence of the reference, replacing a brutalist concrete hall with a generic glass-and-white-wall box. Almost every key interior object was either omitted or replaced with a low-effort heuristic substitute (e.g., the hammock as a block wall, the palm as a standard oak tree). While the build is coherent as a 3D space, it bears very little resemblance to the specific architectural and material details of the reference.",
+    "error": null
+  }
+}

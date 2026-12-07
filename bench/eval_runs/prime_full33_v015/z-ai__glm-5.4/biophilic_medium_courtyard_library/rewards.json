@@ -1,0 +1,83 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "z-ai/glm-5.4",
+  "task_id": "biophilic_medium_courtyard_library",
+  "submitted_by_agent": true,
+  "provisional_scaffold_compliance": 1.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": false,
+    "block_count": 1358,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.5311,
+    "reachable_cells": 111,
+    "total_interior_cells": 209,
+    "inaccessible_component_count": 8
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 6.0,
+      "spatial_interpretation": 5.0,
+      "visual_architectural_similarity": 4.0,
+      "completeness": 7.0,
+      "multi_view_coherence": 8.0
+    },
+    "unweighted_mean_1_to_10": 6.0,
+    "detected_failure_modes": [
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Correct linear spatial layout",
+      "Accurate material palette for floor and glass walls",
+      "Successful implementation of the exterior courtyard"
+    ],
+    "defects": [
+      "Lack of double-height verticality",
+      "Heuristic substitutes for all furniture and lighting",
+      "Broken geometry in bookshelves (random blue holes)",
+      "Failure to reconstruct the complex skylight and tie-beam system"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Captures the basic linear layout with bookshelves on the left, a window desk on the right, and a white counter. The ceiling is flat white with lanterns instead of a skylight and tie-beams."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Shows the window desk and the exterior courtyard. The desk is a chunky wooden slab lacking the refined cantilevered look of the reference."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Reveals the bookshelf wall. The bookshelves are fragmented with random blue gaps (missing blocks) and lack the double-height gridded structure."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows the white countertop and cabinetry area. The cabinetry is a simple wooden box with a white top, lacking the integrated appliance detail."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Confirms the linear layout but shows a flat white ceiling with a few grey beams that do not match the rhythmic steel tie-beam system of the reference."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Shows the overall shell. The structure is a basic box; the 'skylight' is actually just a white roof with some gaps, and the interior lacks the verticality of the double-height gallery."
+      }
+    ],
+    "rationale": "The candidate successfully mapped the basic floor plan and material colors, but failed significantly on the architectural detailing. The double-height gallery and complex ceiling system were reduced to a standard room with a flat ceiling and generic lanterns. Most interior elements are 'heuristic substitutes'\u2014basic blocky versions of the reference furniture rather than faithful architectural reconstructions.",
+    "error": null
+  }
+}

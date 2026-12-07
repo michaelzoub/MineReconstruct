@@ -1,0 +1,176 @@
+[
+  {
+    "entity_type": "minecraft:armor_stand",
+    "x": 4.5,
+    "y": 3.0,
+    "z": 15.5,
+    "facing": "south",
+    "properties": {
+      "yaw": 30.0,
+      "small": false,
+      "show_arms": true,
+      "no_base_plate": false,
+      "invisible": false,
+      "no_gravity": true
+    }
+  },
+  {
+    "entity_type": "minecraft:armor_stand",
+    "x": 15.5,
+    "y": 3.0,
+    "z": 15.5,
+    "facing": "south",
+    "properties": {
+      "yaw": 330.0,
+      "small": false,
+      "show_arms": true,
+      "no_base_plate": false,
+      "invisible": false,
+      "no_gravity": true
+    }
+  },
+  {
+    "entity_type": "minecraft:armor_stand",
+    "x": 5.5,
+    "y": 3.0,
+    "z": 11.5,
+    "facing": "south",
+    "properties": {
+      "yaw": 15.0,
+      "small": false,
+      "show_arms": true,
+      "no_base_plate": false,
+      "invisible": false,
+      "no_gravity": true
+    }
+  },
+  {
+    "entity_type": "minecraft:armor_stand",
+    "x": 14.5,
+    "y": 3.0,
+    "z": 11.5,
+    "facing": "south",
+    "properties": {
+      "yaw": 345.0,
+      "small": false,
+      "show_arms": true,
+      "no_base_plate": false,
+      "invisible": false,
+      "no_gravity": true
+    }
+  },
+  {
+    "entity_type": "minecraft:armor_stand",
+    "x": 6.5,
+    "y": 3.0,
+    "z": 4.5,
+    "facing": "south",
+    "properties": {
+      "yaw": 10.0,
+      "small": false,
+      "show_arms": true,
+      "no_base_plate": false,
+      "invisible": false,
+      "no_gravity": true
+    }
+  },
+  {
+    "entity_type": "minecraft:armor_stand",
+    "x": 13.5,
+    "y": 3.0,
+    "z": 4.5,
+    "facing": "south",
+    "properties": {
+      "yaw": 350.0,
+      "small": false,
+      "show_arms": true,
+      "no_base_plate": false,
+      "invisible": false,
+      "no_gravity": true
+    }
+  },
+  {
+    "entity_type": "minecraft:text_display",
+    "x": 1.6,
+    "y": 4.5,
+    "z": 6.5,
+    "facing": "east",
+    "properties": {
+      "text": "Grave Stele of a Youth Attica, c. 340 BC",
+      "billboard": "fixed",
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "yaw": 270.0,
+      "pitch": 0.0
+    }
+  },
+  {
+    "entity_type": "minecraft:text_display",
+    "x": 18.4,
+    "y": 4.5,
+    "z": 6.5,
+    "facing": "west",
+    "properties": {
+      "text": "Votive Relief Marble, 4th c. BC",
+      "billboard": "fixed",
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "yaw": 90.0,
+      "pitch": 0.0
+    }
+  },
+  {
+    "entity_type": "minecraft:text_display",
+    "x": 1.6,
+    "y": 4.5,
+    "z": 13.5,
+    "facing": "east",
+    "properties": {
+      "text": "Funerary Amphora Terracotta, c. 500 BC",
+      "billboard": "fixed",
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "yaw": 270.0,
+      "pitch": 0.0
+    }
+  },
+  {
+    "entity_type": "minecraft:painting",
+    "x": 10.0,
+    "y": 4.0,
+    "z": 20.0,
+    "facing": "north",
+    "properties": {
+      "variant": "minecraft:kebab"
+    }
+  },
+  {
+    "entity_type": "minecraft:painting",
+    "x": 0.0,
+    "y": 4.0,
+    "z": 19.0,
+    "facing": "east",
+    "properties": {
+      "variant": "minecraft:kebab"
+    }
+  },
+  {
+    "entity_type": "minecraft:painting",
+    "x": 18.0,
+    "y": 4.0,
+    "z": 19.0,
+    "facing": "west",
+    "properties": {
+      "variant": "minecraft:kebab"
+    }
+  }
+]

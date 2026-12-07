@@ -1,0 +1,105 @@
+[
+  {
+    "entity_type": "minecraft:item_display",
+    "x": 3.0,
+    "y": 7.6,
+    "z": 1.3,
+    "facing": "south",
+    "properties": {
+      "item": "minecraft:flower_pot",
+      "item_display": "fixed",
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "yaw": 0.0,
+      "pitch": 0.0
+    }
+  },
+  {
+    "entity_type": "minecraft:item_display",
+    "x": 5.0,
+    "y": 7.6,
+    "z": 1.3,
+    "facing": "south",
+    "properties": {
+      "item": "minecraft:brick",
+      "item_display": "fixed",
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "yaw": 0.0,
+      "pitch": 0.0
+    }
+  },
+  {
+    "entity_type": "minecraft:item_display",
+    "x": 10.0,
+    "y": 7.6,
+    "z": 1.3,
+    "facing": "south",
+    "properties": {
+      "item": "minecraft:book",
+      "item_display": "fixed",
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "yaw": 0.0,
+      "pitch": 0.0
+    }
+  },
+  {
+    "entity_type": "minecraft:item_display",
+    "x": 12.0,
+    "y": 7.6,
+    "z": 1.3,
+    "facing": "south",
+    "properties": {
+      "item": "minecraft:flower_pot",
+      "item_display": "fixed",
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "yaw": 0.0,
+      "pitch": 0.0
+    }
+  },
+  {
+    "entity_type": "minecraft:item_display",
+    "x": 13.0,
+    "y": 7.6,
+    "z": 1.3,
+    "facing": "south",
+    "properties": {
+      "item": "minecraft:paper",
+      "item_display": "fixed",
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "yaw": 0.0,
+      "pitch": 0.0
+    }
+  },
+  {
+    "entity_type": "minecraft:item_frame",
+    "x": 7.0,
+    "y": 4.0,
+    "z": 0.0,
+    "facing": "south",
+    "properties": {
+      "item": "minecraft:paper",
+      "rotation": 0,
+      "invisible": false,
+      "fixed": true
+    }
+  }
+]

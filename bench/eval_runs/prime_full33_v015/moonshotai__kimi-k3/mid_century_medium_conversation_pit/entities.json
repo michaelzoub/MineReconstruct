@@ -1,0 +1,272 @@
+[
+  {
+    "entity_type": "minecraft:item_display",
+    "x": 6.5,
+    "y": 2.06,
+    "z": 2.5,
+    "facing": "north",
+    "properties": {
+      "item": "minecraft:book",
+      "item_display": "fixed",
+      "scale": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "yaw": 20.0,
+      "pitch": 90.0
+    }
+  },
+  {
+    "entity_type": "minecraft:item_display",
+    "x": 11.5,
+    "y": 2.06,
+    "z": 2.5,
+    "facing": "north",
+    "properties": {
+      "item": "minecraft:book",
+      "item_display": "fixed",
+      "scale": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "yaw": 140.0,
+      "pitch": 90.0
+    }
+  },
+  {
+    "entity_type": "minecraft:item_display",
+    "x": 14.5,
+    "y": 2.06,
+    "z": 6.5,
+    "facing": "north",
+    "properties": {
+      "item": "minecraft:book",
+      "item_display": "fixed",
+      "scale": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "yaw": 70.0,
+      "pitch": 90.0
+    }
+  },
+  {
+    "entity_type": "minecraft:item_display",
+    "x": 3.5,
+    "y": 2.06,
+    "z": 6.5,
+    "facing": "north",
+    "properties": {
+      "item": "minecraft:book",
+      "item_display": "fixed",
+      "scale": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "yaw": 250.0,
+      "pitch": 90.0
+    }
+  },
+  {
+    "entity_type": "minecraft:item_display",
+    "x": 13.5,
+    "y": 2.06,
+    "z": 13.5,
+    "facing": "north",
+    "properties": {
+      "item": "minecraft:book",
+      "item_display": "fixed",
+      "scale": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "yaw": 10.0,
+      "pitch": 90.0
+    }
+  },
+  {
+    "entity_type": "minecraft:item_display",
+    "x": 5.5,
+    "y": 2.06,
+    "z": 15.5,
+    "facing": "north",
+    "properties": {
+      "item": "minecraft:book",
+      "item_display": "fixed",
+      "scale": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "yaw": 200.0,
+      "pitch": 90.0
+    }
+  },
+  {
+    "entity_type": "minecraft:item_display",
+    "x": 9.5,
+    "y": 2.06,
+    "z": 11.5,
+    "facing": "north",
+    "properties": {
+      "item": "minecraft:book",
+      "item_display": "fixed",
+      "scale": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "yaw": 310.0,
+      "pitch": 90.0
+    }
+  },
+  {
+    "entity_type": "minecraft:item_display",
+    "x": 2.5,
+    "y": 2.06,
+    "z": 13.5,
+    "facing": "north",
+    "properties": {
+      "item": "minecraft:book",
+      "item_display": "fixed",
+      "scale": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "yaw": 45.0,
+      "pitch": 90.0
+    }
+  },
+  {
+    "entity_type": "minecraft:item_display",
+    "x": 15.5,
+    "y": 2.06,
+    "z": 12.5,
+    "facing": "north",
+    "properties": {
+      "item": "minecraft:book",
+      "item_display": "fixed",
+      "scale": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "yaw": 160.0,
+      "pitch": 90.0
+    }
+  },
+  {
+    "entity_type": "minecraft:item_display",
+    "x": 8.5,
+    "y": 2.06,
+    "z": 2.5,
+    "facing": "north",
+    "properties": {
+      "item": "minecraft:book",
+      "item_display": "fixed",
+      "scale": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "yaw": 75.0,
+      "pitch": 90.0
+    }
+  },
+  {
+    "entity_type": "minecraft:item_display",
+    "x": 4.5,
+    "y": 2.06,
+    "z": 11.5,
+    "facing": "north",
+    "properties": {
+      "item": "minecraft:book",
+      "item_display": "fixed",
+      "scale": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "yaw": 220.0,
+      "pitch": 90.0
+    }
+  },
+  {
+    "entity_type": "minecraft:item_display",
+    "x": 12.5,
+    "y": 2.06,
+    "z": 11.5,
+    "facing": "north",
+    "properties": {
+      "item": "minecraft:book",
+      "item_display": "fixed",
+      "scale": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "yaw": 120.0,
+      "pitch": 90.0
+    }
+  },
+  {
+    "entity_type": "minecraft:item_display",
+    "x": 8.5,
+    "y": 1.62,
+    "z": 6.5,
+    "facing": "north",
+    "properties": {
+      "item": "minecraft:music_disc_cat",
+      "item_display": "fixed",
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "yaw": 180.0,
+      "pitch": 90.0
+    }
+  },
+  {
+    "entity_type": "minecraft:item_display",
+    "x": 6.5,
+    "y": 1.05,
+    "z": 7.5,
+    "facing": "north",
+    "properties": {
+      "item": "minecraft:music_disc_13",
+      "item_display": "fixed",
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "yaw": 30.0,
+      "pitch": 90.0
+    }
+  },
+  {
+    "entity_type": "minecraft:item_display",
+    "x": 10.5,
+    "y": 1.05,
+    "z": 5.5,
+    "facing": "north",
+    "properties": {
+      "item": "minecraft:music_disc_blocks",
+      "item_display": "fixed",
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "yaw": 200.0,
+      "pitch": 90.0
+    }
+  }
+]

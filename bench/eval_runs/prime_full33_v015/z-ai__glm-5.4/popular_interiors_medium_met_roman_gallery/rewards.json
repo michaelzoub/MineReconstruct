@@ -1,0 +1,83 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "z-ai/glm-5.4",
+  "task_id": "popular_interiors_medium_met_roman_gallery",
+  "submitted_by_agent": true,
+  "provisional_scaffold_compliance": 1.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 2947,
+    "max_blocks": 6406,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.957,
+    "reachable_cells": 423,
+    "total_interior_cells": 442,
+    "inaccessible_component_count": 2
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 5.0,
+      "spatial_interpretation": 4.0,
+      "visual_architectural_similarity": 3.0,
+      "completeness": 7.0,
+      "multi_view_coherence": 8.0
+    },
+    "unweighted_mean_1_to_10": 5.4,
+    "detected_failure_modes": [
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Correct basic layout of the room",
+      "Consistent use of a light color palette"
+    ],
+    "defects": [
+      "Lack of curved geometry for the ceiling and fountain",
+      "Columns are rectangular instead of cylindrical/fluted",
+      "Statues are reduced to simple white blocks",
+      "Floor pattern is a generic checkerboard",
+      "Overall lack of architectural detail and sophistication"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic rectangular room with a blue water feature and white blocks acting as pedestals. The columns are flat rectangular pillars rather than fluted cylinders."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Close-up of a rectangular pillar with a repeating square pattern and a window with a grey border."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows a plain white wall and the side of a rectangular pillar, confirming the lack of architectural detailing."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows the floor grid and a white block pedestal; the scale feels oversized and blocky."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Reveals a simple grid layout. The 'fountain' is a small blue cross shape, and the 'columns' are simple 2x2 or 3x3 blocks."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the build is a basic shell with rectangular pillars and no curved elements or complex geometry."
+      }
+    ],
+    "rationale": "The candidate captured the basic spatial arrangement of the room but failed significantly on architectural detail. Every complex element (columns, fountain, statues, vaulted ceiling) was replaced by a generic Minecraft heuristic (cubes, flat planes, checkerboards). While the build is coherent across views, it is a low-fidelity approximation that lacks the grandeur and specific architectural language of the Beaux-Arts reference.",
+    "error": null
+  }
+}

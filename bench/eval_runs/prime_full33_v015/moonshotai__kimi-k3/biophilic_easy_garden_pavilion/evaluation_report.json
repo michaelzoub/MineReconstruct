@@ -1,0 +1,558 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-07T19:31:44Z",
+  "model_id": "moonshotai/kimi-k3",
+  "model_slug": "moonshotai__kimi-k3",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "biophilic_easy_garden_pavilion",
+    "title": "Amantaka Timber-Truss Tropical Garden Pool Pavilion (Luang Prabang)",
+    "style": "biophilic",
+    "style_label": "Biophilic / Tropical Modernism",
+    "difficulty": "easy",
+    "room_type": "Garden pool pavilion",
+    "bounds": {
+      "width": 16,
+      "height": 10,
+      "length": 18,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        15,
+        9,
+        17
+      ]
+    },
+    "max_blocks": 4096,
+    "canonical_spawn": [
+      7,
+      1,
+      15
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        7.5,
+        2.62,
+        15.5
+      ],
+      "look_at": [
+        7.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [],
+    "architectural_characteristics": [
+      "Serene single-volume tropical modernist pavilion with crisp white lime-plaster walls and pitched white-planked gable ceiling",
+      "Exposed dark teak king-post timber roof truss warmly uplit at the ridge junction",
+      "Centered rectangular sunken jade-green plunge/reflecting pool with stepped entry stairs and wooden coping ledges",
+      "Tall dark-framed multipane French glass doors swung open on the left facade directly onto lush tropical palm foliage and river pebbles",
+      "Symmetrical trio of slender vertical slit windows on the rear gable wall and recessed arched display niches with sculptural dark vessels on the right wall"
+    ],
+    "evaluation_criteria": [
+      "Must construct a rectangular white-walled gable-roofed pavilion featuring an exposed dark-wood triangular king-post roof truss spanning the upper volume",
+      "Floor center must contain a recessed stepped green-tinted indoor plunge/reflecting pool bordered by narrow walkways and low wood coping curbs",
+      "Left facade must include tall dark-mullioned French glass doors opening onto visible tropical greenery/palms outside",
+      "Rear wall must feature three narrow vertical centered windows, balanced by recessed arched wall niches along the right wall"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 10,
+    "tool_calls_count": 7,
+    "checkpoint_calls": 3,
+    "submitted_by_agent": false,
+    "rollout_error": null,
+    "prompt_tokens": 600081,
+    "completion_tokens": 83335,
+    "reasoning_tokens": 67427
+  },
+  "artifacts": {
+    "run_dir": "moonshotai__kimi-k3/biophilic_easy_garden_pavilion",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": null,
+    "entity_count": 0,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+    "model_id": "moonshotai/kimi-k3",
+    "task_id": "biophilic_easy_garden_pavilion",
+    "submitted_by_agent": false,
+    "provisional_scaffold_compliance": 0.0,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 1329,
+      "max_blocks": 4096,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 0,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 0,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 1.0,
+      "reachable_cells": 195,
+      "total_interior_cells": 195,
+      "inaccessible_component_count": 0
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 4.0,
+        "spatial_interpretation": 3.0,
+        "visual_architectural_similarity": 3.0,
+        "completeness": 3.0,
+        "multi_view_coherence": 5.0
+      },
+      "unweighted_mean_1_to_10": 3.6,
+      "detected_failure_modes": [
+        "missing_ceiling",
+        "heuristic_or_inaccurate_objects",
+        "unfinished_interior",
+        "empty_box"
+      ],
+      "strengths": [
+        "Correct basic rectangular footprint",
+        "Correct placement of the rear slit windows"
+      ],
+      "defects": [
+        "Missing pitched roof geometry",
+        "Missing king-post truss structure",
+        "Incorrect pool color and lack of internal steps",
+        "Lack of window/door framing (flat blue planes)",
+        "Missing arched wall niches",
+        "Missing exterior environment",
+        "Lack of ceiling in cutaway views"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a basic rectangular pool and a wooden beam across the ceiling; lacks the pitched roof and king-post truss structure."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals flat blue walls/windows and a lack of architectural detail on the right wall."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows large, blocky black and blue sections that fail to represent the French doors or the tropical exterior."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Confirms the use of large flat blue planes for windows/doors, lacking any mullions or frames."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Shows a simple rectangular shell with a pool; the roof is entirely missing in the cutaway, and the layout is a basic box."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the build is a shallow shell with no ceiling or roof structure, and the 'windows' are just holes in the wall."
+        }
+      ],
+      "rationale": "The candidate captured the basic layout and the rear windows but failed on almost every major architectural detail. The complex gable roof and king-post truss were replaced by a flat ceiling and a single beam, the pool is the wrong color and lacks detail, and the French doors are represented by flat blue planes. The build is essentially an empty white box with a blue hole in the floor.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 1329,
+    "max_blocks": 4096,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        7,
+        1,
+        15
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 447,
+      "total_interior_cells": 195,
+      "reachable_cells": 195,
+      "unreachable_cells": 0,
+      "reachable_coverage_ratio": 1.0,
+      "inaccessible_component_count": 0,
+      "largest_inaccessible_component_cells": 0,
+      "inaccessible_bboxes": [],
+      "compute_ms": 13.589
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 3,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 37,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 128,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          7.5,
+          2.62,
+          15.5
+        ],
+        "look_at": [
+          7.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 29
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          8.5,
+          2.62,
+          8.5
+        ],
+        "look_at": [
+          4.268,
+          2.201,
+          4.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 34
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          1.5,
+          3.62,
+          13.5
+        ],
+        "look_at": [
+          5.732,
+          3.201,
+          17.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 33
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          11.5,
+          3.62,
+          12.5
+        ],
+        "look_at": [
+          11.5,
+          3.201,
+          18.485
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 32
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          8.0,
+          25.2,
+          9.5
+        ],
+        "look_at": [
+          8.0,
+          1.0,
+          9.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          33.0,
+          27.0,
+          35.0
+        ],
+        "look_at": [
+          8.0,
+          2.0,
+          9.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 7560.25,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/biophilic_easy_garden_pavilion/renders/01_reference_aligned.png",
+        "bytes": 378766,
+        "capture_ms": 1972.78,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/biophilic_easy_garden_pavilion/renders/02_interior_coverage_1.png",
+        "bytes": 402880,
+        "capture_ms": 282.28,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/biophilic_easy_garden_pavilion/renders/03_interior_coverage_2.png",
+        "bytes": 337697,
+        "capture_ms": 229.09,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/biophilic_easy_garden_pavilion/renders/04_interior_coverage_3.png",
+        "bytes": 236532,
+        "capture_ms": 232.79,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/biophilic_easy_garden_pavilion/renders/05_top_down_cutaway.png",
+        "bytes": 272195,
+        "capture_ms": 221.46,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/biophilic_easy_garden_pavilion/renders/06_isometric_cutaway.png",
+        "bytes": 287825,
+        "capture_ms": 632.09,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 13.87,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 3624,
+      "completion_tokens": 1096,
+      "total_tokens": 4720
+    },
+    "individual_scores": {
+      "compositional_fidelity": 4.0,
+      "spatial_interpretation": 3.0,
+      "visual_architectural_similarity": 3.0,
+      "completeness": 3.0,
+      "multi_view_coherence": 5.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a basic rectangular pool and a wooden beam across the ceiling; lacks the pitched roof and king-post truss structure."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals flat blue walls/windows and a lack of architectural detail on the right wall."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows large, blocky black and blue sections that fail to represent the French doors or the tropical exterior."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Confirms the use of large flat blue planes for windows/doors, lacking any mullions or frames."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Shows a simple rectangular shell with a pool; the roof is entirely missing in the cutaway, and the layout is a basic box."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the build is a shallow shell with no ceiling or roof structure, and the 'windows' are just holes in the wall."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Pitched white-planked gable ceiling",
+          "candidate_representation": "Flat white ceiling/missing",
+          "verdict": "inaccurate",
+          "notes": "The build lacks the characteristic gable pitch and planking."
+        },
+        {
+          "reference_object": "Dark teak king-post roof truss",
+          "candidate_representation": "Single horizontal wooden beam",
+          "verdict": "heuristic_substitute",
+          "notes": "A simple beam is used instead of the complex triangular king-post truss."
+        },
+        {
+          "reference_object": "Sunken jade-green plunge pool",
+          "candidate_representation": "Blue water pool with sand border",
+          "verdict": "inaccurate",
+          "notes": "Wrong color (blue instead of jade-green) and lacks the stepped entry detail."
+        },
+        {
+          "reference_object": "Dark-framed multipane French glass doors",
+          "candidate_representation": "Large blue planes with black blocks",
+          "verdict": "heuristic_substitute",
+          "notes": "Generic blue blocks used to represent glass without any framing or door detail."
+        },
+        {
+          "reference_object": "Trio of slender vertical slit windows",
+          "candidate_representation": "Three black/blue rectangles",
+          "verdict": "accurate",
+          "notes": "Placement and count are correct, though detailing is minimal."
+        },
+        {
+          "reference_object": "Recessed arched display niches",
+          "candidate_representation": "None",
+          "verdict": "missing",
+          "notes": "The right wall is mostly a flat surface without the arched niches."
+        },
+        {
+          "reference_object": "Tropical palm foliage/exterior",
+          "candidate_representation": "Solid blue background",
+          "verdict": "missing",
+          "notes": "The exterior is a void of blue color rather than modeled greenery."
+        }
+      ],
+      "strengths": [
+        "Correct basic rectangular footprint",
+        "Correct placement of the rear slit windows"
+      ],
+      "defects": [
+        "Missing pitched roof geometry",
+        "Missing king-post truss structure",
+        "Incorrect pool color and lack of internal steps",
+        "Lack of window/door framing (flat blue planes)",
+        "Missing arched wall niches",
+        "Missing exterior environment",
+        "Lack of ceiling in cutaway views"
+      ],
+      "detected_failure_modes": [
+        "missing_ceiling",
+        "heuristic_or_inaccurate_objects",
+        "unfinished_interior",
+        "empty_box"
+      ],
+      "compositional_fidelity": 4.0,
+      "spatial_interpretation": 3.0,
+      "visual_architectural_similarity": 3.0,
+      "completeness": 3.0,
+      "multi_view_coherence": 5.0,
+      "rationale": "The candidate captured the basic layout and the rear windows but failed on almost every major architectural detail. The complex gable roof and king-post truss were replaced by a flat ceiling and a single beam, the pool is the wrong color and lacks detail, and the French doors are represented by flat blue planes. The build is essentially an empty white box with a blue hole in the floor."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 1239.927,
+    "total_pipeline_s": 1275.283
+  },
+  "inference_cost": {
+    "agent_model": "moonshotai/kimi-k3",
+    "agent_cost_usd": 2.25646,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001092,
+    "total_estimated_cost_usd": 2.257552
+  }
+}
