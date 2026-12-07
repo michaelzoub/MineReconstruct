@@ -1,0 +1,83 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "moonshotai/kimi-k3",
+  "task_id": "popular_interiors_easy_apple_cotai_bamboo",
+  "submitted_by_agent": false,
+  "provisional_scaffold_compliance": 0.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 2733,
+    "max_blocks": 4259,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 1.0,
+    "reachable_cells": 308,
+    "total_interior_cells": 308,
+    "inaccessible_component_count": 0
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 7.0,
+      "spatial_interpretation": 7.5,
+      "visual_architectural_similarity": 4.5,
+      "completeness": 8.0,
+      "multi_view_coherence": 9.0
+    },
+    "unweighted_mean_1_to_10": 7.2,
+    "detected_failure_modes": [
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Correct spatial layout of primary zones",
+      "Good execution of the central bamboo planter",
+      "Accurate floor color and material"
+    ],
+    "defects": [
+      "Ceiling is a glass grid instead of a white plane with a cutout",
+      "Exterior bamboo garden is not visually integrated through the glass",
+      "Furniture is overly chunky and lacks the sleekness of the reference",
+      "Glass walls lack transparency and architectural detail"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows the central bamboo planter and basic layout; the ceiling is a glass grid rather than a solid white plane with a cutout."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Confirms the layout of wooden tables and the central planter; the perimeter walls are simple glass blocks without the exterior bamboo garden."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Close-up of a table showing thick wooden slabs and a single fence post as a placeholder for products; the upper wall is a plain beige block."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows the perimeter glass wall; it is a flat blue surface with no depth or exterior landscaping, failing to replicate the backlit bamboo garden."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Reveals the overall floor plan; the layout is roughly correct, but the ceiling is a floating glass frame rather than a structural ceiling."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Shows the build is a simple box; the 'exterior bamboo' is just a layer of leaves around the base of the outer wall, not a garden visible through glass."
+      }
+    ],
+    "rationale": "The candidate successfully mapped the spatial layout and the central focal point. However, it failed significantly on architectural detailing: the ceiling is fundamentally wrong (glass grid vs. white plane), and the signature 'glass wall with bamboo garden' effect is reduced to blue blocks and a perimeter of leaves. Furniture is represented by generic blocky heuristics rather than sleek architectural forms.",
+    "error": null
+  }
+}

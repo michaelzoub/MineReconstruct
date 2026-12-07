@@ -1,0 +1,84 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "moonshotai/kimi-k3",
+  "task_id": "contemporary_hard_concrete_spiral_studio",
+  "submitted_by_agent": false,
+  "provisional_scaffold_compliance": 0.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 1627,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 2,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 4,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.8893,
+    "reachable_cells": 233,
+    "total_interior_cells": 262,
+    "inaccessible_component_count": 13
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 2.0,
+      "spatial_interpretation": 3.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 3.0,
+      "multi_view_coherence": 5.0
+    },
+    "unweighted_mean_1_to_10": 3.0,
+    "detected_failure_modes": [
+      "empty_box",
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Basic color palette alignment (grey and light wood)"
+    ],
+    "defects": [
+      "Missing primary architectural feature (U-shaped desk)",
+      "Lack of curved geometry",
+      "Empty interior shell",
+      "Generic blocky substitutions for complex organic/industrial forms",
+      "Flat walls lacking texture and detail"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic interpretation of the window wall and stairs, but the U-shaped desk is missing and the concrete column is a blocky approximation."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals the stairs are simple floating slabs and the walls are flat grey surfaces without the raw concrete texture or architectural detail."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows a large empty area with a single door and a plant; confirms the lack of the primary workspace and furniture."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows a flat grey wall with a random dark square and a small section of shelving, highlighting the emptiness of the room."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Confirms the room is mostly an empty box with a few peripheral elements; the U-shaped desk is entirely absent."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Shows the overall shell is a simple cube with a hole for stairs; lacks the curved architecture and complex spatial layout of the reference."
+      }
+    ],
+    "rationale": "The candidate failed to reconstruct the core elements of the reference, most notably omitting the U-shaped workspace entirely. The complex curved architecture was reduced to a flat-walled box, and the detailed spiral stairs were replaced with generic floating slabs. While the build is consistent across views, it is essentially an empty shell with minimal heuristic decorations.",
+    "error": null
+  }
+}

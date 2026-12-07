@@ -1,0 +1,553 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-07T20:01:09Z",
+  "model_id": "moonshotai/kimi-k3",
+  "model_slug": "moonshotai__kimi-k3",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "popular_interiors_easy_apple_cotai_bamboo",
+    "title": "Apple Cotai Central \u2014 Bamboo Grove Flagship (Foster + Partners, Macau)",
+    "style": "popular_interiors",
+    "style_label": "Popular Interiors",
+    "difficulty": "easy",
+    "room_type": "Flagship retail pavilion",
+    "bounds": {
+      "width": 22,
+      "height": 11,
+      "length": 22,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        21,
+        10,
+        21
+      ]
+    },
+    "max_blocks": 4259,
+    "canonical_spawn": [
+      10,
+      1,
+      19
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        10.5,
+        2.62,
+        19.5
+      ],
+      "look_at": [
+        10.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [],
+    "architectural_characteristics": [
+      "Minimalist symmetrical retail pavilion anchored by a towering central square sky-lightwell filled with illuminated live green bamboo groves rising from crisp white rectangular planters",
+      "Continuous floor-to-ceiling perimeter glass curtain walls backed by a lush backlit bamboo garden beneath an upper band of pale translucent stone-composite panels",
+      "Smooth matte-white ceiling plane cut with a dramatic centered square skylight opening and crisp recessed black perimeter track lines",
+      "Signature warm light-oak Apple display tables arranged neatly on the left and a cluster of minimalist wooden cube Forum stools arranged on the right over a seamless pale terrazzo/concrete floor"
+    ],
+    "evaluation_criteria": [
+      "Must feature a centered tall square skylight opening in a smooth white ceiling with dense illuminated green bamboo stalks rising straight through from white floor planters",
+      "Perimeter walls must combine floor-to-ceiling glass revealing continuous exterior bamboo greenery topped by a clean upper stone/concrete frieze band",
+      "Floor must be pale seamless polished stone/concrete organized with signature light-oak product tables (left) and grouped wooden cube Forum stools (right)",
+      "Circulation around the central bamboo sanctuary and between the tables and stools must remain wide, open, and fully navigable"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 9,
+    "tool_calls_count": 7,
+    "checkpoint_calls": 3,
+    "submitted_by_agent": false,
+    "rollout_error": "Turn 9 API error: Error code: 402 - {'error': {'message': 'Insufficient balance (including overdraft). Please add funds to continue. Requests are authenticated by PRIME_API_KEY and billed to the personal balance unless the request includes X-Prime-Team-Id. Add funds to the selected balance. If you intended to use team billing, send X-Prime-Team-Id with the team ID and make sure that team has funds. See https://docs.primeintellect.ai/inference/troubleshooting#insufficient-funds.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_funds'}, 'request_id': 'bd18f396-87b8-4cd7-809f-8cb45051b3f1', 'inference_id': 'bd18f396-87b8-4cd7-809f-8cb45051b3f1'}",
+    "prompt_tokens": 237108,
+    "completion_tokens": 39906,
+    "reasoning_tokens": 29574
+  },
+  "artifacts": {
+    "run_dir": "moonshotai__kimi-k3/popular_interiors_easy_apple_cotai_bamboo",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": null,
+    "entity_count": 0,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+    "model_id": "moonshotai/kimi-k3",
+    "task_id": "popular_interiors_easy_apple_cotai_bamboo",
+    "submitted_by_agent": false,
+    "provisional_scaffold_compliance": 0.0,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 2733,
+      "max_blocks": 4259,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 0,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 0,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 1.0,
+      "reachable_cells": 308,
+      "total_interior_cells": 308,
+      "inaccessible_component_count": 0
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 7.0,
+        "spatial_interpretation": 7.5,
+        "visual_architectural_similarity": 4.5,
+        "completeness": 8.0,
+        "multi_view_coherence": 9.0
+      },
+      "unweighted_mean_1_to_10": 7.2,
+      "detected_failure_modes": [
+        "heuristic_or_inaccurate_objects"
+      ],
+      "strengths": [
+        "Correct spatial layout of primary zones",
+        "Good execution of the central bamboo planter",
+        "Accurate floor color and material"
+      ],
+      "defects": [
+        "Ceiling is a glass grid instead of a white plane with a cutout",
+        "Exterior bamboo garden is not visually integrated through the glass",
+        "Furniture is overly chunky and lacks the sleekness of the reference",
+        "Glass walls lack transparency and architectural detail"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows the central bamboo planter and basic layout; the ceiling is a glass grid rather than a solid white plane with a cutout."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Confirms the layout of wooden tables and the central planter; the perimeter walls are simple glass blocks without the exterior bamboo garden."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Close-up of a table showing thick wooden slabs and a single fence post as a placeholder for products; the upper wall is a plain beige block."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows the perimeter glass wall; it is a flat blue surface with no depth or exterior landscaping, failing to replicate the backlit bamboo garden."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals the overall floor plan; the layout is roughly correct, but the ceiling is a floating glass frame rather than a structural ceiling."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Shows the build is a simple box; the 'exterior bamboo' is just a layer of leaves around the base of the outer wall, not a garden visible through glass."
+        }
+      ],
+      "rationale": "The candidate successfully mapped the spatial layout and the central focal point. However, it failed significantly on architectural detailing: the ceiling is fundamentally wrong (glass grid vs. white plane), and the signature 'glass wall with bamboo garden' effect is reduced to blue blocks and a perimeter of leaves. Furniture is represented by generic blocky heuristics rather than sleek architectural forms.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 2733,
+    "max_blocks": 4259,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        10,
+        1,
+        19
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 728,
+      "total_interior_cells": 308,
+      "reachable_cells": 308,
+      "unreachable_cells": 0,
+      "reachable_coverage_ratio": 1.0,
+      "inaccessible_component_count": 0,
+      "largest_inaccessible_component_cells": 0,
+      "inaccessible_bboxes": [],
+      "compute_ms": 23.278
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 6,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 53,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 138,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          10.5,
+          2.62,
+          19.5
+        ],
+        "look_at": [
+          10.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 33
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          11.5,
+          3.62,
+          3.5
+        ],
+        "look_at": [
+          11.5,
+          3.201,
+          9.485
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          10.5,
+          3.12,
+          8.5
+        ],
+        "look_at": [
+          10.5,
+          2.701,
+          2.515
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          2.5,
+          2.62,
+          15.5
+        ],
+        "look_at": [
+          6.732,
+          2.201,
+          19.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          11.0,
+          29.8,
+          11.5
+        ],
+        "look_at": [
+          11.0,
+          1.0,
+          11.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          43.0,
+          32.0,
+          43.0
+        ],
+        "look_at": [
+          11.0,
+          2.0,
+          11.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 5810.87,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/popular_interiors_easy_apple_cotai_bamboo/renders/01_reference_aligned.png",
+        "bytes": 518318,
+        "capture_ms": 265.78,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/popular_interiors_easy_apple_cotai_bamboo/renders/02_interior_coverage_1.png",
+        "bytes": 617890,
+        "capture_ms": 261.27,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/popular_interiors_easy_apple_cotai_bamboo/renders/03_interior_coverage_2.png",
+        "bytes": 355861,
+        "capture_ms": 225.84,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/popular_interiors_easy_apple_cotai_bamboo/renders/04_interior_coverage_3.png",
+        "bytes": 361822,
+        "capture_ms": 212.2,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/popular_interiors_easy_apple_cotai_bamboo/renders/05_top_down_cutaway.png",
+        "bytes": 413077,
+        "capture_ms": 228.72,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/popular_interiors_easy_apple_cotai_bamboo/renders/06_isometric_cutaway.png",
+        "bytes": 416774,
+        "capture_ms": 630.62,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 20.34,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 3633,
+      "completion_tokens": 1148,
+      "total_tokens": 4781
+    },
+    "individual_scores": {
+      "compositional_fidelity": 7.0,
+      "spatial_interpretation": 7.5,
+      "visual_architectural_similarity": 4.5,
+      "completeness": 8.0,
+      "multi_view_coherence": 9.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows the central bamboo planter and basic layout; the ceiling is a glass grid rather than a solid white plane with a cutout."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Confirms the layout of wooden tables and the central planter; the perimeter walls are simple glass blocks without the exterior bamboo garden."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Close-up of a table showing thick wooden slabs and a single fence post as a placeholder for products; the upper wall is a plain beige block."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows the perimeter glass wall; it is a flat blue surface with no depth or exterior landscaping, failing to replicate the backlit bamboo garden."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals the overall floor plan; the layout is roughly correct, but the ceiling is a floating glass frame rather than a structural ceiling."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Shows the build is a simple box; the 'exterior bamboo' is just a layer of leaves around the base of the outer wall, not a garden visible through glass."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Central bamboo grove",
+          "candidate_representation": "Bamboo blocks in a white quartz planter",
+          "verdict": "accurate",
+          "notes": "Captures the essence and placement well."
+        },
+        {
+          "reference_object": "White rectangular planters",
+          "candidate_representation": "Quartz blocks",
+          "verdict": "accurate",
+          "notes": "Correct material and form."
+        },
+        {
+          "reference_object": "Light-oak display tables",
+          "candidate_representation": "Thick wooden planks/slabs",
+          "verdict": "heuristic_substitute",
+          "notes": "Represented as chunky blocks rather than sleek, thin-topped tables."
+        },
+        {
+          "reference_object": "Wooden cube Forum stools",
+          "candidate_representation": "Wooden blocks/stairs",
+          "verdict": "heuristic_substitute",
+          "notes": "Generic blocky representations of the minimalist cubes."
+        },
+        {
+          "reference_object": "Floor-to-ceiling glass curtain walls",
+          "candidate_representation": "Blue glass blocks",
+          "verdict": "inaccurate",
+          "notes": "Lacks the transparency and structural framing of the reference; looks like a blue wall."
+        },
+        {
+          "reference_object": "Backlit bamboo garden (exterior)",
+          "candidate_representation": "Leaf blocks outside the wall",
+          "verdict": "inaccurate",
+          "notes": "Does not create the visual effect of a garden seen through glass; just a perimeter of leaves."
+        },
+        {
+          "reference_object": "Matte-white ceiling with square skylight",
+          "candidate_representation": "Glass grid ceiling",
+          "verdict": "inaccurate",
+          "notes": "The ceiling is almost entirely glass/transparent rather than a solid white plane with a specific cutout."
+        },
+        {
+          "reference_object": "Pale terrazzo/concrete floor",
+          "candidate_representation": "White concrete/quartz",
+          "verdict": "accurate",
+          "notes": "Color and seamlessness are well-represented."
+        }
+      ],
+      "strengths": [
+        "Correct spatial layout of primary zones",
+        "Good execution of the central bamboo planter",
+        "Accurate floor color and material"
+      ],
+      "defects": [
+        "Ceiling is a glass grid instead of a white plane with a cutout",
+        "Exterior bamboo garden is not visually integrated through the glass",
+        "Furniture is overly chunky and lacks the sleekness of the reference",
+        "Glass walls lack transparency and architectural detail"
+      ],
+      "detected_failure_modes": [
+        "heuristic_or_inaccurate_objects"
+      ],
+      "compositional_fidelity": 7.0,
+      "spatial_interpretation": 7.5,
+      "visual_architectural_similarity": 4.5,
+      "completeness": 8.0,
+      "multi_view_coherence": 9.0,
+      "rationale": "The candidate successfully mapped the spatial layout and the central focal point. However, it failed significantly on architectural detailing: the ceiling is fundamentally wrong (glass grid vs. white plane), and the signature 'glass wall with bamboo garden' effect is reduced to blue blocks and a perimeter of leaves. Furniture is represented by generic blocky heuristics rather than sleek architectural forms."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 682.65,
+    "total_pipeline_s": 715.669
+  },
+  "inference_cost": {
+    "agent_model": "moonshotai/kimi-k3",
+    "agent_cost_usd": 1.02752,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001111,
+    "total_estimated_cost_usd": 1.028631
+  }
+}

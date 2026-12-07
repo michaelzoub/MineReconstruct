@@ -1,0 +1,757 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-07T19:51:19Z",
+  "model_id": "moonshotai/kimi-k3",
+  "model_slug": "moonshotai__kimi-k3",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "contemporary_hard_concrete_spiral_studio",
+    "title": "Curved Concrete & Spiral Timber-Stair Plant Studio",
+    "style": "contemporary",
+    "style_label": "Contemporary Architecture",
+    "difficulty": "hard",
+    "room_type": "Design studio",
+    "bounds": {
+      "width": 18,
+      "height": 12,
+      "length": 18,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        17,
+        11,
+        17
+      ]
+    },
+    "max_blocks": 4096,
+    "canonical_spawn": [
+      8,
+      1,
+      15
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        8.5,
+        2.62,
+        15.5
+      ],
+      "look_at": [
+        8.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [],
+    "architectural_characteristics": [
+      "Curved raw board-formed concrete ceiling slab and sweeping curved floor-to-ceiling mullioned window wall overlooking urban glass architecture",
+      "Monumental cylindrical raw concrete structural column on the right wrapped by cantilevered warm-wood spiral stair treads suspended on slender steel rods",
+      "Lush indoor botanical greenery cascading along the floating wooden spiral staircase treads and flanking the studio corners",
+      "Wraparound U-shaped warm oak drafting/work desk with twin drawer pedestals, vintage desktop monitor, mid-century wood swivel chair, and open window-mounted display shelves on light timber flooring"
+    ],
+    "evaluation_criteria": [
+      "Must construct a curved glazed perimeter wall meeting a thick cylindrical raw concrete structural column under a raw concrete ceiling with a circular stair opening",
+      "Cantilevered warm-wood spiral stair treads with slender railing verticals must wrap around the concrete column, accented with lush potted greenery",
+      "Workspace must feature a wraparound U-shaped timber desk with twin under-desk drawer units, central chair, monitor, and airy open shelves spanning across the lower window bays",
+      "Light wood floor and studio circulation around the desk, column, and spiral stair start must be coherent and navigable across perspectives"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 10,
+    "tool_calls_count": 8,
+    "checkpoint_calls": 0,
+    "submitted_by_agent": false,
+    "rollout_error": null,
+    "prompt_tokens": 301260,
+    "completion_tokens": 71920,
+    "reasoning_tokens": 54878
+  },
+  "artifacts": {
+    "run_dir": "moonshotai__kimi-k3/contemporary_hard_concrete_spiral_studio",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": "entities.json",
+    "entity_count": 6,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+    "model_id": "moonshotai/kimi-k3",
+    "task_id": "contemporary_hard_concrete_spiral_studio",
+    "submitted_by_agent": false,
+    "provisional_scaffold_compliance": 0.0,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 1627,
+      "max_blocks": 4096,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 2,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 4,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 0.8893,
+      "reachable_cells": 233,
+      "total_interior_cells": 262,
+      "inaccessible_component_count": 13
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 2.0,
+        "spatial_interpretation": 3.0,
+        "visual_architectural_similarity": 2.0,
+        "completeness": 3.0,
+        "multi_view_coherence": 5.0
+      },
+      "unweighted_mean_1_to_10": 3.0,
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects"
+      ],
+      "strengths": [
+        "Basic color palette alignment (grey and light wood)"
+      ],
+      "defects": [
+        "Missing primary architectural feature (U-shaped desk)",
+        "Lack of curved geometry",
+        "Empty interior shell",
+        "Generic blocky substitutions for complex organic/industrial forms",
+        "Flat walls lacking texture and detail"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a basic interpretation of the window wall and stairs, but the U-shaped desk is missing and the concrete column is a blocky approximation."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals the stairs are simple floating slabs and the walls are flat grey surfaces without the raw concrete texture or architectural detail."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows a large empty area with a single door and a plant; confirms the lack of the primary workspace and furniture."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows a flat grey wall with a random dark square and a small section of shelving, highlighting the emptiness of the room."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms the room is mostly an empty box with a few peripheral elements; the U-shaped desk is entirely absent."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Shows the overall shell is a simple cube with a hole for stairs; lacks the curved architecture and complex spatial layout of the reference."
+        }
+      ],
+      "rationale": "The candidate failed to reconstruct the core elements of the reference, most notably omitting the U-shaped workspace entirely. The complex curved architecture was reduced to a flat-walled box, and the detailed spiral stairs were replaced with generic floating slabs. While the build is consistent across views, it is essentially an empty shell with minimal heuristic decorations.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 1627,
+    "max_blocks": 4096,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 2,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 4,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        8,
+        1,
+        15
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 262,
+      "total_interior_cells": 262,
+      "reachable_cells": 233,
+      "unreachable_cells": 29,
+      "reachable_coverage_ratio": 0.8893,
+      "inaccessible_component_count": 13,
+      "largest_inaccessible_component_cells": 13,
+      "inaccessible_bboxes": [
+        {
+          "cell_count": 13,
+          "bbox": {
+            "min": [
+              13,
+              7,
+              11
+            ],
+            "max": [
+              16,
+              9,
+              14
+            ]
+          }
+        },
+        {
+          "cell_count": 2,
+          "bbox": {
+            "min": [
+              1,
+              4,
+              12
+            ],
+            "max": [
+              2,
+              5,
+              12
+            ]
+          }
+        },
+        {
+          "cell_count": 2,
+          "bbox": {
+            "min": [
+              6,
+              6,
+              1
+            ],
+            "max": [
+              7,
+              7,
+              1
+            ]
+          }
+        },
+        {
+          "cell_count": 2,
+          "bbox": {
+            "min": [
+              14,
+              4,
+              15
+            ],
+            "max": [
+              15,
+              5,
+              15
+            ]
+          }
+        },
+        {
+          "cell_count": 2,
+          "bbox": {
+            "min": [
+              16,
+              5,
+              4
+            ],
+            "max": [
+              16,
+              6,
+              5
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              1,
+              3,
+              11
+            ],
+            "max": [
+              1,
+              3,
+              11
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              1,
+              3,
+              13
+            ],
+            "max": [
+              1,
+              3,
+              13
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              1,
+              4,
+              6
+            ],
+            "max": [
+              1,
+              4,
+              6
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              4,
+              6,
+              1
+            ],
+            "max": [
+              4,
+              6,
+              1
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              9,
+              6,
+              1
+            ],
+            "max": [
+              9,
+              6,
+              1
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              11,
+              7,
+              3
+            ],
+            "max": [
+              11,
+              7,
+              3
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              16,
+              1,
+              14
+            ],
+            "max": [
+              16,
+              1,
+              14
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              16,
+              5,
+              2
+            ],
+            "max": [
+              16,
+              5,
+              2
+            ]
+          }
+        }
+      ],
+      "compute_ms": 11.864
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 10,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 8,
+    "candidates_rejected_occlusion": 44,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 136,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          8.5,
+          2.62,
+          15.5
+        ],
+        "look_at": [
+          8.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 33
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          3.5,
+          2.62,
+          3.5
+        ],
+        "look_at": [
+          7.732,
+          2.201,
+          7.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          7.5,
+          2.62,
+          12.5
+        ],
+        "look_at": [
+          11.732,
+          2.201,
+          16.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 34
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          15.5,
+          2.62,
+          6.5
+        ],
+        "look_at": [
+          11.268,
+          2.201,
+          2.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 34
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          9.0,
+          27.2,
+          9.5
+        ],
+        "look_at": [
+          9.0,
+          1.0,
+          9.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          35.0,
+          29.0,
+          35.0
+        ],
+        "look_at": [
+          9.0,
+          2.0,
+          9.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 9840.26,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/contemporary_hard_concrete_spiral_studio/renders/01_reference_aligned.png",
+        "bytes": 539080,
+        "capture_ms": 2081,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/contemporary_hard_concrete_spiral_studio/renders/02_interior_coverage_1.png",
+        "bytes": 461199,
+        "capture_ms": 362.11,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/contemporary_hard_concrete_spiral_studio/renders/03_interior_coverage_2.png",
+        "bytes": 414906,
+        "capture_ms": 265.7,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/contemporary_hard_concrete_spiral_studio/renders/04_interior_coverage_3.png",
+        "bytes": 300124,
+        "capture_ms": 539.1,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/contemporary_hard_concrete_spiral_studio/renders/05_top_down_cutaway.png",
+        "bytes": 466018,
+        "capture_ms": 345.37,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/contemporary_hard_concrete_spiral_studio/renders/06_isometric_cutaway.png",
+        "bytes": 325202,
+        "capture_ms": 658.13,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 16.794,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 3642,
+      "completion_tokens": 1131,
+      "total_tokens": 4773
+    },
+    "individual_scores": {
+      "compositional_fidelity": 2.0,
+      "spatial_interpretation": 3.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 3.0,
+      "multi_view_coherence": 5.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a basic interpretation of the window wall and stairs, but the U-shaped desk is missing and the concrete column is a blocky approximation."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals the stairs are simple floating slabs and the walls are flat grey surfaces without the raw concrete texture or architectural detail."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows a large empty area with a single door and a plant; confirms the lack of the primary workspace and furniture."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows a flat grey wall with a random dark square and a small section of shelving, highlighting the emptiness of the room."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms the room is mostly an empty box with a few peripheral elements; the U-shaped desk is entirely absent."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Shows the overall shell is a simple cube with a hole for stairs; lacks the curved architecture and complex spatial layout of the reference."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Curved raw concrete ceiling",
+          "candidate_representation": "Flat grey ceiling",
+          "verdict": "inaccurate",
+          "notes": "Completely lacks the curvature and board-formed texture."
+        },
+        {
+          "reference_object": "Cylindrical concrete column",
+          "candidate_representation": "Blocky grey pillar",
+          "verdict": "heuristic_substitute",
+          "notes": "A simple rectangular column instead of a monumental cylinder."
+        },
+        {
+          "reference_object": "Spiral wooden stairs",
+          "candidate_representation": "Floating wooden slabs",
+          "verdict": "heuristic_substitute",
+          "notes": "Lacks the spiral geometry and the slender steel rod supports."
+        },
+        {
+          "reference_object": "U-shaped warm oak drafting desk",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "The primary functional element of the room is entirely omitted."
+        },
+        {
+          "reference_object": "Mid-century wood swivel chair",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "Not present in any view."
+        },
+        {
+          "reference_object": "Vintage desktop monitor",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "Not present in any view."
+        },
+        {
+          "reference_object": "Curved mullioned window wall",
+          "candidate_representation": "Flat glass panes",
+          "verdict": "inaccurate",
+          "notes": "The wall is flat rather than curved."
+        },
+        {
+          "reference_object": "Indoor botanical greenery",
+          "candidate_representation": "Potted saplings/leaves",
+          "verdict": "heuristic_substitute",
+          "notes": "Generic Minecraft plants used as placeholders."
+        },
+        {
+          "reference_object": "Window-mounted display shelves",
+          "candidate_representation": "Floating wooden planks",
+          "verdict": "heuristic_substitute",
+          "notes": "Basic planks without the structural integration seen in the reference."
+        }
+      ],
+      "strengths": [
+        "Basic color palette alignment (grey and light wood)"
+      ],
+      "defects": [
+        "Missing primary architectural feature (U-shaped desk)",
+        "Lack of curved geometry",
+        "Empty interior shell",
+        "Generic blocky substitutions for complex organic/industrial forms",
+        "Flat walls lacking texture and detail"
+      ],
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects"
+      ],
+      "compositional_fidelity": 2.0,
+      "spatial_interpretation": 3.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 3.0,
+      "multi_view_coherence": 5.0,
+      "rationale": "The candidate failed to reconstruct the core elements of the reference, most notably omitting the U-shaped workspace entirely. The complex curved architecture was reduced to a flat-walled box, and the detailed spiral stairs were replaced with generic floating slabs. While the build is consistent across views, it is essentially an empty shell with minimal heuristic decorations."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 1143.581,
+    "total_pipeline_s": 1175.388
+  },
+  "inference_cost": {
+    "agent_model": "moonshotai/kimi-k3",
+    "agent_cost_usd": 1.803817,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001107,
+    "total_estimated_cost_usd": 1.804924
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "moonshotai/kimi-k3",
+  "task_id": "gothic_easy_sainte_chapelle",
+  "submitted_by_agent": false,
+  "provisional_scaffold_compliance": 0.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 3076,
+    "max_blocks": 5529,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 2,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 3,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.9172,
+    "reachable_cells": 310,
+    "total_interior_cells": 338,
+    "inaccessible_component_count": 23
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 2.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 5.0
+    },
+    "unweighted_mean_1_to_10": 3.0,
+    "detected_failure_modes": [
+      "empty_box",
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Basic color palette attempt (blue, gold, red)"
+    ],
+    "defects": [
+      "Complete absence of Gothic architectural geometry",
+      "Missing rose window",
+      "Flat walls instead of lancet windows",
+      "No ribbed vaulting",
+      "Lack of depth and detail",
+      "Primitive furniture substitutes"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic rectangular room with a red carpet and a gold-framed red block structure at the end; lacks all Gothic architectural detailing."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals flat walls made of blue glass and colored wool/concrete; no lancet windows or structural ribs."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Close-up shows a complete lack of architectural depth; walls are simple 1-block thick planes of color."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows the altar area as a simple gold-block frame around a red wall; no baldachin or intricate carving."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Confirms a simple boxy layout with a red strip; no polygonal apse or ribbed vaulting."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Shows the build is a basic hollow shell with no ceiling vaulting and no rose window at the west end."
+      }
+    ],
+    "rationale": "The candidate failed to reconstruct the architectural essence of the High Gothic chapel, delivering a primitive colored box instead. Every primary architectural feature\u2014the ribbed vaults, the rose window, the polygonal apse, and the lancet windows\u2014was either omitted or replaced by a low-effort heuristic substitute. While the build is coherent as a 3D box, it possesses almost zero architectural fidelity to the reference.",
+    "error": null
+  }
+}

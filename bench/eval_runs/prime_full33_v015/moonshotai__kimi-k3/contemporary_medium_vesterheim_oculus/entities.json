@@ -1,0 +1,53 @@
+[
+  {
+    "entity_type": "minecraft:armor_stand",
+    "x": 5.5,
+    "y": 1.0,
+    "z": 8.5,
+    "facing": "north",
+    "properties": {
+      "yaw": 185.0,
+      "small": false,
+      "show_arms": true,
+      "no_base_plate": false,
+      "invisible": false,
+      "no_gravity": true,
+      "head_item": "minecraft:leather_helmet",
+      "chest_item": "minecraft:leather_chestplate"
+    }
+  },
+  {
+    "entity_type": "minecraft:armor_stand",
+    "x": 6.7,
+    "y": 1.0,
+    "z": 9.5,
+    "facing": "north",
+    "properties": {
+      "yaw": 170.0,
+      "small": false,
+      "show_arms": true,
+      "no_base_plate": false,
+      "invisible": false,
+      "no_gravity": true,
+      "head_item": "minecraft:leather_helmet",
+      "chest_item": "minecraft:leather_chestplate"
+    }
+  },
+  {
+    "entity_type": "minecraft:armor_stand",
+    "x": 9.0,
+    "y": 1.0,
+    "z": 1.7,
+    "facing": "north",
+    "properties": {
+      "yaw": 180.0,
+      "small": false,
+      "show_arms": true,
+      "no_base_plate": false,
+      "invisible": false,
+      "no_gravity": true,
+      "head_item": "minecraft:leather_helmet",
+      "chest_item": "minecraft:leather_chestplate"
+    }
+  }
+]

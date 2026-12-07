@@ -1,0 +1,41 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "moonshotai/kimi-k3",
+  "task_id": "popular_interiors_hard_uc_berkeley_gateway",
+  "submitted_by_agent": false,
+  "provisional_scaffold_compliance": 0.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 0,
+    "max_blocks": 7372,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": false,
+    "reachable_coverage_ratio": 0.0,
+    "reachable_cells": 0,
+    "total_interior_cells": 0,
+    "inaccessible_component_count": 0
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": null,
+    "unweighted_mean_1_to_10": null,
+    "detected_failure_modes": [],
+    "strengths": [],
+    "defects": [],
+    "per_view_observations": [],
+    "rationale": null,
+    "error": "No candidate views rendered (0 blocks built)."
+  }
+}

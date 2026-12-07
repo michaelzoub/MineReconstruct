@@ -1,0 +1,443 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-07T20:02:23Z",
+  "model_id": "moonshotai/kimi-k3",
+  "model_slug": "moonshotai__kimi-k3",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "popular_interiors_easy_dune_arrakeen_chamber",
+    "title": "Dune (2021) \u2014 Paul Atreides' Arrakeen Palace Chamber (Patrice Vermette)",
+    "style": "popular_interiors",
+    "style_label": "Popular Interiors",
+    "difficulty": "easy",
+    "room_type": "Palace bedroom",
+    "bounds": {
+      "width": 20,
+      "height": 10,
+      "length": 18,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        19,
+        9,
+        17
+      ]
+    },
+    "max_blocks": 4096,
+    "canonical_spawn": [
+      9,
+      1,
+      15
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        9.5,
+        2.62,
+        15.5
+      ],
+      "look_at": [
+        9.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [],
+    "architectural_characteristics": [
+      "Oppressive brutalist desert-fortress bedroom with deeply textured angled board-formed concrete ceiling slabs and horizontally ribbed stone walls",
+      "Monumental cantilevered stone-and-concrete alcove canopy housing a low platform bed framed against a wide carved silver-grey relief mural and warm recessed overhead slit lighting",
+      "Massive intricately patterned geometric metal blast door recessed into the right stone wall, balanced by a deep shadowed stone doorway on the left",
+      "Large richly patterned dark earth-toned geometric woven rug centered on dark stone flooring, anchored by a low dark octagonal table and dark wooden storage chests"
+    ],
+    "evaluation_criteria": [
+      "Must construct a windowless monumental grey concrete/stone chamber with angled or stepped heavy ceiling massing and textured horizontal/fluted wall bands",
+      "Central back wall must feature the deeply recessed cantilevered stone canopy enclosing the low platform bed, its wide horizontal carved relief headboard panel, and warm linear recessed illumination",
+      "Right wall must include a prominent recessed geometric dark metal door, balanced by a deep recessed stone doorway corridor on the left",
+      "Center floor must feature a large patterned dark brown/taupe rectangular rug with a low octagonal centerpiece table and clean open circulation around the room"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 9,
+    "tool_calls_count": 7,
+    "checkpoint_calls": 0,
+    "submitted_by_agent": false,
+    "rollout_error": "Turn 9 API error: Error code: 402 - {'error': {'message': 'Insufficient balance (including overdraft). Please add funds to continue. Requests are authenticated by PRIME_API_KEY and billed to the personal balance unless the request includes X-Prime-Team-Id. Add funds to the selected balance. If you intended to use team billing, send X-Prime-Team-Id with the team ID and make sure that team has funds. See https://docs.primeintellect.ai/inference/troubleshooting#insufficient-funds.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_funds'}, 'request_id': '3a3b0736-291c-44a9-aaa2-53ff620dbe64', 'inference_id': '3a3b0736-291c-44a9-aaa2-53ff620dbe64'}",
+    "prompt_tokens": 198710,
+    "completion_tokens": 42795,
+    "reasoning_tokens": 34432
+  },
+  "artifacts": {
+    "run_dir": "moonshotai__kimi-k3/popular_interiors_easy_dune_arrakeen_chamber",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": null,
+    "entity_count": 0,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+    "model_id": "moonshotai/kimi-k3",
+    "task_id": "popular_interiors_easy_dune_arrakeen_chamber",
+    "submitted_by_agent": false,
+    "provisional_scaffold_compliance": 0.0,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": false,
+      "block_count": 112,
+      "max_blocks": 4096,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 1,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 3,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": false,
+      "reachable_coverage_ratio": 0.0,
+      "reachable_cells": 0,
+      "total_interior_cells": 0,
+      "inaccessible_component_count": 0
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 1.0,
+        "spatial_interpretation": 1.0,
+        "visual_architectural_similarity": 1.0,
+        "completeness": 1.0,
+        "multi_view_coherence": 1.0
+      },
+      "unweighted_mean_1_to_10": 1.0,
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "unfinished_interior",
+        "floating_or_broken_geometry"
+      ],
+      "strengths": [],
+      "defects": [
+        "Complete absence of architectural structure",
+        "No room geometry",
+        "No furniture",
+        "Build consists only of floating block palettes",
+        "Total failure to interpret the 3D scene"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "The view shows a fragmented collection of floating blocks and items rather than a constructed room. There is no architectural structure, walls, or floor."
+        },
+        {
+          "view_label": "02_top_down_cutaway",
+          "observation": "Shows two parallel strips of miscellaneous blocks. There is no room geometry, layout, or spatial organization corresponding to the reference."
+        },
+        {
+          "view_label": "03_isometric_cutaway",
+          "observation": "Confirms the build consists only of two floating lines of blocks. No interior space, furniture, or architectural elements have been constructed."
+        }
+      ],
+      "rationale": "The candidate failed to build the scene entirely. Instead of reconstructing the room, the candidate provided a floating palette of blocks. There is zero architectural fidelity, no spatial structure, and every primary element from the reference is missing.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 112,
+    "max_blocks": 4096,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": false,
+    "support_issues": [
+      "Floating standing lantern at (12,0,1) with air below",
+      "Floating standing lantern at (9,0,5) with air below",
+      "Floating carpet at (18,0,5) with air below",
+      "Floating carpet at (19,0,5) with air below",
+      "Floating carpet at (0,0,6) with air below",
+      "Floating carpet at (1,0,6) with air below",
+      "Floating carpet at (2,0,6) with air below",
+      "Floating standing lantern at (8,5,10) with air below",
+      "Floating hanging lantern at (9,5,10) with air above"
+    ],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 1,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 3,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        9,
+        1,
+        15
+      ],
+      "spawn_valid": false,
+      "spawn_surface_y": null,
+      "total_standable_cells": 73,
+      "total_interior_cells": 0,
+      "reachable_cells": 0,
+      "unreachable_cells": 0,
+      "reachable_coverage_ratio": 0.0,
+      "inaccessible_component_count": 0,
+      "largest_inaccessible_component_cells": 0,
+      "inaccessible_bboxes": [],
+      "compute_ms": 4.886
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 4,
+    "valid_interior_cameras": 0,
+    "candidates_evaluated": 0,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 0,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 7,
+    "reference_camera_clear": true,
+    "fallback_triggered": true,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          9.5,
+          2.62,
+          15.5
+        ],
+        "look_at": [
+          9.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.8,
+        "novel_voxels_covered": 7
+      },
+      {
+        "name": "02_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          10.0,
+          27.0,
+          9.5
+        ],
+        "look_at": [
+          10.0,
+          1.0,
+          9.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "03_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          39.0,
+          29.0,
+          37.0
+        ],
+        "look_at": [
+          10.0,
+          2.0,
+          9.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 5565.7,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/popular_interiors_easy_dune_arrakeen_chamber/renders/01_reference_aligned.png",
+        "bytes": 168394,
+        "capture_ms": 177.58,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/popular_interiors_easy_dune_arrakeen_chamber/renders/02_top_down_cutaway.png",
+        "bytes": 93997,
+        "capture_ms": 159.65,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/02_top_down_cutaway.png"
+      },
+      {
+        "name": "03_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/popular_interiors_easy_dune_arrakeen_chamber/renders/03_isometric_cutaway.png",
+        "bytes": 181490,
+        "capture_ms": 588.32,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/03_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 10.019,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "TOP-DOWN CUTAWAY (02_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (03_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 2763,
+      "completion_tokens": 819,
+      "total_tokens": 3582
+    },
+    "individual_scores": {
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 1.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "The view shows a fragmented collection of floating blocks and items rather than a constructed room. There is no architectural structure, walls, or floor."
+        },
+        {
+          "view_label": "02_top_down_cutaway",
+          "observation": "Shows two parallel strips of miscellaneous blocks. There is no room geometry, layout, or spatial organization corresponding to the reference."
+        },
+        {
+          "view_label": "03_isometric_cutaway",
+          "observation": "Confirms the build consists only of two floating lines of blocks. No interior space, furniture, or architectural elements have been constructed."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Brutalist concrete ceiling slabs",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No ceiling or room structure exists."
+        },
+        {
+          "reference_object": "Cantilevered stone alcove canopy",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No architectural canopy constructed."
+        },
+        {
+          "reference_object": "Platform bed",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No bed or platform present."
+        },
+        {
+          "reference_object": "Silver-grey relief mural",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No mural or headboard present."
+        },
+        {
+          "reference_object": "Geometric metal blast door",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No door constructed."
+        },
+        {
+          "reference_object": "Dark earth-toned geometric rug",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No rug or floor surface present."
+        },
+        {
+          "reference_object": "Octagonal table",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No table present."
+        },
+        {
+          "reference_object": "Wooden storage chests",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No chests present."
+        }
+      ],
+      "strengths": [],
+      "defects": [
+        "Complete absence of architectural structure",
+        "No room geometry",
+        "No furniture",
+        "Build consists only of floating block palettes",
+        "Total failure to interpret the 3D scene"
+      ],
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "unfinished_interior",
+        "floating_or_broken_geometry"
+      ],
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 1.0,
+      "rationale": "The candidate failed to build the scene entirely. Instead of reconstructing the room, the candidate provided a floating palette of blocks. There is zero architectural fidelity, no spatial structure, and every primary element from the reference is missing."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 646.583,
+    "total_pipeline_s": 664.55
+  },
+  "inference_cost": {
+    "agent_model": "moonshotai/kimi-k3",
+    "agent_cost_usd": 1.03451,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.000827,
+    "total_estimated_cost_usd": 1.035337
+  }
+}

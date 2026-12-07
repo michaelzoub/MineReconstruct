@@ -1,0 +1,172 @@
+[
+  {
+    "entity_type": "minecraft:armor_stand",
+    "x": 1.5,
+    "y": 2.0,
+    "z": 9.5,
+    "facing": "east",
+    "properties": {
+      "yaw": 270.0,
+      "small": false,
+      "show_arms": true,
+      "no_base_plate": false,
+      "invisible": false,
+      "no_gravity": true,
+      "head_item": "minecraft:iron_helmet",
+      "chest_item": "minecraft:iron_chestplate"
+    }
+  },
+  {
+    "entity_type": "minecraft:armor_stand",
+    "x": 15.5,
+    "y": 2.0,
+    "z": 9.5,
+    "facing": "west",
+    "properties": {
+      "yaw": 90.0,
+      "small": false,
+      "show_arms": true,
+      "no_base_plate": false,
+      "invisible": false,
+      "no_gravity": true,
+      "head_item": "minecraft:iron_helmet",
+      "chest_item": "minecraft:iron_chestplate"
+    }
+  },
+  {
+    "entity_type": "minecraft:armor_stand",
+    "x": 1.5,
+    "y": 2.0,
+    "z": 13.5,
+    "facing": "east",
+    "properties": {
+      "yaw": 270.0,
+      "small": false,
+      "show_arms": true,
+      "no_base_plate": false,
+      "invisible": false,
+      "no_gravity": true,
+      "head_item": "minecraft:iron_helmet",
+      "chest_item": "minecraft:iron_chestplate"
+    }
+  },
+  {
+    "entity_type": "minecraft:armor_stand",
+    "x": 15.5,
+    "y": 2.0,
+    "z": 13.5,
+    "facing": "west",
+    "properties": {
+      "yaw": 90.0,
+      "small": false,
+      "show_arms": true,
+      "no_base_plate": false,
+      "invisible": false,
+      "no_gravity": true,
+      "head_item": "minecraft:iron_helmet",
+      "chest_item": "minecraft:iron_chestplate"
+    }
+  },
+  {
+    "entity_type": "minecraft:armor_stand",
+    "x": 1.5,
+    "y": 2.0,
+    "z": 17.5,
+    "facing": "east",
+    "properties": {
+      "yaw": 270.0,
+      "small": false,
+      "show_arms": true,
+      "no_base_plate": false,
+      "invisible": false,
+      "no_gravity": true,
+      "head_item": "minecraft:iron_helmet",
+      "chest_item": "minecraft:iron_chestplate"
+    }
+  },
+  {
+    "entity_type": "minecraft:armor_stand",
+    "x": 15.5,
+    "y": 2.0,
+    "z": 17.5,
+    "facing": "west",
+    "properties": {
+      "yaw": 90.0,
+      "small": false,
+      "show_arms": true,
+      "no_base_plate": false,
+      "invisible": false,
+      "no_gravity": true,
+      "head_item": "minecraft:iron_helmet",
+      "chest_item": "minecraft:iron_chestplate"
+    }
+  },
+  {
+    "entity_type": "minecraft:armor_stand",
+    "x": 1.5,
+    "y": 2.0,
+    "z": 21.5,
+    "facing": "east",
+    "properties": {
+      "yaw": 270.0,
+      "small": false,
+      "show_arms": true,
+      "no_base_plate": false,
+      "invisible": false,
+      "no_gravity": true,
+      "head_item": "minecraft:iron_helmet",
+      "chest_item": "minecraft:iron_chestplate"
+    }
+  },
+  {
+    "entity_type": "minecraft:armor_stand",
+    "x": 15.5,
+    "y": 2.0,
+    "z": 21.5,
+    "facing": "west",
+    "properties": {
+      "yaw": 90.0,
+      "small": false,
+      "show_arms": true,
+      "no_base_plate": false,
+      "invisible": false,
+      "no_gravity": true,
+      "head_item": "minecraft:iron_helmet",
+      "chest_item": "minecraft:iron_chestplate"
+    }
+  },
+  {
+    "entity_type": "minecraft:armor_stand",
+    "x": 5.5,
+    "y": 2.0,
+    "z": 4.5,
+    "facing": "east",
+    "properties": {
+      "yaw": 270.0,
+      "small": false,
+      "show_arms": true,
+      "no_base_plate": false,
+      "invisible": false,
+      "no_gravity": true,
+      "head_item": "minecraft:iron_helmet",
+      "chest_item": "minecraft:iron_chestplate"
+    }
+  },
+  {
+    "entity_type": "minecraft:armor_stand",
+    "x": 12.5,
+    "y": 2.0,
+    "z": 4.5,
+    "facing": "west",
+    "properties": {
+      "yaw": 90.0,
+      "small": false,
+      "show_arms": true,
+      "no_base_plate": false,
+      "invisible": false,
+      "no_gravity": true,
+      "head_item": "minecraft:iron_helmet",
+      "chest_item": "minecraft:iron_chestplate"
+    }
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "comparison_sheet": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/gothic_easy_sainte_chapelle/comparison_eval_vs_showcase.png",
+  "evaluation_dir": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/gothic_easy_sainte_chapelle/comparison_evaluation",
+  "showcase_dir": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/gothic_easy_sainte_chapelle/comparison_showcase",
+  "showcase_available": false,
+  "compose_only": false,
+  "evaluation_captures": [
+    {
+      "name": "01_reference_aligned",
+      "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/gothic_easy_sainte_chapelle/comparison_evaluation/01_reference_aligned.png",
+      "bytes": 618802,
+      "capture_ms": 1894.86,
+      "role": "reference_aligned"
+    },
+    {
+      "name": "02_interior_coverage_1",
+      "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/gothic_easy_sainte_chapelle/comparison_evaluation/02_interior_coverage_1.png",
+      "bytes": 639773,
+      "capture_ms": 295.12,
+      "role": "interior_coverage"
+    },
+    {
+      "name": "03_interior_coverage_2",
+      "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/gothic_easy_sainte_chapelle/comparison_evaluation/03_interior_coverage_2.png",
+      "bytes": 369519,
+      "capture_ms": 229.12,
+      "role": "interior_coverage"
+    }
+  ],
+  "errors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

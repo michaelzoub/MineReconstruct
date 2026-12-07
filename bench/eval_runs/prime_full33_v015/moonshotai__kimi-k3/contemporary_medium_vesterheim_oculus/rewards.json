@@ -1,0 +1,83 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "moonshotai/kimi-k3",
+  "task_id": "contemporary_medium_vesterheim_oculus",
+  "submitted_by_agent": false,
+  "provisional_scaffold_compliance": 0.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 2321,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.8933,
+    "reachable_cells": 293,
+    "total_interior_cells": 328,
+    "inaccessible_component_count": 11
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 5.0,
+      "spatial_interpretation": 5.0,
+      "visual_architectural_similarity": 3.0,
+      "completeness": 6.0,
+      "multi_view_coherence": 7.0
+    },
+    "unweighted_mean_1_to_10": 5.2,
+    "detected_failure_modes": [
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Basic spatial layout is roughly correct",
+      "Included the primary structural columns"
+    ],
+    "defects": [
+      "Oculus is a crude blocky ring instead of a sculptural funnel",
+      "Ceiling lacks slatted texture and is partially composed of black void",
+      "Wall materials are inaccurate (missing concrete)",
+      "Art pieces are oversimplified as colored blocks",
+      "Lack of architectural detailing on window frames"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic attempt at the room layout with wooden columns and a blocky ceiling structure, but lacks the sculptural quality of the oculus and the material contrast of the walls."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals a very plain interior with flat white walls and a simple glass window; the ceiling is a flat dark brown surface with basic light blocks."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows a lack of architectural detail on the walls, with a simple wooden block wall section that does not match the reference's concrete/white gallery aesthetic."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Close-up of the window showing basic glass blocks and leaf blocks outside, lacking the timber framing and depth of the reference."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Reveals the 'oculus' is a crude octagonal ring of sandstone/wood blocks rather than a carved funnel, and the ceiling is mostly black void/blocks."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the build is a simple box with very low geometric complexity; the ceiling structure is fragmented and does not follow the slatted timber design."
+      }
+    ],
+    "rationale": "The candidate captured the basic room dimensions and column placement but failed significantly on the architectural highlights. The sculptural oculus and slatted ceiling\u2014the defining features of the reference\u2014were reduced to crude blocky substitutes. Materiality is poor, with raw concrete replaced by flat white and wood blocks, and the overall execution relies on generic Minecraft heuristics.",
+    "error": null
+  }
+}

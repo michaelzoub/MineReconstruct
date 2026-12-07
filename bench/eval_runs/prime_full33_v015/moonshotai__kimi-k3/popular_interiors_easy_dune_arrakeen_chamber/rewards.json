@@ -1,0 +1,71 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "moonshotai/kimi-k3",
+  "task_id": "popular_interiors_easy_dune_arrakeen_chamber",
+  "submitted_by_agent": false,
+  "provisional_scaffold_compliance": 0.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": false,
+    "block_count": 112,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 1,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 3,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": false,
+    "reachable_coverage_ratio": 0.0,
+    "reachable_cells": 0,
+    "total_interior_cells": 0,
+    "inaccessible_component_count": 0
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 1.0
+    },
+    "unweighted_mean_1_to_10": 1.0,
+    "detected_failure_modes": [
+      "empty_box",
+      "missing_primary_elements",
+      "unfinished_interior",
+      "floating_or_broken_geometry"
+    ],
+    "strengths": [],
+    "defects": [
+      "Complete absence of architectural structure",
+      "No room geometry",
+      "No furniture",
+      "Build consists only of floating block palettes",
+      "Total failure to interpret the 3D scene"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "The view shows a fragmented collection of floating blocks and items rather than a constructed room. There is no architectural structure, walls, or floor."
+      },
+      {
+        "view_label": "02_top_down_cutaway",
+        "observation": "Shows two parallel strips of miscellaneous blocks. There is no room geometry, layout, or spatial organization corresponding to the reference."
+      },
+      {
+        "view_label": "03_isometric_cutaway",
+        "observation": "Confirms the build consists only of two floating lines of blocks. No interior space, furniture, or architectural elements have been constructed."
+      }
+    ],
+    "rationale": "The candidate failed to build the scene entirely. Instead of reconstructing the room, the candidate provided a floating palette of blocks. There is zero architectural fidelity, no spatial structure, and every primary element from the reference is missing.",
+    "error": null
+  }
+}

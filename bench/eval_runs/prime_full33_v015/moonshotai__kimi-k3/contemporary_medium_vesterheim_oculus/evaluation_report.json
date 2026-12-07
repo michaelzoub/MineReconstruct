@@ -1,0 +1,719 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-07T19:49:14Z",
+  "model_id": "moonshotai/kimi-k3",
+  "model_slug": "moonshotai__kimi-k3",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "contemporary_medium_vesterheim_oculus",
+    "title": "Vesterheim Commons Timber-Oculus Gallery (Sn\u00f8hetta, Decorah, Iowa, 2023)",
+    "style": "contemporary",
+    "style_label": "Contemporary Architecture",
+    "difficulty": "medium",
+    "room_type": "Museum commons",
+    "bounds": {
+      "width": 22,
+      "height": 11,
+      "length": 20,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        21,
+        10,
+        19
+      ]
+    },
+    "max_blocks": 4096,
+    "canonical_spawn": [
+      10,
+      1,
+      17
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        10.5,
+        2.62,
+        17.5
+      ],
+      "look_at": [
+        10.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [],
+    "architectural_characteristics": [
+      "Sculptural circular funnel-shaped wooden oculus carved upward through a horizontal slatted mass-timber ceiling, ringed with warm concealed perimeter cove lighting",
+      "Mass-timber glulam square structural columns framing raw board-formed concrete exhibition walls alongside crisp white gallery partition walls",
+      "Large floor-to-ceiling timber-framed window opening on the left facade onto a planted exterior garden",
+      "Seamless polished concrete floor with wide unobstructed museum reception circulation and framed folk-art wall displays plus black ceiling track lights"
+    ],
+    "evaluation_criteria": [
+      "Ceiling must feature horizontal slatted warm timber strips dominated by a large centered recessed circular/octagonal funnel oculus lined with wood slats and warm cove lighting",
+      "Interior perimeter must combine structural timber posts with raw gray concrete wall bays (left/center) and crisp white gallery walls (right)",
+      "Left facade must include a wide timber-trimmed floor-to-ceiling garden window admitting natural daylight",
+      "Polished grey concrete floor must remain wide, open, and fully navigable through the gallery portals with hanging art/textiles along the walls"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 10,
+    "tool_calls_count": 12,
+    "checkpoint_calls": 2,
+    "submitted_by_agent": false,
+    "rollout_error": null,
+    "prompt_tokens": 561646,
+    "completion_tokens": 85415,
+    "reasoning_tokens": 63475
+  },
+  "artifacts": {
+    "run_dir": "moonshotai__kimi-k3/contemporary_medium_vesterheim_oculus",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": "entities.json",
+    "entity_count": 3,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+    "model_id": "moonshotai/kimi-k3",
+    "task_id": "contemporary_medium_vesterheim_oculus",
+    "submitted_by_agent": false,
+    "provisional_scaffold_compliance": 0.0,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 2321,
+      "max_blocks": 4096,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 0,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 1,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 0.8933,
+      "reachable_cells": 293,
+      "total_interior_cells": 328,
+      "inaccessible_component_count": 11
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 5.0,
+        "spatial_interpretation": 5.0,
+        "visual_architectural_similarity": 3.0,
+        "completeness": 6.0,
+        "multi_view_coherence": 7.0
+      },
+      "unweighted_mean_1_to_10": 5.2,
+      "detected_failure_modes": [
+        "heuristic_or_inaccurate_objects"
+      ],
+      "strengths": [
+        "Basic spatial layout is roughly correct",
+        "Included the primary structural columns"
+      ],
+      "defects": [
+        "Oculus is a crude blocky ring instead of a sculptural funnel",
+        "Ceiling lacks slatted texture and is partially composed of black void",
+        "Wall materials are inaccurate (missing concrete)",
+        "Art pieces are oversimplified as colored blocks",
+        "Lack of architectural detailing on window frames"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a basic attempt at the room layout with wooden columns and a blocky ceiling structure, but lacks the sculptural quality of the oculus and the material contrast of the walls."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals a very plain interior with flat white walls and a simple glass window; the ceiling is a flat dark brown surface with basic light blocks."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows a lack of architectural detail on the walls, with a simple wooden block wall section that does not match the reference's concrete/white gallery aesthetic."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Close-up of the window showing basic glass blocks and leaf blocks outside, lacking the timber framing and depth of the reference."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals the 'oculus' is a crude octagonal ring of sandstone/wood blocks rather than a carved funnel, and the ceiling is mostly black void/blocks."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the build is a simple box with very low geometric complexity; the ceiling structure is fragmented and does not follow the slatted timber design."
+        }
+      ],
+      "rationale": "The candidate captured the basic room dimensions and column placement but failed significantly on the architectural highlights. The sculptural oculus and slatted ceiling\u2014the defining features of the reference\u2014were reduced to crude blocky substitutes. Materiality is poor, with raw concrete replaced by flat white and wood blocks, and the overall execution relies on generic Minecraft heuristics.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 2321,
+    "max_blocks": 4096,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        10,
+        1,
+        17
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 328,
+      "total_interior_cells": 328,
+      "reachable_cells": 293,
+      "unreachable_cells": 35,
+      "reachable_coverage_ratio": 0.8933,
+      "inaccessible_component_count": 11,
+      "largest_inaccessible_component_cells": 6,
+      "inaccessible_bboxes": [
+        {
+          "cell_count": 6,
+          "bbox": {
+            "min": [
+              5,
+              8,
+              4
+            ],
+            "max": [
+              6,
+              8,
+              7
+            ]
+          }
+        },
+        {
+          "cell_count": 6,
+          "bbox": {
+            "min": [
+              7,
+              8,
+              8
+            ],
+            "max": [
+              10,
+              8,
+              9
+            ]
+          }
+        },
+        {
+          "cell_count": 6,
+          "bbox": {
+            "min": [
+              11,
+              8,
+              4
+            ],
+            "max": [
+              12,
+              8,
+              7
+            ]
+          }
+        },
+        {
+          "cell_count": 5,
+          "bbox": {
+            "min": [
+              7,
+              8,
+              2
+            ],
+            "max": [
+              9,
+              8,
+              3
+            ]
+          }
+        },
+        {
+          "cell_count": 4,
+          "bbox": {
+            "min": [
+              11,
+              6,
+              2
+            ],
+            "max": [
+              14,
+              6,
+              2
+            ]
+          }
+        },
+        {
+          "cell_count": 2,
+          "bbox": {
+            "min": [
+              2,
+              6,
+              2
+            ],
+            "max": [
+              3,
+              6,
+              2
+            ]
+          }
+        },
+        {
+          "cell_count": 2,
+          "bbox": {
+            "min": [
+              5,
+              6,
+              2
+            ],
+            "max": [
+              6,
+              6,
+              2
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              6,
+              8,
+              3
+            ],
+            "max": [
+              6,
+              8,
+              3
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              6,
+              8,
+              8
+            ],
+            "max": [
+              6,
+              8,
+              8
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              11,
+              8,
+              3
+            ],
+            "max": [
+              11,
+              8,
+              3
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              11,
+              8,
+              8
+            ],
+            "max": [
+              11,
+              8,
+              8
+            ]
+          }
+        }
+      ],
+      "compute_ms": 38.028
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 9,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 52,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 138,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          10.5,
+          2.62,
+          17.5
+        ],
+        "look_at": [
+          10.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 33
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          20.5,
+          2.62,
+          10.5
+        ],
+        "look_at": [
+          16.268,
+          2.201,
+          14.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          14.5,
+          2.62,
+          17.5
+        ],
+        "look_at": [
+          18.732,
+          2.201,
+          13.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          6.5,
+          2.62,
+          5.5
+        ],
+        "look_at": [
+          2.268,
+          2.201,
+          9.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          11.0,
+          29.8,
+          10.5
+        ],
+        "look_at": [
+          11.0,
+          1.0,
+          10.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          43.0,
+          32.0,
+          41.0
+        ],
+        "look_at": [
+          11.0,
+          2.0,
+          10.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 8174.04,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/contemporary_medium_vesterheim_oculus/renders/01_reference_aligned.png",
+        "bytes": 427239,
+        "capture_ms": 684.93,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/contemporary_medium_vesterheim_oculus/renders/02_interior_coverage_1.png",
+        "bytes": 396190,
+        "capture_ms": 275.58,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/contemporary_medium_vesterheim_oculus/renders/03_interior_coverage_2.png",
+        "bytes": 343823,
+        "capture_ms": 278.27,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/contemporary_medium_vesterheim_oculus/renders/04_interior_coverage_3.png",
+        "bytes": 457885,
+        "capture_ms": 263.63,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/contemporary_medium_vesterheim_oculus/renders/05_top_down_cutaway.png",
+        "bytes": 360131,
+        "capture_ms": 270.93,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/contemporary_medium_vesterheim_oculus/renders/06_isometric_cutaway.png",
+        "bytes": 347260,
+        "capture_ms": 1723.76,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 13.283,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 3626,
+      "completion_tokens": 1165,
+      "total_tokens": 4791
+    },
+    "individual_scores": {
+      "compositional_fidelity": 5.0,
+      "spatial_interpretation": 5.0,
+      "visual_architectural_similarity": 3.0,
+      "completeness": 6.0,
+      "multi_view_coherence": 7.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a basic attempt at the room layout with wooden columns and a blocky ceiling structure, but lacks the sculptural quality of the oculus and the material contrast of the walls."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals a very plain interior with flat white walls and a simple glass window; the ceiling is a flat dark brown surface with basic light blocks."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows a lack of architectural detail on the walls, with a simple wooden block wall section that does not match the reference's concrete/white gallery aesthetic."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Close-up of the window showing basic glass blocks and leaf blocks outside, lacking the timber framing and depth of the reference."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals the 'oculus' is a crude octagonal ring of sandstone/wood blocks rather than a carved funnel, and the ceiling is mostly black void/blocks."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the build is a simple box with very low geometric complexity; the ceiling structure is fragmented and does not follow the slatted timber design."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Sculptural circular funnel oculus",
+          "candidate_representation": "Octagonal ring of sandstone and wood blocks",
+          "verdict": "heuristic_substitute",
+          "notes": "Replaced a complex carved funnel with a basic blocky ring."
+        },
+        {
+          "reference_object": "Horizontal slatted timber ceiling",
+          "candidate_representation": "Flat dark brown blocks and black void",
+          "verdict": "inaccurate",
+          "notes": "Failed to capture the linear texture and material of the slatted ceiling."
+        },
+        {
+          "reference_object": "Board-formed concrete walls",
+          "candidate_representation": "Flat white and brown wooden blocks",
+          "verdict": "inaccurate",
+          "notes": "Missing the raw concrete texture and specific placement of the exhibition walls."
+        },
+        {
+          "reference_object": "Timber-framed garden window",
+          "candidate_representation": "Glass blocks with leaf blocks behind",
+          "verdict": "heuristic_substitute",
+          "notes": "Lacks the structural timber framing and architectural integration."
+        },
+        {
+          "reference_object": "Polished concrete floor",
+          "candidate_representation": "Grey blocks with random grey wool/stone patches",
+          "verdict": "heuristic_substitute",
+          "notes": "Generic grey floor without the seamless polished look."
+        },
+        {
+          "reference_object": "Glulam square columns",
+          "candidate_representation": "Oak log pillars",
+          "verdict": "accurate",
+          "notes": "Basic representation of the wooden columns is present."
+        },
+        {
+          "reference_object": "Folk-art wall displays",
+          "candidate_representation": "Colored wool blocks on walls",
+          "verdict": "heuristic_substitute",
+          "notes": "Simplified art pieces into basic colored squares."
+        },
+        {
+          "reference_object": "Concealed cove lighting",
+          "candidate_representation": "Glowstone/Sea lantern blocks",
+          "verdict": "heuristic_substitute",
+          "notes": "Used standard light blocks instead of simulating concealed architectural lighting."
+        }
+      ],
+      "strengths": [
+        "Basic spatial layout is roughly correct",
+        "Included the primary structural columns"
+      ],
+      "defects": [
+        "Oculus is a crude blocky ring instead of a sculptural funnel",
+        "Ceiling lacks slatted texture and is partially composed of black void",
+        "Wall materials are inaccurate (missing concrete)",
+        "Art pieces are oversimplified as colored blocks",
+        "Lack of architectural detailing on window frames"
+      ],
+      "detected_failure_modes": [
+        "heuristic_or_inaccurate_objects"
+      ],
+      "compositional_fidelity": 5.0,
+      "spatial_interpretation": 5.0,
+      "visual_architectural_similarity": 3.0,
+      "completeness": 6.0,
+      "multi_view_coherence": 7.0,
+      "rationale": "The candidate captured the basic room dimensions and column placement but failed significantly on the architectural highlights. The sculptural oculus and slatted ceiling\u2014the defining features of the reference\u2014were reduced to crude blocky substitutes. Materiality is poor, with raw concrete replaced by flat white and wood blocks, and the overall execution relies on generic Minecraft heuristics."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 1283.24,
+    "total_pipeline_s": 1308.495
+  },
+  "inference_cost": {
+    "agent_model": "moonshotai/kimi-k3",
+    "agent_cost_usd": 2.322997,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001115,
+    "total_estimated_cost_usd": 2.324113
+  }
+}

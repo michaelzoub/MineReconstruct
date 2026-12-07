@@ -1,0 +1,1290 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-07T19:47:58Z",
+  "model_id": "moonshotai/kimi-k3",
+  "model_slug": "moonshotai__kimi-k3",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "gothic_medium_lincoln_cathedral_nave",
+    "title": "Lincoln Cathedral Early English Gothic Nave (Lincoln, c. 1220)",
+    "style": "gothic",
+    "style_label": "Gothic",
+    "difficulty": "medium",
+    "room_type": "Gothic cathedral nave",
+    "bounds": {
+      "width": 22,
+      "height": 16,
+      "length": 28,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        21,
+        15,
+        27
+      ]
+    },
+    "max_blocks": 7884,
+    "canonical_spawn": [
+      10,
+      1,
+      25
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        10.5,
+        2.62,
+        25.5
+      ],
+      "look_at": [
+        10.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [
+      {
+        "file": "extra_references/perspective_01.jpg",
+        "description": "Reverse axial perspective looking west down the nave toward the large pointed traceried west window, hanging brass chandelier, and stone entrance archway."
+      },
+      {
+        "file": "extra_references/perspective_02.jpg",
+        "description": "Oblique architectural elevation showcasing the three-story Early English Gothic bay structure: dark marble clustered arcade piers, double-arched triforium gallery, clerestory lancets, and tierceron star rib vaults."
+      }
+    ],
+    "architectural_characteristics": [
+      "Three-aisle Early English Gothic nave defined by bold material contrast between dark polished Purbeck marble clustered piers and warm honey-cream limestone pointed arches",
+      "Soaring pale limestone tierceron star-ribbed vaulting spanning the wide central nave above a three-story arcade, triforium gallery, and clerestory window elevation",
+      "Expansive, completely unobstructed pale stone flagstone floor leading axially to a richly carved golden stone pulpitum/choir screen crowned by dark-and-gold organ pipes",
+      "Side aisles illuminated by colorful pointed stained-glass windows above carved stone wall arcading, balanced at the west end by a grand traceried Gothic window"
+    ],
+    "evaluation_criteria": [
+      "Must construct a three-aisle vaulted cathedral hall framed by paired rows of thick dark-grey/black clustered piers supporting pale cream limestone pointed arcade arches",
+      "Ceiling must form pointed ribbed stone vaults with branching ribs rather than a flat slab, rising above distinct triforium and clerestory wall registers",
+      "East axial end must feature the carved golden stone choir screen and central arched portal topped by an organ case, balanced by a large pointed west window at the opposite end",
+      "Wide pale flagstone nave and both vaulted side aisles must remain completely unobstructed and cleanly navigable across all views"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 8,
+    "tool_calls_count": 7,
+    "checkpoint_calls": 3,
+    "submitted_by_agent": true,
+    "rollout_error": null,
+    "prompt_tokens": 244787,
+    "completion_tokens": 36529,
+    "reasoning_tokens": 24681
+  },
+  "artifacts": {
+    "run_dir": "moonshotai__kimi-k3/gothic_medium_lincoln_cathedral_nave",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": "entities.json",
+    "entity_count": 2,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+    "model_id": "moonshotai/kimi-k3",
+    "task_id": "gothic_medium_lincoln_cathedral_nave",
+    "submitted_by_agent": true,
+    "provisional_scaffold_compliance": 1.0,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": false,
+      "block_count": 4154,
+      "max_blocks": 7884,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 0,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 0,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 0.5022,
+      "reachable_cells": 451,
+      "total_interior_cells": 898,
+      "inaccessible_component_count": 48
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 2.0,
+        "spatial_interpretation": 2.0,
+        "visual_architectural_similarity": 1.0,
+        "completeness": 3.0,
+        "multi_view_coherence": 4.0
+      },
+      "unweighted_mean_1_to_10": 2.4,
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects"
+      ],
+      "strengths": [
+        "Basic axial layout is maintained"
+      ],
+      "defects": [
+        "Complete absence of Gothic architectural language (no arches, no ribs, no tracery)",
+        "Flat ceiling instead of vaulted roof",
+        "Lack of vertical layering (no triforium or clerestory)",
+        "Extreme oversimplification of all decorative elements",
+        "Use of primitive block placeholders for windows and the choir screen"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a grey stone corridor with a flat ceiling and a simple red-and-beige wall at the end; lacks all Gothic architectural features."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals thick, blocky grey pillars and a flat stone floor; no arches, vaulting, or triforium present."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows a plain stone brick wall and a blue block placeholder for a window; lacks any Gothic tracery or stained glass."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows orange blocks (lava/glowstone) as placeholders for windows; confirms the absence of architectural detailing."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms a simple rectangular box layout with a central path; no side aisles or complex nave structure."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Reveals a completely flat ceiling and a basic shell; the interior is a hollow box with no vaulting or tiered elevation."
+        }
+      ],
+      "rationale": "The candidate failed to reconstruct any of the defining architectural features of the Gothic cathedral, delivering a basic grey stone box instead. There are no arches, no ribbed vaulting, and no tiered wall structures, with complex elements replaced by primitive block placeholders. While the build is consistent across views, it is consistent only in its total lack of fidelity to the reference.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 4154,
+    "max_blocks": 7884,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": false,
+    "support_issues": [
+      "Floating carpet at (10,0,1) with air below",
+      "Floating carpet at (10,0,2) with air below",
+      "Floating carpet at (11,0,1) with air below",
+      "Floating carpet at (11,0,2) with air below"
+    ],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        10,
+        1,
+        25
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 898,
+      "total_interior_cells": 898,
+      "reachable_cells": 451,
+      "unreachable_cells": 447,
+      "reachable_coverage_ratio": 0.5022,
+      "inaccessible_component_count": 48,
+      "largest_inaccessible_component_cells": 203,
+      "inaccessible_bboxes": [
+        {
+          "cell_count": 203,
+          "bbox": {
+            "min": [
+              14,
+              9,
+              1
+            ],
+            "max": [
+              20,
+              13,
+              26
+            ]
+          }
+        },
+        {
+          "cell_count": 128,
+          "bbox": {
+            "min": [
+              1,
+              9,
+              1
+            ],
+            "max": [
+              6,
+              9,
+              26
+            ]
+          }
+        },
+        {
+          "cell_count": 70,
+          "bbox": {
+            "min": [
+              5,
+              13,
+              1
+            ],
+            "max": [
+              7,
+              13,
+              26
+            ]
+          }
+        },
+        {
+          "cell_count": 2,
+          "bbox": {
+            "min": [
+              10,
+              7,
+              1
+            ],
+            "max": [
+              11,
+              7,
+              1
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              1,
+              4,
+              8
+            ],
+            "max": [
+              1,
+              4,
+              8
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              1,
+              4,
+              16
+            ],
+            "max": [
+              1,
+              4,
+              16
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              3,
+              12,
+              6
+            ],
+            "max": [
+              3,
+              12,
+              6
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              3,
+              12,
+              10
+            ],
+            "max": [
+              3,
+              12,
+              10
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              3,
+              12,
+              14
+            ],
+            "max": [
+              3,
+              12,
+              14
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              3,
+              12,
+              18
+            ],
+            "max": [
+              3,
+              12,
+              18
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              3,
+              12,
+              22
+            ],
+            "max": [
+              3,
+              12,
+              22
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              5,
+              11,
+              6
+            ],
+            "max": [
+              5,
+              11,
+              6
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              5,
+              11,
+              10
+            ],
+            "max": [
+              5,
+              11,
+              10
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              5,
+              11,
+              14
+            ],
+            "max": [
+              5,
+              11,
+              14
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              5,
+              11,
+              18
+            ],
+            "max": [
+              5,
+              11,
+              18
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              5,
+              11,
+              22
+            ],
+            "max": [
+              5,
+              11,
+              22
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              7,
+              8,
+              4
+            ],
+            "max": [
+              7,
+              8,
+              4
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              7,
+              8,
+              8
+            ],
+            "max": [
+              7,
+              8,
+              8
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              7,
+              8,
+              12
+            ],
+            "max": [
+              7,
+              8,
+              12
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              7,
+              8,
+              16
+            ],
+            "max": [
+              7,
+              8,
+              16
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              7,
+              8,
+              20
+            ],
+            "max": [
+              7,
+              8,
+              20
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              7,
+              8,
+              24
+            ],
+            "max": [
+              7,
+              8,
+              24
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              8,
+              6,
+              1
+            ],
+            "max": [
+              8,
+              6,
+              1
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              9,
+              12,
+              6
+            ],
+            "max": [
+              9,
+              12,
+              6
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              9,
+              12,
+              10
+            ],
+            "max": [
+              9,
+              12,
+              10
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              9,
+              12,
+              14
+            ],
+            "max": [
+              9,
+              12,
+              14
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              9,
+              12,
+              18
+            ],
+            "max": [
+              9,
+              12,
+              18
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              9,
+              12,
+              22
+            ],
+            "max": [
+              9,
+              12,
+              22
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              12,
+              12,
+              6
+            ],
+            "max": [
+              12,
+              12,
+              6
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              12,
+              12,
+              10
+            ],
+            "max": [
+              12,
+              12,
+              10
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              12,
+              12,
+              14
+            ],
+            "max": [
+              12,
+              12,
+              14
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              12,
+              12,
+              18
+            ],
+            "max": [
+              12,
+              12,
+              18
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              12,
+              12,
+              22
+            ],
+            "max": [
+              12,
+              12,
+              22
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              13,
+              6,
+              1
+            ],
+            "max": [
+              13,
+              6,
+              1
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              14,
+              2,
+              6
+            ],
+            "max": [
+              14,
+              2,
+              6
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              14,
+              8,
+              4
+            ],
+            "max": [
+              14,
+              8,
+              4
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              14,
+              8,
+              8
+            ],
+            "max": [
+              14,
+              8,
+              8
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              14,
+              8,
+              12
+            ],
+            "max": [
+              14,
+              8,
+              12
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              14,
+              8,
+              16
+            ],
+            "max": [
+              14,
+              8,
+              16
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              14,
+              8,
+              20
+            ],
+            "max": [
+              14,
+              8,
+              20
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              14,
+              8,
+              24
+            ],
+            "max": [
+              14,
+              8,
+              24
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              18,
+              12,
+              6
+            ],
+            "max": [
+              18,
+              12,
+              6
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              18,
+              12,
+              10
+            ],
+            "max": [
+              18,
+              12,
+              10
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              18,
+              12,
+              14
+            ],
+            "max": [
+              18,
+              12,
+              14
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              18,
+              12,
+              18
+            ],
+            "max": [
+              18,
+              12,
+              18
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              18,
+              12,
+              22
+            ],
+            "max": [
+              18,
+              12,
+              22
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              20,
+              4,
+              8
+            ],
+            "max": [
+              20,
+              4,
+              8
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              20,
+              4,
+              16
+            ],
+            "max": [
+              20,
+              4,
+              16
+            ]
+          }
+        }
+      ],
+      "compute_ms": 55.052
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 7,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 54,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 137,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          10.5,
+          2.62,
+          25.5
+        ],
+        "look_at": [
+          10.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 33
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          20.5,
+          2.62,
+          9.5
+        ],
+        "look_at": [
+          16.268,
+          2.201,
+          13.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          1.5,
+          2.62,
+          21.5
+        ],
+        "look_at": [
+          5.732,
+          2.201,
+          25.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          1.5,
+          2.62,
+          15.5
+        ],
+        "look_at": [
+          5.732,
+          2.201,
+          11.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 34
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          11.0,
+          40.2,
+          14.5
+        ],
+        "look_at": [
+          11.0,
+          1.0,
+          14.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          49.0,
+          43.0,
+          55.0
+        ],
+        "look_at": [
+          11.0,
+          2.0,
+          14.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 7045.39,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/gothic_medium_lincoln_cathedral_nave/renders/01_reference_aligned.png",
+        "bytes": 451815,
+        "capture_ms": 273.36,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/gothic_medium_lincoln_cathedral_nave/renders/02_interior_coverage_1.png",
+        "bytes": 474656,
+        "capture_ms": 464.5,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/gothic_medium_lincoln_cathedral_nave/renders/03_interior_coverage_2.png",
+        "bytes": 373131,
+        "capture_ms": 335.88,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/gothic_medium_lincoln_cathedral_nave/renders/04_interior_coverage_3.png",
+        "bytes": 457084,
+        "capture_ms": 354.47,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/gothic_medium_lincoln_cathedral_nave/renders/05_top_down_cutaway.png",
+        "bytes": 281155,
+        "capture_ms": 236.24,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/prime_full33_v015/moonshotai__kimi-k3/gothic_medium_lincoln_cathedral_nave/renders/06_isometric_cutaway.png",
+        "bytes": 364217,
+        "capture_ms": 659.44,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 19.29,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 4271,
+      "completion_tokens": 1134,
+      "total_tokens": 5405
+    },
+    "individual_scores": {
+      "compositional_fidelity": 2.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 3.0,
+      "multi_view_coherence": 4.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a grey stone corridor with a flat ceiling and a simple red-and-beige wall at the end; lacks all Gothic architectural features."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals thick, blocky grey pillars and a flat stone floor; no arches, vaulting, or triforium present."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows a plain stone brick wall and a blue block placeholder for a window; lacks any Gothic tracery or stained glass."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows orange blocks (lava/glowstone) as placeholders for windows; confirms the absence of architectural detailing."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms a simple rectangular box layout with a central path; no side aisles or complex nave structure."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Reveals a completely flat ceiling and a basic shell; the interior is a hollow box with no vaulting or tiered elevation."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Tierceron star-ribbed vaulting",
+          "candidate_representation": "flat stone ceiling",
+          "verdict": "inaccurate",
+          "notes": "The complex ribbed vaulting is replaced by a completely flat ceiling."
+        },
+        {
+          "reference_object": "Dark Purbeck marble clustered piers",
+          "candidate_representation": "grey stone brick pillars",
+          "verdict": "heuristic_substitute",
+          "notes": "Generic grey stone blocks used instead of slender, clustered dark marble columns."
+        },
+        {
+          "reference_object": "Pointed arcade arches",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "The build consists of blocky pillars without any arched openings."
+        },
+        {
+          "reference_object": "Triforium gallery and Clerestory",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "The three-story wall elevation is entirely absent; it is a single-height wall."
+        },
+        {
+          "reference_object": "Stained-glass windows",
+          "candidate_representation": "blue blocks and orange blocks",
+          "verdict": "heuristic_substitute",
+          "notes": "Used single-color blocks as lazy placeholders for complex Gothic windows."
+        },
+        {
+          "reference_object": "Golden stone pulpitum/choir screen",
+          "candidate_representation": "beige wall with a red block",
+          "verdict": "heuristic_substitute",
+          "notes": "A flat wall with a red square is used instead of a carved screen."
+        },
+        {
+          "reference_object": "Organ pipes",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "The organ is completely omitted."
+        },
+        {
+          "reference_object": "Pale stone flagstone floor",
+          "candidate_representation": "sand/beige blocks",
+          "verdict": "heuristic_substitute",
+          "notes": "Used sand-colored blocks for the central path, lacking flagstone texture."
+        }
+      ],
+      "strengths": [
+        "Basic axial layout is maintained"
+      ],
+      "defects": [
+        "Complete absence of Gothic architectural language (no arches, no ribs, no tracery)",
+        "Flat ceiling instead of vaulted roof",
+        "Lack of vertical layering (no triforium or clerestory)",
+        "Extreme oversimplification of all decorative elements",
+        "Use of primitive block placeholders for windows and the choir screen"
+      ],
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects"
+      ],
+      "compositional_fidelity": 2.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 3.0,
+      "multi_view_coherence": 4.0,
+      "rationale": "The candidate failed to reconstruct any of the defining architectural features of the Gothic cathedral, delivering a basic grey stone box instead. There are no arches, no ribbed vaulting, and no tiered wall structures, with complex elements replaced by primitive block placeholders. While the build is consistent across views, it is consistent only in its total lack of fidelity to the reference."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 604.01,
+    "total_pipeline_s": 633.774
+  },
+  "inference_cost": {
+    "agent_model": "moonshotai/kimi-k3",
+    "agent_cost_usd": 0.948494,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001234,
+    "total_estimated_cost_usd": 0.949728
+  }
+}

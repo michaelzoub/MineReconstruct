@@ -1,0 +1,86 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "moonshotai/kimi-k3",
+  "task_id": "gothic_hard_notre_dame_montreal",
+  "submitted_by_agent": false,
+  "provisional_scaffold_compliance": 0.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 4174,
+    "max_blocks": 9139,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.4331,
+    "reachable_cells": 524,
+    "total_interior_cells": 1210,
+    "inaccessible_component_count": 55
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 3.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 5.0
+    },
+    "unweighted_mean_1_to_10": 3.2,
+    "detected_failure_modes": [
+      "empty_box",
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Correct basic color palette for the aisle"
+    ],
+    "defects": [
+      "Complete lack of Gothic architectural geometry",
+      "Flat ceiling instead of ribbed vaults",
+      "Missing monumental altar/reredos",
+      "Missing pipe organ",
+      "Over-reliance on basic dark oak planks for all surfaces",
+      "Lack of scale and grandeur",
+      "Floating light blocks used as placeholders"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic nave with a blue carpet and brown block pews. The ceiling is a flat blue surface with yellow blocks, lacking any Gothic ribbing or rosettes. The altar area is a flat wall of glowstone/blocks."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals walls made entirely of dark oak planks. The 'galleries' are simple flat wooden overhangs without the intricate carving or structural support of the reference."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows a lack of architectural depth; the side aisles are just narrow gaps between walls and pews. Lighting is provided by floating gold blocks."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Confirms the use of basic wooden doors and flat walls. The scale is significantly smaller than the monumental reference."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Shows a simple rectangular box layout. There is no evidence of the complex Gothic floor plan, side chapels, or the curved apse of the sanctuary."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the build is a hollow rectangular shell with no structural complexity, missing the vaulted ceiling geometry and the tiered reredos."
+      }
+    ],
+    "rationale": "The candidate produced a basic rectangular room that captures the color of the carpet but fails entirely to reconstruct the Gothic architecture. The monumental reredos, ribbed vaults, and pipe organ are either missing or replaced by flat, generic block walls. It is essentially an empty wooden box with a blue floor, lacking any of the complexity or scale of the reference.",
+    "error": null
+  }
+}

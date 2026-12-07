@@ -1,0 +1,84 @@
+{
+  "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+  "model_id": "moonshotai/kimi-k3",
+  "task_id": "gothic_medium_lincoln_cathedral_nave",
+  "submitted_by_agent": true,
+  "provisional_scaffold_compliance": 1.0,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": false,
+    "block_count": 4154,
+    "max_blocks": 7884,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.5022,
+    "reachable_cells": 451,
+    "total_interior_cells": 898,
+    "inaccessible_component_count": 48
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 2.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 3.0,
+      "multi_view_coherence": 4.0
+    },
+    "unweighted_mean_1_to_10": 2.4,
+    "detected_failure_modes": [
+      "empty_box",
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Basic axial layout is maintained"
+    ],
+    "defects": [
+      "Complete absence of Gothic architectural language (no arches, no ribs, no tracery)",
+      "Flat ceiling instead of vaulted roof",
+      "Lack of vertical layering (no triforium or clerestory)",
+      "Extreme oversimplification of all decorative elements",
+      "Use of primitive block placeholders for windows and the choir screen"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a grey stone corridor with a flat ceiling and a simple red-and-beige wall at the end; lacks all Gothic architectural features."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals thick, blocky grey pillars and a flat stone floor; no arches, vaulting, or triforium present."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows a plain stone brick wall and a blue block placeholder for a window; lacks any Gothic tracery or stained glass."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows orange blocks (lava/glowstone) as placeholders for windows; confirms the absence of architectural detailing."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Confirms a simple rectangular box layout with a central path; no side aisles or complex nave structure."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Reveals a completely flat ceiling and a basic shell; the interior is a hollow box with no vaulting or tiered elevation."
+      }
+    ],
+    "rationale": "The candidate failed to reconstruct any of the defining architectural features of the Gothic cathedral, delivering a basic grey stone box instead. There are no arches, no ribbed vaulting, and no tiered wall structures, with complex elements replaced by primitive block placeholders. While the build is consistent across views, it is consistent only in its total lack of fidelity to the reference.",
+    "error": null
+  }
+}

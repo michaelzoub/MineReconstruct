@@ -1,0 +1,280 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-07T20:01:45Z",
+  "model_id": "moonshotai/kimi-k3",
+  "model_slug": "moonshotai__kimi-k3",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "popular_interiors_medium_met_roman_gallery",
+    "title": "The Metropolitan Museum of Art \u2014 Leon Levy & Shelby White Roman Court (New York)",
+    "style": "popular_interiors",
+    "style_label": "Popular Interiors",
+    "difficulty": "medium",
+    "room_type": "Classical sculpture court",
+    "bounds": {
+      "width": 22,
+      "height": 14,
+      "length": 26,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        21,
+        13,
+        25
+      ]
+    },
+    "max_blocks": 6406,
+    "canonical_spawn": [
+      10,
+      1,
+      23
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        10.5,
+        2.62,
+        23.5
+      ],
+      "look_at": [
+        10.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [
+      {
+        "file": "extra_references/perspective_01.jpg",
+        "description": "Close architectural view across the wide circular dark bronze fountain basin toward the fluted Ionic colonnade and freestanding marble sculptures."
+      },
+      {
+        "file": "extra_references/perspective_02.jpg",
+        "description": "Elevated balcony overlook revealing the complete geometric grid of pale-and-green inlaid marble floor panels, central fountain, and surrounding peristyle colonnade."
+      }
+    ],
+    "architectural_characteristics": [
+      "Grand Beaux-Arts sky-lit Roman peristyle sculpture court crowned by a soaring curved gridded glass barrel-vault skylight",
+      "Monumental fluted pale limestone Ionic columns lining the court perimeter beneath a classical cornice and recessed rectangular upper blind windows",
+      "Richly patterned geometric dark-slate and green-veined marble inlaid floor grid framed by pale stone borders",
+      "Centered wide circular dark bronze water fountain basin surrounded by classical marble statues displayed on clean grey stone pedestals"
+    ],
+    "evaluation_criteria": [
+      "Must construct a grand symmetrical rectangular peristyle court framed by tall fluted pale stone columns beneath a high gridded arched glass skylight roof",
+      "Floor must express a crisp geometric grid of contrasting dark stone and mottled green/white marble panels",
+      "Center of the court must feature a wide circular dark bronze fountain/basin flanked by classical sculptures on clean rectangular stone pedestals",
+      "Colonnaded side aisles and central sculpture court must remain spacious, symmetrical, and cleanly navigable across all views"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 1,
+    "tool_calls_count": 0,
+    "checkpoint_calls": 0,
+    "submitted_by_agent": false,
+    "rollout_error": "Turn 1 API error: Error code: 402 - {'error': {'message': 'Insufficient balance (including overdraft). Please add funds to continue. Requests are authenticated by PRIME_API_KEY and billed to the personal balance unless the request includes X-Prime-Team-Id. Add funds to the selected balance. If you intended to use team billing, send X-Prime-Team-Id with the team ID and make sure that team has funds. See https://docs.primeintellect.ai/inference/troubleshooting#insufficient-funds.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_funds'}, 'request_id': 'b3e41200-2a1f-495c-a140-281b1ebf04b9', 'inference_id': 'b3e41200-2a1f-495c-a140-281b1ebf04b9'}",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "reasoning_tokens": 0
+  },
+  "artifacts": {
+    "run_dir": "moonshotai__kimi-k3/popular_interiors_medium_met_roman_gallery",
+    "schematics": {
+      "full": null,
+      "cutaway": null
+    },
+    "entities": null,
+    "entity_count": 0,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "note": "Individual deterministic, BFS navigability, and 5-axis holistic judge metrics are exposed directly. Production RL reward weights remain intentionally deferred (MineReconstruct Principle 5).",
+    "model_id": "moonshotai/kimi-k3",
+    "task_id": "popular_interiors_medium_met_roman_gallery",
+    "submitted_by_agent": false,
+    "provisional_scaffold_compliance": 0.0,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 0,
+      "max_blocks": 6406,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 0,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 0,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": false,
+      "reachable_coverage_ratio": 0.0,
+      "reachable_cells": 0,
+      "total_interior_cells": 0,
+      "inaccessible_component_count": 0
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": null,
+      "unweighted_mean_1_to_10": null,
+      "detected_failure_modes": [],
+      "strengths": [],
+      "defects": [],
+      "per_view_observations": [],
+      "rationale": null,
+      "error": "No candidate views rendered (0 blocks built)."
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 0,
+    "max_blocks": 6406,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        10,
+        1,
+        23
+      ],
+      "spawn_valid": false,
+      "spawn_surface_y": null,
+      "total_standable_cells": 0,
+      "total_interior_cells": 0,
+      "reachable_cells": 0,
+      "unreachable_cells": 0,
+      "reachable_coverage_ratio": 0.0,
+      "inaccessible_component_count": 0,
+      "largest_inaccessible_component_cells": 0,
+      "inaccessible_bboxes": [],
+      "compute_ms": 0.072
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 12,
+    "valid_interior_cameras": 0,
+    "candidates_evaluated": 0,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 0,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 0,
+    "reference_camera_clear": true,
+    "fallback_triggered": true,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          10.5,
+          2.62,
+          23.5
+        ],
+        "look_at": [
+          10.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 1.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "02_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          11.0,
+          36.4,
+          13.5
+        ],
+        "look_at": [
+          11.0,
+          1.0,
+          13.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "03_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          47.0,
+          39.0,
+          51.0
+        ],
+        "look_at": [
+          11.0,
+          2.0,
+          13.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 0.0,
+    "captures": [],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Snapshot contains 0 blocks; nothing to render."
+    ]
+  },
+  "multimodal_judge": null,
+  "multimodal_judge_error": "No candidate views rendered (0 blocks built).",
+  "timing_s": {
+    "agent_rollout_s": 45.969,
+    "total_pipeline_s": 46.134
+  },
+  "inference_cost": {
+    "agent_model": "moonshotai/kimi-k3",
+    "agent_cost_usd": 0.0,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.0,
+    "total_estimated_cost_usd": 0.0
+  }
+}
