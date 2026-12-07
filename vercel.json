@@ -1,4 +1,20 @@
 {
+  "headers": [
+    {
+      "source": "/hero.jpg",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600" },
+        { "key": "Vercel-CDN-Cache-Control", "value": "public, max-age=604800" }
+      ]
+    },
+    {
+      "source": "/runs/:image(.*).:ext(png|jpe?g)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600" },
+        { "key": "Vercel-CDN-Cache-Control", "value": "public, max-age=604800" }
+      ]
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/summary",
