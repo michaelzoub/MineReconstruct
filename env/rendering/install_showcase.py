@@ -211,13 +211,17 @@ def write_client_configs(
     enable_shaders: bool = True,
     width: int = 1920,
     height: int = 1080,
+    overlay_resource_pack: str | None = None,
 ) -> None:
     game_dir.mkdir(parents=True, exist_ok=True)
     config_dir = game_dir / "config"
     config_dir.mkdir(parents=True, exist_ok=True)
 
     # Vanilla Minecraft options.txt — activates ModernArch 128x, disables focus pause & onboarding
-    rp_list = json.dumps(["vanilla", "fabric", f"file/{resource_pack}"])
+    packs = ["vanilla", "fabric", f"file/{resource_pack}"]
+    if overlay_resource_pack:
+        packs.append(f"file/{overlay_resource_pack}")
+    rp_list = json.dumps(packs)
     options_lines = [
         "version:3700",
         "autoJump:false",

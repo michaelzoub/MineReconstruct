@@ -1,4 +1,4 @@
-.PHONY: start-mc-server start_mc_server test validate
+.PHONY: start-mc-server start_mc_server test validate viewer showcase-runs
 
 MC_RUN ?= mid_century_easy_living_room
 MC_SERVER_PORT ?= 25565
@@ -27,3 +27,9 @@ test:
 
 validate:
 	cd env && .venv/bin/vf-validate mine-reconstruct --only-gold --runtime.type subprocess
+
+viewer:
+	python3 bench/viewer/serve.py --open
+
+showcase-runs:
+	env/.venv/bin/python bench/scripts/render_showcase_runs.py

@@ -1,4 +1,4 @@
-"""Held-out architectural reference dataset loader for MineReconstruct.
+"""Architectural reference dataset loaders for MineReconstruct.
 
 Strict trust boundary:
   - Agents receive ONLY a single consistent task prompt + the primary reference image.
@@ -18,32 +18,35 @@ _REPO_EVAL_DIR = Path(__file__).resolve().parent.parent / "data" / "eval"
 _PKG_EVAL_DIR = Path(__file__).resolve().parent / "_data" / "eval"
 DEFAULT_EVAL_DIR = _REPO_EVAL_DIR if _REPO_EVAL_DIR.exists() else _PKG_EVAL_DIR
 
+_REPO_TRAIN_DIR = Path(__file__).resolve().parent.parent / "data" / "train"
+_PKG_TRAIN_DIR = Path(__file__).resolve().parent / "_data" / "train"
+DEFAULT_TRAIN_DIR = _REPO_TRAIN_DIR if _REPO_TRAIN_DIR.exists() else _PKG_TRAIN_DIR
+
 STANDARD_SYSTEM_PROMPT = (
-    "You are an architectural 3D reconstruction agent. Your goal is to reconstruct "
-    "the architectural interior shown in the reference photograph as an explorable, "
-    "proportionally accurate 3D Minecraft interior within the given spatial bounds "
-    "and block budget."
+    "Rebuild the reference photograph as a complete, explorable 3D Minecraft interior. "
+    "Match the room proportions, openings, furniture, materials and lighting from all sides."
 )
 
-STANDARD_AGENT_PROMPT = (
-    "Reconstruct the architectural interior shown in the provided reference photograph "
-    "as a complete, explorable 3D Minecraft interior.\n\n"
-    "Spatial constraints:\n"
-    "- Build bounds: x in [{min_x}, {max_x}], y in [{min_y}, {max_y}], z in [{min_z}, {max_z}]\n"
-    "- Maximum block budget: {max_blocks}\n\n"
-    "Requirements:\n"
-    "- Use `mc_run_program` (writing your own Python procedural helpers over fundamental "
-    "`world.set_block`, `world.fill`, and `world.get_block` primitives), `mc_set_block`, "
-    "and `mc_fill` to construct the scene.\n"
-    "- Infer and construct the full 3D room geometry, including walls, floor, ceiling, "
-    "architectural openings, circulation, lighting, and furniture.\n"
-    "- Ensure the interior is physically navigable by a standard Minecraft player.\n"
-    "- Avoid single-viewpoint facades; every perspective of the interior should be coherent and complete.\n"
-    "- You may call `mc_render_checkpoint` to inspect your build from the environment's "
-    "canonical reference camera before submitting.\n"
-    "- Call `mc_submit` once your build is finalized (this irreversibly freezes the world)."
-)
+STANDARD_AGENT_PROMPT = """Build the photographed room inside these inclusive bounds:
+x in [{min_x}, {max_x}], y in [{min_y}, {max_y}], z in [{min_z}, {max_z}]. Budget: {max_blocks} blocks.
 
+Start with a short mc_run_program call for the shell, then add furniture and details.
+Each failed call rolls back its edits. Fix the reported error before continuing.
+Use Minecraft 1.20.4 blocks. Check uncertain IDs with mc_search_materials.
+Support carpets and lights. Keep paths clear. Use mc_render_checkpoint to inspect
+the result and reserve a turn for mc_submit, which freezes the build."""
+
+
+def rollout_prompt(bounds, max_blocks: int, spawn: tuple[int, int, int]) -> str:
+    prompt = STANDARD_AGENT_PROMPT.format(
+        min_x=bounds.min_x, max_x=bounds.max_x, min_y=bounds.min_y,
+        max_y=bounds.max_y, min_z=bounds.min_z, max_z=bounds.max_z,
+        max_blocks=max_blocks,
+    )
+    return (
+        f"{prompt}\n\nEnvironment canonical spawn cell: {list(spawn)} (facing toward -Z). "
+        "Keep solid floor beneath spawn and unobstructed 2-block headroom at spawn."
+    )
 
 @dataclass(frozen=True)
 class VerifierPrivateContext:
@@ -63,7 +66,7 @@ class VerifierPrivateContext:
 
 @dataclass(frozen=True)
 class EvalInteriorTask:
-    """Single curated held-out architectural interior reconstruction task."""
+    """Single curated architectural interior reconstruction task."""
 
     task_id: str
     split: str
@@ -97,6 +100,9 @@ class EvalInteriorTask:
             max_blocks=max_blocks,
         )
 
+    def rollout_prompt(self, bounds, max_blocks: int, spawn: tuple[int, int, int]) -> str:
+        return rollout_prompt(bounds, max_blocks, spawn)
+
     def agent_payload(self, max_blocks: int = 4096) -> dict[str, Any]:
         """Return strictly agent-visible inputs (primary image + consistent prompt only)."""
         return {
@@ -120,11 +126,34 @@ def load_eval_dataset(
         raise ValueError(
             "env/data/eval/ is a held-out evaluation split and MUST NOT be used for post-training."
         )
-    manifest_path = eval_dir / "manifest.json"
+    return _load_dataset(eval_dir, split="eval", styles=styles, difficulties=difficulties)
+
+
+def load_train_dataset(
+    train_dir: Path = DEFAULT_TRAIN_DIR,
+    *,
+    styles: set[str] | None = None,
+    difficulties: set[str] | None = None,
+) -> list[EvalInteriorTask]:
+    """Load the training split from env/data/train/."""
+    return _load_dataset(train_dir, split="train", styles=styles, difficulties=difficulties)
+
+
+def _load_dataset(
+    dataset_dir: Path,
+    *,
+    split: str,
+    styles: set[str] | None,
+    difficulties: set[str] | None,
+) -> list[EvalInteriorTask]:
+    manifest_path = dataset_dir / "manifest.json"
     if not manifest_path.exists():
-        raise FileNotFoundError(f"Eval dataset manifest not found at {manifest_path}")
+        raise FileNotFoundError(f"{split} dataset manifest not found at {manifest_path}")
 
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    held_out = split == "eval"
+    if manifest.get("split") != split or manifest.get("held_out_from_training") is not held_out:
+        raise ValueError(f"Invalid split or holdout marker in {manifest_path}")
     tasks: list[EvalInteriorTask] = []
 
     for entry in manifest["tasks"]:
@@ -132,10 +161,10 @@ def load_eval_dataset(
             continue
         if difficulties and entry["difficulty"] not in difficulties:
             continue
-        task_path = eval_dir / entry["path"]
+        task_path = dataset_dir / entry["path"]
         raw = json.loads(task_path.read_text(encoding="utf-8"))
-        if not raw.get("held_out_from_training", False):
-            raise ValueError(f"Task {raw['task_id']} missing held_out_from_training=true guard")
+        if raw.get("split") != split or raw.get("held_out_from_training") is not held_out:
+            raise ValueError(f"Invalid split or holdout marker in {task_path}")
 
         task_dir = task_path.parent
         primary_path = task_dir / raw["agent_visible"]["primary_image"]
@@ -147,7 +176,7 @@ def load_eval_dataset(
             EvalInteriorTask(
                 task_id=raw["task_id"],
                 split=raw["split"],
-                held_out_from_training=bool(raw["held_out_from_training"]),
+                held_out_from_training=held_out,
                 primary_image_path=primary_path,
                 recommended_bounds=raw["agent_visible"]["recommended_bounds"],
                 provenance=raw["provenance"],

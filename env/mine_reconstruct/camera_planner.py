@@ -280,6 +280,9 @@ def _infer_cutaway_y(
     candidate_ys = [y for y in sorted(counts_by_y.keys()) if y >= base_floor + 3]
     if candidate_ys:
         max_density = max(counts_by_y[y] for y in candidate_ys)
+        if max_density < 8:
+            # No layer qualifies as a ceiling. Keep even a lone floating block visible.
+            return max_occ_y
         ceiling_y = min(
             y for y in candidate_ys if counts_by_y[y] >= max(8, int(0.6 * max_density))
         )

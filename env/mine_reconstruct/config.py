@@ -78,6 +78,7 @@ class MineReconstructToolsetConfig(vf.ToolsetConfig):
 
     bounds: BuildBounds = Field(default_factory=BuildBounds)
     max_blocks: int = 4096
+    max_entities: int = 128
     allowed_materials: list[str] | None = None
     spawn: tuple[int, int, int] | None = None
     canonical_reference_camera: CameraPose | None = None
@@ -105,14 +106,33 @@ class MineReconstructTaskConfig(vf.TaskConfig):
         default_factory=MineReconstructToolsetConfig
     )
     max_tool_calls: int = 32
+    fidelity_reward: bool = False
+    mixed_curriculum: bool = False
+    reward_output_dir: str | None = None
+    judge_api_key_var: str | None = None
+    judge_base_url: str | None = None
+    judge_model: str = "google/gemma-4-31b-it"
 
 
 class MineReconstructTasksetConfig(vf.TasksetConfig):
     """Load-time configuration for the MineReconstruct taskset."""
 
-    split: Literal["eval", "scaffold"] = "eval"
+    split: Literal["eval", "train", "scaffold"] = "eval"
     num_samples: int = 33
+    seed: int = 42
+    task_ids: list[str] | None = None
+    use_benchmark_bounds: bool = False
     styles: list[str] | None = None
     difficulties: list[str] | None = None
     render_mode: Literal["evaluation", "showcase"] = "evaluation"
     task: MineReconstructTaskConfig = Field(default_factory=MineReconstructTaskConfig)
+
+
+def fidelity_config() -> MineReconstructTaskConfig:
+    """Shared local defaults for comparisons with the hosted fidelity pilot."""
+    return MineReconstructTaskConfig(
+        fidelity_reward=True,
+        tools=MineReconstructToolsetConfig(
+            sandbox_timeout_s=3.0, max_checkpoint_calls=4, enable_preview=False,
+        ),
+    )

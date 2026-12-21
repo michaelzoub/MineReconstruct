@@ -1,0 +1,107 @@
+# Requires a deployed training-only environment with the evaluation renderer.
+mode = "rl"
+name = "minereconstruct-qwen35-9b-grpo-curriculum"
+# Local candidate. Updates do not cap GPU spend.
+max_steps = 20
+seq_len = 32768
+
+[model]
+name = "Qwen/Qwen3.5-9B"
+
+[model.vlm]
+freeze_vision_encoder = true
+
+[deployment]
+num_train_gpus = 2
+num_infer_gpus = 1
+
+[trainer.model]
+compile = "None"
+fused_lm_head_token_chunk_size = 2048
+
+[trainer.optim]
+lr = 1e-6
+
+[ckpt]
+interval = 1
+keep_last = 20
+
+[orchestrator]
+max_staleness = 1
+strict_staleness = true
+batch_size = 16
+dispatch_per_minute = 8
+
+[orchestrator.concurrency]
+initial_inflight = 4
+max_inflight = 8
+
+[orchestrator.train]
+group_size = 4
+
+[orchestrator.train.algo]
+type = "grpo"
+
+[orchestrator.train.sampling]
+temperature = 0.7
+max_completion_tokens = 24576
+
+[[orchestrator.train.source]]
+name = "mine-reconstruct-training-pilot"
+
+# One finite pool. Relative weights apply per task, not per data source.
+[orchestrator.train.source.curriculum.sampler]
+type = "difficulty_pool"
+seed = 42
+unseen_weight = 1.0
+
+[orchestrator.train.source.curriculum.sampler.pools]
+very_difficult = { threshold = 0.10, weight = 0.5 }
+learning = { threshold = 0.35, weight = 1.5 }
+improving = { threshold = 0.65, weight = 1.0 }
+mastered = { threshold = 1.00, weight = 0.2 }
+
+[orchestrator.train.source.curriculum.gates.nonconstant_reward]
+type = "advantage_range"
+
+[orchestrator.train.source.env.taskset]
+id = "kafka/mine-reconstruct-training-pilot@0.1.14"
+split = "train"
+num_samples = 42
+use_benchmark_bounds = true
+
+[orchestrator.train.source.env.taskset.task]
+fidelity_reward = true
+mixed_curriculum = true
+judge_api_key_var = "PRIME_API_KEY"
+judge_model = "google/gemma-4-31b-it"
+reward_output_dir = "outputs/mine-reconstruct-training-pilot/rewards"
+
+[orchestrator.train.source.env.taskset.task.tools]
+sandbox_timeout_s = 3.0
+max_checkpoint_calls = 4
+enable_preview = false
+render_output_dir = "outputs/mine-reconstruct-training-pilot/checkpoint-renders"
+
+[orchestrator.train.source.env.taskset.task.tools.timeout]
+startup = 90
+
+[orchestrator.train.source.env.agent]
+max_turns = 10
+max_turn_tokens = 24576
+
+[orchestrator.train.source.env.agent.timeout]
+setup = 180
+rollout = 900
+finalize = 90
+scoring = 300
+
+[orchestrator.train.source.env.agent.sampling.chat_template_kwargs]
+enable_thinking = true
+
+[orchestrator.train.source.env.agent.runtime]
+# The fixed chat harness runs on the hosted environment worker alongside
+# its MCP server. No remote sandbox tunnel for /mcp, /task or /state.
+type = "subprocess"
+
+[inference]

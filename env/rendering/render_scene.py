@@ -24,7 +24,7 @@ import threading
 import time
 import uuid
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 RENDERING_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(RENDERING_DIR))
@@ -289,15 +289,22 @@ def parse_client_log(log_path: Path) -> dict[str, Any]:
     }
 
 
-def _find_mc_window_id_macos(pid: int) -> int | None:
+def _find_mc_window_id_macos(
+    pid: int, *, include_offscreen: bool = False, size: tuple[int, int] | None = None
+) -> int | None:
     """Find macOS CGWindowNumber belonging to the Minecraft JVM process."""
+    quartz_option = "kCGWindowListOptionAll" if include_offscreen else "kCGWindowListOptionOnScreenOnly"
+    swift_option = "optionAll" if include_offscreen else "optionOnScreenOnly"
+    expected_w, expected_h = size or (0, 0)
     script = f"""
 import Quartz
-wins = Quartz.CGWindowListCopyWindowInfo(Quartz.kCGWindowListOptionOnScreenOnly, Quartz.kCGNullWindowID)
+wins = Quartz.CGWindowListCopyWindowInfo(Quartz.{quartz_option}, Quartz.kCGNullWindowID)
 for w in wins:
     if w.get("kCGWindowOwnerPID") == {pid}:
         b = w.get("kCGWindowBounds", {{}})
-        if b.get("Width", 0) >= 400 and b.get("Height", 0) >= 300:
+        width, height = b.get("Width", 0), b.get("Height", 0)
+        if (width >= 400 and height >= 300 and w.get("kCGWindowLayer") == 0
+            and (not {expected_w} or (abs(width - {expected_w}) <= 80 and abs(height - {expected_h}) <= 80))):
             print(w.get("kCGWindowNumber"))
             break
 """
@@ -310,11 +317,14 @@ for w in wins:
     swift_code = (
         "import CoreGraphics\n"
         f"let pid = Int32({pid})\n"
-        "let list = CGWindowListCopyWindowInfo(.optionOnScreenOnly, kCGNullWindowID) as? [[String: Any]] ?? []\n"
+        f"let list = CGWindowListCopyWindowInfo(.{swift_option}, kCGNullWindowID) as? [[String: Any]] ?? []\n"
         "for w in list {\n"
         "  if let owner = w[kCGWindowOwnerPID as String] as? Int32, owner == pid,\n"
+        "     let layer = w[kCGWindowLayer as String] as? Int, layer == 0,\n"
         "     let b = w[kCGWindowBounds as String] as? [String: Any],\n"
         "     let width = b[\"Width\"] as? Double, width >= 400,\n"
+        "     let height = b[\"Height\"] as? Double, height >= 300,\n"
+        f"     ({expected_w} == 0 || (abs(width - {expected_w}.0) <= 80 && abs(height - {expected_h}.0) <= 80)),\n"
         "     let num = w[kCGWindowNumber as String] as? Int {\n"
         "    print(num); break\n"
         "  }\n"
@@ -374,6 +384,11 @@ def render_showcase_mode(
     time_of_day: int | None = None,
     settle_seconds: float = 2.0,
     verify_only: bool = False,
+    entities: list[dict[str, Any]] | tuple[dict[str, Any], ...] | None = None,
+    capture_window_sequence: bool = False,
+    before_client: Callable[[int], None] | None = None,
+    prepare_frame: Callable[[RconClient, CameraShot], CameraShot] | None = None,
+    overlay_resource_pack: str | None = None,
 ) -> dict[str, Any]:
     """Launch real Minecraft 1.20.4 Fabric client (Sodium + Iris + shader + resource pack).
 
@@ -403,6 +418,7 @@ def render_showcase_mode(
         shader_pack=selected_shader or "",
         resource_pack=selected_rp,
         enable_shaders=enable_shaders and bool(selected_shader),
+        overlay_resource_pack=overlay_resource_pack,
         width=w,
         height=h,
     )
@@ -443,9 +459,20 @@ def render_showcase_mode(
                 rcon.command("gamerule logAdminCommands false")
                 for cmd in to_rcon_commands(blocks, bounds, origin=WORLD_ORIGIN):
                     rcon.command(cmd)
+                if entities:
+                    env_dir = str(RENDERING_DIR.parent)
+                    if env_dir not in sys.path:
+                        sys.path.insert(0, env_dir)
+                    from mine_reconstruct.entities import entities_to_rcon_commands
+
+                    for ecmd in entities_to_rcon_commands(entities, origin=WORLD_ORIGIN):
+                        rcon.command(ecmd)
                 # Set world spawn inside the interior
                 ox, oy, oz = WORLD_ORIGIN
                 rcon.command(f"setworldspawn {ox + 3} {oy + 2} {oz + 9}")
+
+            if before_client is not None:
+                before_client(server_port)
 
             # Assemble Fabric 1.20.4 client launch command
             cp_sep = ";" if os.name == "nt" else ":"
@@ -533,10 +560,11 @@ def render_showcase_mode(
                     rcon.command(f"time set {tod}")
 
                 # Allow resource pack, shader compilation, and initial 5s offline-chat toast to clear
-                time.sleep(max(6.0, settle_seconds))
+                time.sleep(max(14.0 if capture_window_sequence else 6.0, settle_seconds))
 
                 if not verify_only:
-                    win_id = _find_mc_window_id_macos(client_proc.pid) if manifest["platform"]["os"] == "osx" else None
+                    window_size = (w, h) if capture_window_sequence else None
+                    win_id = _find_mc_window_id_macos(client_proc.pid, size=window_size) if manifest["platform"]["os"] == "osx" else None
                     # Focus window ONCE before any tp so GLFW focus-grab never rotates camera yaw afterwards
                     hud_hidden = False
                     if manifest["platform"]["os"] == "osx":
@@ -545,17 +573,52 @@ def render_showcase_mode(
                         hud_hidden = _trigger_mc_f1_hide_hud_macos(client_proc.pid)
                         time.sleep(0.25)
 
+                    if capture_window_sequence and win_id is None:
+                        win_id = _find_mc_window_id_macos(client_proc.pid, include_offscreen=True, size=window_size)
+                        if win_id is None:
+                            raise RuntimeError("Could not find the Minecraft window for video capture")
+                    if capture_window_sequence:
+                        from PIL import Image
+
+                        raw_frame = out_dir / "window_capture.jpg"
                     for shot in shots:
                         if shot.cutaway:
                             continue
-                        yaw, pitch = shot.to_mc_yaw_pitch()
-                        ox, oy, oz = WORLD_ORIGIN
-                        px = ox + shot.pos[0]
-                        py = oy + shot.pos[1] - PLAYER_EYE_HEIGHT
-                        pz = oz + shot.pos[2]
                         with RconClient("127.0.0.1", rcon_port, rcon_password) as rcon:
+                            if prepare_frame is not None:
+                                shot = prepare_frame(rcon, shot)
+                            yaw, pitch = shot.to_mc_yaw_pitch()
+                            ox, oy, oz = WORLD_ORIGIN
+                            px = ox + shot.pos[0]
+                            py = oy + shot.pos[1] - PLAYER_EYE_HEIGHT
+                            pz = oz + shot.pos[2]
                             rcon.command(f"tp {PLAYER_NAME} {px:.3f} {py:.3f} {pz:.3f} {yaw:.2f} {pitch:.2f}")
+                        if capture_window_sequence:
+                            time.sleep(settle_seconds)
+                            frame_path = out_dir / f"{shot.name}.jpg"
+                            subprocess.run(
+                                ["screencapture", "-x", "-o", "-t", "jpg", "-l", str(win_id), str(raw_frame)],
+                                check=True,
+                            )
+                            with Image.open(raw_frame) as image:
+                                image.load()
+                                raw_frame.unlink()
+                                image.save(frame_path, quality=88)
+                            captures.append({
+                                "name": shot.name,
+                                "file": str(frame_path),
+                                "captured": frame_path.is_file(),
+                                "method": "macos_screencapture_window",
+                            })
+                            capture_method = "macos_screencapture_window"
+                            continue
                         time.sleep(settle_seconds)
+                        # Re-focus MC right before final tp so F2 always hits the MC window without yaw drift
+                        if manifest["platform"]["os"] == "osx":
+                            _focus_mc_window_macos(client_proc.pid)
+                            time.sleep(0.2)
+                            if win_id is None:
+                                win_id = _find_mc_window_id_macos(client_proc.pid)
                         # Re-assert exact pose right before capture to eliminate any micro-drift
                         with RconClient("127.0.0.1", rcon_port, rcon_password) as rcon:
                             rcon.command(f"tp {PLAYER_NAME} {px:.3f} {py:.3f} {pz:.3f} {yaw:.2f} {pitch:.2f}")

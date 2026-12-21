@@ -1,44 +1,48 @@
-"""Prime Intellect Verifiers v1 Taskset & minimal primitive MCP Toolset for MineReconstruct.
+"""Prime Intellect Verifiers v1 Task & Taskset definitions for MineReconstruct.
+
+The MCP tool server (`MineReconstructToolset`) lives separately in `tools.py`
+so Verifiers spawns it cleanly as `python -m mine_reconstruct.tools`.
 
 Design principles enforced here:
-- Minimal, primitive agent interface (`run_program`, `set_block`, `fill`, `inspect_world`,
-  `render_checkpoint`, optional bounded `render_preview`, `submit`). No high-level
-  architectural macros (`hollow_box`, `build_room`, `place_furniture`, etc.).
 - Trusted environment control: irreversible world freeze on `submit` (or stop condition),
   environment-owned canonical spawn and reference camera pose.
-- Deferred shared evaluation pipeline: individual metrics are exposed, while production
-  reward aggregation and weights remain intentionally deferred until Gates 1-4 pass.
 """
 
 from __future__ import annotations
 
-from collections.abc import Iterator
+import asyncio
 import json
+import os
+from collections.abc import Iterator
 from pathlib import Path
-import tempfile
-from typing import Any
 
 import verifiers.v1 as vf
 
 from .config import (
-    CameraPose,
+    BuildBounds,
     MineReconstructTaskConfig,
     MineReconstructTasksetConfig,
-    MineReconstructToolsetConfig,
 )
 from .dataset import (
     STANDARD_SYSTEM_PROMPT,
-    EvalInteriorTask,
+    rollout_prompt,
+    VerifierPrivateContext,
     load_eval_dataset,
+    load_train_dataset,
 )
-from .sandbox import run_program_atomic
+from .curriculum import references, synthetic_reward
+from .camera_planner import plan_evaluation_cameras
+from .multimodal_judge import (
+    HolisticMultimodalJudge,
+    encode_image_data_url,
+    format_candidate_view_labels,
+)
+from .renderer import EvaluationSceneRenderer
+from .reward import hybrid_reward
+from .verifier import verify_deterministic
 from .state import MineReconstructState
-from .world import (
-    VoxelWorld,
-    WorldConstraintError,
-    WorldFrozenError,
-    WorldSnapshot,
-)
+from .tools import MineReconstructToolset
+from .world import VoxelWorld, WorldSnapshot
 
 
 class MineReconstructTaskData(vf.TaskData):
@@ -46,7 +50,7 @@ class MineReconstructTaskData(vf.TaskData):
 
     Only agent-visible fields (scene_id, primary_image_path, consistent prompt)
     are exposed to the agent; reference-specific criteria and additional
-    perspectives remain private to the verifier via `load_eval_dataset()`.
+    perspectives remain private to the verifier through the dataset loaders.
     """
 
     scene_id: str
@@ -55,353 +59,33 @@ class MineReconstructTaskData(vf.TaskData):
     target_min_blocks: int = 4
 
 
-class MineReconstructToolset(
-    vf.Toolset[MineReconstructToolsetConfig, MineReconstructState]
-):
-    """Minimal primitive MCP toolset backed by the trusted bounded VoxelWorld."""
-
-    TOOL_PREFIX = "mc"
-
-    def _load_world(self) -> VoxelWorld:
-        return VoxelWorld.from_state_blocks(
-            self.state.blocks,
-            bounds=self.config.bounds,
-            max_blocks=self.config.max_blocks,
-            spawn=self.config.resolved_spawn(),
-            canonical_reference_camera=self.config.resolved_reference_camera(),
-            allowed_materials=self.config.allowed_materials,
-            frozen=self.state.frozen,
-            violations={
-                "out_of_bounds_attempts": self.state.out_of_bounds_attempts,
-                "invalid_material_attempts": self.state.invalid_material_attempts,
-                "budget_exceeded_attempts": self.state.budget_exceeded_attempts,
-                "program_error_count": self.state.program_error_count,
-                "post_freeze_mutation_attempts": self.state.post_freeze_mutation_attempts,
-            },
-        )
-
-    def _sync_state(self, world: VoxelWorld) -> None:
-        self.state.blocks = world.to_state_blocks()
-        self.state.frozen = world.frozen
-        self.state.out_of_bounds_attempts = world.violations["out_of_bounds_attempts"]
-        self.state.invalid_material_attempts = world.violations["invalid_material_attempts"]
-        self.state.budget_exceeded_attempts = world.violations["budget_exceeded_attempts"]
-        self.state.program_error_count = world.violations["program_error_count"]
-        self.state.post_freeze_mutation_attempts = world.violations[
-            "post_freeze_mutation_attempts"
-        ]
-
-    @vf.tool
-    def run_program(self, code: str, reset_first: bool = False) -> str:
-        """Execute an AST-allowlisted Python `def build(world):` inside an isolated killable worker.
-
-        The `world` facade exposes ONLY fundamental voxel primitives:
-        `world.set_block(x, y, z, state)`, `world.fill(x1, y1, z1, x2, y2, z2, state)`,
-        `world.get_block(x, y, z)`, plus read-only metadata (`world.bounds`, `world.spawn`,
-        `world.max_blocks`, `world.block_count`, `world.allowed_materials`).
-        Write your own Python helper functions for walls, rooms, furniture, or symmetry.
-        On any error or timeout, the world rolls back atomically.
-        """
-        self.state.tool_calls += 1
-        world = self._load_world()
-        try:
-            res = run_program_atomic(
-                world,
-                code,
-                reset_first=reset_first,
-                timeout_s=self.config.sandbox_timeout_s,
-            )
-        except WorldFrozenError as exc:
-            self._sync_state(world)
-            return json.dumps({"ok": False, "error_kind": "world_frozen", "error": str(exc)})
-
-        self._sync_state(world)
-        if not res.ok:
-            return json.dumps(
-                {
-                    "ok": False,
-                    "error_kind": res.error_kind,
-                    "error": res.error,
-                    "rolled_back": True,
-                    "block_count": res.total_blocks,
-                }
-            )
-        return json.dumps(
-            {
-                "ok": True,
-                "exec_ms": res.exec_ms,
-                "wall_ms": res.wall_ms,
-                "ops_count": res.ops_count,
-                "block_count": res.total_blocks,
-                "budget_remaining": self.config.max_blocks - res.total_blocks,
-            }
-        )
-
-    @vf.tool
-    def set_block(self, x: int, y: int, z: int, block_state: str) -> str:
-        """Place or clear (`air`) a single Minecraft 1.20.4 voxel inside build bounds."""
-        self.state.tool_calls += 1
-        world = self._load_world()
-        try:
-            world.set_block(x, y, z, block_state)
-        except (WorldFrozenError, WorldConstraintError) as exc:
-            self._sync_state(world)
-            return json.dumps({"ok": False, "error": str(exc)})
-        self._sync_state(world)
-        return json.dumps(
-            {
-                "ok": True,
-                "block_count": world.block_count,
-                "budget_remaining": self.config.max_blocks - world.block_count,
-            }
-        )
-
-    @vf.tool
-    def fill(
-        self,
-        x1: int,
-        y1: int,
-        z1: int,
-        x2: int,
-        y2: int,
-        z2: int,
-        block_state: str,
-    ) -> str:
-        """Fill an axis-aligned rectangular region with a single Minecraft 1.20.4 block state."""
-        self.state.tool_calls += 1
-        world = self._load_world()
-        try:
-            modified = world.fill(x1, y1, z1, x2, y2, z2, block_state)
-        except (WorldFrozenError, WorldConstraintError) as exc:
-            self._sync_state(world)
-            return json.dumps({"ok": False, "error": str(exc)})
-        self._sync_state(world)
-        return json.dumps(
-            {
-                "ok": True,
-                "cells_modified": modified,
-                "block_count": world.block_count,
-                "budget_remaining": self.config.max_blocks - world.block_count,
-            }
-        )
-
-    @vf.tool
-    def inspect_world(self, slice_y: int | None = None) -> str:
-        """Return lightweight world summary (bounds, spawn, budget, materials, optional bounded Y slice)."""
-        self.state.tool_calls += 1
-        world = self._load_world()
-        return json.dumps(world.summary(slice_y=slice_y))
-
-    @vf.tool
-    def render_checkpoint(self) -> str:
-        """Render the environment-owned canonical reference-aligned camera pose for alignment check.
-
-        The camera pose is controlled exclusively by the trusted environment (identical to the
-        reference-aligned evaluation anchor) so the agent can verify orientation and framing
-        without controlling evaluation cameras.
-        """
-        self.state.tool_calls += 1
-        if not self.config.enable_checkpoint_render:
-            return json.dumps(
-                {"ok": False, "error": "render_checkpoint is disabled in this task configuration."}
-            )
-        if self.state.checkpoint_calls >= self.config.max_checkpoint_calls:
-            return json.dumps(
-                {
-                    "ok": False,
-                    "error": f"render_checkpoint call limit ({self.config.max_checkpoint_calls}) reached.",
-                }
-            )
-        self.state.checkpoint_calls += 1
-        world = self._load_world()
-        snapshot = world.freeze(notes="checkpoint_view", submitted_by_agent=False) if world.frozen else WorldSnapshot(
-            blocks=world.blocks,
-            bounds=world.bounds,
-            spawn=world.spawn,
-            canonical_reference_camera=world.canonical_reference_camera,
-            max_blocks=world.max_blocks,
-            allowed_materials=tuple(sorted(world.allowed_materials)) if world.allowed_materials is not None else None,
-            violations=dict(world.violations),
-        )
-        cam = world.canonical_reference_camera
-        try:
-            from .renderer import EvaluationSceneRenderer, RenderShotSpec
-
-            out_dir = (
-                Path(self.config.render_output_dir) / f"checkpoint_{self.state.checkpoint_calls:02d}"
-                if self.config.render_output_dir
-                else Path(tempfile.mkdtemp(prefix="mr_checkpoint_"))
-            )
-            renderer = EvaluationSceneRenderer()
-            result = renderer.render_shots(
-                snapshot,
-                shots=[
-                    RenderShotSpec(
-                        name="canonical_reference_checkpoint",
-                        pos=cam.pos,
-                        look_at=cam.look_at,
-                        fov=cam.fov,
-                        preset="perspective",
-                        cutaway=False,
-                    )
-                ],
-                out_dir=out_dir,
-            )
-            return json.dumps(
-                {
-                    "ok": True,
-                    "checkpoint_call": self.state.checkpoint_calls,
-                    "camera_owner": "trusted_environment",
-                    "captures": result.captures,
-                }
-            )
-        except Exception as exc:  # noqa: BLE001
-            return json.dumps(
-                {
-                    "ok": False,
-                    "checkpoint_call": self.state.checkpoint_calls,
-                    "camera_owner": "trusted_environment",
-                    "error": f"Checkpoint render unavailable: {exc}",
-                }
-            )
-
-    @vf.tool
-    def render_preview(self, views: list[dict[str, Any]]) -> str:
-        """Render a bounded number of agent-requested preview poses (anti-clipped, rate-limited)."""
-        self.state.tool_calls += 1
-        if not self.config.enable_preview:
-            return json.dumps(
-                {"ok": False, "error": "render_preview is disabled in this task configuration."}
-            )
-        if self.state.preview_calls >= self.config.max_preview_calls:
-            return json.dumps(
-                {
-                    "ok": False,
-                    "error": f"render_preview call limit ({self.config.max_preview_calls}) reached.",
-                }
-            )
-        if not views or len(views) > self.config.max_views_per_preview:
-            return json.dumps(
-                {
-                    "ok": False,
-                    "error": f"Provide between 1 and {self.config.max_views_per_preview} preview views.",
-                }
-            )
-
-        world = self._load_world()
-        b = world.bounds
-        validated_poses: list[CameraPose] = []
-        for idx, raw_v in enumerate(views):
-            try:
-                pose = CameraPose(
-                    pos=tuple(float(c) for c in raw_v["pos"]),  # type: ignore[arg-type]
-                    look_at=tuple(float(c) for c in raw_v["look_at"]),  # type: ignore[arg-type]
-                    fov=float(raw_v.get("fov", 72.0)),
-                )
-            except Exception as exc:  # noqa: BLE001
-                return json.dumps(
-                    {"ok": False, "error": f"Invalid view[{idx}] spec: {exc}"}
-                )
-            px, py, pz = pose.pos
-            if not (
-                b.min_x <= px <= b.max_x + 1
-                and b.min_y <= py <= b.max_y + 1
-                and b.min_z <= pz <= b.max_z + 1
-            ):
-                return json.dumps(
-                    {
-                        "ok": False,
-                        "error": f"view[{idx}] camera position {pose.pos} is outside build bounds.",
-                    }
-                )
-            validated_poses.append(pose)
-
-        self.state.preview_calls += 1
-        snapshot = WorldSnapshot(
-            blocks=world.blocks,
-            bounds=world.bounds,
-            spawn=world.spawn,
-            canonical_reference_camera=world.canonical_reference_camera,
-            max_blocks=world.max_blocks,
-            allowed_materials=tuple(sorted(world.allowed_materials)) if world.allowed_materials is not None else None,
-            violations=dict(world.violations),
-        )
-        try:
-            from .camera_planner import has_camera_clearance
-            from .renderer import EvaluationSceneRenderer, RenderShotSpec
-
-            shots = []
-            for idx, pose in enumerate(validated_poses, start=1):
-                if not has_camera_clearance(snapshot, pose.pos, min_clearance=0.25):
-                    return json.dumps(
-                        {
-                            "ok": False,
-                            "error": f"view[{idx - 1}] camera {pose.pos} clips inside a solid block.",
-                        }
-                    )
-                shots.append(
-                    RenderShotSpec(
-                        name=f"preview_{self.state.preview_calls:02d}_{idx:02d}",
-                        pos=pose.pos,
-                        look_at=pose.look_at,
-                        fov=pose.fov,
-                        preset="perspective",
-                        cutaway=False,
-                    )
-                )
-            out_dir = (
-                Path(self.config.render_output_dir) / f"preview_{self.state.preview_calls:02d}"
-                if self.config.render_output_dir
-                else Path(tempfile.mkdtemp(prefix="mr_preview_"))
-            )
-            renderer = EvaluationSceneRenderer()
-            result = renderer.render_shots(snapshot, shots=shots, out_dir=out_dir)
-            return json.dumps(
-                {
-                    "ok": True,
-                    "preview_call": self.state.preview_calls,
-                    "captures": result.captures,
-                }
-            )
-        except Exception as exc:  # noqa: BLE001
-            return json.dumps(
-                {
-                    "ok": False,
-                    "preview_call": self.state.preview_calls,
-                    "error": f"Preview render unavailable: {exc}",
-                }
-            )
-
-    @vf.tool
-    def submit(self, notes: str = "") -> str:
-        """Irreversibly freeze the final world state and end the episode for trusted evaluation."""
-        self.state.tool_calls += 1
-        world = self._load_world()
-        snapshot = world.freeze(notes=notes, submitted_by_agent=True)
-        self._sync_state(world)
-        self.state.submitted = True
-        self.state.submission_notes = notes
-        return json.dumps(
-            {
-                "ok": True,
-                "submitted": True,
-                "frozen": True,
-                "block_count": snapshot.block_count,
-                "notes": notes or "",
-            }
-        )
-
-
 class MineReconstructTask(
     vf.Task[MineReconstructTaskData, MineReconstructState, MineReconstructTaskConfig]
 ):
-    """Verifiers v1 Task with trusted freeze semantics and provisional scaffold hooks.
+    """Verifiers v1 task with trusted snapshots and hybrid rewards."""
 
-    NOTE (Deferred Shared Pipeline Policy):
-    Production reward aggregation and weights are intentionally NOT committed yet;
-    all individual metrics are exposed while Validation Gates 1-4 verify each
-    evaluation component independently.
-    """
+    def __init__(
+        self,
+        data: MineReconstructTaskData,
+        config: MineReconstructTaskConfig | None = None,
+        *,
+        verifier_private: VerifierPrivateContext | None = None,
+    ) -> None:
+        # Workers reconstruct from wire data and the shared config, without calling load().
+        # Resolve private assets and per-room constraints locally on both sides.
+        self.reference = None
+        if config is not None and config.mixed_curriculum:
+            if not config.fidelity_reward:
+                raise ValueError("Mixed curriculum requires photographic fidelity scoring")
+            self.reference = ref = references()[data.scene_id]
+            tools = config.tools.model_copy(update={
+                "bounds": ref.bounds, "max_blocks": ref.budget, "spawn": ref.bounds.default_spawn(),
+                "canonical_reference_camera": ref.camera,
+            })
+            config = config.model_copy(update={"tools": tools})
+            verifier_private = ref.private
+        super().__init__(data, config)
+        self.verifier_private = verifier_private
 
     @classmethod
     def toolsets(cls, config: MineReconstructTaskConfig) -> list[vf.Toolset]:
@@ -413,15 +97,17 @@ class MineReconstructTask(
             state.blocks,
             bounds=self.config.tools.bounds,
             max_blocks=self.config.tools.max_blocks,
+            max_entities=self.config.tools.max_entities,
+            state_entities=state.entities,
             spawn=self.config.tools.resolved_spawn(),
             canonical_reference_camera=self.config.tools.resolved_reference_camera(),
             allowed_materials=self.config.tools.allowed_materials,
-            frozen=state.frozen,
             violations={
                 "out_of_bounds_attempts": state.out_of_bounds_attempts,
                 "invalid_material_attempts": state.invalid_material_attempts,
                 "budget_exceeded_attempts": state.budget_exceeded_attempts,
                 "program_error_count": state.program_error_count,
+                "program_constraint_error_count": state.program_constraint_error_count,
                 "post_freeze_mutation_attempts": state.post_freeze_mutation_attempts,
             },
         )
@@ -442,27 +128,90 @@ class MineReconstructTask(
         return done
 
     @vf.reward(weight=1.0)
-    async def provisional_scaffold_compliance(self, trace: vf.Trace) -> float:
-        """Provisional Phase-1 scaffold check (NOT a committed RL reward aggregator).
+    async def reconstruction_reward(self, trace: vf.Trace) -> float:
+        """Score the terminal world, including builds that never called submit."""
+        try:
+            return await asyncio.to_thread(self._evaluate, trace)
+        finally:
+            if self.config.reward_output_dir:
+                out_dir = self._reward_directory(trace)
+                (out_dir / "trajectory.json").write_text(trace.model_dump_json() + "\n")
+                (out_dir / "world.json").write_text(trace.state.model_dump_json() + "\n")
 
-        Final shared evaluation pipeline and reward weights remain deferred until
-        Validation Gates 1-4 complete.
-        """
-        state: MineReconstructState = trace.state
-        if not state.submitted:
-            return 0.0
-        n_blocks = len(state.blocks)
-        if n_blocks < self.data.target_min_blocks:
-            return 0.25 * (n_blocks / max(1, self.data.target_min_blocks))
-        if n_blocks > self.config.tools.max_blocks:
-            return 0.0
-        penalty = 0.1 * (
-            state.out_of_bounds_attempts
-            + state.invalid_material_attempts
-            + state.budget_exceeded_attempts
-            + state.post_freeze_mutation_attempts
-        )
-        return max(0.0, 1.0 - penalty)
+    def _reward_directory(self, trace: vf.Trace) -> Path:
+        root = Path(self.config.reward_output_dir or "outputs/rewards")
+        out_dir = root / trace.id / str(trace.attempt)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        return out_dir
+
+    def _evaluate(self, trace: vf.Trace) -> float:
+        phase = "verification"
+        try:
+            snapshot = self.freeze_snapshot(trace.state)
+            verification = verify_deterministic(snapshot)
+            trace.info["verification"] = verification.to_dict()
+            if self.reference is not None and self.reference.synthetic:
+                phase = "synthetic"
+                components = synthetic_reward(self.reference.key, snapshot, verification)
+                trace.info["reference_kind"] = "synthetic"
+                trace.info["synthetic_reward"] = components
+                return components["total"]
+            image_path = self.reference.image if self.reference else self.data.primary_image_path
+            has_reference = image_path is not None
+            if has_reference:
+                trace.info["reference_kind"] = "photograph"
+            scores = None
+            if 0 < snapshot.block_count <= snapshot.max_blocks and has_reference:
+                phase = "render"
+                out_dir = self._reward_directory(trace)
+                snapshot.export_sponge_schem_v2(out_dir / "reconstruction.schem")
+                if snapshot.entities:
+                    (out_dir / "entities.json").write_text(json.dumps(snapshot.entities) + "\n")
+                portfolio = plan_evaluation_cameras(snapshot, nav=verification.navigability)
+                rendered = EvaluationSceneRenderer().render_portfolio(
+                    snapshot, portfolio, out_dir=out_dir / "renders",
+                )
+                trace.info["renderer_messages"] = rendered.errors
+                if len(rendered.captures) != len(portfolio.cameras):
+                    raise RuntimeError("Renderer omitted a planned candidate view")
+                phase = "judge"
+                key_var = self.config.judge_api_key_var
+                key = os.environ.get(key_var) if key_var else None
+                if key_var and not key:
+                    raise RuntimeError(f"Judge credential variable {key_var} is missing")
+                report = HolisticMultimodalJudge(
+                    model=self.config.judge_model, base_url=self.config.judge_base_url,
+                    api_key=key, max_tokens=2048,
+                ).evaluate(
+                    reference_image=Path(image_path),
+                    candidate_views=format_candidate_view_labels(rendered.captures),
+                    verifier_private=self.verifier_private,
+                    scene_metadata={
+                        "block_count": snapshot.block_count,
+                        "max_blocks": snapshot.max_blocks,
+                        "valid_interior_cameras": portfolio.valid_interior_cameras,
+                        **verification.navigability.to_metrics_dict(),
+                    },
+                )
+                scores = report.evaluation.individual_scores()
+                trace.info["judge"] = report.to_dict()
+            components = hybrid_reward(
+                verification,
+                submitted=snapshot.submitted_by_agent,
+                target_min_blocks=self.data.target_min_blocks,
+                judge_scores=scores,
+                visual_required=has_reference,
+                floor_area=(snapshot.bounds.width * snapshot.bounds.length
+                            if self.config.fidelity_reward else None),
+            )
+            trace.info["hybrid_reward"] = components
+            total = components["total"]
+            assert total is not None
+            return float(total)
+        except Exception as exc:
+            trace.info["evaluation_failure"] = {"phase": phase, "type": type(exc).__name__}
+            trace.dropped = f"evaluation/{phase}"
+            raise
 
     @vf.metric
     async def block_count(self, trace: vf.Trace) -> float:
@@ -488,6 +237,7 @@ class MineReconstructTask(
             + s.invalid_material_attempts
             + s.budget_exceeded_attempts
             + s.program_error_count
+            - s.program_constraint_error_count
             + s.post_freeze_mutation_attempts
         )
 
@@ -550,22 +300,48 @@ class MineReconstructTaskset(
 
     def load(self) -> Iterator[MineReconstructTask]:
         cfg = self.config
-        if cfg.split == "eval":
-            eval_tasks: list[EvalInteriorTask] = load_eval_dataset(
+        if cfg.task.mixed_curriculum:
+            if cfg.split != "train" or not cfg.use_benchmark_bounds:
+                raise ValueError("Mixed curriculum requires train split and benchmark bounds")
+            if cfg.styles or cfg.difficulties or cfg.task_ids or cfg.num_samples != len(references()):
+                raise ValueError("Mixed curriculum requires the complete, unfiltered training pool")
+            for idx, ref in enumerate(references().values()):
+                prompt = rollout_prompt(ref.bounds, ref.budget, ref.bounds.default_spawn())
+                data = MineReconstructTaskData(
+                    idx=idx, id=ref.key, name=ref.key, scene_id=ref.key, target_min_blocks=8,
+                    system_prompt=STANDARD_SYSTEM_PROMPT,
+                    prompt=[{"role": "user", "content": [
+                        {"type": "text", "text": prompt},
+                        {"type": "image_url", "image_url": {"url": encode_image_data_url(ref.image)}},
+                    ]}],
+                )
+                yield MineReconstructTask(data, cfg.task)
+            return
+        if cfg.split in ("train", "eval"):
+            load_dataset = load_train_dataset if cfg.split == "train" else load_eval_dataset
+            items = load_dataset(
                 styles=set(cfg.styles) if cfg.styles else None,
                 difficulties=set(cfg.difficulties) if cfg.difficulties else None,
             )
-            for idx, item in enumerate(eval_tasks[: cfg.num_samples]):
-                bounds = cfg.task.tools.bounds
+            if cfg.task_ids is not None:
+                by_id = {item.task_id: item for item in items}
+                if len(set(cfg.task_ids)) != len(cfg.task_ids) or set(cfg.task_ids) - by_id.keys():
+                    raise ValueError("Task IDs must be distinct and present in the selected manifest")
+                if len(cfg.task_ids) > cfg.num_samples:
+                    raise ValueError("num_samples cannot omit explicitly selected task IDs")
+                items = [by_id[task_id] for task_id in cfg.task_ids]
+            for idx, item in enumerate(items[: cfg.num_samples]):
+                task_config = cfg.task
+                if cfg.use_benchmark_bounds:
+                    rec = item.recommended_bounds
+                    bounds = BuildBounds(max_x=rec["width"] - 1, max_y=rec["height"] - 1, max_z=rec["length"] - 1)
+                    task_config = cfg.task.model_copy(update={"tools": cfg.task.tools.model_copy(update={
+                        "bounds": bounds, "max_blocks": max(4096, int(bounds.volume * 0.8)),
+                    })})
+                bounds = task_config.tools.bounds
                 # Consistent agent prompt across all interiors; zero verifier-private leakage
-                prompt = item.format_agent_prompt(
-                    min_x=bounds.min_x,
-                    max_x=bounds.max_x,
-                    min_y=bounds.min_y,
-                    max_y=bounds.max_y,
-                    min_z=bounds.min_z,
-                    max_z=bounds.max_z,
-                    max_blocks=cfg.task.tools.max_blocks,
+                prompt = item.rollout_prompt(
+                    bounds, task_config.tools.max_blocks, task_config.tools.resolved_spawn()
                 )
                 data = MineReconstructTaskData(
                     idx=idx,
@@ -575,9 +351,20 @@ class MineReconstructTaskset(
                     primary_image_path=str(item.primary_image_path),
                     target_min_blocks=8,
                     system_prompt=STANDARD_SYSTEM_PROMPT,
-                    prompt=prompt,
+                    prompt=[
+                        {
+                            "role": "user",
+                            "content": [
+                                {"type": "text", "text": prompt},
+                                {
+                                    "type": "image_url",
+                                    "image_url": {"url": encode_image_data_url(item.primary_image_path)},
+                                },
+                            ],
+                        }
+                    ],
                 )
-                yield MineReconstructTask(data, cfg.task)
+                yield MineReconstructTask(data, task_config, verifier_private=item.verifier_private)
             return
 
         for idx, scene in enumerate(_SCAFFOLD_SCENES[: cfg.num_samples]):
@@ -603,7 +390,3 @@ class MineReconstructTaskset(
                 prompt=prompt,
             )
             yield MineReconstructTask(data, cfg.task)
-
-
-if __name__ == "__main__":
-    MineReconstructToolset.run()

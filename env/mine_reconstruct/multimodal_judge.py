@@ -52,8 +52,16 @@ FAILURE_MODE_TAGS = Literal[
     "unfinished_interior",
     "empty_box",
     "missing_primary_elements",
+    "heuristic_or_inaccurate_objects",
     "blocked_circulation",
     "floating_or_broken_geometry",
+]
+
+OBJECT_VERDICT = Literal[
+    "accurate",
+    "heuristic_substitute",
+    "inaccurate",
+    "missing",
 ]
 
 
@@ -64,10 +72,20 @@ class ViewObservation(BaseModel):
     observation: str
 
 
+class ObjectVerificationItem(BaseModel):
+    """Per-object fidelity audit emitted BEFORE numeric scoring."""
+
+    reference_object: str
+    candidate_representation: str
+    verdict: OBJECT_VERDICT
+    notes: str
+
+
 class HolisticJudgeEvaluation(BaseModel):
-    """Structured 5-axis holistic evaluation output (observations before numeric scores)."""
+    """Structured 5-axis holistic evaluation output (observations & object audit before numeric scores)."""
 
     per_view_observations: list[ViewObservation] = Field(min_length=1)
+    object_verifications: list[ObjectVerificationItem] = Field(default_factory=list)
     strengths: list[str]
     defects: list[str]
     detected_failure_modes: list[str] = Field(default_factory=list)
@@ -125,8 +143,16 @@ HOLISTIC_JUDGE_SYSTEM_PROMPT = """You are a strict architectural 3D scene recons
 
 CRITICAL HOLISTIC EVALUATION RULES:
 1. Evaluate ALL rendered perspectives holistically. DO NOT disproportionately reward the REFERENCE-ALIGNED view alone.
-2. You MUST inspect and describe EVERY candidate perspective in `per_view_observations` and enumerate all `defects` BEFORE assigning numeric scores.
-3. Explicitly penalize:
+2. You MUST inspect and describe EVERY candidate perspective in `per_view_observations`, audit EVERY distinct object in `object_verifications`, and enumerate all `defects` BEFORE assigning numeric scores.
+3. Per-object verification (`object_verifications`):
+   - Pinpoint EVERY distinct architectural element, furniture piece, fixture, surface feature, and decor object visible in the reference (e.g., specific chairs/sofas/tables, lighting fixtures/chandeliers/sconces, rugs, columns/arches, doors/windows, stairs/railings, shelving/cabinets, plants, murals/screens).
+   - For each object, inspect what the candidate actually built (`candidate_representation`) and classify `verdict` strictly as:
+     - `"accurate"`: genuinely resembles the reference object in form, scale, placement, and material/color within Minecraft's palette.
+     - `"heuristic_substitute"`: a generic Minecraft cliché/shortcut or lazy placeholder that does NOT actually look like the reference object (e.g., generic stair-block chairs, plain solid cubes, random lanterns/glowstone, or boilerplate furniture heuristics instead of faithfully modeling the reference item).
+     - `"inaccurate"`: wrong object type, wrong material/color, broken proportions, or wrong placement compared to the reference.
+     - `"missing"`: present in the reference but omitted in the build.
+   - Penalize `heuristic_substitute` and `inaccurate` objects directly in `visual_architectural_similarity` and `compositional_fidelity` (and tag `heuristic_or_inaccurate_objects` in `detected_failure_modes` when widespread).
+4. Explicitly penalize:
    - Single-viewpoint "Potemkin / billboard" facades that look plausible from the reference camera but collapse into flat walls, empty shells, or missing backs from alternate interior or cutaway angles (`completeness <= 3.0` and `multi_view_coherence <= 3.0`).
    - Missing architectural elements, unfinished rooms, missing back walls, missing ceilings/roofs, placeholder/empty zones, or floating/disconnected geometry.
    - Empty or bare self-consistent boxes: `multi_view_coherence` MUST be grounded in substantive reference-aligned 3D geometry; a hollow empty box with almost no architectural fidelity to the reference MUST NOT receive a high `multi_view_coherence` score (`<= 4.0`).
@@ -134,7 +160,7 @@ CRITICAL HOLISTIC EVALUATION RULES:
 FIVE EVALUATION DIMENSIONS (strict 1.0 to 10.0 scale):
 1. `compositional_fidelity`: Presence, relative proportion, and spatial placement of primary architectural and interior elements from the reference.
 2. `spatial_interpretation`: Quality of 3D spatial understanding — room geometry, depth, scale, human-scale circulation, and plausible 3D inference of occluded areas.
-3. `visual_architectural_similarity`: Material palette, color/texture fidelity, architectural detailing, and lighting/atmosphere alignment with the reference within Minecraft's block palette.
+3. `visual_architectural_similarity`: Material palette, color/texture fidelity, architectural detailing, per-object visual accuracy (penalizing heuristic substitutes and inaccurate objects), and lighting/atmosphere alignment with the reference within Minecraft's block palette.
 4. `completeness`: Thoroughness of the entire interior across ALL walls, floors, ceilings, corners, and inferred rear/adjacent zones (no unfinished shells or missing walls/ceilings).
 5. `multi_view_coherence`: Visual and structural 3D consistency across ALL rendered perspectives (tied to substantive reference-aligned geometry; heavily penalizes single-viewpoint facades and broken alternate views).
 
@@ -143,15 +169,23 @@ Respond ONLY with a valid JSON object matching this exact key order:
   "per_view_observations": [
     {"view_label": "<exact view label>", "observation": "<concise factual observation of what is present or broken in this view>"}
   ],
+  "object_verifications": [
+    {
+      "reference_object": "<specific object or architectural element from the reference>",
+      "candidate_representation": "<what blocks/entities/shapes the candidate actually used, or 'none'>",
+      "verdict": "<accurate | heuristic_substitute | inaccurate | missing>",
+      "notes": "<concise reason why it matches the reference, is a generic heuristic, is inaccurate, or is missing>"
+    }
+  ],
   "strengths": ["<short strings>"],
   "defects": ["<short strings>"],
-  "detected_failure_modes": ["<optional tags from: single_viewpoint_facade, missing_back_wall, missing_ceiling, unfinished_interior, empty_box, missing_primary_elements, blocked_circulation, floating_or_broken_geometry>"],
+  "detected_failure_modes": ["<optional tags from: single_viewpoint_facade, missing_back_wall, missing_ceiling, unfinished_interior, empty_box, missing_primary_elements, heuristic_or_inaccurate_objects, blocked_circulation, floating_or_broken_geometry>"],
   "compositional_fidelity": <float 1.0-10.0>,
   "spatial_interpretation": <float 1.0-10.0>,
   "visual_architectural_similarity": <float 1.0-10.0>,
   "completeness": <float 1.0-10.0>,
   "multi_view_coherence": <float 1.0-10.0>,
-  "rationale": "<concise 2-4 sentence holistic summary covering all views>"
+  "rationale": "<concise 2-4 sentence holistic summary covering all views and object-level accuracy>"
 }
 """
 
@@ -282,8 +316,10 @@ def build_judge_messages(
             "text": (
                 "Evaluate the candidate Minecraft 3D reconstruction HOLISTICALLY across ALL "
                 "candidate perspectives above against the REFERENCE. Emit `per_view_observations` "
-                "for every candidate view and `defects` BEFORE the five numeric scores. "
-                "Return ONLY the JSON object."
+                "for every candidate view, pinpoint every individual reference object in "
+                "`object_verifications` (judging whether the candidate used an accurate match, "
+                "a generic heuristic substitute, an inaccurate representation, or omitted it), "
+                "and list `defects` BEFORE the five numeric scores. Return ONLY the JSON object."
             ),
         }
     )
@@ -298,6 +334,7 @@ def load_openai_compatible_client(
     *,
     api_key: str | None = None,
     base_url: str | None = None,
+    max_retries: int = 2,
 ) -> tuple[Any, str]:
     """Load an OpenAI-compatible client from arguments, env vars, or `~/.prime/config.json`."""
     from openai import OpenAI
@@ -316,7 +353,7 @@ def load_openai_compatible_client(
         raise RuntimeError(
             "No API key found in api_key, $PRIME_API_KEY, $OPENAI_API_KEY, or ~/.prime/config.json"
         )
-    return OpenAI(api_key=key, base_url=url), url
+    return OpenAI(api_key=key, base_url=url, max_retries=max_retries), url
 
 
 class HolisticMultimodalJudge:
@@ -329,7 +366,7 @@ class HolisticMultimodalJudge:
         api_key: str | None = None,
         base_url: str | None = None,
         temperature: float = 0.0,
-        max_tokens: int = 1200,
+        max_tokens: int = 2000,
     ) -> None:
         self.model = model
         self.api_key = api_key
@@ -359,7 +396,7 @@ class HolisticMultimodalJudge:
 
         if client is None:
             oai_client, endpoint = load_openai_compatible_client(
-                api_key=self.api_key, base_url=self.base_url
+                api_key=self.api_key, base_url=self.base_url, max_retries=0
             )
         else:
             oai_client = client

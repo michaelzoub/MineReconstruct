@@ -215,7 +215,10 @@ def main() -> None:
     args = parse_args()
     run_dir = Path(args.run)
     if not run_dir.is_absolute():
-        run_dir = RUNS_DIR / args.run
+        if (REPO_ROOT / args.run).exists():
+            run_dir = (REPO_ROOT / args.run).resolve()
+        else:
+            run_dir = RUNS_DIR / args.run
     schem_path = run_dir / "reconstruction.schem"
     if not schem_path.exists():
         raise FileNotFoundError(f"Missing schematic at {schem_path}")
@@ -359,6 +362,17 @@ level-type=minecraft\\:flat
             rcon.command("forceload add 0 0 2 2")
             for cmd in cmds:
                 rcon.command(cmd)
+            entities_json = run_dir / "entities.json"
+            if entities_json.exists():
+                env_dir = str(REPO_ROOT / "env")
+                if env_dir not in sys.path:
+                    sys.path.insert(0, env_dir)
+                from mine_reconstruct.entities import entities_to_rcon_commands
+
+                ent_list = json.loads(entities_json.read_text(encoding="utf-8"))
+                for ecmd in entities_to_rcon_commands(ent_list, origin=WORLD_ORIGIN):
+                    rcon.command(ecmd)
+                print(f"[mc-server] Summoned {len(ent_list)} decorative entities from entities.json", flush=True)
             rcon.command(
                 f"setworldspawn {ox + spawn_xyz[0]} {oy + spawn_xyz[1]} {oz + spawn_xyz[2]}"
             )

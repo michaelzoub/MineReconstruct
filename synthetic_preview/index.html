@@ -1,0 +1,23 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MineReconstruct • Interior studies</title>
+<style>
+body{margin:4vw;background:#191b1a;color:#faf5e4;font:16px system-ui}header,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+h1{font:normal clamp(32px,4vw,65px) Georgia;margin:12px 0}small{letter-spacing:.16em;color:#cbbfa1}button{border:1px solid #69685e;background:none;color:inherit;padding:10px 15px;cursor:pointer;border-radius:22px;font:inherit}
+button[aria-pressed=true]{background:#f3ebd4;color:#222}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(335px,100%),1fr));gap:22px;margin:3vw 0}img{width:100%;display:block;border-radius:5px}h2{font:normal 28px Georgia;margin:16px 0 6px}a{color:#dbcca9;text-underline-offset:4px}p{color:#b7b6ad;line-height:1.5}
+</style>
+<small>MINERECONSTRUCT &nbsp; / &nbsp; LOCAL PREVIEW</small>
+<header><h1>Interior studies</h1><nav></nav></header>
+<main></main>
+<p>Choose a view to compare the rooms. Open any image at full size. The cutaway hides everything above block layer 4.</p>
+<script>
+const rooms=[['tea','Tea room','Bamboo floor, woven seating and a sunset mural'],['lounge','Mid-century lounge','Orange sofas, copper pendants and a geometric mural'],['library','Gallery library','Tall shelves, a glazed arch and a cyan aisle']]
+const nav=document.querySelector('nav')
+for(const [key,label] of [['reference','Reference'],['alternate','Second angle'],['cutaway','Cutaway']]){
+ const btn=document.createElement('button');btn.textContent=label;nav.append(btn)
+ btn.onclick=()=>{
+ for(const n of nav.children)n.setAttribute('aria-pressed',String(n===btn))
+ document.querySelector('main').innerHTML=rooms.map(([id,name,description])=>`<article><a href="${id}/${key}.png"><img src="${id}/${key}.png" alt="${name}, ${label}"></a><h2>${name}</h2><p>${description}</p><a href="${id}/room.schem" download="${id}.schem">Download schematic</a></article>`).join('')
+ }}
+nav.firstChild.click()
+</script>

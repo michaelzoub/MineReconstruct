@@ -140,9 +140,21 @@ def build(world):
     assert world.violations["program_error_count"] == 1
 
 
+def test_builder_accepts_diagnostic_print() -> None:
+    world = VoxelWorld(_bounds(0, 7, 0, 5, 0, 7), max_blocks=50)
+    program = """def build(world):
+    world.set_block(1, 0, 1, 'stone')
+    print("Build complete!", world.block_count, flush=True)
+"""
+    result = run_program_atomic(world, program, timeout_s=3.0)
+    assert result.ok and world.block_count == 1
+
+
 def test_p1_sandbox_security_and_timeout_kill() -> None:
     world = VoxelWorld(_bounds(0, 7, 0, 5, 0, 7), max_blocks=50)
     attacks = [
+        'def build(world):\n    print(open("secret"))\n',
+        'def build(world):\n    print("text", file=world)\n',
         "import os\ndef build(world):\n    os.system('echo hi')\n",
         "def build(world):\n    x = ().__class__.__bases__\n",
         'def build(world):\n    s = "{0.__class__}".format(world)\n',
@@ -207,6 +219,14 @@ def test_p2_irreversible_freeze_and_toolset_post_submit_rejection() -> None:
         pass
     else:
         raise AssertionError("WorldSnapshot.blocks must be immutable")
+
+
+def test_sparse_high_blocks_remain_visible_without_a_ceiling() -> None:
+    for count in (1, 7, 8):
+        world = VoxelWorld(_bounds(0, 11, 0, 6, 0, 11), max_blocks=1000, spawn=(5, 1, 9))
+        world.fill(1, 6, 1, count, 6, 1, "stone")
+        portfolio = plan_evaluation_cameras(world.freeze(), num_interior_views=3)
+        assert portfolio.cutaway_y == (6 if count < 8 else 5)
 
 
 def test_p2_trusted_camera_planner_coverage_anti_clipping_and_fallback() -> None:
@@ -504,3 +524,66 @@ def test_comparison_sheet_composer_handles_eval_and_showcase() -> None:
         with Image.open(out_png) as im:
             # 3 columns (ref + eval + showcase) side-by-side at row_h=240
             assert im.width > 800 and im.height >= 240
+
+
+def test_decorative_entities_and_rcon_summon() -> None:
+    world = VoxelWorld(_bounds(0, 11, 0, 7, 0, 11), max_blocks=500, max_entities=16)
+
+    prog = """
+def build(world):
+    world.fill(0, 0, 0, 9, 0, 9, "oak_planks")
+    world.fill(0, 1, 0, 9, 5, 0, "quartz_block")
+    world.place_entity("painting", 4, 3, 1, facing="south", properties={"variant": "courbet"})
+    world.place_entity("glow_item_frame", 6, 3, 1, facing="south", properties={"item": "clock", "rotation": 2})
+    world.place_entity("armor_stand", 2.5, 1.0, 2.5, facing="south", properties={"head_item": "carved_pumpkin"})
+    world.place_entity("block_display", 5.5, 1.0, 5.5, properties={"block_state": "gold_block", "scale": [0.4, 0.8, 0.4]})
+    world.place_entity("item_display", 7.5, 2.0, 5.5, properties={"item": "flower_pot", "scale": 0.7})
+    world.place_entity("text_display", 4.5, 4.5, 1.1, facing="south", properties={"text": "Gallery Hall"})
+"""
+    res = run_program_atomic(world, prog, timeout_s=3.0)
+    assert res.ok, res.error
+    assert res.total_entities == 6
+    assert world.entity_count == 6
+
+    # Reject disallowed mob/dangerous entities & roll back atomically!
+    bad = run_program_atomic(
+        world,
+        'def build(world):\n    world.place_entity("creeper", 4, 1, 4)\n',
+        timeout_s=2.0,
+    )
+    assert not bad.ok and bad.error_kind == "invalid_entity"
+    assert world.entity_count == 6
+
+    bad_oob = run_program_atomic(
+        world,
+        'def build(world):\n    world.place_entity("painting", 99, 2, 2, facing="south")\n',
+        timeout_s=2.0,
+    )
+    assert not bad_oob.ok and bad_oob.error_kind == "out_of_bounds"
+    assert world.entity_count == 6
+
+    # Freeze and verify RCON /summon output + post-freeze rejection
+    snap = world.freeze(submitted_by_agent=True)
+    assert snap.entity_count == 6
+    cmds = snap.to_rcon_entity_commands(origin=(0, -60, 0))
+    assert len(cmds) == 6
+    assert any("summon minecraft:painting 4 -57 1" in c and 'variant:"minecraft:courbet"' in c for c in cmds)
+    assert any("summon minecraft:glow_item_frame 6 -57 1" in c and 'id:"minecraft:clock"' in c for c in cmds)
+    assert any("summon minecraft:armor_stand 2.500 -59.000 2.500" in c for c in cmds)
+    assert any("summon minecraft:block_display 5.500 -59.000 5.500" in c for c in cmds)
+    assert any("summon minecraft:item_display 7.500 -58.000 5.500" in c for c in cmds)
+    assert any("summon minecraft:text_display 4.500 -55.500 1.100" in c and "Gallery Hall" in c for c in cmds)
+
+    try:
+        world.place_entity("painting", 2, 2, 1, facing="south")
+    except WorldFrozenError:
+        pass
+    else:
+        raise AssertionError("Frozen world MUST reject place_entity")
+
+    # Verify MCP toolset exposes mc_place_entity cleanly
+    cfg = MineReconstructToolsetConfig(bounds=_bounds(0, 7, 0, 5, 0, 7), max_entities=4)
+    ts = MineReconstructToolset(cfg)
+    r = json.loads(ts.place_entity("painting", 2, 2, 1, facing="south", properties={"variant": "sunset"}))
+    assert r["ok"] is True and r["entity_count"] == 1
+    assert len(ts.state.entities) == 1

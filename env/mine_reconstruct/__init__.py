@@ -4,8 +4,6 @@ Exposes the minimal primitive agent interface, trusted world snapshot/freeze,
 Minecraft-accurate deterministic & BFS navigability verifier, trusted camera
 planner, decoupled renderer, and 5-axis holistic multimodal judge.
 
-NOTE: The unified shared evaluation pipeline and production RL reward weights
-are intentionally deferred until Validation Gates 1-4 pass (see DESIGN.md §8).
 """
 
 from .camera_planner import (
@@ -26,7 +24,16 @@ from .dataset import (
     EvalInteriorTask,
     VerifierPrivateContext,
     load_eval_dataset,
+    load_train_dataset,
 )
+from .entities import (
+    ALLOWED_DECORATIVE_ENTITIES,
+    PAINTING_VARIANTS,
+    entities_to_rcon_commands,
+    entity_to_rcon_summon,
+    validate_entity_spec,
+)
+from .harness import MineReconstructHarness
 from .multimodal_judge import (
     CandidateViewImage,
     HolisticJudgeEvaluation,
@@ -59,8 +66,8 @@ from .taskset import (
     MineReconstructTask,
     MineReconstructTaskData,
     MineReconstructTaskset,
-    MineReconstructToolset,
 )
+from .tools import MineReconstructToolset
 from .verifier import (
     DeterministicVerificationResult,
     NavigabilityResult,
@@ -80,6 +87,7 @@ from .world import (
 )
 
 __all__ = [
+    "ALLOWED_DECORATIVE_ENTITIES",
     "BoundsView",
     "BuildBounds",
     "CameraPose",
@@ -92,6 +100,7 @@ __all__ = [
     "HolisticJudgeEvaluation",
     "HolisticMultimodalJudge",
     "JudgeCallReport",
+    "MineReconstructHarness",
     "MineReconstructState",
     "MineReconstructTask",
     "MineReconstructTaskConfig",
@@ -101,6 +110,7 @@ __all__ = [
     "MineReconstructToolset",
     "MineReconstructToolsetConfig",
     "NavigabilityResult",
+    "PAINTING_VARIANTS",
     "PlannedCamera",
     "PlannedCameraPortfolio",
     "PrimitiveWorldFacade",
@@ -119,10 +129,13 @@ __all__ = [
     "build_eval_vs_showcase_sheet",
     "build_judge_messages",
     "compute_navigability_bfs",
+    "entities_to_rcon_commands",
+    "entity_to_rcon_summon",
     "evaluate_camera_frustum",
     "format_candidate_view_labels",
     "has_camera_clearance",
     "load_eval_dataset",
+    "load_train_dataset",
     "load_mc_1_20_4_schema",
     "parse_block_state",
     "plan_evaluation_cameras",
@@ -130,6 +143,7 @@ __all__ = [
     "run_program_atomic",
     "static_check_program",
     "validate_block_state",
+    "validate_entity_spec",
     "verify_and_render_artifacts",
     "verify_deterministic",
 ]

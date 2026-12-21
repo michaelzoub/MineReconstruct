@@ -978,6 +978,20 @@
     }
 
     /* ── Explore Experiments Gallery ────────────────────────── */
+    .eval-progress {
+      margin-bottom: 20px;
+      padding: 14px 16px;
+      background: var(--sage-bg);
+      border-radius: var(--r-tile);
+      color: var(--body);
+      font-size: 13px;
+    }
+
+    .eval-progress ul {
+      margin: 6px 0 0;
+      padding-left: 22px;
+    }
+
     .explore-bar {
       display: flex;
       align-items: center;
@@ -986,6 +1000,26 @@
       gap: 10px;
       padding-bottom: 14px;
       margin-bottom: 20px;
+    }
+
+    .model-averages {
+      margin-bottom: 24px;
+    }
+
+    .model-averages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 20px;
+    }
+
+    .model-averages-grid > section {
+      border: 1px solid var(--sage-soft);
+      border-radius: var(--r-tile);
+      padding: 16px;
+    }
+
+    .model-averages .axis-row {
+      grid-template-columns: 1fr auto;
     }
 
     .explore-filters {
@@ -1897,6 +1931,111 @@
       });
     }
 
+    const isLocalViewer = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+
+    function renderEvalProgress() {
+      const panel = document.getElementById("evalProgress");
+      if (!panel || !state.evalProgress) return;
+      const { active, results, scene_count: sceneCount } = state.evalProgress;
+      const byModel = new Map(Object.keys(results).map((model) => [model, []]));
+      for (const run of active) {
+        if (!byModel.has(run.model_id)) byModel.set(run.model_id, []);
+        byModel.get(run.model_id).push(run);
+      }
+
+      panel.hidden = false;
+      panel.innerHTML = `
+        <strong>Live evaluations</strong>
+        <ul>${[...byModel].map(([model, runs]) => {
+          const { completed = 0, failed = 0 } = results[model] || {};
+          return `
+          <li>${esc(model)} · ${runs.length} running · ${completed}${sceneCount ? `/${sceneCount}` : ""} completed${failed ? ` · ${failed} failed` : ""}
+            ${runs.length ? `<ul>${runs.map((run) => {
+              const stage = {
+                setup: "Starting",
+                rollout: `Turn ${run.turn} of ${run.max_turns}`,
+                scoring: "Rendering and scoring",
+              }[run.stage];
+              const elapsed = Math.max(0, Math.floor(Date.now() / 1000 - run.started_at));
+              return `<li>${esc(run.title)} · ${esc(stage)} · ${Math.floor(elapsed / 60)}m ${elapsed % 60}s elapsed</li>`;
+            }).join("")}</ul>` : ""}
+          </li>`;
+        }).join("")}</ul>`;
+    }
+
+    async function pollEvalProgress() {
+      if (state.view === "explore" && !document.hidden) {
+        try {
+          const response = await fetch("/api/progress", { cache: "no-store" });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          state.evalProgress = await response.json();
+          renderEvalProgress();
+        } catch {
+          const panel = document.getElementById("evalProgress");
+          if (panel && !state.evalProgress) {
+            panel.hidden = false;
+            panel.textContent = "Live evaluation status unavailable";
+          }
+        }
+      }
+      setTimeout(pollEvalProgress, 3000);
+    }
+
+    function renderModelAverages(modelId) {
+      if (modelId === "all") return "";
+      const modelRuns = runsForModel(modelId);
+      const completed = modelRuns.filter((run) => !run.rollout?.rollout_error);
+      const judged = completed.filter((run) =>
+        Number.isFinite(run.rewards?.multimodal_judge?.unweighted_mean_1_to_10)
+      );
+      const average = (runs, getValue) => {
+        const values = runs.map(getValue).filter(Number.isFinite);
+        return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
+      };
+      const judgeMean = average(judged, (run) => run.rewards.multimodal_judge.unweighted_mean_1_to_10);
+      const compliance = average(completed, (run) => run.rewards?.hybrid_reward?.scaffold ?? run.rewards?.provisional_scaffold_compliance);
+      const coverage = average(completed, (run) => run.rewards?.navigability?.reachable_coverage_ratio);
+      const validSpawn = completed.filter((run) => run.rewards?.navigability?.spawn_valid).length;
+      const submitted = completed.filter((run) => run.rollout?.submitted_by_agent).length;
+
+      return `
+        <section class="model-averages" aria-label="Model averages">
+          <div class="section-header">
+            <div class="section-title">Model averages</div>
+            <div class="section-meta">${completed.length} of ${modelRuns.length} runs completed · ${judged.length} judged</div>
+          </div>
+          <div class="model-averages-grid">
+            <section aria-label="Average judge scores">
+              <div class="section-header">
+                <div class="section-title">Judge</div>
+                <div class="score-hero">
+                  <span class="score-hero-val" style="color:${scoreTone(judgeMean)}">${fmtNum(judgeMean, 2)}</span>
+                  <span class="score-hero-max">/ 10</span>
+                </div>
+              </div>
+              <dl class="axes-list">
+                ${AXES.map(([key, label]) => {
+                  const mean = average(judged, (run) => run.rewards.multimodal_judge.individual_scores?.[key]);
+                  return `<div class="axis-row">
+                    <dt class="axis-name">${esc(label)}</dt>
+                    <dd class="axis-val" style="margin:0;color:${scoreTone(mean)}">${fmtNum(mean, 2)}</dd>
+                  </div>`;
+                }).join("")}
+              </dl>
+            </section>
+            <section aria-label="Average deterministic results">
+              <div class="section-header"><div class="section-title">Deterministic</div></div>
+              <dl class="axes-list">
+                <div class="axis-row"><dt class="axis-name">Scaffold compliance</dt><dd class="axis-val" style="margin:0">${fmtPct(compliance)}</dd></div>
+                <div class="axis-row"><dt class="axis-name">Reachable coverage</dt><dd class="axis-val" style="margin:0">${fmtPct(coverage)}</dd></div>
+                <div class="axis-row"><dt class="axis-name">Valid spawn</dt><dd class="axis-val" style="margin:0">${validSpawn} / ${completed.length}</dd></div>
+                <div class="axis-row"><dt class="axis-name">Submitted by agent</dt><dd class="axis-val" style="margin:0">${submitted} / ${completed.length}</dd></div>
+              </dl>
+            </section>
+          </div>
+        </section>`;
+    }
+
     function renderExplore() {
       const app = document.getElementById("app");
       if (!app || !state.summary) return;
@@ -1927,10 +2066,8 @@
         ? `<div class="explore-grid">${filtered.map((run) => {
             const shortModel = run.model_id.includes("/") ? run.model_id.split("/").pop() : run.model_id;
             const refUrl = runAssetUrl(run, "reference.jpg");
-            const scCaps = run.rendering?.showcase_captures || [];
-            const evalCaps = run.rendering?.captures || [];
-            const renderRel = scCaps[0]?.rel_file || evalCaps[0]?.rel_file || "";
-            const renderUrl = runAssetUrl(run, renderRel);
+            const [reconstruction] = getMinecraftImages(run, "showcase");
+            const renderUrl = reconstruction?.src;
             const mean = rating(run);
             return `
               <button type="button" class="explore-card" data-open-run-model="${esc(run.model_id)}" data-open-run-task="${esc(run.task.task_id)}">
@@ -1953,6 +2090,7 @@
         : `<div class="empty-state">No experiments match the selected filters.</div>`;
 
       app.innerHTML = `
+        ${isLocalViewer ? '<section id="evalProgress" class="eval-progress" aria-label="Live evaluations" hidden></section>' : ""}
         <div class="explore-bar">
           <div class="explore-filters">
             <label class="explore-filter-wrap">
@@ -1982,9 +2120,11 @@
             ${hasFilter ? `<button type="button" class="explore-reset" id="filterReset">Reset</button>` : ""}
           </div>
         </div>
+        ${renderModelAverages(state.exploreModel)}
         ${cardsHtml}
       `;
 
+      renderEvalProgress();
       const modelSel = document.getElementById("filterModel");
       const styleSel = document.getElementById("filterStyle");
       const ratingSel = document.getElementById("sortRating");
@@ -2368,20 +2508,34 @@
       return Boolean(run?.rendering?.showcase_available && (run?.rendering?.showcase_captures || []).length);
     }
 
+    function orderPreviewCaptures(run, captures) {
+      const first = captures[0];
+      const cameras = new Map((run.camera_portfolio?.cameras || []).map((camera) => [camera.name, camera]));
+      const firstCamera = cameras.get(first?.name);
+      const blocked = firstCamera?.clearance_ok === false || firstCamera?.near_occlusion_ratio >= 0.95;
+      if (!blocked) return captures;
+
+      const replacement = captures.find((capture) => {
+        const camera = cameras.get(capture.name);
+        return camera?.role === "interior_coverage" &&
+          camera.clearance_ok === true && camera.near_occlusion_ratio <= 0.30;
+      }) || captures.find((capture) => cameras.get(capture.name)?.cutaway);
+      if (!replacement) return captures;
+      return [replacement, ...captures.filter((capture) => capture !== replacement)];
+    }
+
     function getMinecraftImages(run, mode = null) {
       const effectiveMode = mode || (hasShowcase(run) ? state.mcMode : "evaluation");
-      if (effectiveMode === "showcase" && hasShowcase(run)) {
-        return (run.rendering.showcase_captures || []).map((cap) => ({
+      const showcase = effectiveMode === "showcase" && hasShowcase(run);
+      const captures = showcase ? run.rendering.showcase_captures : (run.rendering?.captures || []);
+      return orderPreviewCaptures(run, captures).map((cap) => {
+        const label = fullCaptureLabel(cap.name) + (showcase ? " (Showcase)" : "");
+        return {
           src: runAssetUrl(run, cap.rel_file),
-          fullLabel: `${fullCaptureLabel(cap.name)} (Showcase)`,
-          caption: `${run.model_id} — ${fullCaptureLabel(cap.name)} (Showcase)`,
-        }));
-      }
-      return (run.rendering?.captures || []).map((cap) => ({
-        src: runAssetUrl(run, cap.rel_file),
-        fullLabel: fullCaptureLabel(cap.name),
-        caption: `${run.model_id} — ${fullCaptureLabel(cap.name)}`,
-      }));
+          fullLabel: label,
+          caption: `${run.model_id} — ${label}`,
+        };
+      });
     }
 
     function renderVisualSection(run) {
@@ -2893,7 +3047,10 @@
       if (sheetBtn) sheetBtn.onclick = () => openSheetDialog(sheetBtn.dataset.sheetSrc, sheetBtn.dataset.sheetTitle);
     }
 
-    window.addEventListener("DOMContentLoaded", loadSummary);
+    window.addEventListener("DOMContentLoaded", () => {
+      loadSummary();
+      if (isLocalViewer) pollEvalProgress();
+    });
   </script>
 </body>
 </html>

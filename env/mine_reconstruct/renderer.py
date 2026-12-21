@@ -383,11 +383,25 @@ def build_eval_vs_showcase_sheet(
         col_x.append(cur_x)
         cur_x += cw + pad
 
+    def _truncate_text(text: str, max_px: int) -> str:
+        if draw.textlength(text, font=font) <= max_px:
+            return text
+        ellipsis = "..."
+        lo, hi = 0, len(text)
+        while lo < hi:
+            mid = (lo + hi + 1) // 2
+            if draw.textlength(text[:mid].rstrip() + ellipsis, font=font) <= max_px:
+                lo = mid
+            else:
+                hi = mid - 1
+        return (text[:lo].rstrip() + ellipsis) if lo > 0 else ellipsis
+
     for r_idx, r in enumerate(rows_data):
         y0 = pad + r_idx * (label_h + row_h + pad)
         for c_idx, (title, im) in enumerate(r):
             x0 = col_x[c_idx]
-            draw.text((x0 + 2, y0 + 6), title, fill=fg, font=font)
+            clipped_title = _truncate_text(title, max(40, col_widths[c_idx] - 6))
+            draw.text((x0 + 2, y0 + 6), clipped_title, fill=fg, font=font)
             canvas.paste(im, (x0, y0 + label_h))
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -530,6 +544,7 @@ def render_comparison_eval_vs_showcase(
                         height=showcase_height,
                         time_of_day=time_of_day,
                         settle_seconds=settle_seconds,
+                        entities=list(snapshot.entities),
                     )
                     showcase_captures = list(showcase_meta.get("captures", []))
                     showcase_ok = bool(

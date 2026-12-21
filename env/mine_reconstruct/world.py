@@ -15,12 +15,17 @@ from dataclasses import dataclass
 from functools import lru_cache
 import gzip
 import json
+from difflib import get_close_matches
 from pathlib import Path
 import struct
 from types import MappingProxyType
 from typing import Any, Mapping
 
 from .config import BuildBounds, CameraPose
+from .entities import (
+    entities_to_rcon_commands,
+    validate_entity_spec,
+)
 
 _SCHEMA_PATH = Path(__file__).resolve().parent / "_data" / "mc_1_20_4_blocks.json"
 
@@ -43,6 +48,37 @@ def load_mc_1_20_4_schema() -> dict[str, dict[str, Any]]:
     if not _SCHEMA_PATH.exists():
         raise FileNotFoundError(f"Bundled MC 1.20.4 block schema missing: {_SCHEMA_PATH}")
     return json.loads(_SCHEMA_PATH.read_text(encoding="utf-8"))
+
+
+_MATERIAL_HINTS = {
+    "sky": ("light_blue_stained_glass", "light_blue_concrete"),
+    "concrete": ("white_concrete", "gray_concrete", "light_gray_concrete"),
+    "stained_glass": ("white_stained_glass", "light_gray_stained_glass", "gray_stained_glass"),
+    "beige_carpet": ("brown_carpet", "light_gray_carpet", "white_carpet"),
+    "stone_wall": ("stone_brick_wall", "cobblestone_wall"),
+    "couch": ("oak_stairs", "oak_slab", "white_wool"),
+    "sofa": ("oak_stairs", "oak_slab", "white_wool"),
+    "chair": ("oak_stairs", "spruce_stairs"),
+    "table": ("oak_fence", "oak_pressure_plate", "oak_slab"),
+}
+
+
+def search_materials(query: str, *, allowed_materials=None, schema=None, limit: int = 10) -> list[str]:
+    """Rank actual permitted block IDs, including parts for common furniture requests."""
+    query = "_".join(query.lower().strip().removeprefix("minecraft:").split())
+    if not query or len(query) > 128:
+        return []
+    ids = (schema if schema is not None else load_mc_1_20_4_schema()).keys()
+    if allowed_materials is not None:
+        ids = ids & set(allowed_materials)
+    reversed_id = "_".join(reversed(query.split("_")))
+    aliases = dict.fromkeys((query, reversed_id, *_MATERIAL_HINTS.get(query, ())))
+    preferred = [name for name in aliases if name in ids]
+    matches = sorted((name for name in ids if query in name and name not in preferred),
+                     key=lambda name: (len(name), name))
+    if not preferred and not matches:
+        matches = get_close_matches(query, sorted(ids), n=limit, cutoff=0.65)
+    return (preferred + matches)[:limit]
 
 
 def parse_block_state(state: str) -> tuple[str, dict[str, str]]:
@@ -106,15 +142,22 @@ def validate_block_state(
     name, props = parse_block_state(state)
 
     if name not in blk_schema:
+        if name in {"item_frame", "glow_item_frame", "painting", "armor_stand"}:
+            raise WorldConstraintError(
+                "invalid_material", f"'{name}' is an entity. Use mc_place_entity with entity_type='{name}'."
+            )
+        similar = search_materials(name, allowed_materials=allowed_materials, schema=blk_schema, limit=3)
+        label = "Build it from" if name in {"couch", "sofa", "chair", "table"} else "Try"
+        hint = f" {label}: {', '.join(similar)}." if similar else " Use mc_search_materials."
         raise WorldConstraintError(
             "invalid_material",
-            f"Unknown Minecraft 1.20.4 block ID: '{name}'",
+            f"Unknown Minecraft 1.20.4 block ID: '{name}'.{hint}",
         )
 
     if allowed_materials is not None and name != "air" and name not in allowed_materials:
         raise WorldConstraintError(
             "invalid_material",
-            f"Material '{name}' is not in allowed task palette.",
+            f"Material '{name}' is not in the task palette. Examples: {', '.join(sorted(allowed_materials)[:8])}.",
         )
 
     valid_states = blk_schema[name].get("states", {})
@@ -251,6 +294,7 @@ class WorldSnapshot:
     violations: Mapping[str, int]
     submission_notes: str = ""
     submitted_by_agent: bool = False
+    entities: tuple[dict[str, Any], ...] = ()
 
     def get_block(self, x: int, y: int, z: int) -> str:
         return self.blocks.get((int(x), int(y), int(z)), "minecraft:air")
@@ -258,6 +302,16 @@ class WorldSnapshot:
     @property
     def block_count(self) -> int:
         return len(self.blocks)
+
+    @property
+    def entity_count(self) -> int:
+        return len(self.entities)
+
+    def to_rcon_entity_commands(
+        self, *, origin: tuple[int, int, int] = (0, -60, 0)
+    ) -> list[str]:
+        """Generate Minecraft 1.20.4 RCON `/summon` commands for all placed entities."""
+        return entities_to_rcon_commands(self.entities, origin=origin)
 
     def min_occupied(self, max_y_clip: int | None = None) -> tuple[int, int, int]:
         pts = [
@@ -298,6 +352,7 @@ class VoxelWorld:
         bounds: BuildBounds | None = None,
         *,
         max_blocks: int = 4096,
+        max_entities: int = 128,
         spawn: tuple[int, int, int] | None = None,
         canonical_reference_camera: CameraPose | None = None,
         allowed_materials: list[str] | set[str] | tuple[str, ...] | None = None,
@@ -305,6 +360,7 @@ class VoxelWorld:
     ) -> None:
         self.bounds = bounds or BuildBounds()
         self.max_blocks = int(max_blocks)
+        self.max_entities = int(max_entities)
         self.spawn: tuple[int, int, int] = spawn or self.bounds.default_spawn()
         self.canonical_reference_camera: CameraPose = (
             canonical_reference_camera or self.bounds.default_reference_camera(self.spawn)
@@ -314,6 +370,7 @@ class VoxelWorld:
         )
         self._schema = schema if schema is not None else load_mc_1_20_4_schema()
         self._blocks: dict[tuple[int, int, int], str] = {}
+        self._entities: list[dict[str, Any]] = []
         self._frozen: bool = False
         self._snapshot: WorldSnapshot | None = None
         self.ops_count: int = 0
@@ -322,6 +379,7 @@ class VoxelWorld:
             "invalid_material_attempts": 0,
             "budget_exceeded_attempts": 0,
             "program_error_count": 0,
+            "program_constraint_error_count": 0,
             "post_freeze_mutation_attempts": 0,
         }
 
@@ -334,9 +392,18 @@ class VoxelWorld:
         return len(self._blocks)
 
     @property
+    def entity_count(self) -> int:
+        return len(self._entities)
+
+    @property
     def blocks(self) -> Mapping[tuple[int, int, int], str]:
         """Read-only view of placed blocks."""
         return MappingProxyType(self._blocks)
+
+    @property
+    def entities(self) -> tuple[dict[str, Any], ...]:
+        """Read-only snapshot of placed decorative entities."""
+        return tuple(dict(e) for e in self._entities)
 
     def _ensure_mutable(self) -> None:
         if self._frozen:
@@ -347,6 +414,7 @@ class VoxelWorld:
         key_map = {
             "out_of_bounds": "out_of_bounds_attempts",
             "invalid_material": "invalid_material_attempts",
+            "invalid_entity": "invalid_material_attempts",
             "budget_exceeded": "budget_exceeded_attempts",
         }
         if kind in key_map:
@@ -409,7 +477,9 @@ class VoxelWorld:
         ):
             self._record_constraint_error(
                 "out_of_bounds",
-                f"Fill region ({lo_x},{lo_y},{lo_z})..({hi_x},{hi_y},{hi_z}) exceeds build bounds.",
+                f"Fill region ({lo_x},{lo_y},{lo_z})..({hi_x},{hi_y},{hi_z}) exceeds build bounds "
+                f"[x={self.bounds.min_x}..{self.bounds.max_x}, "
+                f"y={self.bounds.min_y}..{self.bounds.max_y}, z={self.bounds.min_z}..{self.bounds.max_z}].",
             )
         try:
             canon = validate_block_state(
@@ -451,13 +521,53 @@ class VoxelWorld:
         """Return the canonical block state at `(x, y, z)` or `minecraft:air`."""
         return self._blocks.get((int(x), int(y), int(z)), "minecraft:air")
 
+    def place_entity(
+        self,
+        entity_type: str,
+        x: float,
+        y: float,
+        z: float,
+        facing: str = "north",
+        properties: Mapping[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        """Place a validated static decorative Minecraft 1.20.4 entity inside build bounds."""
+        self._ensure_mutable()
+        if len(self._entities) >= self.max_entities:
+            self._record_constraint_error(
+                "budget_exceeded",
+                f"Entity budget exceeded ({self.max_entities}).",
+            )
+        try:
+            canon = validate_entity_spec(
+                entity_type,
+                x,
+                y,
+                z,
+                bounds=self.bounds,
+                facing=facing,
+                properties=properties,
+                schema=self._schema,
+            )
+        except WorldConstraintError as exc:
+            self._record_constraint_error(exc.kind, str(exc))
+            raise  # unreachable
+        self.ops_count += 1
+        self._entities.append(canon)
+        return dict(canon)
+
     def clear(self) -> None:
-        """Clear all placed blocks (rejected if frozen)."""
+        """Clear all placed blocks and entities (rejected if frozen)."""
         self._ensure_mutable()
         self._blocks.clear()
+        self._entities.clear()
 
-    def replace_blocks_atomic(self, new_blocks: dict[tuple[int, int, int], str], ops_delta: int = 0) -> None:
-        """Atomically commit validated blocks produced by a sandboxed worker."""
+    def replace_blocks_atomic(
+        self,
+        new_blocks: dict[tuple[int, int, int], str],
+        ops_delta: int = 0,
+        new_entities: list[dict[str, Any]] | None = None,
+    ) -> None:
+        """Atomically commit validated blocks (and optional entities) produced by a sandboxed worker."""
         self._ensure_mutable()
         if len(new_blocks) > self.max_blocks:
             self._record_constraint_error(
@@ -471,8 +581,39 @@ class VoxelWorld:
                     f"Program emitted out-of-bounds block at ({x},{y},{z}).",
                 )
             validate_block_state(st, schema=self._schema, allowed_materials=self.allowed_materials)
+
+        validated_entities: list[dict[str, Any]] | None = None
+        if new_entities is not None:
+            if len(new_entities) > self.max_entities:
+                self._record_constraint_error(
+                    "budget_exceeded",
+                    f"Program result exceeds entity budget ({len(new_entities)} > {self.max_entities}).",
+                )
+            validated_entities = [
+                validate_entity_spec(
+                    e["entity_type"],
+                    e["x"],
+                    e["y"],
+                    e["z"],
+                    bounds=self.bounds,
+                    facing=e.get("facing", "north"),
+                    properties=e.get("properties"),
+                    schema=self._schema,
+                )
+                for e in new_entities
+            ]
+
         self._blocks = dict(new_blocks)
+        if validated_entities is not None:
+            self._entities = validated_entities
         self.ops_count += ops_delta
+
+    def spawn_status(self) -> dict[str, Any]:
+        """Check the canonical spawn with the same collision rules used by the verifier."""
+        from .verifier import standing_surface_height
+
+        surface = standing_surface_height(self.snapshot(), *self.spawn, schema=self._schema)
+        return {"spawn": list(self.spawn), "spawn_valid": surface is not None, "spawn_surface_y": surface}
 
     def summary(self, *, slice_y: int | None = None) -> dict[str, Any]:
         """Return a lightweight agent-safe summary of the current world."""
@@ -484,10 +625,12 @@ class VoxelWorld:
 
         out: dict[str, Any] = {
             "bounds": self.bounds.model_dump(),
-            "spawn": list(self.spawn),
+            **self.spawn_status(),
             "block_count": len(self._blocks),
             "max_blocks": self.max_blocks,
             "budget_remaining": self.max_blocks - len(self._blocks),
+            "entity_count": len(self._entities),
+            "max_entities": self.max_entities,
             "unique_block_states": len(set(self._blocks.values())),
             "materials": top_materials,
             "frozen": self._frozen,
@@ -514,7 +657,12 @@ class VoxelWorld:
         if self._frozen and self._snapshot is not None:
             return self._snapshot
         self._frozen = True
-        self._snapshot = WorldSnapshot(
+        self._snapshot = self.snapshot(notes=notes, submitted_by_agent=submitted_by_agent)
+        return self._snapshot
+
+    def snapshot(self, *, notes: str = "", submitted_by_agent: bool = False) -> WorldSnapshot:
+        """Copy the current world for inspection without changing its lifecycle."""
+        return WorldSnapshot(
             blocks=MappingProxyType(dict(self._blocks)),
             bounds=self.bounds.model_copy(deep=True),
             spawn=self.spawn,
@@ -524,12 +672,16 @@ class VoxelWorld:
             violations=MappingProxyType(dict(self.violations)),
             submission_notes=notes,
             submitted_by_agent=submitted_by_agent,
+            entities=tuple(dict(e) for e in self._entities),
         )
-        return self._snapshot
 
     def to_state_blocks(self) -> dict[str, str]:
         """Serialize blocks to string-keyed dict for `MineReconstructState`."""
         return {f"{x},{y},{z}": st for (x, y, z), st in self._blocks.items()}
+
+    def to_state_entities(self) -> list[dict[str, Any]]:
+        """Serialize entities to list of dicts for `MineReconstructState`."""
+        return [dict(e) for e in self._entities]
 
     @classmethod
     def from_state_blocks(
@@ -538,6 +690,8 @@ class VoxelWorld:
         *,
         bounds: BuildBounds,
         max_blocks: int,
+        max_entities: int = 128,
+        state_entities: list[dict[str, Any]] | None = None,
         spawn: tuple[int, int, int] | None = None,
         canonical_reference_camera: CameraPose | None = None,
         allowed_materials: list[str] | set[str] | tuple[str, ...] | None = None,
@@ -548,6 +702,7 @@ class VoxelWorld:
         world = cls(
             bounds=bounds,
             max_blocks=max_blocks,
+            max_entities=max_entities,
             spawn=spawn,
             canonical_reference_camera=canonical_reference_camera,
             allowed_materials=allowed_materials,
@@ -555,6 +710,8 @@ class VoxelWorld:
         for k, st in state_blocks.items():
             x_s, y_s, z_s = k.split(",")
             world._blocks[(int(x_s), int(y_s), int(z_s))] = st
+        if state_entities:
+            world._entities = [dict(e) for e in state_entities]
         if violations:
             for vk, vv in violations.items():
                 if vk in world.violations:

@@ -30,6 +30,11 @@ from .world import (
 MAX_LINES = 300
 MAX_CHARS = 20_000
 
+
+def _discard_print(*values: Any, sep=" ", end="\n", flush=False) -> None:
+    """Allow diagnostic prints without exposing streams or formatting user objects."""
+
+
 SAFE_BUILTIN_NAMES = (
     "abs all any bool dict enumerate filter float int isinstance len list map max min "
     "range reversed round set sorted sum tuple zip"
@@ -37,10 +42,12 @@ SAFE_BUILTIN_NAMES = (
 SAFE_BUILTINS: dict[str, Any] = {
     name: getattr(builtins, name) for name in SAFE_BUILTIN_NAMES
 }
+SAFE_BUILTINS["print"] = _discard_print
 
-# STRICTLY primitive voxel facade API — NO architectural macros!
+# STRICTLY primitive voxel & decorative-entity facade API — NO architectural macros!
 PRIMITIVE_WORLD_API = frozenset(
-    "set_block fill get_block bounds spawn max_blocks block_count allowed_materials".split()
+    "set_block fill get_block place_entity bounds spawn max_blocks block_count "
+    "max_entities entity_count entities allowed_materials".split()
 )
 
 SAFE_ATTRS = (
@@ -57,7 +64,7 @@ SAFE_ATTRS = (
 MATH_NAMES = frozenset(n for n in dir(math) if not n.startswith("_"))
 
 FORBIDDEN_NAMES = frozenset(
-    "print exec eval compile open getattr setattr delattr hasattr globals locals vars dir "
+    "exec eval compile open getattr setattr delattr hasattr globals locals vars dir "
     "type object super input breakpoint help exit quit __import__ format memoryview "
     "bytearray bytes".split()
 )
@@ -224,6 +231,18 @@ class PrimitiveWorldFacade:
         return self._world.block_count
 
     @property
+    def max_entities(self) -> int:
+        return self._world.max_entities
+
+    @property
+    def entity_count(self) -> int:
+        return self._world.entity_count
+
+    @property
+    def entities(self) -> tuple[dict[str, Any], ...]:
+        return self._world.entities
+
+    @property
     def allowed_materials(self) -> tuple[str, ...] | None:
         if self._world.allowed_materials is None:
             return None
@@ -247,6 +266,19 @@ class PrimitiveWorldFacade:
     def get_block(self, x: int, y: int, z: int) -> str:
         return self._world.get_block(x, y, z)
 
+    def place_entity(
+        self,
+        entity_type: str,
+        x: float,
+        y: float,
+        z: float,
+        facing: str = "north",
+        properties: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        return self._world.place_entity(
+            entity_type, x, y, z, facing=facing, properties=properties
+        )
+
 
 def _format_agent_error(exc: BaseException) -> str:
     """Format line-mapped traceback restricted to `agent_program.py` frames."""
@@ -264,8 +296,10 @@ def _sandbox_worker_main(
     bounds_dict: dict[str, int],
     spawn: tuple[int, int, int],
     max_blocks: int,
+    max_entities: int,
     allowed_materials: list[str] | None,
     initial_blocks: dict[tuple[int, int, int], str],
+    initial_entities: list[dict[str, Any]],
 ) -> None:
     """Isolated spawned worker entry point."""
     os.environ["PYTHONHASHSEED"] = "0"
@@ -278,11 +312,12 @@ def _sandbox_worker_main(
         world = VoxelWorld(
             bounds=BuildBounds(**bounds_dict),
             max_blocks=max_blocks,
+            max_entities=max_entities,
             spawn=spawn,
             allowed_materials=allowed_materials,
         )
-        if initial_blocks:
-            world.replace_blocks_atomic(initial_blocks)
+        if initial_blocks or initial_entities:
+            world.replace_blocks_atomic(initial_blocks, new_entities=initial_entities)
 
         facade = PrimitiveWorldFacade(world)
         ns: dict[str, Any] = {"__builtins__": SAFE_BUILTINS, "math": math}
@@ -298,6 +333,7 @@ def _sandbox_worker_main(
                 "static_check_ms": round(check_ms, 3),
                 "exec_ms": round(exec_ms, 3),
                 "blocks": dict(world.blocks),
+                "entities": world.to_state_entities(),
                 "ops_count": world.ops_count,
             }
         )
@@ -339,6 +375,7 @@ class ProgramRunResult:
     wall_ms: float = 0.0
     ops_count: int = 0
     total_blocks: int = 0
+    total_entities: int = 0
     error_kind: str | None = None
     error: str | None = None
 
@@ -373,11 +410,13 @@ def run_program_atomic(
             static_check_ms=round((time.perf_counter() - t_wall) * 1000.0, 3),
             wall_ms=round((time.perf_counter() - t_wall) * 1000.0, 3),
             total_blocks=world.block_count,
+            total_entities=world.entity_count,
             error_kind="sandbox_violation",
-            error=f"SandboxViolation: {exc}",
+            error=f"SandboxViolation: {exc}. Use def build(world), plain Python control flow, and the provided world primitives. Imports and external access are unavailable.",
         )
 
     initial_blocks = {} if reset_first else dict(world.blocks)
+    initial_entities = [] if reset_first else world.to_state_entities()
     allowed_list = (
         sorted(world.allowed_materials) if world.allowed_materials is not None else None
     )
@@ -392,17 +431,27 @@ def run_program_atomic(
             world.bounds.model_dump(),
             world.spawn,
             world.max_blocks,
+            world.max_entities,
             allowed_list,
             initial_blocks,
+            initial_entities,
         ),
         daemon=True,
     )
-    proc.start()
-    child_conn.close()
+    try:
+        proc.start()
+    except OSError as exc:
+        parent_conn.close()
+        raise RuntimeError("Could not start construction worker") from exc
+    finally:
+        child_conn.close()
 
     try:
         if parent_conn.poll(timeout_s):
-            payload = parent_conn.recv()
+            try:
+                payload = parent_conn.recv()
+            except EOFError as exc:
+                raise RuntimeError("Construction worker exited without a result") from exc
             proc.join(timeout=1.0)
         else:
             proc.kill()
@@ -413,20 +462,26 @@ def run_program_atomic(
                 static_check_ms=pre_check_ms,
                 wall_ms=round((time.perf_counter() - t_wall) * 1000.0, 3),
                 total_blocks=world.block_count,
+                total_entities=world.entity_count,
                 error_kind="timeout",
                 error=f"TimeoutError: program exceeded {timeout_s}s limit and was terminated (world rolled back).",
             )
     finally:
         parent_conn.close()
+        if proc.is_alive():
+            proc.kill()
+        proc.join(timeout=1.0)
 
     wall_ms = round((time.perf_counter() - t_wall) * 1000.0, 3)
 
     if not payload.get("ok"):
         kind = payload.get("error_kind", "runtime_error")
         world.violations["program_error_count"] += 1
+        if kind in ("out_of_bounds", "invalid_material", "invalid_entity", "budget_exceeded"):
+            world.violations["program_constraint_error_count"] += 1
         if kind == "out_of_bounds":
             world.violations["out_of_bounds_attempts"] += 1
-        elif kind == "invalid_material":
+        elif kind in ("invalid_material", "invalid_entity"):
             world.violations["invalid_material_attempts"] += 1
         elif kind == "budget_exceeded":
             world.violations["budget_exceeded_attempts"] += 1
@@ -435,12 +490,17 @@ def run_program_atomic(
             static_check_ms=pre_check_ms,
             wall_ms=wall_ms,
             total_blocks=world.block_count,
+            total_entities=world.entity_count,
             error_kind=kind,
             error=payload.get("error", "Unknown sandbox error"),
         )
 
     # Atomic commit into trusted parent world
-    world.replace_blocks_atomic(payload["blocks"], ops_delta=int(payload.get("ops_count", 0)))
+    world.replace_blocks_atomic(
+        payload["blocks"],
+        ops_delta=int(payload.get("ops_count", 0)),
+        new_entities=payload.get("entities"),
+    )
     return ProgramRunResult(
         ok=True,
         static_check_ms=float(payload.get("static_check_ms", pre_check_ms)),
@@ -448,4 +508,5 @@ def run_program_atomic(
         wall_ms=wall_ms,
         ops_count=int(payload.get("ops_count", 0)),
         total_blocks=world.block_count,
+        total_entities=world.entity_count,
     )

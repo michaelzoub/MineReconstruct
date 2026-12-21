@@ -1,0 +1,11 @@
+# Backend-independent training plan. This file is not a provider launch config.
+diagnostic_config = "diagnostics.toml"
+model = "Qwen/Qwen3.5-9B"
+algorithm = "GRPO"
+learning_rate = 1e-5
+temperature = 0.8
+freeze_vision_encoder = true
+max_steps = 5
+rollouts_per_task = 4
+checkpoint_every_steps = 1
+budget_usd = 7.50

@@ -1,7 +1,7 @@
 [project]
 name = "mine-reconstruct"
-version = "0.1.1"
-description = "Prime Intellect Verifiers v1 RL environment for reconstructing explorable 3D architectural interiors in Minecraft from visual references."
+version = "0.1.5"
+description = "MineReconstruct: 33 held-out 3D architectural interior reconstruction tasks in Minecraft from visual references, using minimal voxel primitives, sandboxed Python execution, deterministic BFS navigability checks, and multi-view multimodal judging."
 readme = "README.md"
 requires-python = ">=3.11"
 tags = [

@@ -1,0 +1,74 @@
+# Requires a deployed training-only environment with the evaluation renderer.
+mode = "rl"
+name = "minereconstruct-qwen35-9b-grpo"
+max_steps = 200
+seq_len = 32768
+
+[model]
+name = "Qwen/Qwen3.5-9B"
+
+[model.vlm]
+freeze_vision_encoder = true
+
+[deployment]
+num_train_gpus = 2
+num_infer_gpus = 1
+
+[trainer.model]
+compile = "None"
+fused_lm_head_token_chunk_size = 2048
+
+[trainer.optim]
+lr = 1e-5
+
+[ckpt]
+interval = 1
+keep_last = 5
+
+[orchestrator]
+batch_size = 16
+
+[orchestrator.train]
+group_size = 4
+
+[orchestrator.train.algo]
+type = "grpo"
+
+[orchestrator.train.sampling]
+temperature = 0.8
+max_completion_tokens = 24576
+
+[[orchestrator.train.source]]
+name = "mine-reconstruct-training-pilot"
+
+[orchestrator.train.source.curriculum.gates.nonconstant_reward]
+type = "advantage_range"
+
+[orchestrator.train.source.env.taskset]
+id = "kafka/mine-reconstruct-training-pilot@0.1.10"
+split = "train"
+num_samples = 21
+use_benchmark_bounds = true
+
+[orchestrator.train.source.env.taskset.task]
+judge_api_key_var = "PRIME_API_KEY"
+judge_model = "google/gemma-4-31b-it"
+reward_output_dir = "outputs/mine-reconstruct-training-pilot/rewards"
+
+[orchestrator.train.source.env.taskset.task.tools]
+sandbox_timeout_s = 3.0
+max_checkpoint_calls = 4
+enable_preview = false
+render_output_dir = "outputs/mine-reconstruct-training-pilot/checkpoint-renders"
+
+[orchestrator.train.source.env.agent]
+max_turns = 10
+max_turn_tokens = 24576
+
+[orchestrator.train.source.env.agent.sampling.chat_template_kwargs]
+enable_thinking = true
+
+[orchestrator.train.source.env.agent.runtime]
+type = "prime"
+
+[inference]

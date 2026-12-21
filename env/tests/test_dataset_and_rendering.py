@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -13,6 +14,7 @@ from mine_reconstruct import (
     MineReconstructTaskset,
     MineReconstructTasksetConfig,
     load_eval_dataset,
+    load_train_dataset,
 )
 
 ENV_DIR = Path(__file__).resolve().parent.parent
@@ -99,7 +101,7 @@ def test_agent_prompt_consistency_and_private_criteria_isolation() -> None:
     vf_tasks = list(taskset.load())
     assert len(vf_tasks) == 33
 
-    prompts = {t.data.prompt for t in vf_tasks}
+    prompts = {t.data.prompt_text for t in vf_tasks}
     sys_prompts = {t.data.system_prompt for t in vf_tasks}
     # Prompt wording MUST be 100% consistent across all 33 interiors
     assert len(prompts) == 1
@@ -115,6 +117,43 @@ def test_agent_prompt_consistency_and_private_criteria_isolation() -> None:
             assert char not in prompt_text
         for extra_p in item.verifier_private.additional_perspective_paths:
             assert extra_p.name not in prompt_text
+
+
+def test_train_manifest_and_taskset_exclude_held_out_references() -> None:
+    train_dir = ENV_DIR / "data" / "train"
+    manifest = json.loads((train_dir / "manifest.json").read_text())
+    eval_items = load_eval_dataset()
+    eval_ids = {item.task_id for item in eval_items}
+    eval_hashes = {
+        hashlib.sha256(path.read_bytes()).digest()
+        for item in eval_items
+        for path in (item.primary_image_path, *item.verifier_private.additional_perspective_paths)
+    }
+    train_items = load_train_dataset()
+    train_taskset = MineReconstructTaskset(MineReconstructTasksetConfig(split="train"))
+    train_tasks = list(train_taskset.load())
+    eval_task = next(MineReconstructTaskset(MineReconstructTasksetConfig()).load())
+    assert len(train_tasks) == len(train_items) == manifest["total_tasks"] > 0
+    assert manifest["total_images"] == sum(
+        1 + len(item.verifier_private.additional_perspective_paths) for item in train_items
+    )
+
+    for entry, item, task in zip(manifest["tasks"], train_items, train_tasks, strict=True):
+        assert item.split == "train" and not item.held_out_from_training
+        assert item.task_id == entry["task_id"] == task.data.id
+        assert item.task_id not in eval_ids
+        for path in (item.primary_image_path, *item.verifier_private.additional_perspective_paths):
+            assert hashlib.sha256(path.read_bytes()).digest() not in eval_hashes
+            with Image.open(path) as image:
+                assert (image.format, image.mode) == ("JPEG", "RGB")
+                assert max(image.size) >= 600
+                image.load()
+        assert task.config == eval_task.config
+        assert task.data.system_prompt == eval_task.data.system_prompt
+        assert task.data.prompt_text == eval_task.data.prompt_text
+        content = task.data.prompt[0].content
+        assert [part.type for part in content] == ["text", "image_url"]
+        assert content[1].image_url.url.startswith("data:image/jpeg;base64,")
 
 
 def test_rendering_modes_and_sample_artifacts() -> None:

@@ -86,8 +86,16 @@ async function renderBatch(browser, port, { schemUrl, schemId, overlayPackUrl, w
     if (msg.type() === "error") errors.push(msg.text());
   });
 
-  await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "load" });
-  await page.waitForFunction(() => typeof window.initEvalRenderer === "function", { timeout: 15000 });
+  page.on("requestfailed", (req) => errors.push(`Request failed: ${req.url()} (${req.failure()?.errorText})`));
+  page.on("response", (res) => {
+    if (res.status() >= 400) errors.push(`HTTP ${res.status()}: ${res.url()}`);
+  });
+  try {
+    await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "load" });
+    await page.waitForFunction(() => typeof window.initEvalRenderer === "function", undefined, { timeout: 15000 });
+  } catch (error) {
+    throw new Error(`Renderer page did not initialize: ${error.message}\n${errors.slice(0, 12).join("\n")}`);
+  }
 
   const t0 = performance.now();
   const initInfo = await page.evaluate(
@@ -138,7 +146,10 @@ async function main() {
   const browser = await chromium.launch({
     executablePath: CHROME_PATH,
     headless: true,
-    args: ["--use-gl=angle", "--use-angle=swiftshader-webgl", "--enable-webgl", "--ignore-gpu-blocklist"],
+    args: [
+      "--no-proxy-server", "--use-gl=angle", "--use-angle=swiftshader-webgl",
+      "--enable-unsafe-swiftshader", "--enable-webgl", "--ignore-gpu-blocklist",
+    ],
   });
   const browserLaunchMs = Number((performance.now() - tLaunch).toFixed(2));
 

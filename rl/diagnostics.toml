@@ -1,0 +1,45 @@
+# Run from env/ after provisioning a budget-enforcing inference gateway.
+# Both agent and judge deliberately point at that gateway.
+model = "Qwen/Qwen3.5-9B"
+num_rollouts = 4
+max_concurrent = 4
+output_dir = "outputs/qwen35-pilot"
+
+[client]
+type = "eval"
+base_url = "http://127.0.0.1:18959/v1"
+api_key_var = "MINERECONSTRUCT_PILOT_GATEWAY_KEY"
+
+[sampling]
+temperature = 0.8
+max_tokens = 24576
+
+[env.agent]
+max_turns = 10
+max_turn_tokens = 24576
+
+[env.taskset]
+id = "mine-reconstruct"
+split = "train"
+num_samples = 4
+task_ids = [
+  "japanese_easy_shirokanedai_tatami_room",
+  "mid_century_easy_maison_louis_carre_living_room",
+  "contemporary_easy_atelier_skylit_hall",
+  "contemporary_easy_charcoal_bedroom",
+]
+use_benchmark_bounds = true
+
+[env.taskset.task]
+fidelity_reward = true
+judge_api_key_var = "MINERECONSTRUCT_PILOT_GATEWAY_KEY"
+judge_base_url = "http://127.0.0.1:18959/v1"
+judge_model = "google/gemma-4-31b-it"
+reward_output_dir = "outputs/qwen35-pilot/rewards"
+max_tool_calls = 32
+
+[env.taskset.task.tools]
+sandbox_timeout_s = 3.0
+max_checkpoint_calls = 4
+enable_preview = false
+render_output_dir = "outputs/qwen35-pilot/checkpoints-rendered"
