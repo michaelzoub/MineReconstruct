@@ -1,0 +1,101 @@
+{
+  "model_id": "qwen/qwen3.5-9b",
+  "task_id": "japanese_hard_courtyard_interior",
+  "submitted_by_agent": true,
+  "reward_mode": "fidelity",
+  "hybrid_reward": {
+    "visual": 0.20833333333333331,
+    "scaffold": 1.0,
+    "reachable_coverage": 0.9718,
+    "valid_spawn": 1.0,
+    "submission": 1.0,
+    "usable_interior": 1.0,
+    "structure": 1.0,
+    "navigation": 0.98308,
+    "violations": 1,
+    "penalty": 0.02,
+    "navigation_gate": 1.0,
+    "scale": 1.0,
+    "total": 0.20382121666666664
+  },
+  "evaluation_failure": null,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 1883,
+    "max_blocks": 4259,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.9718,
+    "reachable_cells": 414,
+    "total_interior_cells": 426,
+    "inaccessible_component_count": 5
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 3.0,
+      "spatial_interpretation": 3.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 3.0,
+      "multi_view_coherence": 4.0
+    },
+    "unweighted_mean_1_to_10": 3.0,
+    "detected_failure_modes": [
+      "empty_box",
+      "heuristic_or_inaccurate_objects",
+      "missing_primary_elements",
+      "unfinished_interior"
+    ],
+    "strengths": [
+      "Basic color palette alignment (dark wood, green foliage)"
+    ],
+    "defects": [
+      "Lack of interior architectural detail",
+      "Use of generic Minecraft heuristics for all garden elements",
+      "Absence of shoji screens",
+      "Hollow shell construction",
+      "Incorrect roof geometry"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic wooden frame with a flat blue sky background, lacking the depth and architectural complexity of the reference's interior rooms."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals a hollow box structure with plain wooden walls and a ceiling, lacking the distinct room divisions and sliding doors of the reference."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows a bare corner of the wooden box with a blue line (water/glass) at the base, confirming the lack of interior architectural detail."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Displays a large, flat glass pane in a wooden wall, failing to replicate the shoji screen or mullioned window style."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Confirms a simple rectangular enclosure with a grass floor and a basic stone path; the 'rooms' are just empty wooden shells."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Shows the build is a shallow U-shaped shell with no actual interior rooms, ceilings, or structural depth beyond the outer walls."
+      }
+    ],
+    "rationale": "The candidate created a basic hollow wooden box that vaguely mimics the layout but fails on every architectural detail. It relies entirely on generic Minecraft heuristics (grass, stone, oak leaves) and lacks the specific Japanese architectural elements like shoji screens, engawa decks, and raked gravel. The 'interior' is an empty shell with no actual room design or furniture.",
+    "error": null
+  }
+}

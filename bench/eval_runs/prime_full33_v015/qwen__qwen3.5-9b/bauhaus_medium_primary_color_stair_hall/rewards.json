@@ -1,0 +1,100 @@
+{
+  "model_id": "qwen/qwen3.5-9b",
+  "task_id": "bauhaus_medium_primary_color_stair_hall",
+  "submitted_by_agent": true,
+  "reward_mode": "fidelity",
+  "hybrid_reward": {
+    "visual": 0.1875,
+    "scaffold": 1.0,
+    "reachable_coverage": 0.7169,
+    "valid_spawn": 1.0,
+    "submission": 1.0,
+    "usable_interior": 1.0,
+    "structure": 1.0,
+    "navigation": 0.83014,
+    "violations": 0,
+    "penalty": 0.0,
+    "navigation_gate": 1.0,
+    "scale": 1.0,
+    "total": 0.18431512500000002
+  },
+  "evaluation_failure": null,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 1935,
+    "max_blocks": 4160,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.7169,
+    "reachable_cells": 233,
+    "total_interior_cells": 325,
+    "inaccessible_component_count": 6
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 2.0,
+      "spatial_interpretation": 3.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 3.0,
+      "multi_view_coherence": 4.0
+    },
+    "unweighted_mean_1_to_10": 2.8,
+    "detected_failure_modes": [
+      "heuristic_or_inaccurate_objects",
+      "unfinished_interior",
+      "empty_box"
+    ],
+    "strengths": [
+      "Basic color palette (white, red, yellow, orange) attempted"
+    ],
+    "defects": [
+      "Staircase is a bulky dark brick mass instead of sleek white marble",
+      "Primary color accents are misplaced and lack geometric precision",
+      "Furniture reduced to basic colored cubes",
+      "Large areas of the interior are completely empty white walls",
+      "Inclusion of non-reference objects (bookshelves)"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a close-up of dark brick blocks and wooden fences; fails to capture the sleek marble staircase or the architectural scale of the reference."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals a room with white walls, a grey tiled floor, and a large mass of dark bricks. A wooden structure and orange block are visible in the background."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows a completely empty white corner with grey flooring, indicating a lack of architectural detail in large portions of the room."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows a bookshelf (not in reference) and a red stripe on the floor, but the walls remain bare."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Reveals a chaotic arrangement of blocks. The 'staircase' is a bulky mass of dark bricks, and the primary color blocks are misplaced or distorted."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the build is a basic box. The red vertical stripe is replaced by a black wall, and the staircase is a chunky, non-functional block mass."
+      }
+    ],
+    "rationale": "The candidate failed to capture the architectural essence of the reference. The sleek, modernist white atrium was replaced by a basic box with a bulky, dark brick mass where the staircase should be. Almost every specific furniture piece and architectural detail was either omitted or replaced by a low-effort heuristic substitute (e.g., orange cube for a sofa), and the iconic color-blocking is fundamentally incorrect.",
+    "error": null
+  }
+}

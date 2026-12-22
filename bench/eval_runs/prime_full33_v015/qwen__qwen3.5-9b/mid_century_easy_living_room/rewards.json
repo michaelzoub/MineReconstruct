@@ -1,0 +1,101 @@
+{
+  "model_id": "qwen/qwen3.5-9b",
+  "task_id": "mid_century_easy_living_room",
+  "submitted_by_agent": true,
+  "reward_mode": "fidelity",
+  "hybrid_reward": {
+    "visual": 0.22916666666666666,
+    "scaffold": 1.0,
+    "reachable_coverage": 0.5602,
+    "valid_spawn": 1.0,
+    "submission": 1.0,
+    "usable_interior": 1.0,
+    "structure": 1.0,
+    "navigation": 0.7361200000000001,
+    "violations": 4,
+    "penalty": 0.08,
+    "navigation_gate": 1.0,
+    "scale": 1.0,
+    "total": 0.20526986333333333
+  },
+  "evaluation_failure": null,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 1294,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 3,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 4,
+      "program_constraint_error_count": 3,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.5602,
+    "reachable_cells": 93,
+    "total_interior_cells": 166,
+    "inaccessible_component_count": 2
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 3.0,
+      "spatial_interpretation": 4.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 2.0,
+      "multi_view_coherence": 5.0
+    },
+    "unweighted_mean_1_to_10": 3.2,
+    "detected_failure_modes": [
+      "empty_box",
+      "heuristic_or_inaccurate_objects",
+      "missing_primary_elements",
+      "unfinished_interior"
+    ],
+    "strengths": [
+      "Basic spatial layout roughly follows the placement of the fireplace and rug"
+    ],
+    "defects": [
+      "Extreme lack of detail",
+      "Use of single-block placeholders for complex furniture",
+      "Missing window frames and glass",
+      "Incorrect material palette (beige instead of white, brown instead of slate)",
+      "No architectural detailing on walls or ceiling"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "A close-up texture shot of brown wood blocks; provides no architectural context."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Shows a beige block mass (fireplace), a red block (chair), and a grey floor patch (rug) in a room with a wood-plank ceiling and a blue void for a window."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "A flat white wall with a dark brown floor; completely devoid of detail."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Similar to view 2, showing the beige mass and red block from a different angle."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Reveals a very basic layout: a beige rectangle, a grey rectangle, a red block, and a checkered black/brown floor area."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the build is a simple box with a few primitive block shapes inside; lacks all architectural detailing and furniture modeling."
+      }
+    ],
+    "rationale": "The candidate provided a primitive 'block-out' of the room rather than a reconstruction. Almost every piece of furniture is either missing or represented by a single colored block (heuristic substitute), and the architectural elements like the window wall and fireplace lack any actual modeling or correct materiality. While the 3D consistency is maintained (it is a consistent empty box), the fidelity to the reference is extremely low.",
+    "error": null
+  }
+}

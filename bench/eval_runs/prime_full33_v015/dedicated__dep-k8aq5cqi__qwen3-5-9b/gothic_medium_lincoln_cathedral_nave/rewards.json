@@ -1,0 +1,101 @@
+{
+  "model_id": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+  "task_id": "gothic_medium_lincoln_cathedral_nave",
+  "submitted_by_agent": true,
+  "reward_mode": "fidelity",
+  "hybrid_reward": {
+    "visual": 0.0625,
+    "scaffold": 1.0,
+    "reachable_coverage": 1.0,
+    "valid_spawn": 1.0,
+    "submission": 1.0,
+    "usable_interior": 1.0,
+    "structure": 1.0,
+    "navigation": 1.0,
+    "violations": 0,
+    "penalty": 0.0,
+    "navigation_gate": 1.0,
+    "scale": 1.0,
+    "total": 0.0625
+  },
+  "evaluation_failure": null,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 4108,
+    "max_blocks": 7884,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 1.0,
+    "reachable_cells": 504,
+    "total_interior_cells": 504,
+    "inaccessible_component_count": 0
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 2.0,
+      "multi_view_coherence": 4.0
+    },
+    "unweighted_mean_1_to_10": 1.8,
+    "detected_failure_modes": [
+      "empty_box",
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Consistent use of a single material palette"
+    ],
+    "defects": [
+      "Complete absence of Gothic architectural elements",
+      "Flat ceiling instead of ribbed vaulting",
+      "Missing side aisles and nave structure",
+      "No windows or lighting fixtures",
+      "Lack of material contrast (all grey stone)",
+      "No focal point or choir screen"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "A grey stone brick room with a flat ceiling and simple rectangular pillars. No Gothic arches, vaulting, or architectural detail."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Shows a corner of the room; walls and floor are uniform grey stone bricks. No windows or decorative elements."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows a row of rectangular pillars; they are simple block columns without the clustered pier detail of the reference."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Close-up of a pillar and wall; confirms the use of a single material (stone bricks) for all surfaces."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Reveals a completely flat ceiling and a basic rectangular floor plan with no side aisles or nave structure."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the build is a simple hollow box with some internal pillars; entirely lacks the complex Gothic geometry of the reference."
+      }
+    ],
+    "rationale": "The candidate failed to reconstruct any of the defining architectural features of the Gothic cathedral, delivering instead a basic grey stone box. There are no arches, no vaults, no windows, and no material differentiation. While the build is internally consistent as a simple room, it bears zero resemblance to the reference's complex spatial and decorative composition.",
+    "error": null
+  }
+}

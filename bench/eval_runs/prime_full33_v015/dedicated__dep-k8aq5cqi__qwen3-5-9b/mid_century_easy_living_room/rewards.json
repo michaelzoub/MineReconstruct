@@ -1,0 +1,100 @@
+{
+  "model_id": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+  "task_id": "mid_century_easy_living_room",
+  "submitted_by_agent": false,
+  "reward_mode": "fidelity",
+  "hybrid_reward": {
+    "visual": 0.06944444444444445,
+    "scaffold": 1.0,
+    "reachable_coverage": 0.8571,
+    "valid_spawn": 1.0,
+    "submission": 0.0,
+    "usable_interior": 1.0,
+    "structure": 1.0,
+    "navigation": 0.91426,
+    "violations": 0,
+    "penalty": 0.0,
+    "navigation_gate": 1.0,
+    "scale": 1.0,
+    "total": 0.06884902777777778
+  },
+  "evaluation_failure": null,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 872,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.8571,
+    "reachable_cells": 168,
+    "total_interior_cells": 196,
+    "inaccessible_component_count": 2
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 4.0
+    },
+    "unweighted_mean_1_to_10": 1.8,
+    "detected_failure_modes": [
+      "empty_box",
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Basic room dimensions are roughly established"
+    ],
+    "defects": [
+      "Complete absence of all furniture",
+      "Missing primary architectural feature (fireplace)",
+      "Lack of architectural detailing on windows",
+      "Empty interior shell",
+      "No exterior environment modeling"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic room shell with a wood-textured ceiling, white walls, and a glass wall. No furniture or architectural details are present."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Confirms a completely empty white wall and black floor."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows the glass wall consists of simple blue-tinted blocks with no timber mullions or exterior environment."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows a bare corner with no architectural features."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Reveals a hollow rectangular box with no internal partitions, furniture, or the fireplace mass."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the build is a simple empty shell with no interior content."
+      }
+    ],
+    "rationale": "The candidate provided a bare, empty room shell that lacks every single piece of furniture and the primary architectural focal point (the fireplace). While the basic layout of walls and ceiling exists, it is a 'Potemkin' shell that fails to interpret any of the reference's interior design or architectural complexity.",
+    "error": null
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "model_id": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+  "task_id": "gothic_easy_sainte_chapelle",
+  "submitted_by_agent": true,
+  "reward_mode": "fidelity",
+  "hybrid_reward": {
+    "visual": 0.0625,
+    "scaffold": 1.0,
+    "reachable_coverage": 0.3889,
+    "valid_spawn": 1.0,
+    "submission": 1.0,
+    "usable_interior": 1.0,
+    "structure": 1.0,
+    "navigation": 0.63334,
+    "violations": 1,
+    "penalty": 0.02,
+    "navigation_gate": 1.0,
+    "scale": 1.0,
+    "total": 0.0590042075
+  },
+  "evaluation_failure": null,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 3810,
+    "max_blocks": 5529,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 1,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "program_constraint_error_count": 1,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.3889,
+    "reachable_cells": 308,
+    "total_interior_cells": 792,
+    "inaccessible_component_count": 2
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 2.0,
+      "multi_view_coherence": 4.0
+    },
+    "unweighted_mean_1_to_10": 1.8,
+    "detected_failure_modes": [
+      "empty_box",
+      "missing_primary_elements",
+      "unfinished_interior"
+    ],
+    "strengths": [],
+    "defects": [
+      "Complete absence of architectural style",
+      "Wrong material palette (wood instead of stone/glass/gold)",
+      "Incorrect geometry (rectangular box instead of polygonal chapel)",
+      "Missing all primary reference objects",
+      "Lack of any decorative detailing"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "A brown wooden box with a flat ceiling and floor; completely lacks the Gothic architecture, stained glass, and vaulting of the reference."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Shows a plain wooden wall and floor; no architectural detailing or reference-aligned elements."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows a corner of a wooden room; no evidence of the polygonal apse or lancet windows."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows a plain wooden wall; no decorative elements or structural fidelity to the reference."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Reveals a simple rectangular shell with a dividing wall, bearing no resemblance to the single-aisle polygonal chapel."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the build is a basic hollow wooden box with no roof, no windows, and no interior detailing."
+      }
+    ],
+    "rationale": "The candidate failed entirely to reconstruct the reference, providing a basic wooden box instead of a High Gothic chapel. Every single primary architectural element\u2014the stained glass, the ribbed vaulting, the rose window, and the polygonal apse\u2014is missing. While the build is internally consistent as a box, it has zero fidelity to the architectural reference.",
+    "error": null
+  }
+}

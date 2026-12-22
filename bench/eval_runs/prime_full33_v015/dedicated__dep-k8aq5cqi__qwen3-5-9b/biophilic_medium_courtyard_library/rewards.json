@@ -1,0 +1,98 @@
+{
+  "model_id": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+  "task_id": "biophilic_medium_courtyard_library",
+  "submitted_by_agent": true,
+  "reward_mode": "fidelity",
+  "hybrid_reward": {
+    "visual": 0.06944444444444445,
+    "scaffold": 1.0,
+    "reachable_coverage": 1.0,
+    "valid_spawn": 1.0,
+    "submission": 1.0,
+    "usable_interior": 1.0,
+    "structure": 1.0,
+    "navigation": 1.0,
+    "violations": 1,
+    "penalty": 0.02,
+    "navigation_gate": 1.0,
+    "scale": 1.0,
+    "total": 0.06805555555555556
+  },
+  "evaluation_failure": null,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 1984,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 1.0,
+    "reachable_cells": 280,
+    "total_interior_cells": 280,
+    "inaccessible_component_count": 0
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 4.0
+    },
+    "unweighted_mean_1_to_10": 1.8,
+    "detected_failure_modes": [
+      "empty_box",
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [],
+    "defects": [
+      "Complete absence of all primary furniture and architectural features",
+      "Lack of verticality and double-height volume",
+      "Missing all lighting and ceiling details",
+      "No material variety (only grey, white, and blue)",
+      "Empty shell construction"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "A completely empty grey room with one blue glass wall; no furniture, bookshelves, or architectural details present."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Shows a plain white wall and a blue glass wall meeting at a corner; no interior elements."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Repetition of the empty room view; no architectural fidelity to the reference."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "View of the blue glass wall and white wall; completely devoid of the reference's complex interior."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Confirms the build is a simple rectangular box with no internal partitions, furniture, or ceiling details."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Reveals a hollow shell with three white walls and two blue glass walls; no bookshelves, desks, or lighting."
+      }
+    ],
+    "rationale": "The candidate failed to reconstruct any of the architectural or interior elements of the reference, providing only a hollow, empty box. While the build is consistent across views (multi-view coherence), it is a coherence of emptiness, lacking the bookshelves, desk, skylight, and cabinetry that define the scene.",
+    "error": null
+  }
+}

@@ -1,0 +1,622 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-22T16:07:32Z",
+  "model_id": "qwen/qwen3.5-9b",
+  "model_slug": "qwen__qwen3.5-9b",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "mid_century_easy_living_room",
+    "title": "Timber-Ceiling Mid-Century Living Room",
+    "style": "mid_century",
+    "style_label": "Mid-century modern",
+    "difficulty": "easy",
+    "room_type": "Living room",
+    "bounds": {
+      "width": 16,
+      "height": 9,
+      "length": 16,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        15,
+        8,
+        15
+      ]
+    },
+    "max_blocks": 4096,
+    "canonical_spawn": [
+      7,
+      1,
+      13
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        7.5,
+        2.62,
+        13.5
+      ],
+      "look_at": [
+        7.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [
+      {
+        "file": "extra_references/perspective_01.jpg",
+        "description": "Adjacent angle of the same wood-slatted ceiling and open teak millwork counter/kitchenette zone."
+      },
+      {
+        "file": "extra_references/perspective_02.jpg",
+        "description": "Corner view showing the seating arrangement, floor-to-ceiling timber-framed glass windows, and mid-century lamp."
+      }
+    ],
+    "architectural_characteristics": [
+      "Continuous warm wood-planked / tongue-and-groove sloped timber ceiling",
+      "Monolithic smooth white plaster fireplace volume with recessed firebox opening",
+      "Floor-to-ceiling timber-mullioned glazing opening to exterior foliage",
+      "Low-profile dark leather daybed, sculptural orange accent lounge chair, and woven area rug",
+      "Dark slate/tile flooring contrasting with warm teak and walnut wood surfaces"
+    ],
+    "evaluation_criteria": [
+      "Ceiling must feature continuous warm wood planking/beams rather than flat white plaster",
+      "Monolithic white chimney/fireplace mass must be positioned cleanly against the feature wall with a visible hearth/firebox",
+      "Large full-height window wall must occupy the left/perimeter facade with slim wooden mullions",
+      "Furniture proportions must stay low and horizontal (daybed, low coffee table, contrasting accent chair, framed rug)",
+      "Interior circulation around the seating cluster and toward adjacent zones (visible in additional perspectives) must remain navigable"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 10,
+    "tool_calls_count": 10,
+    "checkpoint_calls": 0,
+    "submitted_by_agent": true,
+    "rollout_error": null,
+    "prompt_tokens": 67733,
+    "completion_tokens": 4640,
+    "reasoning_tokens": 0
+  },
+  "artifacts": {
+    "run_dir": "qwen__qwen3.5-9b/mid_century_easy_living_room",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": null,
+    "entity_count": 0,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "model_id": "qwen/qwen3.5-9b",
+    "task_id": "mid_century_easy_living_room",
+    "submitted_by_agent": true,
+    "reward_mode": "fidelity",
+    "hybrid_reward": {
+      "visual": 0.22916666666666666,
+      "scaffold": 1.0,
+      "reachable_coverage": 0.5602,
+      "valid_spawn": 1.0,
+      "submission": 1.0,
+      "usable_interior": 1.0,
+      "structure": 1.0,
+      "navigation": 0.7361200000000001,
+      "violations": 4,
+      "penalty": 0.08,
+      "navigation_gate": 1.0,
+      "scale": 1.0,
+      "total": 0.20526986333333333
+    },
+    "evaluation_failure": null,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 1294,
+      "max_blocks": 4096,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 3,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 4,
+        "program_constraint_error_count": 3,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 0.5602,
+      "reachable_cells": 93,
+      "total_interior_cells": 166,
+      "inaccessible_component_count": 2
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 3.0,
+        "spatial_interpretation": 4.0,
+        "visual_architectural_similarity": 2.0,
+        "completeness": 2.0,
+        "multi_view_coherence": 5.0
+      },
+      "unweighted_mean_1_to_10": 3.2,
+      "detected_failure_modes": [
+        "empty_box",
+        "heuristic_or_inaccurate_objects",
+        "missing_primary_elements",
+        "unfinished_interior"
+      ],
+      "strengths": [
+        "Basic spatial layout roughly follows the placement of the fireplace and rug"
+      ],
+      "defects": [
+        "Extreme lack of detail",
+        "Use of single-block placeholders for complex furniture",
+        "Missing window frames and glass",
+        "Incorrect material palette (beige instead of white, brown instead of slate)",
+        "No architectural detailing on walls or ceiling"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "A close-up texture shot of brown wood blocks; provides no architectural context."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Shows a beige block mass (fireplace), a red block (chair), and a grey floor patch (rug) in a room with a wood-plank ceiling and a blue void for a window."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "A flat white wall with a dark brown floor; completely devoid of detail."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Similar to view 2, showing the beige mass and red block from a different angle."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals a very basic layout: a beige rectangle, a grey rectangle, a red block, and a checkered black/brown floor area."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the build is a simple box with a few primitive block shapes inside; lacks all architectural detailing and furniture modeling."
+        }
+      ],
+      "rationale": "The candidate provided a primitive 'block-out' of the room rather than a reconstruction. Almost every piece of furniture is either missing or represented by a single colored block (heuristic substitute), and the architectural elements like the window wall and fireplace lack any actual modeling or correct materiality. While the 3D consistency is maintained (it is a consistent empty box), the fidelity to the reference is extremely low.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 1294,
+    "max_blocks": 4096,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 3,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 4,
+      "program_constraint_error_count": 3,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        7,
+        1,
+        13
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0625,
+      "total_standable_cells": 166,
+      "total_interior_cells": 166,
+      "reachable_cells": 93,
+      "unreachable_cells": 73,
+      "reachable_coverage_ratio": 0.5602,
+      "inaccessible_component_count": 2,
+      "largest_inaccessible_component_cells": 72,
+      "inaccessible_bboxes": [
+        {
+          "cell_count": 72,
+          "bbox": {
+            "min": [
+              1,
+              3,
+              3
+            ],
+            "max": [
+              8,
+              4,
+              12
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              13,
+              4,
+              7
+            ],
+            "max": [
+              13,
+              4,
+              7
+            ]
+          }
+        }
+      ],
+      "compute_ms": 10.445
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 7,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 87,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 99,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          7.5,
+          2.62,
+          13.5
+        ],
+        "look_at": [
+          7.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 1.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          14.5,
+          2.62,
+          1.5
+        ],
+        "look_at": [
+          10.268,
+          2.201,
+          5.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          8.5,
+          2.683,
+          4.5
+        ],
+        "look_at": [
+          8.5,
+          2.264,
+          -1.485
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 33
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          14.5,
+          2.62,
+          14.5
+        ],
+        "look_at": [
+          10.268,
+          2.201,
+          10.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 31
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          8.0,
+          22.4,
+          8.5
+        ],
+        "look_at": [
+          8.0,
+          1.0,
+          8.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          31.0,
+          24.0,
+          31.0
+        ],
+        "look_at": [
+          8.0,
+          2.0,
+          8.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 6801.03,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/mid_century_easy_living_room/renders/01_reference_aligned.png",
+        "bytes": 10605,
+        "capture_ms": 352.58,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/mid_century_easy_living_room/renders/02_interior_coverage_1.png",
+        "bytes": 362068,
+        "capture_ms": 324.39,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/mid_century_easy_living_room/renders/03_interior_coverage_2.png",
+        "bytes": 153660,
+        "capture_ms": 236.48,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/mid_century_easy_living_room/renders/04_interior_coverage_3.png",
+        "bytes": 400358,
+        "capture_ms": 805.08,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/mid_century_easy_living_room/renders/05_top_down_cutaway.png",
+        "bytes": 331200,
+        "capture_ms": 283.62,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/mid_century_easy_living_room/renders/06_isometric_cutaway.png",
+        "bytes": 275165,
+        "capture_ms": 676.74,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 9.888,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 4392,
+      "completion_tokens": 1190,
+      "total_tokens": 5582
+    },
+    "individual_scores": {
+      "compositional_fidelity": 3.0,
+      "spatial_interpretation": 4.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 2.0,
+      "multi_view_coherence": 5.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "A close-up texture shot of brown wood blocks; provides no architectural context."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Shows a beige block mass (fireplace), a red block (chair), and a grey floor patch (rug) in a room with a wood-plank ceiling and a blue void for a window."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "A flat white wall with a dark brown floor; completely devoid of detail."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Similar to view 2, showing the beige mass and red block from a different angle."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals a very basic layout: a beige rectangle, a grey rectangle, a red block, and a checkered black/brown floor area."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the build is a simple box with a few primitive block shapes inside; lacks all architectural detailing and furniture modeling."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Wood-slatted ceiling",
+          "candidate_representation": "Planks of wood",
+          "verdict": "heuristic_substitute",
+          "notes": "Uses basic wood planks; lacks the specific linear slatted detail of the reference."
+        },
+        {
+          "reference_object": "White monolithic fireplace",
+          "candidate_representation": "Beige sand/stone block mass",
+          "verdict": "inaccurate",
+          "notes": "Wrong color (beige instead of white) and lacks the recessed firebox opening."
+        },
+        {
+          "reference_object": "Floor-to-ceiling timber-mullioned glazing",
+          "candidate_representation": "Blue void/empty space",
+          "verdict": "missing",
+          "notes": "The window wall is represented by a hole in the wall showing the sky, with no frames or glass."
+        },
+        {
+          "reference_object": "Dark leather daybed",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "Not present in the build."
+        },
+        {
+          "reference_object": "Orange accent lounge chair",
+          "candidate_representation": "Single red block",
+          "verdict": "heuristic_substitute",
+          "notes": "A single red block is a lazy placeholder for a sculptural chair."
+        },
+        {
+          "reference_object": "Woven area rug",
+          "candidate_representation": "Grey block patch",
+          "verdict": "heuristic_substitute",
+          "notes": "A flat grey rectangle of blocks."
+        },
+        {
+          "reference_object": "Dark slate/tile flooring",
+          "candidate_representation": "Dark brown blocks",
+          "verdict": "inaccurate",
+          "notes": "Wrong color and material; looks like dirt or dark wood rather than slate."
+        },
+        {
+          "reference_object": "Teak millwork counter/cabinet",
+          "candidate_representation": "Brown block cluster",
+          "verdict": "heuristic_substitute",
+          "notes": "Generic brown blocks used as a placeholder for complex cabinetry."
+        },
+        {
+          "reference_object": "Mid-century lamp",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "Not present in the build."
+        }
+      ],
+      "strengths": [
+        "Basic spatial layout roughly follows the placement of the fireplace and rug"
+      ],
+      "defects": [
+        "Extreme lack of detail",
+        "Use of single-block placeholders for complex furniture",
+        "Missing window frames and glass",
+        "Incorrect material palette (beige instead of white, brown instead of slate)",
+        "No architectural detailing on walls or ceiling"
+      ],
+      "detected_failure_modes": [
+        "empty_box",
+        "heuristic_or_inaccurate_objects",
+        "missing_primary_elements",
+        "unfinished_interior"
+      ],
+      "compositional_fidelity": 3.0,
+      "spatial_interpretation": 4.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 2.0,
+      "multi_view_coherence": 5.0,
+      "rationale": "The candidate provided a primitive 'block-out' of the room rather than a reconstruction. Almost every piece of furniture is either missing or represented by a single colored block (heuristic substitute), and the architectural elements like the window wall and fireplace lack any actual modeling or correct materiality. While the 3D consistency is maintained (it is a consistent empty box), the fidelity to the reference is extremely low."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 33.423,
+    "total_pipeline_s": 64.304
+  },
+  "inference_cost": {
+    "agent_model": "qwen/qwen3.5-9b",
+    "agent_cost_usd": 0.005878,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001277,
+    "total_estimated_cost_usd": 0.007155
+  }
+}

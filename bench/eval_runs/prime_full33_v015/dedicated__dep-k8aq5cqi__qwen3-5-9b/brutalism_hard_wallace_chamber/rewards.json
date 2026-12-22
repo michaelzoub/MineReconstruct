@@ -1,0 +1,98 @@
+{
+  "model_id": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+  "task_id": "brutalism_hard_wallace_chamber",
+  "submitted_by_agent": false,
+  "reward_mode": "fidelity",
+  "hybrid_reward": {
+    "visual": 0.09027777777777778,
+    "scaffold": 1.0,
+    "reachable_coverage": 0.4737,
+    "valid_spawn": 1.0,
+    "submission": 0.0,
+    "usable_interior": 1.0,
+    "structure": 1.0,
+    "navigation": 0.68422,
+    "violations": 0,
+    "penalty": 0.0,
+    "navigation_gate": 1.0,
+    "scale": 1.0,
+    "total": 0.0874269861111111
+  },
+  "evaluation_failure": null,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 2056,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.4737,
+    "reachable_cells": 324,
+    "total_interior_cells": 684,
+    "inaccessible_component_count": 1
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 2.0,
+      "multi_view_coherence": 4.0
+    },
+    "unweighted_mean_1_to_10": 2.0,
+    "detected_failure_modes": [
+      "empty_box",
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [],
+    "defects": [
+      "Complete absence of all furniture",
+      "Incorrect material palette (brown brick instead of concrete)",
+      "Lack of architectural detailing (no recessed joints or plinths)",
+      "Failure to capture the lighting atmosphere",
+      "Empty shell construction"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "A brown brick room with a white floor and a single light-blue block in the ceiling. Completely devoid of furniture or architectural detailing."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Shows a corner of the brown brick room; the ceiling consists of a grid of brown blocks with gaps and a single light-blue block."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Duplicate view of the corner, confirming the lack of any interior elements or wall detailing."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Close-up of a corner showing plain brown brick walls and a plain white floor."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Reveals a simple hollow square box with no internal geometry, furniture, or plinths."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the build is a basic empty shell with no architectural fidelity to the reference."
+      }
+    ],
+    "rationale": "The candidate failed on every architectural and interior metric, delivering a basic empty brown brick box. Every single primary object from the reference\u2014the desk, chairs, rug, and plinths\u2014is missing, and the material choice is entirely incorrect. While the build is coherent as a box across views, it possesses zero fidelity to the reference design.",
+    "error": null
+  }
+}

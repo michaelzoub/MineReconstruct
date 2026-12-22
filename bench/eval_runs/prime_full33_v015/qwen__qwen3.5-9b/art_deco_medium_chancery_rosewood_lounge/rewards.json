@@ -1,0 +1,100 @@
+{
+  "model_id": "qwen/qwen3.5-9b",
+  "task_id": "art_deco_medium_chancery_rosewood_lounge",
+  "submitted_by_agent": false,
+  "reward_mode": "fidelity",
+  "hybrid_reward": {
+    "visual": 0.11458333333333333,
+    "scaffold": 1.0,
+    "reachable_coverage": 0.9012,
+    "valid_spawn": 1.0,
+    "submission": 0.0,
+    "usable_interior": 1.0,
+    "structure": 1.0,
+    "navigation": 0.94072,
+    "violations": 1,
+    "penalty": 0.02,
+    "navigation_gate": 1.0,
+    "scale": 1.0,
+    "total": 0.11162600166666667
+  },
+  "evaluation_failure": null,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 3119,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 1,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "program_constraint_error_count": 1,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.9012,
+    "reachable_cells": 365,
+    "total_interior_cells": 405,
+    "inaccessible_component_count": 4
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 1.5,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 1.5,
+      "completeness": 2.0,
+      "multi_view_coherence": 4.0
+    },
+    "unweighted_mean_1_to_10": 2.2,
+    "detected_failure_modes": [
+      "empty_box",
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Basic color palette (dark wood, grey, white) is vaguely aligned"
+    ],
+    "defects": [
+      "Complete absence of furniture",
+      "Lack of architectural detailing (no fluting, no coffering)",
+      "Missing primary structural elements (screen wall, bar back)",
+      "Generic blocky representations of complex forms",
+      "Empty interior shell"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a sparse room with a dark wood ceiling, grey tiled floor with white accents, and several floating glass barriers and random blocks."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals a flat dark wood wall with simple holes for windows and a lack of any architectural detailing or fluting."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows a brown blocky counter with a glass railing on top, lacking the curved form and brass trim of the reference bar."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Displays a floating white cube and a lack of any furniture or lighting fixtures."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Confirms a basic rectangular room with a few scattered blocks and glass fences; no lounge seating or complex floor patterns."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Shows the build is essentially an empty box with a few disconnected clusters of blocks and glass, missing almost all reference elements."
+      }
+    ],
+    "rationale": "The candidate failed to reconstruct almost every significant architectural and interior element of the reference. It provided a hollow box with a flat ceiling and floor, omitting all furniture, the complex ceiling geometry, the fluted wall textures, and the specific bar and screen wall features. While the views are coherent with each other, they coherently describe a nearly empty room that bears almost no resemblance to the reference interior.",
+    "error": null
+  }
+}

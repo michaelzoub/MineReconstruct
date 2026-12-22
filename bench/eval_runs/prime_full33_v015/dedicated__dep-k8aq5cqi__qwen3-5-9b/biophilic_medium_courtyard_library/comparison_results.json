@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "comparison_sheet": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/biophilic_medium_courtyard_library/comparison_eval_vs_showcase.png",
+  "evaluation_dir": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/biophilic_medium_courtyard_library/comparison_evaluation",
+  "showcase_dir": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/biophilic_medium_courtyard_library/comparison_showcase",
+  "showcase_available": false,
+  "compose_only": false,
+  "evaluation_captures": [
+    {
+      "name": "01_reference_aligned",
+      "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/biophilic_medium_courtyard_library/comparison_evaluation/01_reference_aligned.png",
+      "bytes": 329583,
+      "capture_ms": 299.11,
+      "role": "reference_aligned"
+    },
+    {
+      "name": "02_interior_coverage_1",
+      "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/biophilic_medium_courtyard_library/comparison_evaluation/02_interior_coverage_1.png",
+      "bytes": 364647,
+      "capture_ms": 300.6,
+      "role": "interior_coverage"
+    },
+    {
+      "name": "03_interior_coverage_2",
+      "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/biophilic_medium_courtyard_library/comparison_evaluation/03_interior_coverage_2.png",
+      "bytes": 315734,
+      "capture_ms": 309.92,
+      "role": "interior_coverage"
+    }
+  ],
+  "errors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

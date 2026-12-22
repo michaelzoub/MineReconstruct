@@ -1,0 +1,962 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-22T16:12:20Z",
+  "model_id": "qwen/qwen3.5-9b",
+  "model_slug": "qwen__qwen3.5-9b",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "classical_hard_louvre_gallery",
+    "title": "Mus\u00e9e du Louvre \u2014 Grande Galerie Section (Paris)",
+    "style": "classical",
+    "style_label": "Classical / Beaux-Arts",
+    "difficulty": "hard",
+    "room_type": "Grand museum gallery",
+    "bounds": {
+      "width": 20,
+      "height": 14,
+      "length": 28,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        19,
+        13,
+        27
+      ]
+    },
+    "max_blocks": 6272,
+    "canonical_spawn": [
+      9,
+      1,
+      25
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        9.5,
+        2.62,
+        25.5
+      ],
+      "look_at": [
+        9.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [
+      {
+        "file": "extra_references/perspective_01.jpg",
+        "description": "Tall architectural perspective emphasizing the full height of the arched gridded skylight vault, paired marbled columns with gilded capitals, and herringbone parquet axis."
+      },
+      {
+        "file": "extra_references/perspective_02.jpg",
+        "description": "Alternate bay along the Grande Galerie highlighting the warm marble column plinths, stone arch soffits, central sculptural benches, and rhythmic painting walls."
+      }
+    ],
+    "architectural_characteristics": [
+      "Monumental Beaux-Arts / Classical barrel-vaulted painting gallery divided into rhythmic bays by paired veined marble columns with gilded Corinthian capitals on warm stone pedestals",
+      "Continuous gridded arched glass skylight crowning the coffered stone barrel vault with gilded cornice moldings",
+      "Warm matte-grey paneled exhibition walls above a brown veined marble dado/baseboard, densely hung with framed Renaissance paintings and classical niches",
+      "Banded chevron/herringbone oak parquet flooring featuring a lighter central walkway runner",
+      "Centered deep-burgundy tufted circular banquette seating anchoring the grand axial promenade"
+    ],
+    "evaluation_criteria": [
+      "Must construct a monumental multi-bay axial gallery divided by paired freestanding light-marble columns with gold capital accents resting on square stone plinths",
+      "Ceiling must feature a true arched barrel vault incorporating gridded glazed skylight bays separated by stone transverse arches",
+      "Side walls must contrast matte-grey painting surfaces with a darker veined stone baseboard, classical wall pilasters/niches, and evenly arranged framed paintings",
+      "Floor must express warm wood parquetry with a distinct lighter central axial band and a centered crimson/burgundy circular museum banquette",
+      "Full length of the gallery promenade must remain wide, symmetrical, and cleanly navigable across all perspectives"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 10,
+    "tool_calls_count": 10,
+    "checkpoint_calls": 0,
+    "submitted_by_agent": true,
+    "rollout_error": null,
+    "prompt_tokens": 68957,
+    "completion_tokens": 5733,
+    "reasoning_tokens": 0
+  },
+  "artifacts": {
+    "run_dir": "qwen__qwen3.5-9b/classical_hard_louvre_gallery",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": null,
+    "entity_count": 0,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "model_id": "qwen/qwen3.5-9b",
+    "task_id": "classical_hard_louvre_gallery",
+    "submitted_by_agent": true,
+    "reward_mode": "fidelity",
+    "hybrid_reward": {
+      "visual": 0.0625,
+      "scaffold": 1.0,
+      "reachable_coverage": 0.7051,
+      "valid_spawn": 1.0,
+      "submission": 1.0,
+      "usable_interior": 1.0,
+      "structure": 1.0,
+      "navigation": 0.8230599999999999,
+      "violations": 0,
+      "penalty": 0.0,
+      "navigation_gate": 1.0,
+      "scale": 1.0,
+      "total": 0.061394125
+    },
+    "evaluation_failure": null,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 5002,
+      "max_blocks": 6272,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 0,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 0,
+        "program_constraint_error_count": 0,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 0.7051,
+      "reachable_cells": 361,
+      "total_interior_cells": 512,
+      "inaccessible_component_count": 26
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 1.0,
+        "spatial_interpretation": 1.0,
+        "visual_architectural_similarity": 1.0,
+        "completeness": 2.0,
+        "multi_view_coherence": 4.0
+      },
+      "unweighted_mean_1_to_10": 1.8,
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects",
+        "unfinished_interior"
+      ],
+      "strengths": [],
+      "defects": [
+        "Complete lack of architectural style",
+        "No vaulted ceiling",
+        "No paintings or gallery elements",
+        "Chaotic, cluttered floor plan",
+        "Incorrect material palette",
+        "Lack of axial symmetry"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a cluttered interior with random blocks and pillars; lacks the grand axial promenade, barrel vault, and painting gallery structure."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals a chaotic arrangement of stone blocks and wooden fences; no architectural coherence with the reference's classical style."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows a flat grey ceiling and mismatched block colors on the floor; completely missing the vaulted skylight."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Close-up of mismatched stone and colored wool/concrete on the floor; no evidence of parquet or gallery walls."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals a grid of random pillars and blocks filling the space, completely obstructing the open promenade of the reference."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the build is a dense, cluttered box of random blocks rather than a structured architectural gallery."
+        }
+      ],
+      "rationale": "The candidate failed entirely to reconstruct the reference. Instead of a monumental Beaux-Arts gallery, it produced a cluttered room of random blocks and fences. Every primary architectural element\u2014the vault, the columns, the paintings, and the parquet\u2014is either missing or replaced by a low-effort heuristic substitute.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 5002,
+    "max_blocks": 6272,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        9,
+        1,
+        25
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 512,
+      "total_interior_cells": 512,
+      "reachable_cells": 361,
+      "unreachable_cells": 151,
+      "reachable_coverage_ratio": 0.7051,
+      "inaccessible_component_count": 26,
+      "largest_inaccessible_component_cells": 73,
+      "inaccessible_bboxes": [
+        {
+          "cell_count": 73,
+          "bbox": {
+            "min": [
+              1,
+              10,
+              0
+            ],
+            "max": [
+              3,
+              11,
+              27
+            ]
+          }
+        },
+        {
+          "cell_count": 28,
+          "bbox": {
+            "min": [
+              19,
+              10,
+              0
+            ],
+            "max": [
+              19,
+              10,
+              27
+            ]
+          }
+        },
+        {
+          "cell_count": 12,
+          "bbox": {
+            "min": [
+              5,
+              1,
+              13
+            ],
+            "max": [
+              8,
+              2,
+              16
+            ]
+          }
+        },
+        {
+          "cell_count": 3,
+          "bbox": {
+            "min": [
+              16,
+              11,
+              1
+            ],
+            "max": [
+              16,
+              11,
+              3
+            ]
+          }
+        },
+        {
+          "cell_count": 3,
+          "bbox": {
+            "min": [
+              16,
+              11,
+              5
+            ],
+            "max": [
+              16,
+              11,
+              7
+            ]
+          }
+        },
+        {
+          "cell_count": 3,
+          "bbox": {
+            "min": [
+              16,
+              11,
+              9
+            ],
+            "max": [
+              16,
+              11,
+              11
+            ]
+          }
+        },
+        {
+          "cell_count": 3,
+          "bbox": {
+            "min": [
+              16,
+              11,
+              13
+            ],
+            "max": [
+              16,
+              11,
+              15
+            ]
+          }
+        },
+        {
+          "cell_count": 3,
+          "bbox": {
+            "min": [
+              16,
+              11,
+              17
+            ],
+            "max": [
+              16,
+              11,
+              19
+            ]
+          }
+        },
+        {
+          "cell_count": 3,
+          "bbox": {
+            "min": [
+              16,
+              11,
+              21
+            ],
+            "max": [
+              16,
+              11,
+              23
+            ]
+          }
+        },
+        {
+          "cell_count": 3,
+          "bbox": {
+            "min": [
+              16,
+              11,
+              25
+            ],
+            "max": [
+              16,
+              11,
+              27
+            ]
+          }
+        },
+        {
+          "cell_count": 2,
+          "bbox": {
+            "min": [
+              9,
+              3,
+              13
+            ],
+            "max": [
+              10,
+              3,
+              13
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              2,
+              6,
+              3
+            ],
+            "max": [
+              2,
+              6,
+              3
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              2,
+              6,
+              6
+            ],
+            "max": [
+              2,
+              6,
+              6
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              2,
+              6,
+              9
+            ],
+            "max": [
+              2,
+              6,
+              9
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              2,
+              6,
+              12
+            ],
+            "max": [
+              2,
+              6,
+              12
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              2,
+              6,
+              15
+            ],
+            "max": [
+              2,
+              6,
+              15
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              2,
+              6,
+              18
+            ],
+            "max": [
+              2,
+              6,
+              18
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              2,
+              6,
+              21
+            ],
+            "max": [
+              2,
+              6,
+              21
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              2,
+              6,
+              24
+            ],
+            "max": [
+              2,
+              6,
+              24
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              9,
+              3,
+              15
+            ],
+            "max": [
+              9,
+              3,
+              15
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              11,
+              1,
+              4
+            ],
+            "max": [
+              11,
+              1,
+              4
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              17,
+              3,
+              5
+            ],
+            "max": [
+              17,
+              3,
+              5
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              17,
+              3,
+              19
+            ],
+            "max": [
+              17,
+              3,
+              19
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              18,
+              3,
+              3
+            ],
+            "max": [
+              18,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              18,
+              3,
+              9
+            ],
+            "max": [
+              18,
+              3,
+              9
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              18,
+              3,
+              15
+            ],
+            "max": [
+              18,
+              3,
+              15
+            ]
+          }
+        }
+      ],
+      "compute_ms": 33.219
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 6,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 89,
+    "candidates_rejected_void": 13,
+    "total_unique_voxels_covered": 111,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          9.5,
+          2.62,
+          25.5
+        ],
+        "look_at": [
+          9.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.1429,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 20
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          18.5,
+          2.62,
+          7.5
+        ],
+        "look_at": [
+          14.268,
+          2.201,
+          3.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 31
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          12.5,
+          3.62,
+          27.5
+        ],
+        "look_at": [
+          16.732,
+          3.201,
+          23.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0571,
+        "novel_voxels_covered": 31
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          6.5,
+          2.62,
+          26.5
+        ],
+        "look_at": [
+          2.268,
+          2.201,
+          22.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 29
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          10.0,
+          38.2,
+          14.5
+        ],
+        "look_at": [
+          10.0,
+          1.0,
+          14.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          47.0,
+          41.0,
+          55.0
+        ],
+        "look_at": [
+          10.0,
+          2.0,
+          14.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 9022.5,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/classical_hard_louvre_gallery/renders/01_reference_aligned.png",
+        "bytes": 409710,
+        "capture_ms": 381.16,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/classical_hard_louvre_gallery/renders/02_interior_coverage_1.png",
+        "bytes": 489208,
+        "capture_ms": 385.48,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/classical_hard_louvre_gallery/renders/03_interior_coverage_2.png",
+        "bytes": 338996,
+        "capture_ms": 540.38,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/classical_hard_louvre_gallery/renders/04_interior_coverage_3.png",
+        "bytes": 443618,
+        "capture_ms": 519.81,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/classical_hard_louvre_gallery/renders/05_top_down_cutaway.png",
+        "bytes": 353230,
+        "capture_ms": 323.31,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/classical_hard_louvre_gallery/renders/06_isometric_cutaway.png",
+        "bytes": 391962,
+        "capture_ms": 790.62,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 8.834,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 5400,
+      "completion_tokens": 971,
+      "total_tokens": 6371
+    },
+    "individual_scores": {
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 2.0,
+      "multi_view_coherence": 4.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a cluttered interior with random blocks and pillars; lacks the grand axial promenade, barrel vault, and painting gallery structure."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals a chaotic arrangement of stone blocks and wooden fences; no architectural coherence with the reference's classical style."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows a flat grey ceiling and mismatched block colors on the floor; completely missing the vaulted skylight."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Close-up of mismatched stone and colored wool/concrete on the floor; no evidence of parquet or gallery walls."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals a grid of random pillars and blocks filling the space, completely obstructing the open promenade of the reference."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the build is a dense, cluttered box of random blocks rather than a structured architectural gallery."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Barrel-vaulted gridded skylight",
+          "candidate_representation": "flat grey ceiling",
+          "verdict": "inaccurate",
+          "notes": "The ceiling is a flat plane of grey blocks instead of a curved glass vault."
+        },
+        {
+          "reference_object": "Paired veined marble columns with gilded capitals",
+          "candidate_representation": "sandstone and wooden fence pillars",
+          "verdict": "heuristic_substitute",
+          "notes": "Generic vertical blocks and fences used as placeholders for monumental columns."
+        },
+        {
+          "reference_object": "Framed Renaissance paintings",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No paintings or wall art are present."
+        },
+        {
+          "reference_object": "Chevron/herringbone oak parquet flooring",
+          "candidate_representation": "randomly placed colored wool/concrete and planks",
+          "verdict": "inaccurate",
+          "notes": "The floor is a patchwork of random colors rather than a structured wood pattern."
+        },
+        {
+          "reference_object": "Deep-burgundy circular banquette",
+          "candidate_representation": "purple wool block",
+          "verdict": "heuristic_substitute",
+          "notes": "A single purple block is used as a lazy placeholder for a complex piece of furniture."
+        },
+        {
+          "reference_object": "Marble dado/baseboard",
+          "candidate_representation": "grey stone blocks",
+          "verdict": "heuristic_substitute",
+          "notes": "Generic stone blocks used instead of detailed architectural baseboarding."
+        }
+      ],
+      "strengths": [],
+      "defects": [
+        "Complete lack of architectural style",
+        "No vaulted ceiling",
+        "No paintings or gallery elements",
+        "Chaotic, cluttered floor plan",
+        "Incorrect material palette",
+        "Lack of axial symmetry"
+      ],
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects",
+        "unfinished_interior"
+      ],
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 2.0,
+      "multi_view_coherence": 4.0,
+      "rationale": "The candidate failed entirely to reconstruct the reference. Instead of a monumental Beaux-Arts gallery, it produced a cluttered room of random blocks and fences. Every primary architectural element\u2014the vault, the columns, the paintings, and the parquet\u2014is either missing or replaced by a low-effort heuristic substitute."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 45.513,
+    "total_pipeline_s": 68.144
+  },
+  "inference_cost": {
+    "agent_model": "qwen/qwen3.5-9b",
+    "agent_cost_usd": 0.006083,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001405,
+    "total_estimated_cost_usd": 0.007489
+  }
+}

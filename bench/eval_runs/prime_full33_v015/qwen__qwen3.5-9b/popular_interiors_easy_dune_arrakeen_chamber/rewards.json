@@ -1,0 +1,98 @@
+{
+  "model_id": "qwen/qwen3.5-9b",
+  "task_id": "popular_interiors_easy_dune_arrakeen_chamber",
+  "submitted_by_agent": true,
+  "reward_mode": "fidelity",
+  "hybrid_reward": {
+    "visual": 0.125,
+    "scaffold": 1.0,
+    "reachable_coverage": 0.9113,
+    "valid_spawn": 1.0,
+    "submission": 1.0,
+    "usable_interior": 1.0,
+    "structure": 1.0,
+    "navigation": 0.94678,
+    "violations": 0,
+    "penalty": 0.0,
+    "navigation_gate": 1.0,
+    "scale": 1.0,
+    "total": 0.12433475000000001
+  },
+  "evaluation_failure": null,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 1467,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.9113,
+    "reachable_cells": 267,
+    "total_interior_cells": 293,
+    "inaccessible_component_count": 1
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 2.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 1.5,
+      "completeness": 2.0,
+      "multi_view_coherence": 4.0
+    },
+    "unweighted_mean_1_to_10": 2.3,
+    "detected_failure_modes": [
+      "empty_box",
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [],
+    "defects": [
+      "Complete lack of architectural detail on walls",
+      "Missing primary structural elements (recessed doors, canopy depth)",
+      "Incorrect material palette (plain white instead of brutalist grey)",
+      "Absence of furniture and decor",
+      "Failure to interpret 3D spatial depth"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a crude attempt at the bed area using sand-colored blocks and dark grey blocks, but lacks the cantilevered canopy and relief mural."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals a mostly empty white box with a small cluster of blocks in the center; the walls are plain white and lack all architectural texture."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows a random checkerboard pattern of sand and grey blocks on a plain white wall, which does not correspond to any reference element."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "A completely blank, featureless white wall."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Confirms the room is a simple hollow box with a small central assembly and a random checkerboard on one wall; missing all primary architectural features."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Shows the build is a shallow shell with no depth, no recessed doorways, and no structural complexity."
+      }
+    ],
+    "rationale": "The candidate failed almost every architectural requirement, producing a featureless white box with a few misplaced blocks. It completely omitted the monumental doors, the relief mural, and the specific brutalist textures of the walls and ceiling. The result is a primitive placeholder that bears no resemblance to the reference's complexity or atmosphere.",
+    "error": null
+  }
+}

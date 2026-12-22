@@ -1,0 +1,711 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-22T16:13:14Z",
+  "model_id": "qwen/qwen3.5-9b",
+  "model_slug": "qwen__qwen3.5-9b",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "biophilic_hard_tropical_residence",
+    "title": "Patisandhika Brutalist Tropical Concrete & Vinyl Residence (Canggu, Bali)",
+    "style": "biophilic",
+    "style_label": "Biophilic / Tropical Modernism",
+    "difficulty": "hard",
+    "room_type": "Tropical residence",
+    "bounds": {
+      "width": 22,
+      "height": 13,
+      "length": 20,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        21,
+        12,
+        19
+      ]
+    },
+    "max_blocks": 4576,
+    "canonical_spawn": [
+      10,
+      1,
+      17
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        10.5,
+        2.62,
+        17.5
+      ],
+      "look_at": [
+        10.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [],
+    "architectural_characteristics": [
+      "Raw board-formed concrete tropical-modernist double-height living hall with exposed concrete ceiling slab, beams, and dark ceiling fan",
+      "Monumental full-width warm timber shelving wall packed with vinyl records, books, vintage hi-fi speakers, audio console, and a leaning timber library ladder crowned by cascading green vines",
+      "Large sculptural ponytail palm tree growing directly out of a circular planter cutout recessed into the polished concrete floor",
+      "Striped woven hammock suspended across the foreground living zone over a textured woven rug, flanked by potted tropical foliage, tall cactus, round white paper lantern, and floor-standing wood hi-fi speakers",
+      "Low horizontal ribbon glass window running beneath the concrete bookshelf beam, framing lush outdoor tropical bamboo jungle"
+    ],
+    "evaluation_criteria": [
+      "Must construct a double-height raw concrete hall anchored by a massive warm-wood gridded bookshelf/vinyl wall with a vertical wooden ladder and trailing greenery cascading along the top",
+      "Floor must be polished light-grey concrete featuring a recessed circular planter pit holding a tall indoor tree/palm with lush spreading foliage",
+      "Lower rear wall must incorporate a wide low horizontal garden window revealing lush green tropical foliage behind the lounging area",
+      "Foreground lounging zone must feature a woven rug, suspended hammock/lounge centerpiece, box speaker cabinets, warm white spherical paper lantern, and grouped potted indoor plants",
+      "Concrete structure, timber joinery, indoor vegetation, and open floor circulation must read coherently across interior and cutaway views"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 10,
+    "tool_calls_count": 10,
+    "checkpoint_calls": 0,
+    "submitted_by_agent": true,
+    "rollout_error": null,
+    "prompt_tokens": 76645,
+    "completion_tokens": 6796,
+    "reasoning_tokens": 0
+  },
+  "artifacts": {
+    "run_dir": "qwen__qwen3.5-9b/biophilic_hard_tropical_residence",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": null,
+    "entity_count": 0,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "model_id": "qwen/qwen3.5-9b",
+    "task_id": "biophilic_hard_tropical_residence",
+    "submitted_by_agent": true,
+    "reward_mode": "fidelity",
+    "hybrid_reward": {
+      "visual": 0.125,
+      "scaffold": 1.0,
+      "reachable_coverage": 0.7146,
+      "valid_spawn": 1.0,
+      "submission": 1.0,
+      "usable_interior": 1.0,
+      "structure": 1.0,
+      "navigation": 0.8287599999999999,
+      "violations": 0,
+      "penalty": 0.0,
+      "navigation_gate": 1.0,
+      "scale": 1.0,
+      "total": 0.12285950000000001
+    },
+    "evaluation_failure": null,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 1574,
+      "max_blocks": 4576,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 0,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 0,
+        "program_constraint_error_count": 0,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 0.7146,
+      "reachable_cells": 303,
+      "total_interior_cells": 424,
+      "inaccessible_component_count": 8
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 2.0,
+        "spatial_interpretation": 2.0,
+        "visual_architectural_similarity": 2.0,
+        "completeness": 2.0,
+        "multi_view_coherence": 3.0
+      },
+      "unweighted_mean_1_to_10": 2.2,
+      "detected_failure_modes": [
+        "single_viewpoint_facade",
+        "empty_box",
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects"
+      ],
+      "strengths": [
+        "Basic use of grey blocks for concrete"
+      ],
+      "defects": [
+        "Floor is made of sand instead of polished concrete/rugs",
+        "Most furniture is missing or represented by single blocks",
+        "Lack of architectural depth and ceiling detail",
+        "Missing primary focal points (palm tree, ribbon window, ladder)",
+        "Hammock is a flat floor strip",
+        "Interior is an empty shell"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a basic attempt at the bookshelf wall using bookshelves and wood, but the scale is wrong and the lower half of the room is mostly empty sand."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals a bare grey wall and a sand floor with a single brown block pillar."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows an empty corner with grey walls and a sand floor."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows another empty corner with grey walls and a sand floor."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms the room is a hollow box with a sand floor and a single brown rectangular strip in the center."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Shows the build is a shallow shell; the 'bookshelf' is a floating platform and the interior is almost entirely devoid of the reference's furniture and architectural detail."
+        }
+      ],
+      "rationale": "The candidate failed to reconstruct the complex architectural and interior elements of the reference. It created a hollow grey box with a sand floor and a floating shelf, omitting the palm tree, the ribbon window, the ladder, and the actual form of the hammock. The build is a 'Potemkin' attempt that collapses into an empty shell when viewed from any angle other than the primary reference alignment.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 1574,
+    "max_blocks": 4576,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        10,
+        1,
+        17
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 424,
+      "total_interior_cells": 424,
+      "reachable_cells": 303,
+      "unreachable_cells": 121,
+      "reachable_coverage_ratio": 0.7146,
+      "inaccessible_component_count": 8,
+      "largest_inaccessible_component_cells": 51,
+      "inaccessible_bboxes": [
+        {
+          "cell_count": 51,
+          "bbox": {
+            "min": [
+              1,
+              10,
+              1
+            ],
+            "max": [
+              20,
+              12,
+              3
+            ]
+          }
+        },
+        {
+          "cell_count": 45,
+          "bbox": {
+            "min": [
+              3,
+              3,
+              9
+            ],
+            "max": [
+              17,
+              3,
+              11
+            ]
+          }
+        },
+        {
+          "cell_count": 20,
+          "bbox": {
+            "min": [
+              1,
+              7,
+              19
+            ],
+            "max": [
+              20,
+              7,
+              19
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              3,
+              5,
+              5
+            ],
+            "max": [
+              3,
+              5,
+              5
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              10,
+              12,
+              10
+            ],
+            "max": [
+              10,
+              12,
+              10
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              17,
+              4,
+              1
+            ],
+            "max": [
+              17,
+              4,
+              1
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              18,
+              12,
+              1
+            ],
+            "max": [
+              18,
+              12,
+              1
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              20,
+              12,
+              1
+            ],
+            "max": [
+              20,
+              12,
+              1
+            ]
+          }
+        }
+      ],
+      "compute_ms": 20.517
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 3,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 43,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 138,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          10.5,
+          2.62,
+          17.5
+        ],
+        "look_at": [
+          10.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 33
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          12.5,
+          2.62,
+          8.5
+        ],
+        "look_at": [
+          16.732,
+          2.201,
+          4.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          15.5,
+          2.62,
+          13.5
+        ],
+        "look_at": [
+          19.732,
+          2.201,
+          17.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          5.5,
+          2.62,
+          14.5
+        ],
+        "look_at": [
+          1.268,
+          2.201,
+          18.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          11.0,
+          31.8,
+          10.5
+        ],
+        "look_at": [
+          11.0,
+          1.0,
+          10.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          43.0,
+          34.0,
+          41.0
+        ],
+        "look_at": [
+          11.0,
+          2.0,
+          10.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 7422.63,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/biophilic_hard_tropical_residence/renders/01_reference_aligned.png",
+        "bytes": 387637,
+        "capture_ms": 928.6,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/biophilic_hard_tropical_residence/renders/02_interior_coverage_1.png",
+        "bytes": 314028,
+        "capture_ms": 360,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/biophilic_hard_tropical_residence/renders/03_interior_coverage_2.png",
+        "bytes": 238791,
+        "capture_ms": 324.14,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/biophilic_hard_tropical_residence/renders/04_interior_coverage_3.png",
+        "bytes": 255740,
+        "capture_ms": 350.81,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/biophilic_hard_tropical_residence/renders/05_top_down_cutaway.png",
+        "bytes": 194713,
+        "capture_ms": 243.86,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/biophilic_hard_tropical_residence/renders/06_isometric_cutaway.png",
+        "bytes": 260541,
+        "capture_ms": 641.01,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 10.632,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 4126,
+      "completion_tokens": 1262,
+      "total_tokens": 5388
+    },
+    "individual_scores": {
+      "compositional_fidelity": 2.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 2.0,
+      "multi_view_coherence": 3.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a basic attempt at the bookshelf wall using bookshelves and wood, but the scale is wrong and the lower half of the room is mostly empty sand."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals a bare grey wall and a sand floor with a single brown block pillar."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows an empty corner with grey walls and a sand floor."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows another empty corner with grey walls and a sand floor."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms the room is a hollow box with a sand floor and a single brown rectangular strip in the center."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Shows the build is a shallow shell; the 'bookshelf' is a floating platform and the interior is almost entirely devoid of the reference's furniture and architectural detail."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Double-height raw concrete hall",
+          "candidate_representation": "Grey concrete walls",
+          "verdict": "heuristic_substitute",
+          "notes": "Simple grey box lacking the architectural depth, beams, and ceiling slab of the reference."
+        },
+        {
+          "reference_object": "Monumental timber shelving wall",
+          "candidate_representation": "Floating wood platform with bookshelf blocks",
+          "verdict": "inaccurate",
+          "notes": "Lacks the grid structure, scale, and integration into the wall; it is a floating shelf rather than a monumental wall."
+        },
+        {
+          "reference_object": "Vinyl records/books/hi-fi equipment",
+          "candidate_representation": "Standard Minecraft bookshelf blocks",
+          "verdict": "heuristic_substitute",
+          "notes": "Generic blocks used instead of modeling the specific audio equipment and record collections."
+        },
+        {
+          "reference_object": "Library ladder",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "The wooden ladder is completely absent."
+        },
+        {
+          "reference_object": "Ponytail palm in recessed planter",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No central tree or recessed floor planter exists."
+        },
+        {
+          "reference_object": "Striped woven hammock",
+          "candidate_representation": "Brown rectangular strip on floor",
+          "verdict": "inaccurate",
+          "notes": "Represented as a flat brown strip on the floor rather than a suspended hammock."
+        },
+        {
+          "reference_object": "Woven rug",
+          "candidate_representation": "Sand blocks",
+          "verdict": "inaccurate",
+          "notes": "The entire floor is sand, which does not resemble a textured woven rug."
+        },
+        {
+          "reference_object": "White paper lantern",
+          "candidate_representation": "White block with a torch/lantern on top",
+          "verdict": "heuristic_substitute",
+          "notes": "A crude blocky approximation that does not capture the spherical form."
+        },
+        {
+          "reference_object": "Low horizontal ribbon window",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No ribbon window or outdoor tropical view is present."
+        },
+        {
+          "reference_object": "Cascading green vines",
+          "candidate_representation": "Leaf blocks",
+          "verdict": "heuristic_substitute",
+          "notes": "Basic leaf blocks placed around the shelf, lacking the cascading effect."
+        }
+      ],
+      "strengths": [
+        "Basic use of grey blocks for concrete"
+      ],
+      "defects": [
+        "Floor is made of sand instead of polished concrete/rugs",
+        "Most furniture is missing or represented by single blocks",
+        "Lack of architectural depth and ceiling detail",
+        "Missing primary focal points (palm tree, ribbon window, ladder)",
+        "Hammock is a flat floor strip",
+        "Interior is an empty shell"
+      ],
+      "detected_failure_modes": [
+        "single_viewpoint_facade",
+        "empty_box",
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects"
+      ],
+      "compositional_fidelity": 2.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 2.0,
+      "multi_view_coherence": 3.0,
+      "rationale": "The candidate failed to reconstruct the complex architectural and interior elements of the reference. It created a hollow grey box with a sand floor and a floating shelf, omitting the palm tree, the ribbon window, the ladder, and the actual form of the hammock. The build is a 'Potemkin' attempt that collapses into an empty shell when viewed from any angle other than the primary reference alignment."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 37.883,
+    "total_pipeline_s": 73.968
+  },
+  "inference_cost": {
+    "agent_model": "qwen/qwen3.5-9b",
+    "agent_cost_usd": 0.006848,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001248,
+    "total_estimated_cost_usd": 0.008095
+  }
+}

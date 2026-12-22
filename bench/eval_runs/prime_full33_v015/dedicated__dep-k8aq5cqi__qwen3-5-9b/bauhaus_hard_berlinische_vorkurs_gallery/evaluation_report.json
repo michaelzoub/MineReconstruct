@@ -1,0 +1,579 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-22T15:45:58Z",
+  "model_id": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+  "model_slug": "dedicated__dep-k8aq5cqi__qwen3-5-9b",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "bauhaus_hard_berlinische_vorkurs_gallery",
+    "title": "Original Bauhaus \"Vorkurs machen\" Exhibition Hall (Berlinische Galerie)",
+    "style": "bauhaus",
+    "style_label": "Bauhaus",
+    "difficulty": "hard",
+    "room_type": "Museum exhibition hall",
+    "bounds": {
+      "width": 24,
+      "height": 13,
+      "length": 24,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        23,
+        12,
+        23
+      ]
+    },
+    "max_blocks": 5990,
+    "canonical_spawn": [
+      11,
+      1,
+      21
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        11.5,
+        2.62,
+        21.5
+      ],
+      "look_at": [
+        11.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [],
+    "architectural_characteristics": [
+      "Expansive double-height bright white museum atrium with square white structural columns, linear track lighting, and a smooth pale grey resin floor",
+      "Elevated second-floor wraparound gallery walkway bordered by glass-and-steel balustrades",
+      "Prominent straight-flight pale stone staircase with glass railings ascending to the mezzanine on the left, continuing to an upper landing",
+      "Cluster of nine geometric bright-orange rectangular interactive workshop tables on slender black steel frames arranged in a staggered grid in the foreground, each topped with black overhead armature stands",
+      "Crisp white freestanding exhibition partition walls displaying framed Bauhaus artworks and clean typographic wall graphics"
+    ],
+    "evaluation_criteria": [
+      "Must construct a bright white double-height gallery hall with structural columns, an upper glass-railed mezzanine walkway, and a navigable staircase on the left",
+      "Central foreground must feature a staggered cluster of bright-orange rectangular workshop tables on thin black frames",
+      "Background must include freestanding white exhibition partition walls with framed artworks and wide navigable museum circulation aisles",
+      "Bright uniform museum illumination and crisp white/orange/black Bauhaus palette must be consistent across views"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 10,
+    "tool_calls_count": 10,
+    "checkpoint_calls": 0,
+    "submitted_by_agent": true,
+    "rollout_error": null,
+    "prompt_tokens": 55284,
+    "completion_tokens": 6024,
+    "reasoning_tokens": 3263
+  },
+  "artifacts": {
+    "run_dir": "dedicated__dep-k8aq5cqi__qwen3-5-9b/bauhaus_hard_berlinische_vorkurs_gallery",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": null,
+    "entity_count": 0,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "model_id": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+    "task_id": "bauhaus_hard_berlinische_vorkurs_gallery",
+    "submitted_by_agent": true,
+    "reward_mode": "fidelity",
+    "hybrid_reward": {
+      "visual": 0.06944444444444445,
+      "scaffold": 1.0,
+      "reachable_coverage": 0.9684,
+      "valid_spawn": 1.0,
+      "submission": 1.0,
+      "usable_interior": 1.0,
+      "structure": 1.0,
+      "navigation": 0.98104,
+      "violations": 0,
+      "penalty": 0.0,
+      "navigation_gate": 1.0,
+      "scale": 1.0,
+      "total": 0.06931277777777778
+    },
+    "evaluation_failure": null,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 2845,
+      "max_blocks": 5990,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 0,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 0,
+        "program_constraint_error_count": 0,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 0.9684,
+      "reachable_cells": 460,
+      "total_interior_cells": 475,
+      "inaccessible_component_count": 1
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 1.0,
+        "spatial_interpretation": 2.0,
+        "visual_architectural_similarity": 1.0,
+        "completeness": 1.0,
+        "multi_view_coherence": 4.0
+      },
+      "unweighted_mean_1_to_10": 1.8,
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "unfinished_interior"
+      ],
+      "strengths": [
+        "Basic spatial volume established"
+      ],
+      "defects": [
+        "Missing all primary furniture (orange tables)",
+        "Missing mezzanine gallery",
+        "Missing structural columns",
+        "Missing exhibition walls and art",
+        "Lack of material detail",
+        "Empty shell interior"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a plain grey room with a basic staircase and a grid-like ceiling; completely lacks the orange tables, columns, and gallery."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Confirms a hollow white/grey box with a basic staircase and a blue-tinted grid ceiling."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows empty grey walls and a flat floor with no architectural detailing or furniture."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows the side of the basic staircase and empty walls."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals the build is a simple empty rectangular shell with a small staircase in one corner."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the lack of any interior elements, partitions, or the mezzanine level."
+        }
+      ],
+      "rationale": "The candidate failed to reconstruct almost every defining element of the reference. It provided a hollow, empty box with a basic staircase, omitting the orange tables, the mezzanine gallery, the columns, and the exhibition walls. While the views are coherent with each other, they coherently represent a void rather than the reference architecture.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 2845,
+    "max_blocks": 5990,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        11,
+        1,
+        21
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 1051,
+      "total_interior_cells": 475,
+      "reachable_cells": 460,
+      "unreachable_cells": 15,
+      "reachable_coverage_ratio": 0.9684,
+      "inaccessible_component_count": 1,
+      "largest_inaccessible_component_cells": 15,
+      "inaccessible_bboxes": [
+        {
+          "cell_count": 15,
+          "bbox": {
+            "min": [
+              1,
+              3,
+              1
+            ],
+            "max": [
+              3,
+              7,
+              5
+            ]
+          }
+        }
+      ],
+      "compute_ms": 27.62
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 8,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 38,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 138,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          11.5,
+          2.62,
+          21.5
+        ],
+        "look_at": [
+          11.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 33
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          22.5,
+          2.62,
+          1.5
+        ],
+        "look_at": [
+          18.268,
+          2.201,
+          5.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          1.5,
+          2.62,
+          22.5
+        ],
+        "look_at": [
+          5.732,
+          2.201,
+          18.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          22.5,
+          2.62,
+          22.5
+        ],
+        "look_at": [
+          18.268,
+          2.201,
+          18.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          12.0,
+          33.6,
+          12.5
+        ],
+        "look_at": [
+          12.0,
+          1.0,
+          12.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          47.0,
+          36.0,
+          47.0
+        ],
+        "look_at": [
+          12.0,
+          2.0,
+          12.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 8163.9,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/bauhaus_hard_berlinische_vorkurs_gallery/renders/01_reference_aligned.png",
+        "bytes": 434012,
+        "capture_ms": 2244.31,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/bauhaus_hard_berlinische_vorkurs_gallery/renders/02_interior_coverage_1.png",
+        "bytes": 494982,
+        "capture_ms": 378.37,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/bauhaus_hard_berlinische_vorkurs_gallery/renders/03_interior_coverage_2.png",
+        "bytes": 462255,
+        "capture_ms": 297.56,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/bauhaus_hard_berlinische_vorkurs_gallery/renders/04_interior_coverage_3.png",
+        "bytes": 483476,
+        "capture_ms": 310.89,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/bauhaus_hard_berlinische_vorkurs_gallery/renders/05_top_down_cutaway.png",
+        "bytes": 297664,
+        "capture_ms": 248.04,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/bauhaus_hard_berlinische_vorkurs_gallery/renders/06_isometric_cutaway.png",
+        "bytes": 269230,
+        "capture_ms": 639.15,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 7.968,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 3759,
+      "completion_tokens": 912,
+      "total_tokens": 4671
+    },
+    "individual_scores": {
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 4.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a plain grey room with a basic staircase and a grid-like ceiling; completely lacks the orange tables, columns, and gallery."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Confirms a hollow white/grey box with a basic staircase and a blue-tinted grid ceiling."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows empty grey walls and a flat floor with no architectural detailing or furniture."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows the side of the basic staircase and empty walls."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals the build is a simple empty rectangular shell with a small staircase in one corner."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the lack of any interior elements, partitions, or the mezzanine level."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Orange interactive workshop tables",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "The central focal point of the reference is entirely absent."
+        },
+        {
+          "reference_object": "Double-height atrium with structural columns",
+          "candidate_representation": "plain grey box",
+          "verdict": "inaccurate",
+          "notes": "No columns present; the space is a simple room rather than a grand atrium."
+        },
+        {
+          "reference_object": "Elevated second-floor gallery walkway",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "The mezzanine level is completely omitted."
+        },
+        {
+          "reference_object": "Staircase with glass railings",
+          "candidate_representation": "basic block stairs",
+          "verdict": "heuristic_substitute",
+          "notes": "A generic set of stairs without the specific architectural detailing or glass railings."
+        },
+        {
+          "reference_object": "Exhibition partition walls with artwork",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No partition walls or art are present."
+        },
+        {
+          "reference_object": "Linear track lighting",
+          "candidate_representation": "blue grid ceiling",
+          "verdict": "inaccurate",
+          "notes": "The ceiling is a generic grid that does not resemble museum track lighting."
+        }
+      ],
+      "strengths": [
+        "Basic spatial volume established"
+      ],
+      "defects": [
+        "Missing all primary furniture (orange tables)",
+        "Missing mezzanine gallery",
+        "Missing structural columns",
+        "Missing exhibition walls and art",
+        "Lack of material detail",
+        "Empty shell interior"
+      ],
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "unfinished_interior"
+      ],
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 4.0,
+      "rationale": "The candidate failed to reconstruct almost every defining element of the reference. It provided a hollow, empty box with a basic staircase, omitting the orange tables, the mezzanine gallery, the columns, and the exhibition walls. While the views are coherent with each other, they coherently represent a void rather than the reference architecture."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 93.478,
+    "total_pipeline_s": 115.463
+  },
+  "inference_cost": {
+    "agent_model": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+    "agent_cost_usd": 0.0,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001057,
+    "total_estimated_cost_usd": 0.001057
+  }
+}

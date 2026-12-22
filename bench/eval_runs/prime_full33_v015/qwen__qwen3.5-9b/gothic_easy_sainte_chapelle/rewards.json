@@ -1,0 +1,100 @@
+{
+  "model_id": "qwen/qwen3.5-9b",
+  "task_id": "gothic_easy_sainte_chapelle",
+  "submitted_by_agent": true,
+  "reward_mode": "fidelity",
+  "hybrid_reward": {
+    "visual": 0.1597222222222222,
+    "scaffold": 1.0,
+    "reachable_coverage": 0.9174,
+    "valid_spawn": 1.0,
+    "submission": 1.0,
+    "usable_interior": 1.0,
+    "structure": 1.0,
+    "navigation": 0.95044,
+    "violations": 1,
+    "penalty": 0.02,
+    "navigation_gate": 1.0,
+    "scale": 1.0,
+    "total": 0.1557520261111111
+  },
+  "evaluation_failure": null,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 2090,
+    "max_blocks": 5529,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.9174,
+    "reachable_cells": 322,
+    "total_interior_cells": 351,
+    "inaccessible_component_count": 12
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 2.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 3.0,
+      "multi_view_coherence": 4.0
+    },
+    "unweighted_mean_1_to_10": 2.6,
+    "detected_failure_modes": [
+      "empty_box",
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Basic use of color to suggest stained glass"
+    ],
+    "defects": [
+      "Complete absence of Gothic architectural forms (vaults, arches, lancets)",
+      "Incorrect building geometry (rectangular box instead of polygonal chapel)",
+      "Material palette is predominantly wood, contradicting the stone/gold reference",
+      "Missing all primary focal points (Rose window, Baldachin)",
+      "Lack of verticality and scale"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a brown wooden room with blue glass panels and sandstone blocks; lacks the Gothic height, vaulting, and intricate stained glass of the reference."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Confirms the walls are simple dark wood planks with basic blue glass inserts and sandstone pedestals."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows repetitive sandstone blocks on wooden bases, failing to represent the complex Gothic wall shafts or sculptures."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Displays a window with yellow and blue glass and a red carpet strip, a primitive attempt at the jewel-toned lancets."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Reveals a simple rectangular box layout with no polygonal apse, no ribbed vaulting, and a flat ceiling."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the build is a hollow wooden shell with basic glass holes; completely missing the architectural complexity of a Rayonnant chapel."
+      }
+    ],
+    "rationale": "The candidate failed to capture any of the defining architectural characteristics of the High Gothic Rayonnant style. It produced a simple wooden box with basic glass inserts instead of a soaring, vaulted stone chapel with a polygonal apse and rose window. The use of sandstone blocks as placeholders for complex carvings is a lazy heuristic, and the overall spatial interpretation is entirely incorrect.",
+    "error": null
+  }
+}

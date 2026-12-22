@@ -1,0 +1,87 @@
+{
+  "model_id": "qwen/qwen3.5-9b",
+  "task_id": "classical_easy_stucco_arch_salon",
+  "submitted_by_agent": true,
+  "reward_mode": "fidelity",
+  "hybrid_reward": {
+    "visual": 0.013888888888888888,
+    "scaffold": 0.0,
+    "reachable_coverage": 0.0,
+    "valid_spawn": 0.0,
+    "submission": 1.0,
+    "usable_interior": 1.0,
+    "structure": 0.8092893629535961,
+    "navigation": 0.0,
+    "violations": 0,
+    "penalty": 0.0,
+    "navigation_gate": 1.0,
+    "scale": 1.0,
+    "total": 0.012235124115213327
+  },
+  "evaluation_failure": null,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": false,
+    "block_count": 1914,
+    "max_blocks": 4259,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": false,
+    "reachable_coverage_ratio": 0.0,
+    "reachable_cells": 0,
+    "total_interior_cells": 357,
+    "inaccessible_component_count": 9
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 2.0
+    },
+    "unweighted_mean_1_to_10": 1.2,
+    "detected_failure_modes": [
+      "single_viewpoint_facade",
+      "empty_box",
+      "missing_primary_elements",
+      "unfinished_interior"
+    ],
+    "strengths": [],
+    "defects": [
+      "Complete absence of architectural detailing",
+      "Missing all furniture and decor",
+      "Incorrect material palette",
+      "Failure to implement the dual-room layout",
+      "Reference-aligned view is a solid wall of blocks"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "The view is a solid wall of dark brown blocks, completely failing to represent the reference interior."
+      },
+      {
+        "view_label": "02_top_down_cutaway",
+        "observation": "Shows a basic rectangular room with a sand-colored floor and a few random colored blocks (orange, red, white) that do not correspond to the reference layout."
+      },
+      {
+        "view_label": "03_isometric_cutaway",
+        "observation": "Reveals a hollow grey box with a sand floor and a floating orange platform; no architectural details, arches, or furniture are present."
+      }
+    ],
+    "rationale": "The candidate failed entirely to reconstruct the reference. It provided a hollow box with no architectural features, no furniture, and a reference-aligned view that is simply a wall of brown blocks. There is zero fidelity to the neoclassical style or the spatial layout of the original image.",
+    "error": null
+  }
+}

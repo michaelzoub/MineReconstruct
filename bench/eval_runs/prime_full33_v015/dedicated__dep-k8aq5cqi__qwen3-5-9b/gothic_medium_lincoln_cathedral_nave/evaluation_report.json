@@ -1,0 +1,583 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-22T15:57:18Z",
+  "model_id": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+  "model_slug": "dedicated__dep-k8aq5cqi__qwen3-5-9b",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "gothic_medium_lincoln_cathedral_nave",
+    "title": "Lincoln Cathedral Early English Gothic Nave (Lincoln, c. 1220)",
+    "style": "gothic",
+    "style_label": "Gothic",
+    "difficulty": "medium",
+    "room_type": "Gothic cathedral nave",
+    "bounds": {
+      "width": 22,
+      "height": 16,
+      "length": 28,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        21,
+        15,
+        27
+      ]
+    },
+    "max_blocks": 7884,
+    "canonical_spawn": [
+      10,
+      1,
+      25
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        10.5,
+        2.62,
+        25.5
+      ],
+      "look_at": [
+        10.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [
+      {
+        "file": "extra_references/perspective_01.jpg",
+        "description": "Reverse axial perspective looking west down the nave toward the large pointed traceried west window, hanging brass chandelier, and stone entrance archway."
+      },
+      {
+        "file": "extra_references/perspective_02.jpg",
+        "description": "Oblique architectural elevation showcasing the three-story Early English Gothic bay structure: dark marble clustered arcade piers, double-arched triforium gallery, clerestory lancets, and tierceron star rib vaults."
+      }
+    ],
+    "architectural_characteristics": [
+      "Three-aisle Early English Gothic nave defined by bold material contrast between dark polished Purbeck marble clustered piers and warm honey-cream limestone pointed arches",
+      "Soaring pale limestone tierceron star-ribbed vaulting spanning the wide central nave above a three-story arcade, triforium gallery, and clerestory window elevation",
+      "Expansive, completely unobstructed pale stone flagstone floor leading axially to a richly carved golden stone pulpitum/choir screen crowned by dark-and-gold organ pipes",
+      "Side aisles illuminated by colorful pointed stained-glass windows above carved stone wall arcading, balanced at the west end by a grand traceried Gothic window"
+    ],
+    "evaluation_criteria": [
+      "Must construct a three-aisle vaulted cathedral hall framed by paired rows of thick dark-grey/black clustered piers supporting pale cream limestone pointed arcade arches",
+      "Ceiling must form pointed ribbed stone vaults with branching ribs rather than a flat slab, rising above distinct triforium and clerestory wall registers",
+      "East axial end must feature the carved golden stone choir screen and central arched portal topped by an organ case, balanced by a large pointed west window at the opposite end",
+      "Wide pale flagstone nave and both vaulted side aisles must remain completely unobstructed and cleanly navigable across all views"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 10,
+    "tool_calls_count": 10,
+    "checkpoint_calls": 0,
+    "submitted_by_agent": true,
+    "rollout_error": null,
+    "prompt_tokens": 52871,
+    "completion_tokens": 5548,
+    "reasoning_tokens": 3400
+  },
+  "artifacts": {
+    "run_dir": "dedicated__dep-k8aq5cqi__qwen3-5-9b/gothic_medium_lincoln_cathedral_nave",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": null,
+    "entity_count": 0,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "model_id": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+    "task_id": "gothic_medium_lincoln_cathedral_nave",
+    "submitted_by_agent": true,
+    "reward_mode": "fidelity",
+    "hybrid_reward": {
+      "visual": 0.0625,
+      "scaffold": 1.0,
+      "reachable_coverage": 1.0,
+      "valid_spawn": 1.0,
+      "submission": 1.0,
+      "usable_interior": 1.0,
+      "structure": 1.0,
+      "navigation": 1.0,
+      "violations": 0,
+      "penalty": 0.0,
+      "navigation_gate": 1.0,
+      "scale": 1.0,
+      "total": 0.0625
+    },
+    "evaluation_failure": null,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 4108,
+      "max_blocks": 7884,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 0,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 0,
+        "program_constraint_error_count": 0,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 1.0,
+      "reachable_cells": 504,
+      "total_interior_cells": 504,
+      "inaccessible_component_count": 0
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 1.0,
+        "spatial_interpretation": 1.0,
+        "visual_architectural_similarity": 1.0,
+        "completeness": 2.0,
+        "multi_view_coherence": 4.0
+      },
+      "unweighted_mean_1_to_10": 1.8,
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects"
+      ],
+      "strengths": [
+        "Consistent use of a single material palette"
+      ],
+      "defects": [
+        "Complete absence of Gothic architectural elements",
+        "Flat ceiling instead of ribbed vaulting",
+        "Missing side aisles and nave structure",
+        "No windows or lighting fixtures",
+        "Lack of material contrast (all grey stone)",
+        "No focal point or choir screen"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "A grey stone brick room with a flat ceiling and simple rectangular pillars. No Gothic arches, vaulting, or architectural detail."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Shows a corner of the room; walls and floor are uniform grey stone bricks. No windows or decorative elements."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows a row of rectangular pillars; they are simple block columns without the clustered pier detail of the reference."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Close-up of a pillar and wall; confirms the use of a single material (stone bricks) for all surfaces."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals a completely flat ceiling and a basic rectangular floor plan with no side aisles or nave structure."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the build is a simple hollow box with some internal pillars; entirely lacks the complex Gothic geometry of the reference."
+        }
+      ],
+      "rationale": "The candidate failed to reconstruct any of the defining architectural features of the Gothic cathedral, delivering instead a basic grey stone box. There are no arches, no vaults, no windows, and no material differentiation. While the build is internally consistent as a simple room, it bears zero resemblance to the reference's complex spatial and decorative composition.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 4108,
+    "max_blocks": 7884,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        10,
+        1,
+        25
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 1100,
+      "total_interior_cells": 504,
+      "reachable_cells": 504,
+      "unreachable_cells": 0,
+      "reachable_coverage_ratio": 1.0,
+      "inaccessible_component_count": 0,
+      "largest_inaccessible_component_cells": 0,
+      "inaccessible_bboxes": [],
+      "compute_ms": 34.47
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 10,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 32,
+    "candidates_rejected_void": 10,
+    "total_unique_voxels_covered": 138,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          10.5,
+          2.62,
+          25.5
+        ],
+        "look_at": [
+          10.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 33
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          12.5,
+          2.62,
+          13.5
+        ],
+        "look_at": [
+          8.268,
+          2.201,
+          9.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          9.5,
+          2.62,
+          20.5
+        ],
+        "look_at": [
+          5.268,
+          2.201,
+          16.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          17.5,
+          2.62,
+          27.5
+        ],
+        "look_at": [
+          21.732,
+          2.201,
+          23.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          11.0,
+          40.2,
+          14.5
+        ],
+        "look_at": [
+          11.0,
+          1.0,
+          14.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          49.0,
+          43.0,
+          55.0
+        ],
+        "look_at": [
+          11.0,
+          2.0,
+          14.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 7099.04,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/gothic_medium_lincoln_cathedral_nave/renders/01_reference_aligned.png",
+        "bytes": 448552,
+        "capture_ms": 304.69,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/gothic_medium_lincoln_cathedral_nave/renders/02_interior_coverage_1.png",
+        "bytes": 468765,
+        "capture_ms": 312.87,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/gothic_medium_lincoln_cathedral_nave/renders/03_interior_coverage_2.png",
+        "bytes": 501903,
+        "capture_ms": 314.61,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/gothic_medium_lincoln_cathedral_nave/renders/04_interior_coverage_3.png",
+        "bytes": 445007,
+        "capture_ms": 325.24,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/gothic_medium_lincoln_cathedral_nave/renders/05_top_down_cutaway.png",
+        "bytes": 244828,
+        "capture_ms": 221,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/gothic_medium_lincoln_cathedral_nave/renders/06_isometric_cutaway.png",
+        "bytes": 388173,
+        "capture_ms": 638.35,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 9.83,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 4370,
+      "completion_tokens": 1078,
+      "total_tokens": 5448
+    },
+    "individual_scores": {
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 2.0,
+      "multi_view_coherence": 4.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "A grey stone brick room with a flat ceiling and simple rectangular pillars. No Gothic arches, vaulting, or architectural detail."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Shows a corner of the room; walls and floor are uniform grey stone bricks. No windows or decorative elements."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows a row of rectangular pillars; they are simple block columns without the clustered pier detail of the reference."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Close-up of a pillar and wall; confirms the use of a single material (stone bricks) for all surfaces."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals a completely flat ceiling and a basic rectangular floor plan with no side aisles or nave structure."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the build is a simple hollow box with some internal pillars; entirely lacks the complex Gothic geometry of the reference."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Clustered Purbeck marble piers",
+          "candidate_representation": "Rectangular stone brick pillars",
+          "verdict": "heuristic_substitute",
+          "notes": "Generic block columns instead of detailed clustered Gothic piers."
+        },
+        {
+          "reference_object": "Pointed arcade arches",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No arches are present; the space is a flat-ceilinged room."
+        },
+        {
+          "reference_object": "Tierceron star-ribbed vaulting",
+          "candidate_representation": "Flat stone brick ceiling",
+          "verdict": "inaccurate",
+          "notes": "The complex vaulted ceiling is replaced by a flat slab."
+        },
+        {
+          "reference_object": "Triforium gallery and Clerestory windows",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "The three-story wall elevation is completely absent."
+        },
+        {
+          "reference_object": "Stained-glass windows",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No windows are present in the walls."
+        },
+        {
+          "reference_object": "Golden stone pulpitum/choir screen",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "The axial focal point is a plain stone wall."
+        },
+        {
+          "reference_object": "Organ pipes",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "Completely omitted."
+        },
+        {
+          "reference_object": "Pale stone flagstone floor",
+          "candidate_representation": "Grey stone brick floor",
+          "verdict": "heuristic_substitute",
+          "notes": "Generic stone bricks used instead of a pale, polished flagstone palette."
+        }
+      ],
+      "strengths": [
+        "Consistent use of a single material palette"
+      ],
+      "defects": [
+        "Complete absence of Gothic architectural elements",
+        "Flat ceiling instead of ribbed vaulting",
+        "Missing side aisles and nave structure",
+        "No windows or lighting fixtures",
+        "Lack of material contrast (all grey stone)",
+        "No focal point or choir screen"
+      ],
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects"
+      ],
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 2.0,
+      "multi_view_coherence": 4.0,
+      "rationale": "The candidate failed to reconstruct any of the defining architectural features of the Gothic cathedral, delivering instead a basic grey stone box. There are no arches, no vaults, no windows, and no material differentiation. While the build is internally consistent as a simple room, it bears zero resemblance to the reference's complex spatial and decorative composition."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 91.091,
+    "total_pipeline_s": 111.88
+  },
+  "inference_cost": {
+    "agent_model": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+    "agent_cost_usd": 0.0,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001235,
+    "total_estimated_cost_usd": 0.001235
+  }
+}

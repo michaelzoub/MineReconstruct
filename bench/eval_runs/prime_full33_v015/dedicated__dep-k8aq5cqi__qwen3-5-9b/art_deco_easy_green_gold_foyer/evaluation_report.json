@@ -1,0 +1,567 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-22T15:46:19Z",
+  "model_id": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+  "model_slug": "dedicated__dep-k8aq5cqi__qwen3-5-9b",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "art_deco_easy_green_gold_foyer",
+    "title": "Green & Gold Marble Art Deco Arched Foyer",
+    "style": "art_deco",
+    "style_label": "Art Deco",
+    "difficulty": "easy",
+    "room_type": "Arched marble foyer",
+    "bounds": {
+      "width": 18,
+      "height": 11,
+      "length": 18,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        17,
+        10,
+        17
+      ]
+    },
+    "max_blocks": 4096,
+    "canonical_spawn": [
+      8,
+      1,
+      15
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        8.5,
+        2.62,
+        15.5
+      ],
+      "look_at": [
+        8.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [],
+    "architectural_characteristics": [
+      "Cream limestone and deep emerald-green marble arched colonnade with crisp brass trim bands and dark green marble plinth bases",
+      "Recessed arched wall niches lined with radiating golden sunburst/fan motifs set into dark green marble panels",
+      "Polished cream marble floor inlaid with geometric dark-green marble borders and thin brass strips",
+      "Centered round dark-green marble coffee table on a fluted brass drum pedestal, flanked by a built-in cream upholstered banquette and a console table",
+      "Warm crystal tiered chandelier and vertical brass wall sconces complemented by tall arched daylight windows with sheer curtains"
+    ],
+    "evaluation_criteria": [
+      "Must construct cream stone/marble arched openings with dark-green marble bases and gold/brass trim accents",
+      "Rear and side niches must feature contrasting dark-green wall panels with geometric gold/yellow sunburst or fan detailing",
+      "Floor must be light cream marble/stone with dark-green geometric border inlays and open navigable circulation",
+      "Centerpiece must include a round dark-green and gold pedestal table, with a side console and cushioned banquette along the niche wall"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 10,
+    "tool_calls_count": 12,
+    "checkpoint_calls": 0,
+    "submitted_by_agent": true,
+    "rollout_error": null,
+    "prompt_tokens": 54376,
+    "completion_tokens": 5104,
+    "reasoning_tokens": 2772
+  },
+  "artifacts": {
+    "run_dir": "dedicated__dep-k8aq5cqi__qwen3-5-9b/art_deco_easy_green_gold_foyer",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": null,
+    "entity_count": 0,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "model_id": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+    "task_id": "art_deco_easy_green_gold_foyer",
+    "submitted_by_agent": true,
+    "reward_mode": "fidelity",
+    "hybrid_reward": {
+      "visual": 0.041666666666666664,
+      "scaffold": 1.0,
+      "reachable_coverage": 1.0,
+      "valid_spawn": 1.0,
+      "submission": 1.0,
+      "usable_interior": 1.0,
+      "structure": 1.0,
+      "navigation": 1.0,
+      "violations": 1,
+      "penalty": 0.02,
+      "navigation_gate": 1.0,
+      "scale": 1.0,
+      "total": 0.04083333333333333
+    },
+    "evaluation_failure": null,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 1703,
+      "max_blocks": 4096,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 1,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 1,
+        "program_constraint_error_count": 1,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 1.0,
+      "reachable_cells": 256,
+      "total_interior_cells": 256,
+      "inaccessible_component_count": 0
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 1.0,
+        "spatial_interpretation": 1.0,
+        "visual_architectural_similarity": 1.0,
+        "completeness": 1.0,
+        "multi_view_coherence": 4.0
+      },
+      "unweighted_mean_1_to_10": 1.6,
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements"
+      ],
+      "strengths": [],
+      "defects": [
+        "Complete absence of architectural detailing",
+        "Missing all furniture and fixtures",
+        "Incorrect material palette",
+        "No structural elements (arches, niches, trim)",
+        "Empty shell geometry"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "A plain grey box with a green floor and green ceiling; no architectural details, arches, or furniture present."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Empty grey walls and green floor; a single small hole or block missing in the floor."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Empty corner showing grey walls and green floor."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Empty grey walls and green floor."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "A simple square shell with a green floor and grey walls; no internal structure or furniture."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the build is a hollow, empty rectangular prism with no architectural fidelity to the reference."
+        }
+      ],
+      "rationale": "The candidate failed to reconstruct any part of the reference interior, providing only a hollow, empty box with basic colors. Every single architectural element, piece of furniture, and decorative detail from the reference is missing. While the box is consistent across views, it contains zero substantive geometry aligned with the reference.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 1703,
+    "max_blocks": 4096,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 1,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "program_constraint_error_count": 1,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        8,
+        1,
+        15
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 580,
+      "total_interior_cells": 256,
+      "reachable_cells": 256,
+      "unreachable_cells": 0,
+      "reachable_coverage_ratio": 1.0,
+      "inaccessible_component_count": 0,
+      "largest_inaccessible_component_cells": 0,
+      "inaccessible_bboxes": [],
+      "compute_ms": 24.114
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 7,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 44,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 134,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          8.5,
+          2.62,
+          15.5
+        ],
+        "look_at": [
+          8.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 29
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          1.5,
+          3.62,
+          16.5
+        ],
+        "look_at": [
+          5.732,
+          3.201,
+          12.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          9.5,
+          3.62,
+          9.5
+        ],
+        "look_at": [
+          13.732,
+          3.201,
+          13.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          8.5,
+          3.62,
+          2.5
+        ],
+        "look_at": [
+          12.732,
+          3.201,
+          6.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          9.0,
+          26.2,
+          9.5
+        ],
+        "look_at": [
+          9.0,
+          1.0,
+          9.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          35.0,
+          28.0,
+          35.0
+        ],
+        "look_at": [
+          9.0,
+          2.0,
+          9.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 8378.22,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/art_deco_easy_green_gold_foyer/renders/01_reference_aligned.png",
+        "bytes": 256210,
+        "capture_ms": 2111.95,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/art_deco_easy_green_gold_foyer/renders/02_interior_coverage_1.png",
+        "bytes": 301732,
+        "capture_ms": 384.76,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/art_deco_easy_green_gold_foyer/renders/03_interior_coverage_2.png",
+        "bytes": 273729,
+        "capture_ms": 592.12,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/art_deco_easy_green_gold_foyer/renders/04_interior_coverage_3.png",
+        "bytes": 299498,
+        "capture_ms": 359.85,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/art_deco_easy_green_gold_foyer/renders/05_top_down_cutaway.png",
+        "bytes": 244372,
+        "capture_ms": 340.19,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/art_deco_easy_green_gold_foyer/renders/06_isometric_cutaway.png",
+        "bytes": 219054,
+        "capture_ms": 693.38,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 8.435,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 3716,
+      "completion_tokens": 952,
+      "total_tokens": 4668
+    },
+    "individual_scores": {
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 4.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "A plain grey box with a green floor and green ceiling; no architectural details, arches, or furniture present."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Empty grey walls and green floor; a single small hole or block missing in the floor."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Empty corner showing grey walls and green floor."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Empty grey walls and green floor."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "A simple square shell with a green floor and grey walls; no internal structure or furniture."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the build is a hollow, empty rectangular prism with no architectural fidelity to the reference."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Cream limestone arched colonnade",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No arches or colonnades were constructed."
+        },
+        {
+          "reference_object": "Emerald-green marble wall panels with gold sunburst motifs",
+          "candidate_representation": "plain grey walls",
+          "verdict": "missing",
+          "notes": "Walls are flat grey with no color, material, or decorative motifs."
+        },
+        {
+          "reference_object": "Polished cream marble floor with green geometric borders",
+          "candidate_representation": "solid green floor",
+          "verdict": "inaccurate",
+          "notes": "The floor is a single solid green color with no pattern or correct material."
+        },
+        {
+          "reference_object": "Round dark-green marble coffee table on brass pedestal",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No table present."
+        },
+        {
+          "reference_object": "Cream upholstered banquette",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No seating present."
+        },
+        {
+          "reference_object": "Crystal tiered chandelier",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No lighting fixtures present."
+        },
+        {
+          "reference_object": "Brass wall sconces",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No wall lighting present."
+        },
+        {
+          "reference_object": "Console table",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No console table present."
+        }
+      ],
+      "strengths": [],
+      "defects": [
+        "Complete absence of architectural detailing",
+        "Missing all furniture and fixtures",
+        "Incorrect material palette",
+        "No structural elements (arches, niches, trim)",
+        "Empty shell geometry"
+      ],
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements"
+      ],
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 4.0,
+      "rationale": "The candidate failed to reconstruct any part of the reference interior, providing only a hollow, empty box with basic colors. Every single architectural element, piece of furniture, and decorative detail from the reference is missing. While the box is consistent across views, it contains zero substantive geometry aligned with the reference."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 79.846,
+    "total_pipeline_s": 102.609
+  },
+  "inference_cost": {
+    "agent_model": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+    "agent_cost_usd": 0.0,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001062,
+    "total_estimated_cost_usd": 0.001062
+  }
+}

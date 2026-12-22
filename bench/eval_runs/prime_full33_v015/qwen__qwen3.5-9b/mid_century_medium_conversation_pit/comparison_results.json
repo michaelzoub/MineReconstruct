@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "comparison_sheet": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/mid_century_medium_conversation_pit/comparison_eval_vs_showcase.png",
+  "evaluation_dir": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/mid_century_medium_conversation_pit/comparison_evaluation",
+  "showcase_dir": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/mid_century_medium_conversation_pit/comparison_showcase",
+  "showcase_available": false,
+  "compose_only": false,
+  "evaluation_captures": [
+    {
+      "name": "01_reference_aligned",
+      "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/mid_century_medium_conversation_pit/comparison_evaluation/01_reference_aligned.png",
+      "bytes": 10540,
+      "capture_ms": 2269.05,
+      "role": "reference_aligned"
+    }
+  ],
+  "errors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

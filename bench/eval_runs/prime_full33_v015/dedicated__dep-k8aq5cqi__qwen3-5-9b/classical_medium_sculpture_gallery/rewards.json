@@ -1,0 +1,99 @@
+{
+  "model_id": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+  "task_id": "classical_medium_sculpture_gallery",
+  "submitted_by_agent": true,
+  "reward_mode": "fidelity",
+  "hybrid_reward": {
+    "visual": 0.041666666666666664,
+    "scaffold": 1.0,
+    "reachable_coverage": 0.4828,
+    "valid_spawn": 1.0,
+    "submission": 1.0,
+    "usable_interior": 1.0,
+    "structure": 1.0,
+    "navigation": 0.6896800000000001,
+    "violations": 0,
+    "penalty": 0.0,
+    "navigation_gate": 1.0,
+    "scale": 1.0,
+    "total": 0.04037366666666667
+  },
+  "evaluation_failure": null,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 1864,
+    "max_blocks": 4224,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.4828,
+    "reachable_cells": 336,
+    "total_interior_cells": 696,
+    "inaccessible_component_count": 1
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 4.0
+    },
+    "unweighted_mean_1_to_10": 1.6,
+    "detected_failure_modes": [
+      "empty_box",
+      "missing_primary_elements",
+      "unfinished_interior"
+    ],
+    "strengths": [],
+    "defects": [
+      "Complete absence of architectural detailing",
+      "Missing all sculptures and pedestals",
+      "Flat ceiling instead of barrel vaults",
+      "No archways or room transitions",
+      "Lack of material variety (monochromatic grey)",
+      "Failure to implement the enfilade layout"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "A plain, grey, windowless box with flat walls and a flat ceiling. No architectural detail or sculptures present."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Shows a grid of glass blocks embedded in a flat grey wall; no archways or vaulted ceilings."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Another angle of the glass block grid; the room remains a basic grey cube."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "A view of a plain corner with no molding, textures, or architectural features."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Confirms the build is a single hollow rectangular prism with a flat roof and a small patch of glass blocks on the floor/wall."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Reveals a completely empty grey shell with no internal divisions, no enfilade, and no sculptures."
+      }
+    ],
+    "rationale": "The candidate failed to reconstruct any of the architectural or artistic elements of the reference. It provided a basic, empty grey box with a flat ceiling and a generic glass block wall, completely omitting the vaulted ceilings, arches, sculptures, and the sequential room layout. While the box is consistent across views, it possesses zero fidelity to the reference museum.",
+    "error": null
+  }
+}

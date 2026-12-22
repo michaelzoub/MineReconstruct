@@ -1,0 +1,585 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-22T16:11:12Z",
+  "model_id": "qwen/qwen3.5-9b",
+  "model_slug": "qwen__qwen3.5-9b",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "japanese_medium_tatami_residence",
+    "title": "Marumado & Engawa Traditional Japanese Tatami Residence",
+    "style": "japanese",
+    "style_label": "Traditional Japanese",
+    "difficulty": "medium",
+    "room_type": "Tatami residence",
+    "bounds": {
+      "width": 20,
+      "height": 9,
+      "length": 18,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        19,
+        8,
+        17
+      ]
+    },
+    "max_blocks": 4096,
+    "canonical_spawn": [
+      9,
+      1,
+      15
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        9.5,
+        2.62,
+        15.5
+      ],
+      "look_at": [
+        9.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [
+      {
+        "file": "extra_references/perspective_01.jpg",
+        "description": "Adjacent main tatami hall looking through wide sliding shoji panels directly toward the moss-and-stone garden."
+      },
+      {
+        "file": "extra_references/perspective_02.jpg",
+        "description": "Symmetrical wide view of the tatami residence room with central open shoji doors framing the exterior landscape."
+      },
+      {
+        "file": "extra_references/perspective_03.jpg",
+        "description": "Exterior wooden engawa veranda corridor running along the perimeter, showing the circular marumado window from the side."
+      },
+      {
+        "file": "extra_references/perspective_04.jpg",
+        "description": "Diagonal corner view of the primary tatami room showcasing two continuous perpendicular walls of open gridded shoji screens."
+      }
+    ],
+    "architectural_characteristics": [
+      "Interconnected multi-room traditional Japanese residence floored in crisp dark-bordered tatami mats",
+      "Signature circular marumado window integrated into white gridded shoji sliding screens framing lush green foliage",
+      "Continuous dark cedar timber post-and-beam structure with stark white plaster upper transoms (ranma) and coffered wood ceiling",
+      "Perimeter wooden engawa veranda gallery bridging the interior tatami rooms and the exterior garden"
+    ],
+    "evaluation_criteria": [
+      "Primary room must feature gridded tatami flooring, dark timber framing, white upper wall bands, and a centered circular/octagonal shoji garden window",
+      "Additional perspectives confirm this is a multi-zone tatami residence: include sliding shoji screen walls opening onto a perimeter wooden engawa veranda",
+      "Shoji lattice proportions and contrast between dark cedar posts, warm straw tatami, and bright white shoji panels must be faithful",
+      "All tatami rooms and the adjoining engawa veranda corridor must remain freely navigable"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 10,
+    "tool_calls_count": 10,
+    "checkpoint_calls": 0,
+    "submitted_by_agent": true,
+    "rollout_error": null,
+    "prompt_tokens": 54523,
+    "completion_tokens": 2299,
+    "reasoning_tokens": 0
+  },
+  "artifacts": {
+    "run_dir": "qwen__qwen3.5-9b/japanese_medium_tatami_residence",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": null,
+    "entity_count": 0,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "model_id": "qwen/qwen3.5-9b",
+    "task_id": "japanese_medium_tatami_residence",
+    "submitted_by_agent": true,
+    "reward_mode": "fidelity",
+    "hybrid_reward": {
+      "visual": 0.041666666666666664,
+      "scaffold": 1.0,
+      "reachable_coverage": 1.0,
+      "valid_spawn": 1.0,
+      "submission": 1.0,
+      "usable_interior": 1.0,
+      "structure": 1.0,
+      "navigation": 1.0,
+      "violations": 8,
+      "penalty": 0.16,
+      "navigation_gate": 1.0,
+      "scale": 1.0,
+      "total": 0.034999999999999996
+    },
+    "evaluation_failure": null,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 1112,
+      "max_blocks": 4096,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 0,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 8,
+        "program_constraint_error_count": 0,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 1.0,
+      "reachable_cells": 304,
+      "total_interior_cells": 304,
+      "inaccessible_component_count": 0
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 1.0,
+        "spatial_interpretation": 1.0,
+        "visual_architectural_similarity": 1.0,
+        "completeness": 1.0,
+        "multi_view_coherence": 4.0
+      },
+      "unweighted_mean_1_to_10": 1.6,
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "unfinished_interior"
+      ],
+      "strengths": [],
+      "defects": [
+        "Complete absence of all signature architectural elements",
+        "Lack of material fidelity (no tatami, no shoji)",
+        "Primitive geometry (simple hollow box)",
+        "Missing entire exterior environment and veranda",
+        "No structural timber framing"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "A basic rectangular room with brown walls, a white back wall, and a reddish-brown floor. No architectural details from the reference are present."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Shows a corner with a plain white wall and a brown brick-like wall. No tatami or shoji elements."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Similar to previous view; plain white and brown walls with a flat reddish floor."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "A flat white wall and a flat reddish floor. Complete absence of architectural detail."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals a simple hollow box with no internal partitions, furniture, or the complex layout of the reference residence."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the build is a primitive empty shell with no roof, no windows, and no interior detailing."
+        }
+      ],
+      "rationale": "The candidate failed to reconstruct any of the architectural features of the reference, providing only a primitive empty box. Every single signature element\u2014the marumado window, tatami mats, shoji screens, and engawa\u2014is missing. While the box is consistent across views, it possesses zero fidelity to the source material.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 1112,
+    "max_blocks": 4096,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 8,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        9,
+        1,
+        15
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 304,
+      "total_interior_cells": 304,
+      "reachable_cells": 304,
+      "unreachable_cells": 0,
+      "reachable_coverage_ratio": 1.0,
+      "inaccessible_component_count": 0,
+      "largest_inaccessible_component_cells": 0,
+      "inaccessible_bboxes": [],
+      "compute_ms": 16.67
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 7,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 32,
+    "candidates_rejected_void": 8,
+    "total_unique_voxels_covered": 135,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          9.5,
+          2.62,
+          15.5
+        ],
+        "look_at": [
+          9.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 33
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          10.5,
+          2.62,
+          8.5
+        ],
+        "look_at": [
+          14.732,
+          2.201,
+          4.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          3.5,
+          2.62,
+          5.5
+        ],
+        "look_at": [
+          7.732,
+          2.201,
+          1.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 34
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          14.5,
+          2.62,
+          11.5
+        ],
+        "look_at": [
+          14.5,
+          2.201,
+          17.485
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 33
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          10.0,
+          26.0,
+          9.5
+        ],
+        "look_at": [
+          10.0,
+          1.0,
+          9.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          39.0,
+          28.0,
+          37.0
+        ],
+        "look_at": [
+          10.0,
+          2.0,
+          9.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 9538.8,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/japanese_medium_tatami_residence/renders/01_reference_aligned.png",
+        "bytes": 330197,
+        "capture_ms": 2546.78,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/japanese_medium_tatami_residence/renders/02_interior_coverage_1.png",
+        "bytes": 314894,
+        "capture_ms": 538.86,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/japanese_medium_tatami_residence/renders/03_interior_coverage_2.png",
+        "bytes": 306425,
+        "capture_ms": 406.63,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/japanese_medium_tatami_residence/renders/04_interior_coverage_3.png",
+        "bytes": 139004,
+        "capture_ms": 384.38,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/japanese_medium_tatami_residence/renders/05_top_down_cutaway.png",
+        "bytes": 252373,
+        "capture_ms": 285.11,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/japanese_medium_tatami_residence/renders/06_isometric_cutaway.png",
+        "bytes": 288861,
+        "capture_ms": 662.86,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 9.307,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 4892,
+      "completion_tokens": 1030,
+      "total_tokens": 5922
+    },
+    "individual_scores": {
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 4.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "A basic rectangular room with brown walls, a white back wall, and a reddish-brown floor. No architectural details from the reference are present."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Shows a corner with a plain white wall and a brown brick-like wall. No tatami or shoji elements."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Similar to previous view; plain white and brown walls with a flat reddish floor."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "A flat white wall and a flat reddish floor. Complete absence of architectural detail."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals a simple hollow box with no internal partitions, furniture, or the complex layout of the reference residence."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the build is a primitive empty shell with no roof, no windows, and no interior detailing."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Circular marumado window",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "The signature circular window is completely absent."
+        },
+        {
+          "reference_object": "Tatami mat flooring",
+          "candidate_representation": "solid reddish-brown blocks",
+          "verdict": "inaccurate",
+          "notes": "Used a flat, single-color floor instead of gridded tatami mats."
+        },
+        {
+          "reference_object": "Shoji sliding screens",
+          "candidate_representation": "plain white/brown walls",
+          "verdict": "missing",
+          "notes": "No gridded screens or sliding mechanisms implemented."
+        },
+        {
+          "reference_object": "Dark cedar post-and-beam structure",
+          "candidate_representation": "solid brown walls",
+          "verdict": "inaccurate",
+          "notes": "Replaced a structural timber frame with solid block walls."
+        },
+        {
+          "reference_object": "Engawa veranda",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No exterior gallery or transition zone built."
+        },
+        {
+          "reference_object": "Coffered wood ceiling",
+          "candidate_representation": "flat brown ceiling",
+          "verdict": "heuristic_substitute",
+          "notes": "A simple flat plane of blocks instead of a coffered architectural ceiling."
+        },
+        {
+          "reference_object": "Garden landscape (moss, stones, foliage)",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No exterior environment or garden was constructed."
+        },
+        {
+          "reference_object": "Pendant light fixture",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No lighting fixtures present."
+        }
+      ],
+      "strengths": [],
+      "defects": [
+        "Complete absence of all signature architectural elements",
+        "Lack of material fidelity (no tatami, no shoji)",
+        "Primitive geometry (simple hollow box)",
+        "Missing entire exterior environment and veranda",
+        "No structural timber framing"
+      ],
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "unfinished_interior"
+      ],
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 4.0,
+      "rationale": "The candidate failed to reconstruct any of the architectural features of the reference, providing only a primitive empty box. Every single signature element\u2014the marumado window, tatami mats, shoji screens, and engawa\u2014is missing. While the box is consistent across views, it possesses zero fidelity to the source material."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 27.884,
+    "total_pipeline_s": 78.311
+  },
+  "inference_cost": {
+    "agent_model": "qwen/qwen3.5-9b",
+    "agent_cost_usd": 0.004554,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001323,
+    "total_estimated_cost_usd": 0.005877
+  }
+}

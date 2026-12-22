@@ -1,0 +1,598 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-22T15:53:36Z",
+  "model_id": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+  "model_slug": "dedicated__dep-k8aq5cqi__qwen3-5-9b",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "biophilic_hard_tropical_residence",
+    "title": "Patisandhika Brutalist Tropical Concrete & Vinyl Residence (Canggu, Bali)",
+    "style": "biophilic",
+    "style_label": "Biophilic / Tropical Modernism",
+    "difficulty": "hard",
+    "room_type": "Tropical residence",
+    "bounds": {
+      "width": 22,
+      "height": 13,
+      "length": 20,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        21,
+        12,
+        19
+      ]
+    },
+    "max_blocks": 4576,
+    "canonical_spawn": [
+      10,
+      1,
+      17
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        10.5,
+        2.62,
+        17.5
+      ],
+      "look_at": [
+        10.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [],
+    "architectural_characteristics": [
+      "Raw board-formed concrete tropical-modernist double-height living hall with exposed concrete ceiling slab, beams, and dark ceiling fan",
+      "Monumental full-width warm timber shelving wall packed with vinyl records, books, vintage hi-fi speakers, audio console, and a leaning timber library ladder crowned by cascading green vines",
+      "Large sculptural ponytail palm tree growing directly out of a circular planter cutout recessed into the polished concrete floor",
+      "Striped woven hammock suspended across the foreground living zone over a textured woven rug, flanked by potted tropical foliage, tall cactus, round white paper lantern, and floor-standing wood hi-fi speakers",
+      "Low horizontal ribbon glass window running beneath the concrete bookshelf beam, framing lush outdoor tropical bamboo jungle"
+    ],
+    "evaluation_criteria": [
+      "Must construct a double-height raw concrete hall anchored by a massive warm-wood gridded bookshelf/vinyl wall with a vertical wooden ladder and trailing greenery cascading along the top",
+      "Floor must be polished light-grey concrete featuring a recessed circular planter pit holding a tall indoor tree/palm with lush spreading foliage",
+      "Lower rear wall must incorporate a wide low horizontal garden window revealing lush green tropical foliage behind the lounging area",
+      "Foreground lounging zone must feature a woven rug, suspended hammock/lounge centerpiece, box speaker cabinets, warm white spherical paper lantern, and grouped potted indoor plants",
+      "Concrete structure, timber joinery, indoor vegetation, and open floor circulation must read coherently across interior and cutaway views"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 10,
+    "tool_calls_count": 10,
+    "checkpoint_calls": 0,
+    "submitted_by_agent": false,
+    "rollout_error": null,
+    "prompt_tokens": 58041,
+    "completion_tokens": 6590,
+    "reasoning_tokens": 3342
+  },
+  "artifacts": {
+    "run_dir": "dedicated__dep-k8aq5cqi__qwen3-5-9b/biophilic_hard_tropical_residence",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": null,
+    "entity_count": 0,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "model_id": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+    "task_id": "biophilic_hard_tropical_residence",
+    "submitted_by_agent": false,
+    "reward_mode": "fidelity",
+    "hybrid_reward": {
+      "visual": 0.041666666666666664,
+      "scaffold": 1.0,
+      "reachable_coverage": 0.4865,
+      "valid_spawn": 1.0,
+      "submission": 0.0,
+      "usable_interior": 1.0,
+      "structure": 1.0,
+      "navigation": 0.6919,
+      "violations": 1,
+      "penalty": 0.02,
+      "navigation_gate": 1.0,
+      "scale": 1.0,
+      "total": 0.03957525833333333
+    },
+    "evaluation_failure": null,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 1740,
+      "max_blocks": 4576,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 1,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 1,
+        "program_constraint_error_count": 1,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 0.4865,
+      "reachable_cells": 360,
+      "total_interior_cells": 740,
+      "inaccessible_component_count": 1
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 1.0,
+        "spatial_interpretation": 1.0,
+        "visual_architectural_similarity": 1.0,
+        "completeness": 1.0,
+        "multi_view_coherence": 4.0
+      },
+      "unweighted_mean_1_to_10": 1.6,
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "unfinished_interior"
+      ],
+      "strengths": [],
+      "defects": [
+        "Complete absence of all reference furniture",
+        "Lack of architectural detailing",
+        "Incorrect material palette",
+        "Empty shell geometry",
+        "Failure to interpret spatial layout"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a plain grey room with a blue grid-like wall; none of the reference's architectural details or furniture are present."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Empty grey corner with no furniture, textures, or architectural features."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Empty grey room showing the blue grid wall and a plain floor."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Close-up of the blue grid wall and a plain grey wall; completely devoid of reference content."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals a simple rectangular box with a grid ceiling/wall and a flat grey floor."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the build is a hollow, empty shell with no interior modeling or reference-aligned geometry."
+        }
+      ],
+      "rationale": "The candidate failed entirely to reconstruct the reference scene, providing only a hollow, empty grey box with a blue grid wall. Every single primary architectural element and piece of furniture from the reference is missing. While the box is consistent across views, it contains zero substantive reference-aligned geometry.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 1740,
+    "max_blocks": 4576,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 1,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "program_constraint_error_count": 1,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        10,
+        1,
+        17
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 740,
+      "total_interior_cells": 740,
+      "reachable_cells": 360,
+      "unreachable_cells": 380,
+      "reachable_coverage_ratio": 0.4865,
+      "inaccessible_component_count": 1,
+      "largest_inaccessible_component_cells": 380,
+      "inaccessible_bboxes": [
+        {
+          "cell_count": 380,
+          "bbox": {
+            "min": [
+              1,
+              12,
+              0
+            ],
+            "max": [
+              20,
+              12,
+              18
+            ]
+          }
+        }
+      ],
+      "compute_ms": 29.721
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 10,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 40,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 138,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          10.5,
+          2.62,
+          17.5
+        ],
+        "look_at": [
+          10.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 33
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          20.5,
+          2.62,
+          1.5
+        ],
+        "look_at": [
+          16.268,
+          2.201,
+          5.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          19.5,
+          2.62,
+          18.5
+        ],
+        "look_at": [
+          15.268,
+          2.201,
+          14.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          11.5,
+          2.62,
+          9.5
+        ],
+        "look_at": [
+          15.732,
+          2.201,
+          5.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          11.0,
+          31.8,
+          10.5
+        ],
+        "look_at": [
+          11.0,
+          1.0,
+          10.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          43.0,
+          34.0,
+          41.0
+        ],
+        "look_at": [
+          11.0,
+          2.0,
+          10.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 6404.77,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/biophilic_hard_tropical_residence/renders/01_reference_aligned.png",
+        "bytes": 338249,
+        "capture_ms": 700.56,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/biophilic_hard_tropical_residence/renders/02_interior_coverage_1.png",
+        "bytes": 376483,
+        "capture_ms": 291.81,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/biophilic_hard_tropical_residence/renders/03_interior_coverage_2.png",
+        "bytes": 395609,
+        "capture_ms": 277.93,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/biophilic_hard_tropical_residence/renders/04_interior_coverage_3.png",
+        "bytes": 285189,
+        "capture_ms": 274.89,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/biophilic_hard_tropical_residence/renders/05_top_down_cutaway.png",
+        "bytes": 320765,
+        "capture_ms": 235.4,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/biophilic_hard_tropical_residence/renders/06_isometric_cutaway.png",
+        "bytes": 283643,
+        "capture_ms": 660.17,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 7.769,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 3854,
+      "completion_tokens": 1050,
+      "total_tokens": 4904
+    },
+    "individual_scores": {
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 4.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a plain grey room with a blue grid-like wall; none of the reference's architectural details or furniture are present."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Empty grey corner with no furniture, textures, or architectural features."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Empty grey room showing the blue grid wall and a plain floor."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Close-up of the blue grid wall and a plain grey wall; completely devoid of reference content."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals a simple rectangular box with a grid ceiling/wall and a flat grey floor."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the build is a hollow, empty shell with no interior modeling or reference-aligned geometry."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Double-height raw concrete hall",
+          "candidate_representation": "Simple grey box",
+          "verdict": "inaccurate",
+          "notes": "Lacks the scale, material texture, and double-height architectural volume."
+        },
+        {
+          "reference_object": "Timber shelving wall with vinyl/books",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "Completely omitted."
+        },
+        {
+          "reference_object": "Library ladder",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "Completely omitted."
+        },
+        {
+          "reference_object": "Ponytail palm in recessed planter",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "Completely omitted."
+        },
+        {
+          "reference_object": "Striped woven hammock",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "Completely omitted."
+        },
+        {
+          "reference_object": "Woven rug",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "Completely omitted."
+        },
+        {
+          "reference_object": "Hi-fi speakers",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "Completely omitted."
+        },
+        {
+          "reference_object": "White paper lantern",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "Completely omitted."
+        },
+        {
+          "reference_object": "Horizontal ribbon window with jungle view",
+          "candidate_representation": "Blue grid wall",
+          "verdict": "inaccurate",
+          "notes": "Replaced by a generic blue grid that does not resemble a ribbon window or a jungle."
+        },
+        {
+          "reference_object": "Cascading green vines",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "Completely omitted."
+        }
+      ],
+      "strengths": [],
+      "defects": [
+        "Complete absence of all reference furniture",
+        "Lack of architectural detailing",
+        "Incorrect material palette",
+        "Empty shell geometry",
+        "Failure to interpret spatial layout"
+      ],
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "unfinished_interior"
+      ],
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 4.0,
+      "rationale": "The candidate failed entirely to reconstruct the reference scene, providing only a hollow, empty grey box with a blue grid wall. Every single primary architectural element and piece of furniture from the reference is missing. While the box is consistent across views, it contains zero substantive reference-aligned geometry."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 107.881,
+    "total_pipeline_s": 126.047
+  },
+  "inference_cost": {
+    "agent_model": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+    "agent_cost_usd": 0.0,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001123,
+    "total_estimated_cost_usd": 0.001123
+  }
+}

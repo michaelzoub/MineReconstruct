@@ -1,0 +1,100 @@
+{
+  "model_id": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+  "task_id": "contemporary_easy_rattan_garden_study",
+  "submitted_by_agent": false,
+  "reward_mode": "fidelity",
+  "hybrid_reward": {
+    "visual": 0.06944444444444445,
+    "scaffold": 1.0,
+    "reachable_coverage": 1.0,
+    "valid_spawn": 1.0,
+    "submission": 0.0,
+    "usable_interior": 1.0,
+    "structure": 1.0,
+    "navigation": 1.0,
+    "violations": 0,
+    "penalty": 0.0,
+    "navigation_gate": 1.0,
+    "scale": 1.0,
+    "total": 0.06944444444444445
+  },
+  "evaluation_failure": null,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 840,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 1.0,
+    "reachable_cells": 168,
+    "total_interior_cells": 168,
+    "inaccessible_component_count": 0
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 4.0
+    },
+    "unweighted_mean_1_to_10": 1.8,
+    "detected_failure_modes": [
+      "empty_box",
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Basic room dimensions are established"
+    ],
+    "defects": [
+      "Complete absence of all furniture",
+      "Missing all wall shelving and decor",
+      "Incorrect ceiling material and lack of beams",
+      "Lack of architectural detailing on walls",
+      "Generic glass block wall instead of sliding doors"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a completely empty room with white walls, a grey ceiling, and a wooden floor. No furniture or shelving present."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals a wall of blue glass blocks on the left side; the rest of the room remains empty."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Close-up of the glass block wall and a plain white wall; no architectural detailing."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows a corner of two plain white walls and a wooden floor."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Shows a wooden textured wall at the back and glass blocks at the front, but no furniture or shelving."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the build is a basic empty box with one glass wall and three white walls."
+      }
+    ],
+    "rationale": "The candidate failed to reconstruct any of the architectural or interior elements of the reference, providing only an empty box with a wooden floor and one glass wall. Every single piece of furniture and the defining shelving unit are missing. While the views are coherent, they are coherent only in their total lack of detail and fidelity to the reference.",
+    "error": null
+  }
+}

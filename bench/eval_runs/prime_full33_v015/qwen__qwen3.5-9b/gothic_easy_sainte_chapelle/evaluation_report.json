@@ -1,0 +1,756 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-22T16:14:40Z",
+  "model_id": "qwen/qwen3.5-9b",
+  "model_slug": "qwen__qwen3.5-9b",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "gothic_easy_sainte_chapelle",
+    "title": "Sainte-Chapelle Upper Chapel (Paris, 1248)",
+    "style": "gothic",
+    "style_label": "Gothic",
+    "difficulty": "easy",
+    "room_type": "Rayonnant Gothic chapel",
+    "bounds": {
+      "width": 18,
+      "height": 16,
+      "length": 24,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        17,
+        15,
+        23
+      ]
+    },
+    "max_blocks": 5529,
+    "canonical_spawn": [
+      8,
+      1,
+      21
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        8.5,
+        2.62,
+        21.5
+      ],
+      "look_at": [
+        8.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [
+      {
+        "file": "extra_references/perspective_01.jpg",
+        "description": "Reverse axial perspective looking back down the single-aisle Rayonnant chapel toward the monumental circular Flamboyant west rose window above the entrance portal."
+      },
+      {
+        "file": "extra_references/perspective_02.jpg",
+        "description": "Wide HDR architectural view showing the full sequence of gilded ribs across the starry midnight-blue vault bays and continuous stained-glass side walls."
+      }
+    ],
+    "architectural_characteristics": [
+      "Single-aisle High Gothic Rayonnant royal chapel whose perimeter walls dissolve almost entirely into 15-meter jewel-toned stained-glass lancet windows in sapphire blue, ruby red, and gold",
+      "Polygonal seven-bay apse anchored by a gilded Gothic canopy shrine (baldachin) framed between slender painted stone wall shafts",
+      "Soaring pointed quadripartite ribbed vault painted deep midnight blue speckled with golden fleur-de-lis stars and gilded stone ribs",
+      "Monumental circular tracery rose window crowning the opposite west entrance wall above a gilded blind-arcade dado (visible in reverse view)"
+    ],
+    "evaluation_criteria": [
+      "Must construct a tall, single-vessel polygonal-ended chapel whose perimeter consists predominantly of towering jewel-toned stained-glass lancet windows (blue, red, purple, gold)",
+      "Ceiling must form pointed Gothic ribbed vaults in deep blue accented with gold/warm ribs and star highlights",
+      "Apse focal point must feature a centered pointed gilded Gothic shrine canopy, balanced at the opposite west end by a prominent circular stained-glass rose window",
+      "Floor must remain wide, open, and fully navigable down the full length of the chapel nave"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 10,
+    "tool_calls_count": 10,
+    "checkpoint_calls": 0,
+    "submitted_by_agent": true,
+    "rollout_error": null,
+    "prompt_tokens": 66451,
+    "completion_tokens": 4277,
+    "reasoning_tokens": 0
+  },
+  "artifacts": {
+    "run_dir": "qwen__qwen3.5-9b/gothic_easy_sainte_chapelle",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": null,
+    "entity_count": 0,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "model_id": "qwen/qwen3.5-9b",
+    "task_id": "gothic_easy_sainte_chapelle",
+    "submitted_by_agent": true,
+    "reward_mode": "fidelity",
+    "hybrid_reward": {
+      "visual": 0.1597222222222222,
+      "scaffold": 1.0,
+      "reachable_coverage": 0.9174,
+      "valid_spawn": 1.0,
+      "submission": 1.0,
+      "usable_interior": 1.0,
+      "structure": 1.0,
+      "navigation": 0.95044,
+      "violations": 1,
+      "penalty": 0.02,
+      "navigation_gate": 1.0,
+      "scale": 1.0,
+      "total": 0.1557520261111111
+    },
+    "evaluation_failure": null,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 2090,
+      "max_blocks": 5529,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 0,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 1,
+        "program_constraint_error_count": 0,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 0.9174,
+      "reachable_cells": 322,
+      "total_interior_cells": 351,
+      "inaccessible_component_count": 12
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 2.0,
+        "spatial_interpretation": 2.0,
+        "visual_architectural_similarity": 2.0,
+        "completeness": 3.0,
+        "multi_view_coherence": 4.0
+      },
+      "unweighted_mean_1_to_10": 2.6,
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects"
+      ],
+      "strengths": [
+        "Basic use of color to suggest stained glass"
+      ],
+      "defects": [
+        "Complete absence of Gothic architectural forms (vaults, arches, lancets)",
+        "Incorrect building geometry (rectangular box instead of polygonal chapel)",
+        "Material palette is predominantly wood, contradicting the stone/gold reference",
+        "Missing all primary focal points (Rose window, Baldachin)",
+        "Lack of verticality and scale"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a brown wooden room with blue glass panels and sandstone blocks; lacks the Gothic height, vaulting, and intricate stained glass of the reference."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Confirms the walls are simple dark wood planks with basic blue glass inserts and sandstone pedestals."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows repetitive sandstone blocks on wooden bases, failing to represent the complex Gothic wall shafts or sculptures."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Displays a window with yellow and blue glass and a red carpet strip, a primitive attempt at the jewel-toned lancets."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals a simple rectangular box layout with no polygonal apse, no ribbed vaulting, and a flat ceiling."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the build is a hollow wooden shell with basic glass holes; completely missing the architectural complexity of a Rayonnant chapel."
+        }
+      ],
+      "rationale": "The candidate failed to capture any of the defining architectural characteristics of the High Gothic Rayonnant style. It produced a simple wooden box with basic glass inserts instead of a soaring, vaulted stone chapel with a polygonal apse and rose window. The use of sandstone blocks as placeholders for complex carvings is a lazy heuristic, and the overall spatial interpretation is entirely incorrect.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 2090,
+    "max_blocks": 5529,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        8,
+        1,
+        21
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 351,
+      "total_interior_cells": 351,
+      "reachable_cells": 322,
+      "unreachable_cells": 29,
+      "reachable_coverage_ratio": 0.9174,
+      "inaccessible_component_count": 12,
+      "largest_inaccessible_component_cells": 6,
+      "inaccessible_bboxes": [
+        {
+          "cell_count": 6,
+          "bbox": {
+            "min": [
+              2,
+              8,
+              20
+            ],
+            "max": [
+              3,
+              8,
+              22
+            ]
+          }
+        },
+        {
+          "cell_count": 3,
+          "bbox": {
+            "min": [
+              1,
+              1,
+              20
+            ],
+            "max": [
+              1,
+              1,
+              22
+            ]
+          }
+        },
+        {
+          "cell_count": 2,
+          "bbox": {
+            "min": [
+              1,
+              3,
+              3
+            ],
+            "max": [
+              2,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "cell_count": 2,
+          "bbox": {
+            "min": [
+              1,
+              3,
+              7
+            ],
+            "max": [
+              2,
+              3,
+              7
+            ]
+          }
+        },
+        {
+          "cell_count": 2,
+          "bbox": {
+            "min": [
+              1,
+              3,
+              11
+            ],
+            "max": [
+              2,
+              3,
+              11
+            ]
+          }
+        },
+        {
+          "cell_count": 2,
+          "bbox": {
+            "min": [
+              1,
+              3,
+              15
+            ],
+            "max": [
+              2,
+              3,
+              15
+            ]
+          }
+        },
+        {
+          "cell_count": 2,
+          "bbox": {
+            "min": [
+              1,
+              3,
+              19
+            ],
+            "max": [
+              2,
+              3,
+              19
+            ]
+          }
+        },
+        {
+          "cell_count": 2,
+          "bbox": {
+            "min": [
+              15,
+              3,
+              3
+            ],
+            "max": [
+              16,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "cell_count": 2,
+          "bbox": {
+            "min": [
+              15,
+              3,
+              7
+            ],
+            "max": [
+              16,
+              3,
+              7
+            ]
+          }
+        },
+        {
+          "cell_count": 2,
+          "bbox": {
+            "min": [
+              15,
+              3,
+              11
+            ],
+            "max": [
+              16,
+              3,
+              11
+            ]
+          }
+        },
+        {
+          "cell_count": 2,
+          "bbox": {
+            "min": [
+              15,
+              3,
+              15
+            ],
+            "max": [
+              16,
+              3,
+              15
+            ]
+          }
+        },
+        {
+          "cell_count": 2,
+          "bbox": {
+            "min": [
+              15,
+              3,
+              19
+            ],
+            "max": [
+              16,
+              3,
+              19
+            ]
+          }
+        }
+      ],
+      "compute_ms": 21.006
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 14,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 45,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 137,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          8.5,
+          2.62,
+          21.5
+        ],
+        "look_at": [
+          8.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 33
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          10.5,
+          2.62,
+          9.5
+        ],
+        "look_at": [
+          6.268,
+          2.201,
+          5.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          13.5,
+          2.62,
+          18.5
+        ],
+        "look_at": [
+          17.732,
+          2.201,
+          14.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          5.5,
+          2.62,
+          18.5
+        ],
+        "look_at": [
+          9.732,
+          2.201,
+          22.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 34
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          9.0,
+          36.6,
+          12.5
+        ],
+        "look_at": [
+          9.0,
+          1.0,
+          12.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          41.0,
+          39.0,
+          47.0
+        ],
+        "look_at": [
+          9.0,
+          2.0,
+          12.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 9337.16,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/gothic_easy_sainte_chapelle/renders/01_reference_aligned.png",
+        "bytes": 417660,
+        "capture_ms": 2392.07,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/gothic_easy_sainte_chapelle/renders/02_interior_coverage_1.png",
+        "bytes": 419407,
+        "capture_ms": 449.53,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/gothic_easy_sainte_chapelle/renders/03_interior_coverage_2.png",
+        "bytes": 421399,
+        "capture_ms": 375.94,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/gothic_easy_sainte_chapelle/renders/04_interior_coverage_3.png",
+        "bytes": 369212,
+        "capture_ms": 428.58,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/gothic_easy_sainte_chapelle/renders/05_top_down_cutaway.png",
+        "bytes": 402947,
+        "capture_ms": 268.12,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/gothic_easy_sainte_chapelle/renders/06_isometric_cutaway.png",
+        "bytes": 424762,
+        "capture_ms": 764.3,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 10.0,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 4798,
+      "completion_tokens": 1076,
+      "total_tokens": 5874
+    },
+    "individual_scores": {
+      "compositional_fidelity": 2.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 3.0,
+      "multi_view_coherence": 4.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a brown wooden room with blue glass panels and sandstone blocks; lacks the Gothic height, vaulting, and intricate stained glass of the reference."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Confirms the walls are simple dark wood planks with basic blue glass inserts and sandstone pedestals."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows repetitive sandstone blocks on wooden bases, failing to represent the complex Gothic wall shafts or sculptures."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Displays a window with yellow and blue glass and a red carpet strip, a primitive attempt at the jewel-toned lancets."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals a simple rectangular box layout with no polygonal apse, no ribbed vaulting, and a flat ceiling."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the build is a hollow wooden shell with basic glass holes; completely missing the architectural complexity of a Rayonnant chapel."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Jewel-toned stained-glass lancet windows",
+          "candidate_representation": "Flat blue, yellow, and red glass blocks",
+          "verdict": "heuristic_substitute",
+          "notes": "Replaced intricate Gothic tracery and lancet shapes with simple rectangular glass holes."
+        },
+        {
+          "reference_object": "Midnight blue starry ribbed vault",
+          "candidate_representation": "Flat wooden ceiling",
+          "verdict": "missing",
+          "notes": "The soaring pointed vault is entirely absent; replaced by a flat ceiling."
+        },
+        {
+          "reference_object": "Gilded Gothic canopy shrine (baldachin)",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No focal shrine or canopy is present in the apse area."
+        },
+        {
+          "reference_object": "Circular rose window",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "The monumental west rose window is completely omitted."
+        },
+        {
+          "reference_object": "Polygonal seven-bay apse",
+          "candidate_representation": "Flat wooden wall",
+          "verdict": "inaccurate",
+          "notes": "The chapel is a simple rectangle rather than a polygonal vessel."
+        },
+        {
+          "reference_object": "Gilded blind-arcade dado/wall shafts",
+          "candidate_representation": "Sandstone blocks on wooden bases",
+          "verdict": "heuristic_substitute",
+          "notes": "Generic blocks used as placeholders for complex architectural carvings."
+        },
+        {
+          "reference_object": "Chandeliers/Lighting fixtures",
+          "candidate_representation": "Single torches/glowstone",
+          "verdict": "heuristic_substitute",
+          "notes": "Simple light sources instead of ornate Gothic chandeliers."
+        }
+      ],
+      "strengths": [
+        "Basic use of color to suggest stained glass"
+      ],
+      "defects": [
+        "Complete absence of Gothic architectural forms (vaults, arches, lancets)",
+        "Incorrect building geometry (rectangular box instead of polygonal chapel)",
+        "Material palette is predominantly wood, contradicting the stone/gold reference",
+        "Missing all primary focal points (Rose window, Baldachin)",
+        "Lack of verticality and scale"
+      ],
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects"
+      ],
+      "compositional_fidelity": 2.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 3.0,
+      "multi_view_coherence": 4.0,
+      "rationale": "The candidate failed to capture any of the defining architectural characteristics of the High Gothic Rayonnant style. It produced a simple wooden box with basic glass inserts instead of a soaring, vaulted stone chapel with a polygonal apse and rose window. The use of sandstone blocks as placeholders for complex carvings is a lazy heuristic, and the overall spatial interpretation is entirely incorrect."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 50.91,
+    "total_pipeline_s": 85.815
+  },
+  "inference_cost": {
+    "agent_model": "qwen/qwen3.5-9b",
+    "agent_cost_usd": 0.005766,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.00132,
+    "total_estimated_cost_usd": 0.007086
+  }
+}

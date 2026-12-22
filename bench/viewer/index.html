@@ -443,6 +443,19 @@
       color: var(--body);
     }
 
+    .sel-tag-eval {
+      background: #f3f3f1;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      cursor: default;
+    }
+
+    .sel-tag-eval-v2 {
+      background: #e8f1fb;
+      color: #1d4ed8;
+    }
+
     .sel-tag-style:hover { background: #eaeae7; }
 
     /* Vertical Sections */
@@ -1147,6 +1160,21 @@
       white-space: nowrap;
     }
 
+    .explore-card-eval {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted);
+      background: #f3f3f1;
+      padding: 2px 6px;
+      border-radius: var(--r-chip);
+      white-space: nowrap;
+    }
+
+    .explore-card-eval-v2 {
+      background: #e8f1fb;
+      color: #1d4ed8;
+    }
+
     .explore-card-style {
       font-size: 11.5px;
       color: var(--muted);
@@ -1685,6 +1713,7 @@
       sidebarOpen: false,
       sidebarModel: null,
       exploreModel: "all",
+      exploreEval: "all",
       exploreStyle: "all",
       exploreRatingOrder: "desc",
       heroPool: [],
@@ -1747,6 +1776,19 @@
       return String(code || "")
         .replace(/_/g, " ")
         .replace(/^\w/, (c) => c.toUpperCase());
+    }
+
+    function evalVersionTag(run) {
+      const isV2 = Boolean(run?.rewards?.reward_mode);
+      return { label: isV2 ? "v2 eval" : "v1 eval", isV2 };
+    }
+
+    function displayModelName(modelId) {
+      if (!modelId) return "";
+      if (modelId === "dedicated/dep-k8aq5cqi/qwen3-5-9b" || modelId.startsWith("dedicated/")) {
+        return "qwen3.5-9b-rl-v2";
+      }
+      return modelId.includes("/") ? modelId.split("/").pop() : modelId;
     }
 
     function fullCaptureLabel(name) {
@@ -2046,6 +2088,11 @@
 
       const filtered = runs.filter((r) => {
         if (state.exploreModel !== "all" && r.model_id !== state.exploreModel) return false;
+        if (state.exploreEval !== "all") {
+          const isV2 = evalVersionTag(r).isV2;
+          if (state.exploreEval === "v2" && !isV2) return false;
+          if (state.exploreEval === "v1" && isV2) return false;
+        }
         if (state.exploreStyle !== "all" && r.task?.style_label !== state.exploreStyle) return false;
         return true;
       });
@@ -2059,12 +2106,12 @@
         return ratingDirection * (aRating - bRating);
       });
 
-      const hasFilter = state.exploreModel !== "all" || state.exploreStyle !== "all" ||
-        state.exploreRatingOrder !== "desc";
+      const hasFilter = state.exploreModel !== "all" || state.exploreEval !== "all" ||
+        state.exploreStyle !== "all" || state.exploreRatingOrder !== "desc";
 
       const cardsHtml = filtered.length
         ? `<div class="explore-grid">${filtered.map((run) => {
-            const shortModel = run.model_id.includes("/") ? run.model_id.split("/").pop() : run.model_id;
+            const shortModel = displayModelName(run.model_id);
             const refUrl = runAssetUrl(run, "reference.jpg");
             const [reconstruction] = getMinecraftImages(run, "showcase");
             const renderUrl = reconstruction?.src;
@@ -2079,6 +2126,7 @@
                   <div class="explore-card-top">
                     <span class="explore-card-tags">
                       <span class="explore-card-model">${esc(shortModel)}</span>
+                      <span class="explore-card-eval${evalVersionTag(run).isV2 ? " explore-card-eval-v2" : ""}">${esc(evalVersionTag(run).label)}</span>
                       <span class="explore-card-style">${esc(run.task.style_label)}</span>
                     </span>
                     <span class="explore-card-score" style="color:${scoreTone(mean, 10)}">${fmtNum(mean, 1)}</span>
@@ -2098,9 +2146,17 @@
               <select class="explore-select" id="filterModel" aria-label="Filter by model">
                 <option value="all"${state.exploreModel === "all" ? " selected" : ""}>All</option>
                 ${models.map((mid) => {
-                  const shortName = mid.includes("/") ? mid.split("/").pop() : mid;
+                  const shortName = displayModelName(mid);
                   return `<option value="${esc(mid)}"${state.exploreModel === mid ? " selected" : ""}>${esc(shortName)}</option>`;
                 }).join("")}
+              </select>
+            </label>
+            <label class="explore-filter-wrap">
+              <span>Eval</span>
+              <select class="explore-select" id="filterEval" aria-label="Filter by eval version">
+                <option value="all"${state.exploreEval === "all" ? " selected" : ""}>All</option>
+                <option value="v2"${state.exploreEval === "v2" ? " selected" : ""}>v2 eval</option>
+                <option value="v1"${state.exploreEval === "v1" ? " selected" : ""}>v1 eval</option>
               </select>
             </label>
             <label class="explore-filter-wrap">
@@ -2126,10 +2182,12 @@
 
       renderEvalProgress();
       const modelSel = document.getElementById("filterModel");
+      const evalSel = document.getElementById("filterEval");
       const styleSel = document.getElementById("filterStyle");
       const ratingSel = document.getElementById("sortRating");
       const resetBtn = document.getElementById("filterReset");
       if (modelSel) modelSel.onchange = () => { state.exploreModel = modelSel.value; renderExplore(); };
+      if (evalSel) evalSel.onchange = () => { state.exploreEval = evalSel.value; renderExplore(); };
       if (styleSel) styleSel.onchange = () => { state.exploreStyle = styleSel.value; renderExplore(); };
       if (ratingSel) ratingSel.onchange = () => {
         state.exploreRatingOrder = ratingSel.value;
@@ -2138,6 +2196,7 @@
       };
       if (resetBtn) resetBtn.onclick = () => {
         state.exploreModel = "all";
+        state.exploreEval = "all";
         state.exploreStyle = "all";
         state.exploreRatingOrder = "desc";
         renderExplore();
@@ -2921,7 +2980,8 @@
           </button>
           <h1 class="selection-title">${esc(task.title)}</h1>
           <div class="selection-tags">
-            <button type="button" class="sel-tag sel-tag-model" data-open-sidebar>${esc(run.model_id)}</button>
+            <button type="button" class="sel-tag sel-tag-model" data-open-sidebar>${esc(displayModelName(run.model_id))}</button>
+            <span class="sel-tag sel-tag-eval${evalVersionTag(run).isV2 ? " sel-tag-eval-v2" : ""}">${esc(evalVersionTag(run).label)}</span>
             <button type="button" class="sel-tag sel-tag-style" data-open-sidebar>${esc(task.style_label)}</button>
           </div>
         </div>

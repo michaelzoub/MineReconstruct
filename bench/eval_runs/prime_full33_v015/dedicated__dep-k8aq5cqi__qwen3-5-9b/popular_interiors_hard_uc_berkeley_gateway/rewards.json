@@ -1,0 +1,101 @@
+{
+  "model_id": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+  "task_id": "popular_interiors_hard_uc_berkeley_gateway",
+  "submitted_by_agent": true,
+  "reward_mode": "fidelity",
+  "hybrid_reward": {
+    "visual": 0.05555555555555555,
+    "scaffold": 1.0,
+    "reachable_coverage": 1.0,
+    "valid_spawn": 1.0,
+    "submission": 1.0,
+    "usable_interior": 1.0,
+    "structure": 1.0,
+    "navigation": 1.0,
+    "violations": 0,
+    "penalty": 0.0,
+    "navigation_gate": 1.0,
+    "scale": 1.0,
+    "total": 0.05555555555555555
+  },
+  "evaluation_failure": null,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 2440,
+    "max_blocks": 7372,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 1.0,
+    "reachable_cells": 484,
+    "total_interior_cells": 484,
+    "inaccessible_component_count": 0
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 1.5,
+      "completeness": 1.0,
+      "multi_view_coherence": 4.0
+    },
+    "unweighted_mean_1_to_10": 1.7,
+    "detected_failure_modes": [
+      "empty_box",
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Captured the orange and white striped color pattern of the floor"
+    ],
+    "defects": [
+      "Complete absence of all primary architectural features",
+      "No curved geometry",
+      "No furniture or interior fixtures",
+      "No multi-level structure",
+      "Lack of material diversity (no wood, no concrete)",
+      "Empty box geometry"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic rectangular room with orange and white striped flooring and a blue glass wall. No architectural curves or furniture present."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Confirms the room is a simple box with plain white walls and striped flooring."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows the blue glass wall and striped floor; no other architectural details."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows a corner of the empty box with striped flooring."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Reveals the structure is a simple rectangular prism with no internal levels or complex geometry."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the build is an empty box with a striped floor and one glass wall, completely lacking the reference's atrium and galleries."
+      }
+    ],
+    "rationale": "The candidate failed to reconstruct the architectural scene, providing instead a basic empty rectangular box. While it attempted to mimic the floor's striped pattern, it omitted every single primary architectural element, including the curved galleries, the stairs, the skylight, and all furniture. The result is a hollow shell with zero spatial or architectural fidelity to the reference.",
+    "error": null
+  }
+}

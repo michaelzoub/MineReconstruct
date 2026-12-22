@@ -1,0 +1,578 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-22T15:49:24Z",
+  "model_id": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+  "model_slug": "dedicated__dep-k8aq5cqi__qwen3-5-9b",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "japanese_hard_courtyard_interior",
+    "title": "Illuminated Kyoto Machiya Tsuboniwa Courtyard Interior",
+    "style": "japanese",
+    "style_label": "Traditional Japanese",
+    "difficulty": "hard",
+    "room_type": "Courtyard interior",
+    "bounds": {
+      "width": 22,
+      "height": 11,
+      "length": 22,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        21,
+        10,
+        21
+      ]
+    },
+    "max_blocks": 4259,
+    "canonical_spawn": [
+      10,
+      1,
+      19
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        10.5,
+        2.62,
+        19.5
+      ],
+      "look_at": [
+        10.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [],
+    "architectural_characteristics": [
+      "Traditional Japanese machiya courtyard architecture wrapping dark timber interior rooms around an open-air central tsuboniwa garden",
+      "Foreground dark-stained wooden engawa deck overlooking a sunken courtyard with stepping stones, raked light gravel, moss, and ornamental maple trees",
+      "Warmly illuminated rear wooden pavilion room visible straight across the courtyard through wide open sliding doors",
+      "Left-side timber corridor with glowing shoji/mullioned windows and deep overhanging dark-wood eaves"
+    ],
+    "evaluation_criteria": [
+      "Must create a true enclosed-perimeter courtyard layout with dark-timber interior spaces on at least three sides framing a central open-sky garden",
+      "Central tsuboniwa courtyard must contain recognizable Japanese garden elements: stepping stones, pale gravel/sand, moss/foliage, and a slender ornamental tree",
+      "Interior lighting must contrast dark exterior cedar woodwork against warm amber interior glow from the rear pavilion and side corridor windows",
+      "Covered wooden veranda/corridor circulation must connect the foreground deck around the courtyard to the opposite glowing interior room"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 10,
+    "tool_calls_count": 10,
+    "checkpoint_calls": 0,
+    "submitted_by_agent": true,
+    "rollout_error": null,
+    "prompt_tokens": 57074,
+    "completion_tokens": 8160,
+    "reasoning_tokens": 4557
+  },
+  "artifacts": {
+    "run_dir": "dedicated__dep-k8aq5cqi__qwen3-5-9b/japanese_hard_courtyard_interior",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": null,
+    "entity_count": 0,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "model_id": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+    "task_id": "japanese_hard_courtyard_interior",
+    "submitted_by_agent": true,
+    "reward_mode": "fidelity",
+    "hybrid_reward": {
+      "visual": 0.041666666666666664,
+      "scaffold": 1.0,
+      "reachable_coverage": 0.4872,
+      "valid_spawn": 1.0,
+      "submission": 1.0,
+      "usable_interior": 1.0,
+      "structure": 1.0,
+      "navigation": 0.69232,
+      "violations": 0,
+      "penalty": 0.0,
+      "navigation_gate": 1.0,
+      "scale": 1.0,
+      "total": 0.040384666666666666
+    },
+    "evaluation_failure": null,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 1864,
+      "max_blocks": 4259,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 0,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 0,
+        "program_constraint_error_count": 0,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 0.4872,
+      "reachable_cells": 380,
+      "total_interior_cells": 780,
+      "inaccessible_component_count": 1
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 1.0,
+        "spatial_interpretation": 1.0,
+        "visual_architectural_similarity": 1.0,
+        "completeness": 1.0,
+        "multi_view_coherence": 4.0
+      },
+      "unweighted_mean_1_to_10": 1.6,
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "unfinished_interior"
+      ],
+      "strengths": [],
+      "defects": [
+        "Complete absence of all primary architectural features",
+        "No garden or courtyard implementation",
+        "No lighting or material variety",
+        "Lack of spatial depth and room division",
+        "Failure to interpret the basic layout of the reference"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "A completely empty brown wooden box with no architectural features, garden, or lighting."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Shows a corner of a plain wooden room; no reference elements present."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows a plain wooden wall and floor; no reference elements present."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows a plain wooden wall and floor; no reference elements present."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals a simple rectangular shell made of wood blocks with no interior layout or courtyard."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the build is a hollow wooden box with some basic exterior ribbing, entirely lacking the reference's complexity."
+        }
+      ],
+      "rationale": "The candidate failed entirely to reconstruct the reference, providing only a hollow wooden box. Every single architectural element, from the central courtyard garden to the shoji windows and lighting, is missing. While the box is consistent across views, it possesses zero fidelity to the actual architectural design of the reference.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 1864,
+    "max_blocks": 4259,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        10,
+        1,
+        19
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 780,
+      "total_interior_cells": 780,
+      "reachable_cells": 380,
+      "unreachable_cells": 400,
+      "reachable_coverage_ratio": 0.4872,
+      "inaccessible_component_count": 1,
+      "largest_inaccessible_component_cells": 400,
+      "inaccessible_bboxes": [
+        {
+          "cell_count": 400,
+          "bbox": {
+            "min": [
+              1,
+              10,
+              1
+            ],
+            "max": [
+              20,
+              10,
+              20
+            ]
+          }
+        }
+      ],
+      "compute_ms": 39.943
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 8,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 33,
+    "candidates_rejected_void": 13,
+    "total_unique_voxels_covered": 138,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          10.5,
+          2.62,
+          19.5
+        ],
+        "look_at": [
+          10.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 33
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          11.5,
+          2.62,
+          12.5
+        ],
+        "look_at": [
+          15.732,
+          2.201,
+          8.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          15.5,
+          2.62,
+          20.5
+        ],
+        "look_at": [
+          19.732,
+          2.201,
+          16.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          7.5,
+          2.62,
+          13.5
+        ],
+        "look_at": [
+          3.268,
+          2.201,
+          9.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          11.0,
+          29.8,
+          11.5
+        ],
+        "look_at": [
+          11.0,
+          1.0,
+          11.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          43.0,
+          32.0,
+          43.0
+        ],
+        "look_at": [
+          11.0,
+          2.0,
+          11.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 6206.17,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/japanese_hard_courtyard_interior/renders/01_reference_aligned.png",
+        "bytes": 385258,
+        "capture_ms": 285.4,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/japanese_hard_courtyard_interior/renders/02_interior_coverage_1.png",
+        "bytes": 400098,
+        "capture_ms": 300.81,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/japanese_hard_courtyard_interior/renders/03_interior_coverage_2.png",
+        "bytes": 379224,
+        "capture_ms": 284.58,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/japanese_hard_courtyard_interior/renders/04_interior_coverage_3.png",
+        "bytes": 399269,
+        "capture_ms": 364.19,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/japanese_hard_courtyard_interior/renders/05_top_down_cutaway.png",
+        "bytes": 324097,
+        "capture_ms": 261.04,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/japanese_hard_courtyard_interior/renders/06_isometric_cutaway.png",
+        "bytes": 380569,
+        "capture_ms": 656.38,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 8.176,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 3755,
+      "completion_tokens": 936,
+      "total_tokens": 4691
+    },
+    "individual_scores": {
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 4.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "A completely empty brown wooden box with no architectural features, garden, or lighting."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Shows a corner of a plain wooden room; no reference elements present."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows a plain wooden wall and floor; no reference elements present."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows a plain wooden wall and floor; no reference elements present."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals a simple rectangular shell made of wood blocks with no interior layout or courtyard."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the build is a hollow wooden box with some basic exterior ribbing, entirely lacking the reference's complexity."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Tsuboniwa (Central Courtyard Garden)",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "The central open-air garden is completely absent; replaced by a solid wooden floor."
+        },
+        {
+          "reference_object": "Engawa (Wooden Veranda/Deck)",
+          "candidate_representation": "plain wooden planks",
+          "verdict": "heuristic_substitute",
+          "notes": "The entire floor is just wood blocks, lacking the specific structural role of a veranda."
+        },
+        {
+          "reference_object": "Stepping Stones and Raked Gravel",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No garden elements present."
+        },
+        {
+          "reference_object": "Ornamental Maple Tree",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No vegetation present."
+        },
+        {
+          "reference_object": "Shoji/Mullioned Windows",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "Walls are solid wood blocks with no windows or light sources."
+        },
+        {
+          "reference_object": "Rear Pavilion Room",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No separate room or architectural depth created."
+        },
+        {
+          "reference_object": "Warm Interior Lighting",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No light sources used; scene is uniformly dim/flat."
+        }
+      ],
+      "strengths": [],
+      "defects": [
+        "Complete absence of all primary architectural features",
+        "No garden or courtyard implementation",
+        "No lighting or material variety",
+        "Lack of spatial depth and room division",
+        "Failure to interpret the basic layout of the reference"
+      ],
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "unfinished_interior"
+      ],
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 4.0,
+      "rationale": "The candidate failed entirely to reconstruct the reference, providing only a hollow wooden box. Every single architectural element, from the central courtyard garden to the shoji windows and lighting, is missing. While the box is consistent across views, it possesses zero fidelity to the actual architectural design of the reference."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 119.992,
+    "total_pipeline_s": 138.034
+  },
+  "inference_cost": {
+    "agent_model": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+    "agent_cost_usd": 0.0,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001065,
+    "total_estimated_cost_usd": 0.001065
+  }
+}

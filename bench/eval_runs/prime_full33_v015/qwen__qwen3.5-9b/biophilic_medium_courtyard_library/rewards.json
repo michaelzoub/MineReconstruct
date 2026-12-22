@@ -1,0 +1,101 @@
+{
+  "model_id": "qwen/qwen3.5-9b",
+  "task_id": "biophilic_medium_courtyard_library",
+  "submitted_by_agent": true,
+  "reward_mode": "fidelity",
+  "hybrid_reward": {
+    "visual": 0.13194444444444445,
+    "scaffold": 1.0,
+    "reachable_coverage": 0.4242,
+    "valid_spawn": 1.0,
+    "submission": 1.0,
+    "usable_interior": 1.0,
+    "structure": 1.0,
+    "navigation": 0.65452,
+    "violations": 1,
+    "penalty": 0.02,
+    "navigation_gate": 1.0,
+    "scale": 1.0,
+    "total": 0.12483830722222221
+  },
+  "evaluation_failure": null,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 2431,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.4242,
+    "reachable_cells": 165,
+    "total_interior_cells": 389,
+    "inaccessible_component_count": 2
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 2.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 3.0,
+      "multi_view_coherence": 4.0
+    },
+    "unweighted_mean_1_to_10": 2.4,
+    "detected_failure_modes": [
+      "empty_box",
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Basic use of wood and glass materials"
+    ],
+    "defects": [
+      "Complete failure of spatial volume (no double-height gallery)",
+      "Missing skylight and structural tie-beams",
+      "Bookshelves are placed as floating blocks rather than architectural walls",
+      "Incorrect floor material",
+      "Lack of exterior environment (courtyard)",
+      "No furniture detail (chairs, lamps)"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a long corridor with a white floor, a wooden ceiling, and some bookshelves. The perspective is very flat and lacks the double-height volume of the reference."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals a low ceiling and a few disconnected bookshelves placed against a glass wall. The spatial volume is completely wrong."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows a long white floor and a wooden counter/wall, but the bookshelves are placed on top of the counter rather than lining the walls."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Confirms the bookshelves are floating or placed haphazardly against a glass wall, with no architectural integration."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Shows a simple rectangular box with a white floor and a few scattered bookshelf blocks. No complex architectural layout."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the build is a shallow shell. The 'bookshelves' are just blocks placed in front of a glass wall; there is no double-height gallery or structural depth."
+      }
+    ],
+    "rationale": "The candidate failed to interpret the most basic architectural requirement: the double-height volume. The build is a shallow, single-story box with a low ceiling, missing the skylight, tie-beams, and integrated shelving. Most elements are reduced to generic block heuristics, and the spatial arrangement is a poor approximation of the reference.",
+    "error": null
+  }
+}

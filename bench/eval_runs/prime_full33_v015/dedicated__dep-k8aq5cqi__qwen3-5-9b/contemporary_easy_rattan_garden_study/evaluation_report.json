@@ -1,0 +1,572 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-22T15:58:43Z",
+  "model_id": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+  "model_slug": "dedicated__dep-k8aq5cqi__qwen3-5-9b",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "contemporary_easy_rattan_garden_study",
+    "title": "Woven-Rattan Ceiling Contemporary Garden Study",
+    "style": "contemporary",
+    "style_label": "Contemporary Architecture",
+    "difficulty": "easy",
+    "room_type": "Garden study",
+    "bounds": {
+      "width": 16,
+      "height": 9,
+      "length": 14,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        15,
+        8,
+        13
+      ]
+    },
+    "max_blocks": 4096,
+    "canonical_spawn": [
+      7,
+      1,
+      11
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        7.5,
+        2.62,
+        11.5
+      ],
+      "look_at": [
+        7.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [],
+    "architectural_characteristics": [
+      "Warm textured woven-rattan / cane ceiling framed by slim dark-green/black structural perimeter steel beams",
+      "Crisp matte-white rear feature wall fitted with three horizontal dark-bracketed wall shelves displaying books on the left and sculptural earth-toned ceramics on the right",
+      "Wide dark-framed floor-to-ceiling sliding glass doors on both opposing side walls opening onto lush green trees",
+      "Clear dual-zone layout pairing a walnut writing desk with leather swivel chair on warm wood planks (left) and a low cream linen sofa over a pale woven rug (right)"
+    ],
+    "evaluation_criteria": [
+      "Ceiling must feature a distinct warm woven/textured tan plane framed by dark perimeter trim beams",
+      "Rear white wall must feature three long horizontal floating shelves populated with colorful books (left) and ceramic vessels (right)",
+      "Left and right side walls must incorporate tall dark-framed glass sliding doors opening onto outdoor greenery",
+      "Room must cleanly pair the wood desk + chair workspace on the left with a cream sofa on a pale rug on the right, preserving wide navigable floor space"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 3,
+    "tool_calls_count": 2,
+    "checkpoint_calls": 0,
+    "submitted_by_agent": false,
+    "rollout_error": null,
+    "prompt_tokens": 11934,
+    "completion_tokens": 26403,
+    "reasoning_tokens": 25771
+  },
+  "artifacts": {
+    "run_dir": "dedicated__dep-k8aq5cqi__qwen3-5-9b/contemporary_easy_rattan_garden_study",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": null,
+    "entity_count": 0,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "model_id": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+    "task_id": "contemporary_easy_rattan_garden_study",
+    "submitted_by_agent": false,
+    "reward_mode": "fidelity",
+    "hybrid_reward": {
+      "visual": 0.06944444444444445,
+      "scaffold": 1.0,
+      "reachable_coverage": 1.0,
+      "valid_spawn": 1.0,
+      "submission": 0.0,
+      "usable_interior": 1.0,
+      "structure": 1.0,
+      "navigation": 1.0,
+      "violations": 0,
+      "penalty": 0.0,
+      "navigation_gate": 1.0,
+      "scale": 1.0,
+      "total": 0.06944444444444445
+    },
+    "evaluation_failure": null,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 840,
+      "max_blocks": 4096,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 0,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 0,
+        "program_constraint_error_count": 0,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 1.0,
+      "reachable_cells": 168,
+      "total_interior_cells": 168,
+      "inaccessible_component_count": 0
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 1.0,
+        "spatial_interpretation": 2.0,
+        "visual_architectural_similarity": 1.0,
+        "completeness": 1.0,
+        "multi_view_coherence": 4.0
+      },
+      "unweighted_mean_1_to_10": 1.8,
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects"
+      ],
+      "strengths": [
+        "Basic room dimensions are established"
+      ],
+      "defects": [
+        "Complete absence of all furniture",
+        "Missing all wall shelving and decor",
+        "Incorrect ceiling material and lack of beams",
+        "Lack of architectural detailing on walls",
+        "Generic glass block wall instead of sliding doors"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a completely empty room with white walls, a grey ceiling, and a wooden floor. No furniture or shelving present."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals a wall of blue glass blocks on the left side; the rest of the room remains empty."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Close-up of the glass block wall and a plain white wall; no architectural detailing."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows a corner of two plain white walls and a wooden floor."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Shows a wooden textured wall at the back and glass blocks at the front, but no furniture or shelving."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the build is a basic empty box with one glass wall and three white walls."
+        }
+      ],
+      "rationale": "The candidate failed to reconstruct any of the architectural or interior elements of the reference, providing only an empty box with a wooden floor and one glass wall. Every single piece of furniture and the defining shelving unit are missing. While the views are coherent, they are coherent only in their total lack of detail and fidelity to the reference.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 840,
+    "max_blocks": 4096,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        7,
+        1,
+        11
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 168,
+      "total_interior_cells": 168,
+      "reachable_cells": 168,
+      "unreachable_cells": 0,
+      "reachable_coverage_ratio": 1.0,
+      "inaccessible_component_count": 0,
+      "largest_inaccessible_component_cells": 0,
+      "inaccessible_bboxes": [],
+      "compute_ms": 20.202
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 7,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 43,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 137,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          7.5,
+          2.62,
+          11.5
+        ],
+        "look_at": [
+          7.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 33
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          14.5,
+          2.62,
+          1.5
+        ],
+        "look_at": [
+          10.268,
+          2.201,
+          5.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          6.5,
+          2.62,
+          9.5
+        ],
+        "look_at": [
+          2.268,
+          2.201,
+          13.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          5.5,
+          2.62,
+          6.5
+        ],
+        "look_at": [
+          1.268,
+          2.201,
+          2.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 34
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          8.0,
+          22.4,
+          7.5
+        ],
+        "look_at": [
+          8.0,
+          1.0,
+          7.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          31.0,
+          24.0,
+          29.0
+        ],
+        "look_at": [
+          8.0,
+          2.0,
+          7.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 7060.3,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/contemporary_easy_rattan_garden_study/renders/01_reference_aligned.png",
+        "bytes": 346070,
+        "capture_ms": 275.9,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/contemporary_easy_rattan_garden_study/renders/02_interior_coverage_1.png",
+        "bytes": 468870,
+        "capture_ms": 296.92,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/contemporary_easy_rattan_garden_study/renders/03_interior_coverage_2.png",
+        "bytes": 292433,
+        "capture_ms": 320.63,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/contemporary_easy_rattan_garden_study/renders/04_interior_coverage_3.png",
+        "bytes": 309995,
+        "capture_ms": 289.96,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/contemporary_easy_rattan_garden_study/renders/05_top_down_cutaway.png",
+        "bytes": 331028,
+        "capture_ms": 287.47,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/contemporary_easy_rattan_garden_study/renders/06_isometric_cutaway.png",
+        "bytes": 370268,
+        "capture_ms": 697.99,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 8.063,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 3725,
+      "completion_tokens": 998,
+      "total_tokens": 4723
+    },
+    "individual_scores": {
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 4.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a completely empty room with white walls, a grey ceiling, and a wooden floor. No furniture or shelving present."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals a wall of blue glass blocks on the left side; the rest of the room remains empty."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Close-up of the glass block wall and a plain white wall; no architectural detailing."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows a corner of two plain white walls and a wooden floor."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Shows a wooden textured wall at the back and glass blocks at the front, but no furniture or shelving."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the build is a basic empty box with one glass wall and three white walls."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Woven-rattan ceiling with dark perimeter beams",
+          "candidate_representation": "plain grey flat ceiling",
+          "verdict": "inaccurate",
+          "notes": "Missing texture and structural beams."
+        },
+        {
+          "reference_object": "Three horizontal wall shelves with books and ceramics",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "The rear wall is completely bare."
+        },
+        {
+          "reference_object": "Walnut writing desk",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No desk present."
+        },
+        {
+          "reference_object": "Leather swivel chair",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No chair present."
+        },
+        {
+          "reference_object": "Cream linen sofa",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No sofa present."
+        },
+        {
+          "reference_object": "Pale woven rug",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "Floor is uniform wood planks."
+        },
+        {
+          "reference_object": "Floor-to-ceiling sliding glass doors",
+          "candidate_representation": "blue glass blocks",
+          "verdict": "heuristic_substitute",
+          "notes": "Used a wall of glass blocks instead of framed sliding doors."
+        },
+        {
+          "reference_object": "Small side table with lamp",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No table or lamp present."
+        }
+      ],
+      "strengths": [
+        "Basic room dimensions are established"
+      ],
+      "defects": [
+        "Complete absence of all furniture",
+        "Missing all wall shelving and decor",
+        "Incorrect ceiling material and lack of beams",
+        "Lack of architectural detailing on walls",
+        "Generic glass block wall instead of sliding doors"
+      ],
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects"
+      ],
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 4.0,
+      "rationale": "The candidate failed to reconstruct any of the architectural or interior elements of the reference, providing only an empty box with a wooden floor and one glass wall. Every single piece of furniture and the defining shelving unit are missing. While the views are coherent, they are coherent only in their total lack of detail and fidelity to the reference."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 345.996,
+    "total_pipeline_s": 364.879
+  },
+  "inference_cost": {
+    "agent_model": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+    "agent_cost_usd": 0.0,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001079,
+    "total_estimated_cost_usd": 0.001079
+  }
+}

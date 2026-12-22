@@ -1,0 +1,588 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-22T15:59:58Z",
+  "model_id": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+  "model_slug": "dedicated__dep-k8aq5cqi__qwen3-5-9b",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "popular_interiors_easy_dune_arrakeen_chamber",
+    "title": "Dune (2021) \u2014 Paul Atreides' Arrakeen Palace Chamber (Patrice Vermette)",
+    "style": "popular_interiors",
+    "style_label": "Popular Interiors",
+    "difficulty": "easy",
+    "room_type": "Palace bedroom",
+    "bounds": {
+      "width": 20,
+      "height": 10,
+      "length": 18,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        19,
+        9,
+        17
+      ]
+    },
+    "max_blocks": 4096,
+    "canonical_spawn": [
+      9,
+      1,
+      15
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        9.5,
+        2.62,
+        15.5
+      ],
+      "look_at": [
+        9.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [],
+    "architectural_characteristics": [
+      "Oppressive brutalist desert-fortress bedroom with deeply textured angled board-formed concrete ceiling slabs and horizontally ribbed stone walls",
+      "Monumental cantilevered stone-and-concrete alcove canopy housing a low platform bed framed against a wide carved silver-grey relief mural and warm recessed overhead slit lighting",
+      "Massive intricately patterned geometric metal blast door recessed into the right stone wall, balanced by a deep shadowed stone doorway on the left",
+      "Large richly patterned dark earth-toned geometric woven rug centered on dark stone flooring, anchored by a low dark octagonal table and dark wooden storage chests"
+    ],
+    "evaluation_criteria": [
+      "Must construct a windowless monumental grey concrete/stone chamber with angled or stepped heavy ceiling massing and textured horizontal/fluted wall bands",
+      "Central back wall must feature the deeply recessed cantilevered stone canopy enclosing the low platform bed, its wide horizontal carved relief headboard panel, and warm linear recessed illumination",
+      "Right wall must include a prominent recessed geometric dark metal door, balanced by a deep recessed stone doorway corridor on the left",
+      "Center floor must feature a large patterned dark brown/taupe rectangular rug with a low octagonal centerpiece table and clean open circulation around the room"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 10,
+    "tool_calls_count": 10,
+    "checkpoint_calls": 0,
+    "submitted_by_agent": true,
+    "rollout_error": null,
+    "prompt_tokens": 51118,
+    "completion_tokens": 5202,
+    "reasoning_tokens": 3320
+  },
+  "artifacts": {
+    "run_dir": "dedicated__dep-k8aq5cqi__qwen3-5-9b/popular_interiors_easy_dune_arrakeen_chamber",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": null,
+    "entity_count": 0,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "model_id": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+    "task_id": "popular_interiors_easy_dune_arrakeen_chamber",
+    "submitted_by_agent": true,
+    "reward_mode": "fidelity",
+    "hybrid_reward": {
+      "visual": 0.041666666666666664,
+      "scaffold": 1.0,
+      "reachable_coverage": 0.7857,
+      "valid_spawn": 1.0,
+      "submission": 1.0,
+      "usable_interior": 1.0,
+      "structure": 1.0,
+      "navigation": 0.87142,
+      "violations": 1,
+      "penalty": 0.02,
+      "navigation_gate": 1.0,
+      "scale": 1.0,
+      "total": 0.040308298333333326
+    },
+    "evaluation_failure": null,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 2400,
+      "max_blocks": 4096,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 1,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 1,
+        "program_constraint_error_count": 1,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 0.7857,
+      "reachable_cells": 176,
+      "total_interior_cells": 224,
+      "inaccessible_component_count": 1
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 1.0,
+        "spatial_interpretation": 1.0,
+        "visual_architectural_similarity": 1.0,
+        "completeness": 1.0,
+        "multi_view_coherence": 4.0
+      },
+      "unweighted_mean_1_to_10": 1.6,
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements"
+      ],
+      "strengths": [],
+      "defects": [
+        "Complete absence of all furniture",
+        "Complete absence of all architectural detailing",
+        "Lack of material texture and variety",
+        "No lighting implementation",
+        "Failure to model any of the primary reference elements"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "A completely empty, grey rectangular room with no architectural details, furniture, or lighting."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Shows a plain corner of a grey box; no textures or elements present."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows another plain corner of a grey box; no textures or elements present."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows a plain wall and floor intersection; no textures or elements present."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms the build is a simple hollow rectangular shell with no internal geometry."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms a basic grey box structure with no interior architectural features."
+        }
+      ],
+      "rationale": "The candidate failed to reconstruct any part of the reference interior, providing only a hollow, featureless grey box. Every single architectural element, piece of furniture, and texture from the reference is missing. While the box is consistent across views, it contains zero substantive geometry aligned with the reference.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 2400,
+    "max_blocks": 4096,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 1,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "program_constraint_error_count": 1,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        9,
+        1,
+        15
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 224,
+      "total_interior_cells": 224,
+      "reachable_cells": 176,
+      "unreachable_cells": 48,
+      "reachable_coverage_ratio": 0.7857,
+      "inaccessible_component_count": 1,
+      "largest_inaccessible_component_cells": 48,
+      "inaccessible_bboxes": [
+        {
+          "cell_count": 48,
+          "bbox": {
+            "min": [
+              2,
+              1,
+              1
+            ],
+            "max": [
+              4,
+              1,
+              16
+            ]
+          }
+        }
+      ],
+      "compute_ms": 23.009
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 6,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 41,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 137,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          9.5,
+          2.62,
+          15.5
+        ],
+        "look_at": [
+          9.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 32
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          14.5,
+          2.62,
+          7.5
+        ],
+        "look_at": [
+          18.732,
+          2.201,
+          3.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          10.5,
+          2.62,
+          11.5
+        ],
+        "look_at": [
+          14.732,
+          2.201,
+          15.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          15.5,
+          2.62,
+          3.5
+        ],
+        "look_at": [
+          11.268,
+          2.201,
+          7.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          10.0,
+          27.0,
+          9.5
+        ],
+        "look_at": [
+          10.0,
+          1.0,
+          9.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          39.0,
+          29.0,
+          37.0
+        ],
+        "look_at": [
+          10.0,
+          2.0,
+          9.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 10005.24,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/popular_interiors_easy_dune_arrakeen_chamber/renders/01_reference_aligned.png",
+        "bytes": 254682,
+        "capture_ms": 2299.47,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/popular_interiors_easy_dune_arrakeen_chamber/renders/02_interior_coverage_1.png",
+        "bytes": 209055,
+        "capture_ms": 516.39,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/popular_interiors_easy_dune_arrakeen_chamber/renders/03_interior_coverage_2.png",
+        "bytes": 246789,
+        "capture_ms": 398.67,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/popular_interiors_easy_dune_arrakeen_chamber/renders/04_interior_coverage_3.png",
+        "bytes": 271013,
+        "capture_ms": 361.39,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/popular_interiors_easy_dune_arrakeen_chamber/renders/05_top_down_cutaway.png",
+        "bytes": 205039,
+        "capture_ms": 256.61,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/popular_interiors_easy_dune_arrakeen_chamber/renders/06_isometric_cutaway.png",
+        "bytes": 215762,
+        "capture_ms": 651.11,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 10.085,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 3779,
+      "completion_tokens": 1001,
+      "total_tokens": 4780
+    },
+    "individual_scores": {
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 4.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "A completely empty, grey rectangular room with no architectural details, furniture, or lighting."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Shows a plain corner of a grey box; no textures or elements present."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows another plain corner of a grey box; no textures or elements present."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows a plain wall and floor intersection; no textures or elements present."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms the build is a simple hollow rectangular shell with no internal geometry."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms a basic grey box structure with no interior architectural features."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Cantilevered stone canopy/alcove",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "The central architectural feature is entirely absent."
+        },
+        {
+          "reference_object": "Platform bed",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No bed or platform constructed."
+        },
+        {
+          "reference_object": "Silver-grey relief mural headboard",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No mural or wall detailing present."
+        },
+        {
+          "reference_object": "Geometric metal blast door",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "The right wall is a flat, featureless surface."
+        },
+        {
+          "reference_object": "Recessed stone doorway",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "The left wall is a flat, featureless surface."
+        },
+        {
+          "reference_object": "Patterned geometric woven rug",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "The floor is a solid dark grey color."
+        },
+        {
+          "reference_object": "Octagonal centerpiece table",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No furniture present."
+        },
+        {
+          "reference_object": "Board-formed concrete ceiling slabs",
+          "candidate_representation": "flat grey ceiling",
+          "verdict": "inaccurate",
+          "notes": "The complex ribbed texture is replaced by a flat plane."
+        },
+        {
+          "reference_object": "Horizontally ribbed stone walls",
+          "candidate_representation": "flat grey walls",
+          "verdict": "inaccurate",
+          "notes": "The textured wall bands are entirely missing."
+        }
+      ],
+      "strengths": [],
+      "defects": [
+        "Complete absence of all furniture",
+        "Complete absence of all architectural detailing",
+        "Lack of material texture and variety",
+        "No lighting implementation",
+        "Failure to model any of the primary reference elements"
+      ],
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements"
+      ],
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 4.0,
+      "rationale": "The candidate failed to reconstruct any part of the reference interior, providing only a hollow, featureless grey box. Every single architectural element, piece of furniture, and texture from the reference is missing. While the box is consistent across views, it contains zero substantive geometry aligned with the reference."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 83.916,
+    "total_pipeline_s": 109.975
+  },
+  "inference_cost": {
+    "agent_model": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+    "agent_cost_usd": 0.0,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001091,
+    "total_estimated_cost_usd": 0.001091
+  }
+}

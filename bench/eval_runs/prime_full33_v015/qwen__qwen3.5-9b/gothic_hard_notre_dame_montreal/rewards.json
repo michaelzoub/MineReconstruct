@@ -1,0 +1,103 @@
+{
+  "model_id": "qwen/qwen3.5-9b",
+  "task_id": "gothic_hard_notre_dame_montreal",
+  "submitted_by_agent": true,
+  "reward_mode": "fidelity",
+  "hybrid_reward": {
+    "visual": 0.013888888888888888,
+    "scaffold": 1.0,
+    "reachable_coverage": 0.4188,
+    "valid_spawn": 1.0,
+    "submission": 1.0,
+    "usable_interior": 1.0,
+    "structure": 1.0,
+    "navigation": 0.6512800000000001,
+    "violations": 0,
+    "penalty": 0.0,
+    "navigation_gate": 1.0,
+    "scale": 1.0,
+    "total": 0.013404555555555555
+  },
+  "evaluation_failure": null,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 4893,
+    "max_blocks": 9139,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.4188,
+    "reachable_cells": 250,
+    "total_interior_cells": 597,
+    "inaccessible_component_count": 35
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 2.0
+    },
+    "unweighted_mean_1_to_10": 1.2,
+    "detected_failure_modes": [
+      "missing_ceiling",
+      "unfinished_interior",
+      "empty_box",
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Basic axial symmetry attempted"
+    ],
+    "defects": [
+      "Complete absence of Gothic architectural style",
+      "Missing ceiling and roof",
+      "Missing primary focal points (altar, organ)",
+      "Lack of material variety",
+      "No structural depth or detailing",
+      "Primitive block usage"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "A basic brown wooden room with a blue floor strip and some floating white blocks; completely lacks the Gothic architecture, vaulted ceilings, and reredos of the reference."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Shows plain wooden walls and grey stone pillars with floating white light blocks; no galleries or architectural detailing."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Confirms the interior is a simple rectangular box with minimal decorative elements."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows crude wooden blocks acting as pews and a fragmented blue floor path."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Reveals a primitive layout: a brown box with a blue center line and some scattered light blocks; no vaulted structure or complex floor plan."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the build is a hollow brown shell with no ceiling, no roof, and no architectural fidelity to the reference basilica."
+      }
+    ],
+    "rationale": "The candidate failed to reconstruct any of the complex architectural elements of the Gothic basilica, providing instead a primitive brown wooden box. All primary features\u2014the vaulted ceiling, the reredos, the organ, and the galleries\u2014are missing. The build consists of basic heuristic substitutes and lacks any visual or structural similarity to the reference.",
+    "error": null
+  }
+}

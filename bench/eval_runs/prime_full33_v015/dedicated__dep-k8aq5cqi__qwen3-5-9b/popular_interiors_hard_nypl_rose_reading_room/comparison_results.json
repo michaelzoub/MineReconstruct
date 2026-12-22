@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "comparison_sheet": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/popular_interiors_hard_nypl_rose_reading_room/comparison_eval_vs_showcase.png",
+  "evaluation_dir": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/popular_interiors_hard_nypl_rose_reading_room/comparison_evaluation",
+  "showcase_dir": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/popular_interiors_hard_nypl_rose_reading_room/comparison_showcase",
+  "showcase_available": false,
+  "compose_only": false,
+  "evaluation_captures": [
+    {
+      "name": "01_reference_aligned",
+      "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/popular_interiors_hard_nypl_rose_reading_room/comparison_evaluation/01_reference_aligned.png",
+      "bytes": 183291,
+      "capture_ms": 386.58,
+      "role": "reference_aligned"
+    },
+    {
+      "name": "02_interior_coverage_1",
+      "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/popular_interiors_hard_nypl_rose_reading_room/comparison_evaluation/02_interior_coverage_1.png",
+      "bytes": 179754,
+      "capture_ms": 1028.62,
+      "role": "interior_coverage"
+    }
+  ],
+  "errors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

@@ -1,0 +1,608 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-22T16:11:45Z",
+  "model_id": "qwen/qwen3.5-9b",
+  "model_slug": "qwen__qwen3.5-9b",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "classical_easy_stucco_arch_salon",
+    "title": "Neoclassical Stucco-Arch Salon & Study",
+    "style": "classical",
+    "style_label": "Classical / Beaux-Arts",
+    "difficulty": "easy",
+    "room_type": "Neoclassical salon & study",
+    "bounds": {
+      "width": 22,
+      "height": 11,
+      "length": 22,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        21,
+        10,
+        21
+      ]
+    },
+    "max_blocks": 4259,
+    "canonical_spawn": [
+      10,
+      1,
+      19
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        10.5,
+        2.62,
+        19.5
+      ],
+      "look_at": [
+        10.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [],
+    "architectural_characteristics": [
+      "Monochromatic warm cream-white plastered neoclassical salon divided by a grand centered semicircular archway flanked by carved relief arched niches and decorative pediment cornices",
+      "Axial vista through the central arch into a secondary study room featuring a carved pedimented wall niche over a mantel shelf and a wooden executive desk stacked with books",
+      "Tall deeply recessed casement window on the right wall flooding the pale plaster interior with soft directional daylight",
+      "Pale stone/plaster floor layered with three ornate antique patterned Persian rugs defining distinct functional zones",
+      "Left foreground salon seating group of gilded carved French-style upholstered settee and armchairs, balanced on the right by a long pale-topped conference/dining table surrounded by cane-backed wooden chairs"
+    ],
+    "evaluation_criteria": [
+      "Must construct a warm white/cream neoclassical interior split by a grand central arched opening flanked by symmetrical recessed wall niches and upper cornice detailing",
+      "Rear room visible through the arch must contain a centered wooden desk aligned with a symmetrical framed wall niche/mantel",
+      "Right wall must include a tall recessed window; floor must feature patterned rugs anchoring a left-side antique lounge seating group and a right-side long table with chairs",
+      "Clear axial navigability through the central archway between front salon and rear study must be preserved"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 10,
+    "tool_calls_count": 10,
+    "checkpoint_calls": 0,
+    "submitted_by_agent": true,
+    "rollout_error": null,
+    "prompt_tokens": 59585,
+    "completion_tokens": 3886,
+    "reasoning_tokens": 0
+  },
+  "artifacts": {
+    "run_dir": "qwen__qwen3.5-9b/classical_easy_stucco_arch_salon",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": null,
+    "entity_count": 0,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "model_id": "qwen/qwen3.5-9b",
+    "task_id": "classical_easy_stucco_arch_salon",
+    "submitted_by_agent": true,
+    "reward_mode": "fidelity",
+    "hybrid_reward": {
+      "visual": 0.013888888888888888,
+      "scaffold": 0.0,
+      "reachable_coverage": 0.0,
+      "valid_spawn": 0.0,
+      "submission": 1.0,
+      "usable_interior": 1.0,
+      "structure": 0.8092893629535961,
+      "navigation": 0.0,
+      "violations": 0,
+      "penalty": 0.0,
+      "navigation_gate": 1.0,
+      "scale": 1.0,
+      "total": 0.012235124115213327
+    },
+    "evaluation_failure": null,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": false,
+      "block_count": 1914,
+      "max_blocks": 4259,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 0,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 0,
+        "program_constraint_error_count": 0,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": false,
+      "reachable_coverage_ratio": 0.0,
+      "reachable_cells": 0,
+      "total_interior_cells": 357,
+      "inaccessible_component_count": 9
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 1.0,
+        "spatial_interpretation": 1.0,
+        "visual_architectural_similarity": 1.0,
+        "completeness": 1.0,
+        "multi_view_coherence": 2.0
+      },
+      "unweighted_mean_1_to_10": 1.2,
+      "detected_failure_modes": [
+        "single_viewpoint_facade",
+        "empty_box",
+        "missing_primary_elements",
+        "unfinished_interior"
+      ],
+      "strengths": [],
+      "defects": [
+        "Complete absence of architectural detailing",
+        "Missing all furniture and decor",
+        "Incorrect material palette",
+        "Failure to implement the dual-room layout",
+        "Reference-aligned view is a solid wall of blocks"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "The view is a solid wall of dark brown blocks, completely failing to represent the reference interior."
+        },
+        {
+          "view_label": "02_top_down_cutaway",
+          "observation": "Shows a basic rectangular room with a sand-colored floor and a few random colored blocks (orange, red, white) that do not correspond to the reference layout."
+        },
+        {
+          "view_label": "03_isometric_cutaway",
+          "observation": "Reveals a hollow grey box with a sand floor and a floating orange platform; no architectural details, arches, or furniture are present."
+        }
+      ],
+      "rationale": "The candidate failed entirely to reconstruct the reference. It provided a hollow box with no architectural features, no furniture, and a reference-aligned view that is simply a wall of brown blocks. There is zero fidelity to the neoclassical style or the spatial layout of the original image.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 1914,
+    "max_blocks": 4259,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": false,
+    "support_issues": [
+      "Floating carpet at (3,1,9) with air below",
+      "Floating carpet at (3,1,10) with air below",
+      "Floating carpet at (3,1,11) with air below",
+      "Floating carpet at (3,1,12) with air below",
+      "Floating carpet at (3,1,13) with air below",
+      "Floating carpet at (3,1,14) with air below",
+      "Floating carpet at (4,1,9) with air below",
+      "Floating carpet at (4,1,10) with air below",
+      "Floating carpet at (4,1,11) with air below",
+      "Floating carpet at (4,1,12) with air below",
+      "Floating carpet at (4,1,13) with air below",
+      "Floating carpet at (4,1,14) with air below",
+      "Floating carpet at (5,1,9) with air below",
+      "Floating carpet at (5,1,10) with air below",
+      "Floating carpet at (5,1,11) with air below",
+      "Floating carpet at (5,1,12) with air below",
+      "Floating carpet at (5,1,13) with air below",
+      "Floating carpet at (5,1,14) with air below",
+      "Floating carpet at (6,1,9) with air below",
+      "Floating carpet at (6,1,10) with air below"
+    ],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        10,
+        1,
+        19
+      ],
+      "spawn_valid": false,
+      "spawn_surface_y": null,
+      "total_standable_cells": 357,
+      "total_interior_cells": 357,
+      "reachable_cells": 0,
+      "unreachable_cells": 357,
+      "reachable_coverage_ratio": 0.0,
+      "inaccessible_component_count": 9,
+      "largest_inaccessible_component_cells": 251,
+      "inaccessible_bboxes": [
+        {
+          "cell_count": 251,
+          "bbox": {
+            "min": [
+              1,
+              1,
+              1
+            ],
+            "max": [
+              20,
+              1,
+              20
+            ]
+          }
+        },
+        {
+          "cell_count": 66,
+          "bbox": {
+            "min": [
+              15,
+              4,
+              5
+            ],
+            "max": [
+              20,
+              4,
+              15
+            ]
+          }
+        },
+        {
+          "cell_count": 28,
+          "bbox": {
+            "min": [
+              2,
+              4,
+              8
+            ],
+            "max": [
+              5,
+              4,
+              14
+            ]
+          }
+        },
+        {
+          "cell_count": 7,
+          "bbox": {
+            "min": [
+              9,
+              3,
+              18
+            ],
+            "max": [
+              13,
+              4,
+              19
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              7,
+              4,
+              10
+            ],
+            "max": [
+              7,
+              4,
+              10
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              9,
+              4,
+              12
+            ],
+            "max": [
+              9,
+              4,
+              12
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              9,
+              6,
+              20
+            ],
+            "max": [
+              9,
+              6,
+              20
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              11,
+              6,
+              20
+            ],
+            "max": [
+              11,
+              6,
+              20
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              13,
+              6,
+              20
+            ],
+            "max": [
+              13,
+              6,
+              20
+            ]
+          }
+        }
+      ],
+      "compute_ms": 16.909
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 9,
+    "valid_interior_cameras": 0,
+    "candidates_evaluated": 0,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 0,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 0,
+    "reference_camera_clear": true,
+    "fallback_triggered": true,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          10.5,
+          2.62,
+          19.5
+        ],
+        "look_at": [
+          10.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 1.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "02_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          11.0,
+          29.8,
+          11.5
+        ],
+        "look_at": [
+          11.0,
+          1.0,
+          11.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "03_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          43.0,
+          32.0,
+          43.0
+        ],
+        "look_at": [
+          11.0,
+          2.0,
+          11.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 7803.88,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/classical_easy_stucco_arch_salon/renders/01_reference_aligned.png",
+        "bytes": 10505,
+        "capture_ms": 317.68,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/classical_easy_stucco_arch_salon/renders/02_top_down_cutaway.png",
+        "bytes": 407685,
+        "capture_ms": 411.95,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/02_top_down_cutaway.png"
+      },
+      {
+        "name": "03_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/classical_easy_stucco_arch_salon/renders/03_isometric_cutaway.png",
+        "bytes": 305816,
+        "capture_ms": 2147.3,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/03_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 7.29,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "TOP-DOWN CUTAWAY (02_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (03_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 3252,
+      "completion_tokens": 872,
+      "total_tokens": 4124
+    },
+    "individual_scores": {
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 2.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "The view is a solid wall of dark brown blocks, completely failing to represent the reference interior."
+        },
+        {
+          "view_label": "02_top_down_cutaway",
+          "observation": "Shows a basic rectangular room with a sand-colored floor and a few random colored blocks (orange, red, white) that do not correspond to the reference layout."
+        },
+        {
+          "view_label": "03_isometric_cutaway",
+          "observation": "Reveals a hollow grey box with a sand floor and a floating orange platform; no architectural details, arches, or furniture are present."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Grand semicircular archway",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No archway exists; the space is a simple open box."
+        },
+        {
+          "reference_object": "Carved relief arched niches",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "Walls are flat grey surfaces."
+        },
+        {
+          "reference_object": "Wooden executive desk",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No desk present in the rear zone."
+        },
+        {
+          "reference_object": "Gilded French-style settee and armchairs",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No seating furniture present."
+        },
+        {
+          "reference_object": "Long pale-topped conference table and chairs",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No table or chairs present."
+        },
+        {
+          "reference_object": "Three ornate Persian rugs",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "Floor is a uniform sand-colored surface."
+        },
+        {
+          "reference_object": "Tall recessed casement window",
+          "candidate_representation": "small holes in wall",
+          "verdict": "inaccurate",
+          "notes": "Small gaps in the wall do not resemble the grand recessed window."
+        },
+        {
+          "reference_object": "Decorative pediment cornices",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No ceiling or wall moldings."
+        }
+      ],
+      "strengths": [],
+      "defects": [
+        "Complete absence of architectural detailing",
+        "Missing all furniture and decor",
+        "Incorrect material palette",
+        "Failure to implement the dual-room layout",
+        "Reference-aligned view is a solid wall of blocks"
+      ],
+      "detected_failure_modes": [
+        "single_viewpoint_facade",
+        "empty_box",
+        "missing_primary_elements",
+        "unfinished_interior"
+      ],
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 2.0,
+      "rationale": "The candidate failed entirely to reconstruct the reference. It provided a hollow box with no architectural features, no furniture, and a reference-aligned view that is simply a wall of brown blocks. There is zero fidelity to the neoclassical style or the spatial layout of the original image."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 43.54,
+    "total_pipeline_s": 62.173
+  },
+  "inference_cost": {
+    "agent_model": "qwen/qwen3.5-9b",
+    "agent_cost_usd": 0.005177,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.000943,
+    "total_estimated_cost_usd": 0.00612
+  }
+}

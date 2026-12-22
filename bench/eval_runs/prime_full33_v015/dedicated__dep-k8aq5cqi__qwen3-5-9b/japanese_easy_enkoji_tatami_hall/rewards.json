@@ -1,0 +1,97 @@
+{
+  "model_id": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+  "task_id": "japanese_easy_enkoji_tatami_hall",
+  "submitted_by_agent": false,
+  "reward_mode": "fidelity",
+  "hybrid_reward": {
+    "visual": 0.0625,
+    "scaffold": 1.0,
+    "reachable_coverage": 0.8333,
+    "valid_spawn": 1.0,
+    "submission": 0.0,
+    "usable_interior": 1.0,
+    "structure": 1.0,
+    "navigation": 0.89998,
+    "violations": 0,
+    "penalty": 0.0,
+    "navigation_gate": 1.0,
+    "scale": 1.0,
+    "total": 0.061874875
+  },
+  "evaluation_failure": null,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 1224,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.8333,
+    "reachable_cells": 240,
+    "total_interior_cells": 288,
+    "inaccessible_component_count": 5
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 2.0,
+      "multi_view_coherence": 4.0
+    },
+    "unweighted_mean_1_to_10": 1.8,
+    "detected_failure_modes": [
+      "empty_box",
+      "missing_primary_elements"
+    ],
+    "strengths": [],
+    "defects": [
+      "Complete absence of all reference architectural elements",
+      "No windows or openings to the exterior",
+      "Incorrect material palette (monochromatic brown)",
+      "Lack of any interior detailing or furniture",
+      "Failure to interpret the open-air nature of the reference"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "A completely enclosed brown wooden box with no windows, no garden, and no architectural detail."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Shows a corner of a brown wooden room; no tatami, no red carpet, no shoji."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Another angle of the same empty brown wooden box."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Close-up of a corner showing only brown wooden planks/bricks."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Confirms the build is a simple hollow rectangular prism made of a single material."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the build is a featureless brown box with no interior or exterior architectural fidelity."
+      }
+    ],
+    "rationale": "The candidate failed entirely to reconstruct the reference, providing a featureless brown wooden box instead of a Japanese temple hall. Every primary architectural element\u2014the tatami, the red runner, the shoji, and the garden\u2014is missing. While the box is structurally consistent across views, it possesses zero fidelity to the reference.",
+    "error": null
+  }
+}

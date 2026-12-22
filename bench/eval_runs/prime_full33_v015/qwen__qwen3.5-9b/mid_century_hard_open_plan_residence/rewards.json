@@ -1,0 +1,101 @@
+{
+  "model_id": "qwen/qwen3.5-9b",
+  "task_id": "mid_century_hard_open_plan_residence",
+  "submitted_by_agent": true,
+  "reward_mode": "fidelity",
+  "hybrid_reward": {
+    "visual": 0.18055555555555555,
+    "scaffold": 1.0,
+    "reachable_coverage": 0.7232,
+    "valid_spawn": 1.0,
+    "submission": 1.0,
+    "usable_interior": 1.0,
+    "structure": 1.0,
+    "navigation": 0.83392,
+    "violations": 0,
+    "penalty": 0.0,
+    "navigation_gate": 1.0,
+    "scale": 1.0,
+    "total": 0.1775568888888889
+  },
+  "evaluation_failure": null,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 1982,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.7232,
+    "reachable_cells": 290,
+    "total_interior_cells": 401,
+    "inaccessible_component_count": 7
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 2.0,
+      "spatial_interpretation": 3.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 2.0,
+      "multi_view_coherence": 5.0
+    },
+    "unweighted_mean_1_to_10": 2.8,
+    "detected_failure_modes": [
+      "empty_box",
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Basic room shell established",
+      "Attempt to include a rug and bookshelf"
+    ],
+    "defects": [
+      "Almost all furniture missing",
+      "Lack of architectural detail",
+      "Generic block substitutions",
+      "Poor spatial interpretation of furniture",
+      "Empty interior"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a large wooden block structure in the foreground and a bookshelf in the background, but lacks the dining table and chairs."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals a room with wooden walls, a white rug, and a window, but the space is largely empty of furniture."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Close-up of a bookshelf and a window; the bookshelf is a flat wall of blocks rather than a built-in unit."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows a large wooden block mass in the center of the room, which does not correspond to any specific furniture piece in the reference."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Confirms the layout is a simple box with a few random wooden block clusters and a white rug; missing almost all furniture."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Shows the overall shell is a basic room with windows, but the interior is devoid of the mid-century modern furniture ensemble."
+      }
+    ],
+    "rationale": "The candidate failed to reconstruct the interior, providing only a basic wooden shell with a few generic block placeholders. Almost all primary furniture elements (dining set, lounge chairs, coffee table) are missing, and the architectural details of the glass walls and built-in shelving are reduced to basic block heuristics. While the 3D shell is consistent across views, it is essentially an empty box.",
+    "error": null
+  }
+}

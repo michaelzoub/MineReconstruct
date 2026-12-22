@@ -1,0 +1,100 @@
+{
+  "model_id": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+  "task_id": "brutalism_easy_concrete_forest_living",
+  "submitted_by_agent": true,
+  "reward_mode": "fidelity",
+  "hybrid_reward": {
+    "visual": 0.22916666666666666,
+    "scaffold": 1.0,
+    "reachable_coverage": 0.7568,
+    "valid_spawn": 1.0,
+    "submission": 1.0,
+    "usable_interior": 1.0,
+    "structure": 1.0,
+    "navigation": 0.85408,
+    "violations": 1,
+    "penalty": 0.02,
+    "navigation_gate": 1.0,
+    "scale": 1.0,
+    "total": 0.22130621333333333
+  },
+  "evaluation_failure": null,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 2099,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.7568,
+    "reachable_cells": 224,
+    "total_interior_cells": 296,
+    "inaccessible_component_count": 3
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 3.0,
+      "spatial_interpretation": 4.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 2.0,
+      "multi_view_coherence": 5.0
+    },
+    "unweighted_mean_1_to_10": 3.2,
+    "detected_failure_modes": [
+      "empty_box",
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Correct basic room layout",
+      "Correct placement of glass walls"
+    ],
+    "defects": [
+      "Almost all furniture is missing or represented by primitive blocks",
+      "Exterior environment is missing",
+      "Ceiling lighting is incorrectly modeled as floating cubes",
+      "Lack of material detail and texture"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a large bookshelf wall on the left, a grey ceiling with hanging white blocks, and blue glass walls. The room is mostly empty."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Focuses on the blue glass wall and the edge of the bookshelf; the floor is a flat grey plane."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows the bookshelf wall and the glass wall; confirms the lack of furniture and the presence of a brown block platform."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows a large white rectangular block (likely a placeholder for the sofa) against the blue glass wall."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Reveals a mostly empty rectangular room with a bookshelf on one side, a white block, and a brown block; the ceiling is cluttered with hanging white blocks."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the shell-like nature of the build; no detailed furniture, no exterior foliage, and a ceiling filled with floating white cubes."
+      }
+    ],
+    "rationale": "The candidate built a basic shell of the room but failed to reconstruct almost all the architectural and interior details. Most furniture is either missing or replaced by generic block placeholders (e.g., a white box for a sofa), and the exterior foliage is entirely absent. The ceiling lighting is fundamentally misunderstood, resulting in floating cubes rather than recessed fixtures.",
+    "error": null
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "model_id": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+  "task_id": "classical_easy_stucco_arch_salon",
+  "submitted_by_agent": false,
+  "reward_mode": "fidelity",
+  "hybrid_reward": {
+    "visual": 0.041666666666666664,
+    "scaffold": 1.0,
+    "reachable_coverage": 1.0,
+    "valid_spawn": 1.0,
+    "submission": 0.0,
+    "usable_interior": 1.0,
+    "structure": 1.0,
+    "navigation": 1.0,
+    "violations": 0,
+    "penalty": 0.0,
+    "navigation_gate": 1.0,
+    "scale": 1.0,
+    "total": 0.041666666666666664
+  },
+  "evaluation_failure": null,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 1715,
+    "max_blocks": 4259,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 1.0,
+    "reachable_cells": 401,
+    "total_interior_cells": 401,
+    "inaccessible_component_count": 0
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 4.0
+    },
+    "unweighted_mean_1_to_10": 1.6,
+    "detected_failure_modes": [
+      "empty_box",
+      "missing_primary_elements",
+      "unfinished_interior"
+    ],
+    "strengths": [],
+    "defects": [
+      "Complete absence of all architectural detailing",
+      "Complete absence of all furniture and decor",
+      "Incorrect material palette (grey instead of cream/white)",
+      "Failure to implement the room-within-a-room layout",
+      "Lack of any decorative elements"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic grey room with two vertical pillars and a blue void in the background; completely lacks the archway, furniture, and architectural detail of the reference."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Empty grey room with plain walls and a flat ceiling; no architectural features present."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Close-up of a grey corner; no detailing or materials matching the reference."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "View of a plain grey wall and a blue void opening; no window or furniture."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Reveals a simple rectangular box with two small protrusions; no room division or furniture layout."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the build is a hollow grey shell with no interior architectural elements or furniture."
+      }
+    ],
+    "rationale": "The candidate failed to reconstruct any meaningful part of the reference. It provided a hollow, grey rectangular box devoid of the archway, furniture, windows, and neoclassical detailing. While the box is consistent across views, it contains zero architectural fidelity to the source image.",
+    "error": null
+  }
+}

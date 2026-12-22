@@ -1,0 +1,102 @@
+{
+  "model_id": "qwen/qwen3.5-9b",
+  "task_id": "biophilic_hard_tropical_residence",
+  "submitted_by_agent": true,
+  "reward_mode": "fidelity",
+  "hybrid_reward": {
+    "visual": 0.125,
+    "scaffold": 1.0,
+    "reachable_coverage": 0.7146,
+    "valid_spawn": 1.0,
+    "submission": 1.0,
+    "usable_interior": 1.0,
+    "structure": 1.0,
+    "navigation": 0.8287599999999999,
+    "violations": 0,
+    "penalty": 0.0,
+    "navigation_gate": 1.0,
+    "scale": 1.0,
+    "total": 0.12285950000000001
+  },
+  "evaluation_failure": null,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 1574,
+    "max_blocks": 4576,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.7146,
+    "reachable_cells": 303,
+    "total_interior_cells": 424,
+    "inaccessible_component_count": 8
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 2.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 2.0,
+      "multi_view_coherence": 3.0
+    },
+    "unweighted_mean_1_to_10": 2.2,
+    "detected_failure_modes": [
+      "single_viewpoint_facade",
+      "empty_box",
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Basic use of grey blocks for concrete"
+    ],
+    "defects": [
+      "Floor is made of sand instead of polished concrete/rugs",
+      "Most furniture is missing or represented by single blocks",
+      "Lack of architectural depth and ceiling detail",
+      "Missing primary focal points (palm tree, ribbon window, ladder)",
+      "Hammock is a flat floor strip",
+      "Interior is an empty shell"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic attempt at the bookshelf wall using bookshelves and wood, but the scale is wrong and the lower half of the room is mostly empty sand."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals a bare grey wall and a sand floor with a single brown block pillar."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows an empty corner with grey walls and a sand floor."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows another empty corner with grey walls and a sand floor."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Confirms the room is a hollow box with a sand floor and a single brown rectangular strip in the center."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Shows the build is a shallow shell; the 'bookshelf' is a floating platform and the interior is almost entirely devoid of the reference's furniture and architectural detail."
+      }
+    ],
+    "rationale": "The candidate failed to reconstruct the complex architectural and interior elements of the reference. It created a hollow grey box with a sand floor and a floating shelf, omitting the palm tree, the ribbon window, the ladder, and the actual form of the hammock. The build is a 'Potemkin' attempt that collapses into an empty shell when viewed from any angle other than the primary reference alignment.",
+    "error": null
+  }
+}

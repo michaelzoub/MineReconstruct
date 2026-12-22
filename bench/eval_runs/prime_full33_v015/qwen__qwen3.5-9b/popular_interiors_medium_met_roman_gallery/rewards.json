@@ -1,0 +1,87 @@
+{
+  "model_id": "qwen/qwen3.5-9b",
+  "task_id": "popular_interiors_medium_met_roman_gallery",
+  "submitted_by_agent": true,
+  "reward_mode": "fidelity",
+  "hybrid_reward": {
+    "visual": 0.013888888888888888,
+    "scaffold": 1.0,
+    "reachable_coverage": 0.0018,
+    "valid_spawn": 1.0,
+    "submission": 1.0,
+    "usable_interior": 1.0,
+    "structure": 1.0,
+    "navigation": 0.40108000000000005,
+    "violations": 7,
+    "penalty": 0.14,
+    "navigation_gate": 1.0,
+    "scale": 1.0,
+    "total": 0.011229067777777779
+  },
+  "evaluation_failure": null,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 3510,
+    "max_blocks": 6406,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 7,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.0018,
+    "reachable_cells": 1,
+    "total_interior_cells": 563,
+    "inaccessible_component_count": 1
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 2.0
+    },
+    "unweighted_mean_1_to_10": 1.2,
+    "detected_failure_modes": [
+      "empty_box",
+      "missing_primary_elements",
+      "missing_ceiling",
+      "unfinished_interior"
+    ],
+    "strengths": [],
+    "defects": [
+      "Complete absence of all primary architectural elements",
+      "Lack of verticality (flat plane only)",
+      "Incorrect material palette",
+      "Missing all interior furniture and decor",
+      "No roof or walls"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "The view is a zoomed-in texture of grey stone bricks, showing no architectural structure, columns, or interior details."
+      },
+      {
+        "view_label": "02_top_down_cutaway",
+        "observation": "Shows a flat rectangular slab of grey stone bricks with a few white blocks scattered around the perimeter. No columns, fountain, or sculptures are present."
+      },
+      {
+        "view_label": "03_isometric_cutaway",
+        "observation": "Confirms the build is merely a flat, thin platform of stone bricks with no verticality, walls, or interior elements."
+      }
+    ],
+    "rationale": "The candidate failed to reconstruct any part of the reference architecture, providing only a flat slab of stone bricks. Every single primary architectural element\u2014columns, skylight, fountain, and sculptures\u2014is missing. It is essentially an empty platform rather than a 3D scene reconstruction.",
+    "error": null
+  }
+}

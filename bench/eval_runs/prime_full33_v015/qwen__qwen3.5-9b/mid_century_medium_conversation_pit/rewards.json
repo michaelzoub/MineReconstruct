@@ -1,0 +1,87 @@
+{
+  "model_id": "qwen/qwen3.5-9b",
+  "task_id": "mid_century_medium_conversation_pit",
+  "submitted_by_agent": true,
+  "reward_mode": "fidelity",
+  "hybrid_reward": {
+    "visual": 0.0625,
+    "scaffold": 1.0,
+    "reachable_coverage": 0.0039,
+    "valid_spawn": 1.0,
+    "submission": 1.0,
+    "usable_interior": 1.0,
+    "structure": 1.0,
+    "navigation": 0.40234000000000003,
+    "violations": 0,
+    "penalty": 0.0,
+    "navigation_gate": 1.0,
+    "scale": 1.0,
+    "total": 0.058764625
+  },
+  "evaluation_failure": null,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 1445,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.0039,
+    "reachable_cells": 1,
+    "total_interior_cells": 256,
+    "inaccessible_component_count": 1
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 2.0,
+      "multi_view_coherence": 4.0
+    },
+    "unweighted_mean_1_to_10": 1.8,
+    "detected_failure_modes": [
+      "empty_box",
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [],
+    "defects": [
+      "Complete absence of the sunken pit geometry",
+      "Failure to model the wrap-around seating",
+      "Incorrect floor material (sand instead of stone/tile)",
+      "Missing fireplace wall",
+      "Lack of interior detailing and furniture",
+      "Incorrect spatial layout"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "The view is a flat, texture-like image of brown blocks, providing no architectural context or structural detail."
+      },
+      {
+        "view_label": "02_top_down_cutaway",
+        "observation": "Shows a sandy floor with a random arrangement of brown and white checkered blocks and small green plants; no sunken pit or seating geometry is present."
+      },
+      {
+        "view_label": "03_isometric_cutaway",
+        "observation": "Reveals a basic box made of wood and glass panes containing a sandy floor and scattered checkered blocks; completely lacks the reference's architectural complexity."
+      }
+    ],
+    "rationale": "The candidate failed to reconstruct any of the primary architectural features of the reference. The essential sunken pit, leather seating, and stone fireplace are entirely missing, replaced by a generic box with a sandy floor and random blocks. While the views are consistent with each other, they describe a scene that bears no resemblance to the reference interior.",
+    "error": null
+  }
+}

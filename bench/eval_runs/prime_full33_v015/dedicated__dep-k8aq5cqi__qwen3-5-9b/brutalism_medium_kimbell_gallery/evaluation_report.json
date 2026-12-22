@@ -1,0 +1,603 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-22T15:41:55Z",
+  "model_id": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+  "model_slug": "dedicated__dep-k8aq5cqi__qwen3-5-9b",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "brutalism_medium_kimbell_gallery",
+    "title": "Kimbell Art Museum Vaulted Concrete Gallery (Louis I. Kahn, Fort Worth, 1972)",
+    "style": "brutalism",
+    "style_label": "Brutalism",
+    "difficulty": "medium",
+    "room_type": "Vaulted concrete gallery",
+    "bounds": {
+      "width": 22,
+      "height": 11,
+      "length": 24,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        21,
+        10,
+        23
+      ]
+    },
+    "max_blocks": 4646,
+    "canonical_spawn": [
+      10,
+      1,
+      21
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        10.5,
+        2.62,
+        21.5
+      ],
+      "look_at": [
+        10.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [
+      {
+        "file": "extra_references/perspective_01.jpg",
+        "description": "Perpendicular gallery view showing the travertine floor walkway channels, freestanding white partition panels, glazed sculpture pedestal, and repeating cycloid concrete vaults."
+      },
+      {
+        "file": "extra_references/perspective_02.jpg",
+        "description": "Axial view along a concrete vault bay terminating in a semicircular glass lunette and floor-to-ceiling windows framing a green courtyard with sculpture."
+      }
+    ],
+    "architectural_characteristics": [
+      "Parallel cycloid raw-concrete barrel vaults split continuously down the crown by narrow linear skylights fitted with perforated aluminum daylight diffusers",
+      "Warm Roman travertine stone infill walls and flat concrete ceiling channels separating adjacent vaulted gallery bays",
+      "Warm white-oak wood strip gallery flooring bordered cleanly by travertine stone circulation bands beneath the structural channels",
+      "Minimalist freestanding exhibition partitions, solitary glass-capped sculpture pedestals, and a glazed arched end wall opening onto a tranquil green sculpture courtyard"
+    ],
+    "evaluation_criteria": [
+      "Ceiling must consist of true curved raw grey concrete barrel vaults featuring continuous linear skylight channels down the apex",
+      "Walls must pair pale warm travertine/limestone masonry with crisp freestanding exhibition partitions and minimal framed paintings",
+      "Floor must combine warm oak planks inside the gallery bays with pale grey-beige stone borders along the structural bay lines",
+      "Gallery must include a glazed lunette/courtyard end opening and wide, serene, uncluttered circulation across multiple bays"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 10,
+    "tool_calls_count": 10,
+    "checkpoint_calls": 0,
+    "submitted_by_agent": true,
+    "rollout_error": null,
+    "prompt_tokens": 60994,
+    "completion_tokens": 7248,
+    "reasoning_tokens": 3222
+  },
+  "artifacts": {
+    "run_dir": "dedicated__dep-k8aq5cqi__qwen3-5-9b/brutalism_medium_kimbell_gallery",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": null,
+    "entity_count": 0,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "model_id": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+    "task_id": "brutalism_medium_kimbell_gallery",
+    "submitted_by_agent": true,
+    "reward_mode": "fidelity",
+    "hybrid_reward": {
+      "visual": 0.041666666666666664,
+      "scaffold": 1.0,
+      "reachable_coverage": 0.5,
+      "valid_spawn": 1.0,
+      "submission": 1.0,
+      "usable_interior": 1.0,
+      "structure": 1.0,
+      "navigation": 0.7,
+      "violations": 0,
+      "penalty": 0.0,
+      "navigation_gate": 1.0,
+      "scale": 1.0,
+      "total": 0.04041666666666666
+    },
+    "evaluation_failure": null,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 2986,
+      "max_blocks": 4646,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 0,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 0,
+        "program_constraint_error_count": 0,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 0.5,
+      "reachable_cells": 440,
+      "total_interior_cells": 880,
+      "inaccessible_component_count": 1
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 1.0,
+        "spatial_interpretation": 1.0,
+        "visual_architectural_similarity": 1.0,
+        "completeness": 1.0,
+        "multi_view_coherence": 4.0
+      },
+      "unweighted_mean_1_to_10": 1.6,
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects"
+      ],
+      "strengths": [
+        "Basic floor material is wood-toned"
+      ],
+      "defects": [
+        "Complete absence of vaulted ceiling geometry",
+        "Missing all interior furniture and exhibition elements",
+        "Missing all lighting and skylight features",
+        "Lack of material differentiation (travertine vs concrete)",
+        "No architectural detailing or spatial complexity"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a plain grey room with a wooden floor; completely lacks the vaulted ceiling, skylights, and gallery elements of the reference."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Confirms a flat grey ceiling and plain white walls; no architectural detailing or exhibition partitions."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Reveals a basic rectangular box structure with no internal geometry or reference-aligned features."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows a corner of a plain grey box; no evidence of the complex gallery layout."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms the build is a simple empty square box with a uniform wooden floor."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Clearly shows a hollow, featureless rectangular shell with no internal partitions, vaults, or furniture."
+        }
+      ],
+      "rationale": "The candidate failed to reconstruct any of the architectural features of the reference, delivering a featureless empty box instead of a complex gallery. Every primary element\u2014the vaults, skylights, partitions, and the courtyard window\u2014is missing. While the build is coherent as a box, it has zero fidelity to the reference architecture.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 2986,
+    "max_blocks": 4646,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        10,
+        1,
+        21
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 880,
+      "total_interior_cells": 880,
+      "reachable_cells": 440,
+      "unreachable_cells": 440,
+      "reachable_coverage_ratio": 0.5,
+      "inaccessible_component_count": 1,
+      "largest_inaccessible_component_cells": 440,
+      "inaccessible_bboxes": [
+        {
+          "cell_count": 440,
+          "bbox": {
+            "min": [
+              1,
+              10,
+              1
+            ],
+            "max": [
+              20,
+              10,
+              22
+            ]
+          }
+        }
+      ],
+      "compute_ms": 41.312
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 5,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 43,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 138,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          10.5,
+          2.62,
+          21.5
+        ],
+        "look_at": [
+          10.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 33
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          20.5,
+          2.62,
+          1.5
+        ],
+        "look_at": [
+          16.268,
+          2.201,
+          5.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          1.5,
+          2.62,
+          22.5
+        ],
+        "look_at": [
+          5.732,
+          2.201,
+          18.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          11.5,
+          2.62,
+          11.5
+        ],
+        "look_at": [
+          15.732,
+          2.201,
+          7.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          11.0,
+          31.6,
+          12.5
+        ],
+        "look_at": [
+          11.0,
+          1.0,
+          12.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          45.0,
+          34.0,
+          47.0
+        ],
+        "look_at": [
+          11.0,
+          2.0,
+          12.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 8735.37,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/brutalism_medium_kimbell_gallery/renders/01_reference_aligned.png",
+        "bytes": 325636,
+        "capture_ms": 2140.7,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/brutalism_medium_kimbell_gallery/renders/02_interior_coverage_1.png",
+        "bytes": 474403,
+        "capture_ms": 372.12,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/brutalism_medium_kimbell_gallery/renders/03_interior_coverage_2.png",
+        "bytes": 473796,
+        "capture_ms": 284.86,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/brutalism_medium_kimbell_gallery/renders/04_interior_coverage_3.png",
+        "bytes": 386156,
+        "capture_ms": 293.96,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/brutalism_medium_kimbell_gallery/renders/05_top_down_cutaway.png",
+        "bytes": 293502,
+        "capture_ms": 233.29,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/brutalism_medium_kimbell_gallery/renders/06_isometric_cutaway.png",
+        "bytes": 311825,
+        "capture_ms": 668.88,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 9.035,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 4347,
+      "completion_tokens": 1088,
+      "total_tokens": 5435
+    },
+    "individual_scores": {
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 4.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a plain grey room with a wooden floor; completely lacks the vaulted ceiling, skylights, and gallery elements of the reference."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Confirms a flat grey ceiling and plain white walls; no architectural detailing or exhibition partitions."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Reveals a basic rectangular box structure with no internal geometry or reference-aligned features."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows a corner of a plain grey box; no evidence of the complex gallery layout."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms the build is a simple empty square box with a uniform wooden floor."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Clearly shows a hollow, featureless rectangular shell with no internal partitions, vaults, or furniture."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Cycloid raw-concrete barrel vaults",
+          "candidate_representation": "flat grey ceiling",
+          "verdict": "inaccurate",
+          "notes": "The complex curved geometry is replaced by a simple flat plane."
+        },
+        {
+          "reference_object": "Linear skylights with diffusers",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No skylights or ceiling apertures present."
+        },
+        {
+          "reference_object": "Travertine stone infill walls",
+          "candidate_representation": "plain grey/white blocks",
+          "verdict": "inaccurate",
+          "notes": "Lacks the texture and material quality of travertine."
+        },
+        {
+          "reference_object": "White-oak wood strip flooring",
+          "candidate_representation": "generic wood planks",
+          "verdict": "heuristic_substitute",
+          "notes": "Uses basic Minecraft wood planks without the specific strip pattern or stone borders."
+        },
+        {
+          "reference_object": "Travertine circulation bands",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "Floor is a uniform wooden surface."
+        },
+        {
+          "reference_object": "Freestanding exhibition partitions",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "The interior is entirely empty."
+        },
+        {
+          "reference_object": "Glass-capped sculpture pedestals",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No furniture or pedestals present."
+        },
+        {
+          "reference_object": "Glazed arched end wall/lunette",
+          "candidate_representation": "solid grey wall",
+          "verdict": "missing",
+          "notes": "The end wall is a solid block wall with no glass or courtyard view."
+        },
+        {
+          "reference_object": "Framed paintings",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "Walls are completely bare."
+        }
+      ],
+      "strengths": [
+        "Basic floor material is wood-toned"
+      ],
+      "defects": [
+        "Complete absence of vaulted ceiling geometry",
+        "Missing all interior furniture and exhibition elements",
+        "Missing all lighting and skylight features",
+        "Lack of material differentiation (travertine vs concrete)",
+        "No architectural detailing or spatial complexity"
+      ],
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects"
+      ],
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 4.0,
+      "rationale": "The candidate failed to reconstruct any of the architectural features of the reference, delivering a featureless empty box instead of a complex gallery. Every primary element\u2014the vaults, skylights, partitions, and the courtyard window\u2014is missing. While the build is coherent as a box, it has zero fidelity to the reference architecture."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 111.918,
+    "total_pipeline_s": 135.321
+  },
+  "inference_cost": {
+    "agent_model": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+    "agent_cost_usd": 0.0,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001234,
+    "total_estimated_cost_usd": 0.001234
+  }
+}

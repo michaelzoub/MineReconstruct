@@ -1,0 +1,100 @@
+{
+  "model_id": "qwen/qwen3.5-9b",
+  "task_id": "art_deco_easy_green_gold_foyer",
+  "submitted_by_agent": true,
+  "reward_mode": "fidelity",
+  "hybrid_reward": {
+    "visual": 0.013888888888888888,
+    "scaffold": 0.0,
+    "reachable_coverage": 0.828,
+    "valid_spawn": 1.0,
+    "submission": 1.0,
+    "usable_interior": 1.0,
+    "structure": 0.9464656195755526,
+    "navigation": 0.8968,
+    "violations": 2,
+    "penalty": 0.04,
+    "navigation_gate": 1.0,
+    "scale": 1.0,
+    "total": 0.01312435415943407
+  },
+  "evaluation_failure": null,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": false,
+    "block_count": 1454,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 1,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 2,
+      "program_constraint_error_count": 1,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.828,
+    "reachable_cells": 207,
+    "total_interior_cells": 250,
+    "inaccessible_component_count": 13
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 2.0
+    },
+    "unweighted_mean_1_to_10": 1.2,
+    "detected_failure_modes": [
+      "empty_box",
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects",
+      "unfinished_interior"
+    ],
+    "strengths": [],
+    "defects": [
+      "Complete absence of architectural arches",
+      "Missing all primary furniture",
+      "Lack of geometric floor patterns",
+      "Plain grey walls instead of limestone/marble",
+      "No sunburst/fan motifs",
+      "Empty shell interior"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a close-up of a green block wall, a bookshelf, and a gold/grey block structure; lacks any of the reference's architectural arches or furniture."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals a fragmented interior with random gold blocks, grey walls, and a floor of mixed grey and green blocks; no coherent room structure."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows a plain grey wall and a floor with green/grey patches; the gold block structure appears as a disconnected pillar."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Displays a completely empty corner with plain grey walls and a sand-colored floor; total absence of architectural detail."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Shows a hollow box with a few scattered blocks of gold, green, and grey; no layout resembling the reference's room arrangement."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the build is a simple grey shell with a few internal block clusters; no arches, no furniture, and no architectural fidelity."
+      }
+    ],
+    "rationale": "The candidate failed to reconstruct any of the reference's architectural features. It provided a hollow grey box with a few scattered blocks of gold and green, completely omitting the arches, furniture, and intricate detailing. There is no spatial or visual alignment with the reference.",
+    "error": null
+  }
+}

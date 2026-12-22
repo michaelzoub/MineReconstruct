@@ -1,0 +1,100 @@
+{
+  "model_id": "qwen/qwen3.5-9b",
+  "task_id": "classical_hard_louvre_gallery",
+  "submitted_by_agent": true,
+  "reward_mode": "fidelity",
+  "hybrid_reward": {
+    "visual": 0.0625,
+    "scaffold": 1.0,
+    "reachable_coverage": 0.7051,
+    "valid_spawn": 1.0,
+    "submission": 1.0,
+    "usable_interior": 1.0,
+    "structure": 1.0,
+    "navigation": 0.8230599999999999,
+    "violations": 0,
+    "penalty": 0.0,
+    "navigation_gate": 1.0,
+    "scale": 1.0,
+    "total": 0.061394125
+  },
+  "evaluation_failure": null,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 5002,
+    "max_blocks": 6272,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.7051,
+    "reachable_cells": 361,
+    "total_interior_cells": 512,
+    "inaccessible_component_count": 26
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 2.0,
+      "multi_view_coherence": 4.0
+    },
+    "unweighted_mean_1_to_10": 1.8,
+    "detected_failure_modes": [
+      "empty_box",
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects",
+      "unfinished_interior"
+    ],
+    "strengths": [],
+    "defects": [
+      "Complete lack of architectural style",
+      "No vaulted ceiling",
+      "No paintings or gallery elements",
+      "Chaotic, cluttered floor plan",
+      "Incorrect material palette",
+      "Lack of axial symmetry"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a cluttered interior with random blocks and pillars; lacks the grand axial promenade, barrel vault, and painting gallery structure."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Reveals a chaotic arrangement of stone blocks and wooden fences; no architectural coherence with the reference's classical style."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows a flat grey ceiling and mismatched block colors on the floor; completely missing the vaulted skylight."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Close-up of mismatched stone and colored wool/concrete on the floor; no evidence of parquet or gallery walls."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Reveals a grid of random pillars and blocks filling the space, completely obstructing the open promenade of the reference."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the build is a dense, cluttered box of random blocks rather than a structured architectural gallery."
+      }
+    ],
+    "rationale": "The candidate failed entirely to reconstruct the reference. Instead of a monumental Beaux-Arts gallery, it produced a cluttered room of random blocks and fences. Every primary architectural element\u2014the vault, the columns, the paintings, and the parquet\u2014is either missing or replaced by a low-effort heuristic substitute.",
+    "error": null
+  }
+}

@@ -1,0 +1,682 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-22T16:07:57Z",
+  "model_id": "qwen/qwen3.5-9b",
+  "model_slug": "qwen__qwen3.5-9b",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "mid_century_hard_open_plan_residence",
+    "title": "Richard Neutra Open-Plan Hillside Residence (Brentwood)",
+    "style": "mid_century",
+    "style_label": "Mid-century modern",
+    "difficulty": "hard",
+    "room_type": "Open-plan residence",
+    "bounds": {
+      "width": 24,
+      "height": 10,
+      "length": 20,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        23,
+        9,
+        19
+      ]
+    },
+    "max_blocks": 4096,
+    "canonical_spawn": [
+      11,
+      1,
+      17
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        11.5,
+        2.62,
+        17.5
+      ],
+      "look_at": [
+        11.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [],
+    "architectural_characteristics": [
+      "Expansive open-plan dining and living volume without dividing interior partition walls",
+      "Continuous floor-to-ceiling mitered glass curtain wall with slim vertical mullions framing hillside views",
+      "Full-height built-in teak bookshelf wall anchoring the interior structural core",
+      "Coordinated mid-century walnut/teak furnishings: circular dining table with chairs, floating credenza, low armchairs, and glass coffee table",
+      "Neutral light flat ceiling and seamless floor plane unifying the dining and living zones"
+    ],
+    "evaluation_criteria": [
+      "Must form a unified open-plan space containing distinct yet visually connected dining (foreground) and living (background) zones",
+      "Panoramic corner/perimeter glazing must span near floor-to-ceiling height across at least two walls",
+      "Full-height built-in bookshelf partition/wall must anchor the right-center core between zones",
+      "Both dining ensemble (table + surrounding chairs + credenza) and lounge ensemble (chairs + low table) must be clearly distinguishable and scaled realistically",
+      "Sightlines and walkable circulation must flow smoothly between dining, bookshelf core, and window-side lounge"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 10,
+    "tool_calls_count": 10,
+    "checkpoint_calls": 0,
+    "submitted_by_agent": true,
+    "rollout_error": null,
+    "prompt_tokens": 74046,
+    "completion_tokens": 6100,
+    "reasoning_tokens": 0
+  },
+  "artifacts": {
+    "run_dir": "qwen__qwen3.5-9b/mid_century_hard_open_plan_residence",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": null,
+    "entity_count": 0,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "model_id": "qwen/qwen3.5-9b",
+    "task_id": "mid_century_hard_open_plan_residence",
+    "submitted_by_agent": true,
+    "reward_mode": "fidelity",
+    "hybrid_reward": {
+      "visual": 0.18055555555555555,
+      "scaffold": 1.0,
+      "reachable_coverage": 0.7232,
+      "valid_spawn": 1.0,
+      "submission": 1.0,
+      "usable_interior": 1.0,
+      "structure": 1.0,
+      "navigation": 0.83392,
+      "violations": 0,
+      "penalty": 0.0,
+      "navigation_gate": 1.0,
+      "scale": 1.0,
+      "total": 0.1775568888888889
+    },
+    "evaluation_failure": null,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 1982,
+      "max_blocks": 4096,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 0,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 0,
+        "program_constraint_error_count": 0,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 0.7232,
+      "reachable_cells": 290,
+      "total_interior_cells": 401,
+      "inaccessible_component_count": 7
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 2.0,
+        "spatial_interpretation": 3.0,
+        "visual_architectural_similarity": 2.0,
+        "completeness": 2.0,
+        "multi_view_coherence": 5.0
+      },
+      "unweighted_mean_1_to_10": 2.8,
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects"
+      ],
+      "strengths": [
+        "Basic room shell established",
+        "Attempt to include a rug and bookshelf"
+      ],
+      "defects": [
+        "Almost all furniture missing",
+        "Lack of architectural detail",
+        "Generic block substitutions",
+        "Poor spatial interpretation of furniture",
+        "Empty interior"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a large wooden block structure in the foreground and a bookshelf in the background, but lacks the dining table and chairs."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals a room with wooden walls, a white rug, and a window, but the space is largely empty of furniture."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Close-up of a bookshelf and a window; the bookshelf is a flat wall of blocks rather than a built-in unit."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows a large wooden block mass in the center of the room, which does not correspond to any specific furniture piece in the reference."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms the layout is a simple box with a few random wooden block clusters and a white rug; missing almost all furniture."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Shows the overall shell is a basic room with windows, but the interior is devoid of the mid-century modern furniture ensemble."
+        }
+      ],
+      "rationale": "The candidate failed to reconstruct the interior, providing only a basic wooden shell with a few generic block placeholders. Almost all primary furniture elements (dining set, lounge chairs, coffee table) are missing, and the architectural details of the glass walls and built-in shelving are reduced to basic block heuristics. While the 3D shell is consistent across views, it is essentially an empty box.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 1982,
+    "max_blocks": 4096,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        11,
+        1,
+        17
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 401,
+      "total_interior_cells": 401,
+      "reachable_cells": 290,
+      "unreachable_cells": 111,
+      "reachable_coverage_ratio": 0.7232,
+      "inaccessible_component_count": 7,
+      "largest_inaccessible_component_cells": 53,
+      "inaccessible_bboxes": [
+        {
+          "cell_count": 53,
+          "bbox": {
+            "min": [
+              15,
+              2,
+              8
+            ],
+            "max": [
+              22,
+              4,
+              16
+            ]
+          }
+        },
+        {
+          "cell_count": 34,
+          "bbox": {
+            "min": [
+              6,
+              2,
+              8
+            ],
+            "max": [
+              13,
+              3,
+              14
+            ]
+          }
+        },
+        {
+          "cell_count": 19,
+          "bbox": {
+            "min": [
+              2,
+              3,
+              14
+            ],
+            "max": [
+              5,
+              4,
+              18
+            ]
+          }
+        },
+        {
+          "cell_count": 2,
+          "bbox": {
+            "min": [
+              2,
+              6,
+              2
+            ],
+            "max": [
+              3,
+              7,
+              2
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              4,
+              5,
+              8
+            ],
+            "max": [
+              4,
+              5,
+              8
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              5,
+              5,
+              18
+            ],
+            "max": [
+              5,
+              5,
+              18
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              20,
+              5,
+              12
+            ],
+            "max": [
+              20,
+              5,
+              12
+            ]
+          }
+        }
+      ],
+      "compute_ms": 21.437
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 8,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 64,
+    "candidates_rejected_void": 2,
+    "total_unique_voxels_covered": 130,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          11.5,
+          2.62,
+          17.5
+        ],
+        "look_at": [
+          11.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 27
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          22.5,
+          2.62,
+          1.5
+        ],
+        "look_at": [
+          18.268,
+          2.201,
+          5.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          9.5,
+          2.62,
+          4.5
+        ],
+        "look_at": [
+          13.732,
+          2.201,
+          0.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          4.5,
+          2.62,
+          1.5
+        ],
+        "look_at": [
+          8.732,
+          2.201,
+          5.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 33
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          12.0,
+          30.6,
+          10.5
+        ],
+        "look_at": [
+          12.0,
+          1.0,
+          10.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          47.0,
+          33.0,
+          43.0
+        ],
+        "look_at": [
+          12.0,
+          2.0,
+          10.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 8111.89,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/mid_century_hard_open_plan_residence/renders/01_reference_aligned.png",
+        "bytes": 340450,
+        "capture_ms": 991.29,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/mid_century_hard_open_plan_residence/renders/02_interior_coverage_1.png",
+        "bytes": 562588,
+        "capture_ms": 562.78,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/mid_century_hard_open_plan_residence/renders/03_interior_coverage_2.png",
+        "bytes": 411165,
+        "capture_ms": 345.61,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/mid_century_hard_open_plan_residence/renders/04_interior_coverage_3.png",
+        "bytes": 577569,
+        "capture_ms": 362.87,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/mid_century_hard_open_plan_residence/renders/05_top_down_cutaway.png",
+        "bytes": 477665,
+        "capture_ms": 332.53,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/mid_century_hard_open_plan_residence/renders/06_isometric_cutaway.png",
+        "bytes": 442298,
+        "capture_ms": 717.67,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 10.499,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 3994,
+      "completion_tokens": 1089,
+      "total_tokens": 5083
+    },
+    "individual_scores": {
+      "compositional_fidelity": 2.0,
+      "spatial_interpretation": 3.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 2.0,
+      "multi_view_coherence": 5.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a large wooden block structure in the foreground and a bookshelf in the background, but lacks the dining table and chairs."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Reveals a room with wooden walls, a white rug, and a window, but the space is largely empty of furniture."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Close-up of a bookshelf and a window; the bookshelf is a flat wall of blocks rather than a built-in unit."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows a large wooden block mass in the center of the room, which does not correspond to any specific furniture piece in the reference."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms the layout is a simple box with a few random wooden block clusters and a white rug; missing almost all furniture."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Shows the overall shell is a basic room with windows, but the interior is devoid of the mid-century modern furniture ensemble."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Circular dining table",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "The foreground dining table is completely absent."
+        },
+        {
+          "reference_object": "Dining chairs",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No chairs are present in the dining area."
+        },
+        {
+          "reference_object": "Full-height built-in bookshelf",
+          "candidate_representation": "bookshelf blocks",
+          "verdict": "heuristic_substitute",
+          "notes": "Used standard bookshelf blocks in a flat wall rather than modeling a built-in architectural unit."
+        },
+        {
+          "reference_object": "Low armchairs",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "Lounge seating is entirely missing."
+        },
+        {
+          "reference_object": "Glass coffee table",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "Coffee table is missing."
+        },
+        {
+          "reference_object": "Floating credenza",
+          "candidate_representation": "wooden block masses",
+          "verdict": "inaccurate",
+          "notes": "The random wooden block clusters do not resemble the sleek mid-century credenza."
+        },
+        {
+          "reference_object": "Floor-to-ceiling glass curtain wall",
+          "candidate_representation": "glass blocks/panes",
+          "verdict": "heuristic_substitute",
+          "notes": "Basic glass windows are used, but they lack the slim mullion detail and expansive scale of the reference."
+        },
+        {
+          "reference_object": "Table lamp",
+          "candidate_representation": "glowstone/sea lantern",
+          "verdict": "heuristic_substitute",
+          "notes": "Generic light blocks used as placeholders for a specific lamp design."
+        }
+      ],
+      "strengths": [
+        "Basic room shell established",
+        "Attempt to include a rug and bookshelf"
+      ],
+      "defects": [
+        "Almost all furniture missing",
+        "Lack of architectural detail",
+        "Generic block substitutions",
+        "Poor spatial interpretation of furniture",
+        "Empty interior"
+      ],
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects"
+      ],
+      "compositional_fidelity": 2.0,
+      "spatial_interpretation": 3.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 2.0,
+      "multi_view_coherence": 5.0,
+      "rationale": "The candidate failed to reconstruct the interior, providing only a basic wooden shell with a few generic block placeholders. Almost all primary furniture elements (dining set, lounge chairs, coffee table) are missing, and the architectural details of the glass walls and built-in shelving are reduced to basic block heuristics. While the 3D shell is consistent across views, it is essentially an empty box."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 43.938,
+    "total_pipeline_s": 89.039
+  },
+  "inference_cost": {
+    "agent_model": "qwen/qwen3.5-9b",
+    "agent_cost_usd": 0.006553,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001164,
+    "total_estimated_cost_usd": 0.007716
+  }
+}

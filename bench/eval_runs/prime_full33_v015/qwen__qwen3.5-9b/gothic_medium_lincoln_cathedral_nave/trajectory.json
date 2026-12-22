@@ -1,0 +1,247 @@
+{
+  "model_id": "qwen/qwen3.5-9b",
+  "task_id": "gothic_medium_lincoln_cathedral_nave",
+  "system_prompt": "Rebuild the reference as a complete, explorable Minecraft interior.\nFacing -Z, right is +X, up is +Y and the far wall is at min_z. Estimate the\nwidth and depth occupied by each major feature as fractions of the room.\nMap those fractions to the supplied bounds. Use the floor and wall edges as\nanchors. Preserve open paths and reproduce distinctive shapes and colors first.\n\nCall one tool per turn. Start turn 1 with mc_run_program to build a solid floor\nat min_y and the room shell (never put carpet at min_y; carpets go at min_y+1 on\nsolid floor). Define build(world) only, without imports or calling build or\nmc_submit inside Python. On world.bounds use min_x..max_z, width, height, length\n(or depth). Use inclusive fills. Keep the first program short. Add furnishings\nin the next programs using the existing world (reset_first=False). If you need\nblock IDs, batch them in ONE mc_search_materials(queries=[...]) call instead of\nsearching one per turn. Common 1.20.4 IDs: oak_planks, spruce_planks,\ndark_oak_planks, smooth_quartz, white_concrete, light_gray_concrete,\npolished_deepslate, stone_bricks, bricks, smooth_sandstone, glass,\nlight_blue_stained_glass, oak_stairs, spruce_stairs, oak_slab, dark_oak_slab,\ndark_oak_fence, bookshelf, white_wool, red_wool, blue_wool, orange_wool,\nwhite_carpet, sea_lantern, lantern[hanging=true], chain[axis=y], terracotta,\noak_leaves.\n\nCheck budget_remaining, spawn_valid, and support_warnings after edits. Fix any\nspawn_issue or support_warnings before submitting. If an edit fails it rolls\nback; fix the reported line and retry. After building the shell and primary\nfurniture (with 3+ turns left), call mc_render_checkpoint() once to compare your\nbuild against the reference and refine layout, proportions, or colors. With 2\nturns left make one essential edit or submit. With 1 left call only\nmc_submit({}). Submit as soon as complete, even if imperfect. A text reply ends\nthe episode.\n\nWorked examples use imaginary rooms. Adapt coordinates and materials to the image.\nEach Python snippet is the code argument of one mc_run_program call.\n\n1. Bright study, x=0..10, y=0..5, z=0..8. A centered window spans the middle\nthird of the far wall (x=4..6). A desk sits beneath it, one block into the room.\nmc_run_program\n    def build(world):\n        world.fill(0,0,0,10,0,8,\"oak_planks\")\n        world.fill(0,5,0,10,5,8,\"white_concrete\")\n        for x in (0,10):\n            world.fill(x,1,0,x,4,8,\"white_concrete\")\n        for z in (0,8):\n            world.fill(1,1,z,9,4,z,\"white_concrete\")\n        world.fill(4,2,0,6,3,0,\"glass\")\nResult: 342 blocks. Add the desk without resetting.\nmc_run_program\n    def build(world):\n        world.fill(4,1,1,6,1,1,\"spruce_planks\")\n        world.set_block(5,1,3,\"oak_stairs[facing=north]\")\nmc_render_checkpoint({})\nmc_submit({})\n\n2. Lounge, x=0..12, y=0..6, z=0..10. Tall glass on the right means x=12.\nA blue sofa runs along the left wall, facing a low table across a clear aisle.\nmc_run_program\n    def build(world):\n        world.fill(0,0,0,12,0,10,\"smooth_quartz\")\n        world.fill(0,6,0,12,6,10,\"smooth_quartz\")\n        for x in (0,12):\n            world.fill(x,1,0,x,5,10,\"smooth_quartz\")\n        for z in (0,10):\n            world.fill(1,1,z,11,5,z,\"smooth_quartz\")\n        world.fill(12,1,2,12,5,8,\"glass\")\nResult: 506 blocks. Build the sofa back at x=1 and seat at x=2.\nmc_run_program\n    def build(world):\n        world.fill(1,1,3,2,1,7,\"blue_wool\")\n        world.fill(1,2,3,1,2,7,\"blue_wool\")\n        world.fill(5,1,4,7,1,6,\"oak_slab\")\nmc_render_checkpoint({})\nmc_submit({})",
+  "user_prompt": "Build the reference room inside these inclusive bounds:\nx in [0, 21], y in [0, 15], z in [0, 27]. Budget: 7884 blocks.\nUse Minecraft 1.20.4 blocks. Batch uncertain IDs in one mc_search_materials(queries=[...]) call.\nKeep a solid floor at min_y (carpets go at min_y+1), support lights, and keep paths clear. mc_submit freezes the build.\n\nEnvironment canonical spawn cell: [10, 1, 25] (facing toward -Z). Keep solid floor beneath spawn and unobstructed 2-block headroom at spawn.",
+  "turns": [
+    {
+      "turn": 1,
+      "latency_s": 4.122,
+      "finish_reason": "tool_calls",
+      "prompt_tokens": 3630,
+      "completion_tokens": 567,
+      "reasoning_tokens": 0,
+      "reported_cost_usd": 0.000379,
+      "reasoning_text": "",
+      "assistant_text": "",
+      "tool_calls": [
+        {
+          "id": "call_8f5b136403e11430be42dce8d837158b",
+          "name": "mc_run_program",
+          "arguments": {
+            "code": "def build(world):\n    b = world.bounds\n    # Floor at y=0 (solid, no carpet)\n    world.fill(b.min_x, b.min_y, b.min_z, b.max_x, b.min_y, b.max_z, \"polished_deepslate\")\n    \n    # Ceiling at y=15\n    world.fill(b.min_x, b.max_y, b.min_z, b.max_x, b.max_y, b.max_z, \"smooth_quartz\")\n    \n    # Walls: left (x=0), right (x=21), back (z=27), front (z=0)\n    # Left wall\n    world.fill(b.min_x, b.min_y + 1, b.min_z, b.min_x, b.max_y, b.max_z, \"stone_bricks\")\n    # Right wall\n    world.fill(b.max_x, b.min_y + 1, b.min_z, b.max_x, b.max_y, b.max_z, \"stone_bricks\")\n    # Back wall\n    world.fill(b.min_x, b.min_y + 1, b.max_z, b.max_x, b.max_y, b.max_z, \"stone_bricks\")\n    # Front wall\n    world.fill(b.min_x, b.min_y + 1, b.min_z, b.max_x, b.max_y, b.min_z, \"stone_bricks\")\n    \n    # Pillars: 4 main pillars at corners and midpoints of each side\n    # Left side pillars (x=0, z=6, z=13.5 -> use z=6 and z=13)\n    pillar_x = [b.min_x, b.max_x]\n    pillar_z = [b.min_z + 6, b.min_z + 13, b.max_z - 6, b.max_z - 13]\n    \n    for px in pillar_x:\n        for pz in pillar_z:\n            world.fill(px, b.min_y + 1, pz, px, b.max_y, pz, \"polished_deepslate\")\n            \n    # Add arches between pillars (simplified as vertical strips)\n    # This is a basic structure - will refine in later turns\n    \n    print(f\"Floor: {b.max_x - b.min_x + 1} x {b.max_z - b.min_z + 1}\")\n    print(f\"Height: {b.max_y - b.min_y + 1}\")",
+            "reset_first": true
+          },
+          "result": "{\"ok\": true, \"exec_ms\": 0.576, \"wall_ms\": 3065.772, \"ops_count\": 14, \"spawn\": [10, 1, 25], \"spawn_valid\": true, \"spawn_surface_y\": 1.0, \"block_count\": 2576, \"budget_remaining\": 5308}"
+        }
+      ],
+      "checkpoint_images": [],
+      "block_count_after_turn": 2576
+    },
+    {
+      "turn": 2,
+      "latency_s": 1.729,
+      "finish_reason": "tool_calls",
+      "prompt_tokens": 4318,
+      "completion_tokens": 493,
+      "reasoning_tokens": 0,
+      "reported_cost_usd": 0.000429,
+      "reasoning_text": "",
+      "assistant_text": "",
+      "tool_calls": [
+        {
+          "id": "call_5146909b493d543127dbc13a10a36d00",
+          "name": "mc_run_program",
+          "arguments": {
+            "code": "def build(world):\n    b = world.bounds\n    \n    # Add stained glass windows on side walls (left and right)\n    # Left wall windows at z=3, z=9, z=15, z=21\n    for z in [3, 9, 15, 21]:\n        world.fill(b.min_x + 1, b.min_y + 1, z, b.min_x + 4, b.max_y - 2, z, \"light_blue_stained_glass\")\n    \n    # Right wall windows at z=3, z=9, z=15, z=21\n    for z in [3, 9, 15, 21]:\n        world.fill(b.max_x - 4, b.min_y + 1, z, b.max_x - 1, b.max_y - 2, z, \"light_blue_stained_glass\")\n    \n    # Add arches between pillars using stone_bricks with darker accents\n    # Create arch shapes by filling triangular patterns\n    # Simplified: add vertical columns between main pillars\n    \n    # Add decorative elements to back wall (altar area)\n    # Create a raised platform at the far end\n    altar_x_start = b.min_x + 8\n    altar_x_end = b.max_x - 8\n    altar_z_start = b.max_z - 6\n    altar_z_end = b.max_z\n    \n    world.fill(altar_x_start, b.min_y + 1, altar_z_start, altar_x_end, b.min_y + 3, altar_z_end, \"smooth_sandstone\")\n    world.fill(altar_x_start, b.min_y + 4, altar_z_start, altar_x_end, b.min_y + 4, altar_z_end, \"polished_deepslate\")\n    \n    # Add organ-like structure above altar\n    world.fill(altar_x_start, b.min_y + 5, altar_z_start, altar_x_end, b.min_y + 7, altar_z_start, \"dark_oak_planks\")\n    \n    print(\"Added windows and altar structure\")",
+            "reset_first": false
+          },
+          "result": "{\"ok\": true, \"exec_ms\": 0.122, \"wall_ms\": 1511.928, \"ops_count\": 11, \"spawn\": [10, 1, 25], \"spawn_valid\": false, \"spawn_surface_y\": null, \"spawn_issue\": \"Spawn cell (10,1,25) is blocked by 'smooth_sandstone'. Clear (10,1,25)..(10,2,25) to air.\", \"block_count\": 3154, \"budget_remaining\": 4730}"
+        }
+      ],
+      "checkpoint_images": [],
+      "block_count_after_turn": 3154
+    },
+    {
+      "turn": 3,
+      "latency_s": 1.3,
+      "finish_reason": "tool_calls",
+      "prompt_tokens": 4976,
+      "completion_tokens": 325,
+      "reasoning_tokens": 0,
+      "reported_cost_usd": 0.000427,
+      "reasoning_text": "",
+      "assistant_text": "",
+      "tool_calls": [
+        {
+          "id": "call_3644cb3457890b7ae8ba7ef3a6711854",
+          "name": "mc_run_program",
+          "arguments": {
+            "code": "def build(world):\n    b = world.bounds\n    \n    # Clear spawn area to fix spawn issue\n    world.set_block(10, 1, 25, \"air\")\n    world.set_block(10, 2, 25, \"air\")\n    \n    # Fix the altar structure - move it further back and make it smaller\n    # Altar should be at the far end but not blocking spawn path\n    altar_x_start = b.min_x + 10\n    altar_x_end = b.max_x - 10\n    altar_z_start = b.max_z - 8\n    altar_z_end = b.max_z\n    \n    world.fill(altar_x_start, b.min_y + 1, altar_z_start, altar_x_end, b.min_y + 3, altar_z_end, \"smooth_sandstone\")\n    world.fill(altar_x_start, b.min_y + 4, altar_z_start, altar_x_end, b.min_y + 4, altar_z_end, \"polished_deepslate\")\n    \n    # Add organ-like structure above altar\n    world.fill(altar_x_start, b.min_y + 5, altar_z_start, altar_x_end, b.min_y + 7, altar_z_start, \"dark_oak_planks\")\n    \n    print(\"Fixed spawn and adjusted altar position\")",
+            "reset_first": false
+          },
+          "result": "{\"ok\": true, \"exec_ms\": 0.03, \"wall_ms\": 1545.554, \"ops_count\": 5, \"spawn\": [10, 1, 25], \"spawn_valid\": false, \"spawn_surface_y\": null, \"spawn_issue\": \"Spawn cell (10,1,25) is blocked by 'smooth_sandstone'. Clear (10,1,25)..(10,2,25) to air.\", \"block_count\": 3176, \"budget_remaining\": 4708}"
+        }
+      ],
+      "checkpoint_images": [],
+      "block_count_after_turn": 3176
+    },
+    {
+      "turn": 4,
+      "latency_s": 1.471,
+      "finish_reason": "tool_calls",
+      "prompt_tokens": 5464,
+      "completion_tokens": 403,
+      "reasoning_tokens": 0,
+      "reported_cost_usd": 0.000473,
+      "reasoning_text": "",
+      "assistant_text": "",
+      "tool_calls": [
+        {
+          "id": "call_e07b4ebd4180d3bc0ca2e59e752432a0",
+          "name": "mc_run_program",
+          "arguments": {
+            "code": "def build(world):\n    b = world.bounds\n    \n    # Clear spawn area completely - need to remove the altar blocks at spawn location\n    # The altar is at z=27 (max_z), so we need to check if it's blocking spawn at (10,1,25)\n    # Let me clear a larger area around spawn to be safe\n    for y in range(b.min_y, min(b.max_y, 3)):\n        for x in range(max(8, b.min_x), min(12, b.max_x + 1)):\n            world.set_block(x, y, 25, \"air\")\n    \n    # Also clear the altar structure entirely and rebuild it properly\n    # Altar should be at the far end but not interfere with spawn path\n    altar_x_start = b.min_x + 12\n    altar_x_end = b.max_x - 12\n    altar_z_start = b.max_z - 10\n    altar_z_end = b.max_z\n    \n    world.fill(altar_x_start, b.min_y + 1, altar_z_start, altar_x_end, b.min_y + 3, altar_z_end, \"smooth_sandstone\")\n    world.fill(altar_x_start, b.min_y + 4, altar_z_start, altar_x_end, b.min_y + 4, altar_z_end, \"polished_deepslate\")\n    \n    # Add organ-like structure above altar\n    world.fill(altar_x_start, b.min_y + 5, altar_z_start, altar_x_end, b.min_y + 7, altar_z_start, \"dark_oak_planks\")\n    \n    print(\"Cleared spawn area and rebuilt altar\")",
+            "reset_first": false
+          },
+          "result": "{\"ok\": true, \"exec_ms\": 0.055, \"wall_ms\": 1494.847, \"ops_count\": 15, \"spawn\": [10, 1, 25], \"spawn_valid\": false, \"spawn_surface_y\": null, \"spawn_issue\": \"No solid floor at (10,0,25). Place a solid block beneath spawn.\", \"block_count\": 3230, \"budget_remaining\": 4654}"
+        }
+      ],
+      "checkpoint_images": [],
+      "block_count_after_turn": 3230
+    },
+    {
+      "turn": 5,
+      "latency_s": 1.971,
+      "finish_reason": "tool_calls",
+      "prompt_tokens": 6010,
+      "completion_tokens": 364,
+      "reasoning_tokens": 0,
+      "reported_cost_usd": 0.00051,
+      "reasoning_text": "",
+      "assistant_text": "",
+      "tool_calls": [
+        {
+          "id": "call_e780328908b8d489176e3256651af2ee",
+          "name": "mc_run_program",
+          "arguments": {
+            "code": "def build(world):\n    b = world.bounds\n    \n    # Fix spawn - need solid floor at (10,0,25) and clear above it\n    world.set_block(10, 0, 25, \"polished_deepslate\")\n    world.set_block(10, 1, 25, \"air\")\n    world.set_block(10, 2, 25, \"air\")\n    \n    # Rebuild altar structure properly, ensuring it doesn't block spawn path\n    # Altar should be at the far end but with a clear path from spawn\n    altar_x_start = b.min_x + 14\n    altar_x_end = b.max_x - 14\n    altar_z_start = b.max_z - 12\n    altar_z_end = b.max_z\n    \n    world.fill(altar_x_start, b.min_y + 1, altar_z_start, altar_x_end, b.min_y + 3, altar_z_end, \"smooth_sandstone\")\n    world.fill(altar_x_start, b.min_y + 4, altar_z_start, altar_x_end, b.min_y + 4, altar_z_end, \"polished_deepslate\")\n    \n    # Add organ-like structure above altar\n    world.fill(altar_x_start, b.min_y + 5, altar_z_start, altar_x_end, b.min_y + 7, altar_z_start, \"dark_oak_planks\")\n    \n    print(\"Fixed spawn floor and rebuilt altar\")",
+            "reset_first": false
+          },
+          "result": "{\"ok\": true, \"exec_ms\": 0.071, \"wall_ms\": 1626.668, \"ops_count\": 6, \"spawn\": [10, 1, 25], \"spawn_valid\": false, \"spawn_surface_y\": null, \"spawn_issue\": \"Spawn cell (10,1,25) is blocked by 'smooth_sandstone'. Clear (10,1,25)..(10,2,25) to air.\", \"block_count\": 3433, \"budget_remaining\": 4451}"
+        }
+      ],
+      "checkpoint_images": [],
+      "block_count_after_turn": 3433
+    },
+    {
+      "turn": 6,
+      "latency_s": 1.231,
+      "finish_reason": "tool_calls",
+      "prompt_tokens": 6538,
+      "completion_tokens": 404,
+      "reasoning_tokens": 0,
+      "reported_cost_usd": 0.000556,
+      "reasoning_text": "",
+      "assistant_text": "",
+      "tool_calls": [
+        {
+          "id": "call_12f927145f307b0fd679af0b58ed7d7b",
+          "name": "mc_run_program",
+          "arguments": {
+            "code": "def build(world):\n    b = world.bounds\n    \n    # Clear spawn area completely - the altar is too close to spawn\n    # Need to move altar further back or make it smaller\n    # First, clear everything at spawn location and nearby\n    for y in range(b.min_y, min(b.max_y, 5)):\n        for x in range(max(8, b.min_x), min(12, b.max_x + 1)):\n            for z in range(max(23, b.min_z), min(27, b.max_z + 1)):\n                world.set_block(x, y, z, \"air\")\n    \n    # Rebuild altar structure much further back from spawn\n    # Altar should be at the very far end but with a wide approach path\n    altar_x_start = b.min_x + 16\n    altar_x_end = b.max_x - 16\n    altar_z_start = b.max_z - 15\n    altar_z_end = b.max_z\n    \n    world.fill(altar_x_start, b.min_y + 1, altar_z_start, altar_x_end, b.min_y + 3, altar_z_end, \"smooth_sandstone\")\n    world.fill(altar_x_start, b.min_y + 4, altar_z_start, altar_x_end, b.min_y + 4, altar_z_end, \"polished_deepslate\")\n    \n    # Add organ-like structure above altar\n    world.fill(altar_x_start, b.min_y + 5, altar_z_start, altar_x_end, b.min_y + 7, altar_z_start, \"dark_oak_planks\")\n    \n    print(\"Cleared spawn area and moved altar further back\")",
+            "reset_first": false
+          },
+          "result": "{\"ok\": true, \"exec_ms\": 0.204, \"wall_ms\": 1635.02, \"ops_count\": 83, \"spawn\": [10, 1, 25], \"spawn_valid\": false, \"spawn_surface_y\": null, \"spawn_issue\": \"No solid floor at (10,0,25). Place a solid block beneath spawn.\", \"block_count\": 3792, \"budget_remaining\": 4092}"
+        }
+      ],
+      "checkpoint_images": [],
+      "block_count_after_turn": 3792
+    },
+    {
+      "turn": 7,
+      "latency_s": 0.728,
+      "finish_reason": "tool_calls",
+      "prompt_tokens": 7084,
+      "completion_tokens": 159,
+      "reasoning_tokens": 0,
+      "reported_cost_usd": 0.000567,
+      "reasoning_text": "",
+      "assistant_text": "",
+      "tool_calls": [
+        {
+          "id": "call_3e0c31fe981fa39fb42957bf37ef6f6c",
+          "name": "mc_run_program",
+          "arguments": {
+            "code": "def build(world):\n    b = world.bounds\n    \n    # Fix spawn - need solid floor at (10,0,25)\n    world.set_block(10, 0, 25, \"polished_deepslate\")\n    \n    # Clear the area above spawn to ensure 2-block headroom\n    world.set_block(10, 1, 25, \"air\")\n    world.set_block(10, 2, 25, \"air\")\n    \n    print(\"Fixed spawn floor and cleared headroom\")",
+            "reset_first": false
+          },
+          "result": "{\"ok\": true, \"exec_ms\": 0.013, \"wall_ms\": 1795.772, \"ops_count\": 3, \"spawn\": [10, 1, 25], \"spawn_valid\": true, \"spawn_surface_y\": 1.0, \"block_count\": 3791, \"budget_remaining\": 4093}"
+        }
+      ],
+      "checkpoint_images": [],
+      "block_count_after_turn": 3791
+    },
+    {
+      "turn": 8,
+      "latency_s": 6.065,
+      "finish_reason": "tool_calls",
+      "prompt_tokens": 7363,
+      "completion_tokens": 326,
+      "reasoning_tokens": 0,
+      "reported_cost_usd": 0.000607,
+      "reasoning_text": "",
+      "assistant_text": "",
+      "tool_calls": [
+        {
+          "id": "call_d5b2ab6bd0b3d550e62f21561bb37781",
+          "name": "mc_run_program",
+          "arguments": {
+            "code": "def build(world):\n    b = world.bounds\n    \n    # Add more architectural details to create the cathedral feel\n    # Add arches between pillars using darker stone_bricks\n    # Create vertical columns connecting the main structural elements\n    \n    # Add decorative columns along the side walls\n    for z in range(b.min_z + 2, b.max_z - 2, 4):\n        # Left wall column\n        world.fill(b.min_x + 1, b.min_y + 1, z, b.min_x + 3, b.max_y - 2, z, \"stone_bricks\")\n        # Right wall column\n        world.fill(b.max_x - 3, b.min_y + 1, z, b.max_x - 1, b.max_y - 2, z, \"stone_bricks\")\n    \n    # Add hanging lanterns from ceiling\n    for x in range(b.min_x + 2, b.max_x - 2, 6):\n        for z in range(b.min_z + 2, b.max_z - 2, 6):\n            world.set_block(x, b.max_y - 1, z, \"chain[axis=y]\")\n            world.set_block(x, b.max_y - 2, z, \"lantern[hanging=true]\")\n    \n    print(\"Added decorative columns and hanging lanterns\")",
+            "reset_first": false
+          },
+          "result": "{\"ok\": false, \"error_kind\": \"timeout\", \"error\": \"TimeoutError: program exceeded 3.0s limit and was terminated (world rolled back).\", \"rolled_back\": true, \"block_count\": 3791, \"entity_count\": 0, \"budget_remaining\": 4093, \"progress\": \"Previous blocks and entities preserved. Retry with a corrected edit.\"}"
+        }
+      ],
+      "checkpoint_images": [],
+      "block_count_after_turn": 3791
+    },
+    {
+      "turn": 9,
+      "latency_s": 0.715,
+      "finish_reason": "tool_calls",
+      "prompt_tokens": 7819,
+      "completion_tokens": 152,
+      "reasoning_tokens": 0,
+      "reported_cost_usd": 0.000628,
+      "reasoning_text": "",
+      "assistant_text": "",
+      "tool_calls": [
+        {
+          "id": "call_92ef4440f3c6cd1bc5eeb5e5c53ffcc8",
+          "name": "mc_run_program",
+          "arguments": {
+            "code": "def build(world):\n    b = world.bounds\n    \n    # Add hanging lanterns from ceiling - simplified version\n    for x in [5, 10, 15]:\n        for z in [5, 10, 15, 20]:\n            world.set_block(x, b.max_y - 1, z, \"chain[axis=y]\")\n            world.set_block(x, b.max_y - 2, z, \"lantern[hanging=true]\")\n    \n    print(\"Added hanging lanterns\")",
+            "reset_first": false
+          },
+          "result": "{\"ok\": true, \"exec_ms\": 0.066, \"wall_ms\": 2483.544, \"ops_count\": 24, \"spawn\": [10, 1, 25], \"spawn_valid\": true, \"spawn_surface_y\": 1.0, \"block_count\": 3815, \"budget_remaining\": 4069}"
+        }
+      ],
+      "checkpoint_images": [],
+      "block_count_after_turn": 3815
+    },
+    {
+      "turn": 10,
+      "latency_s": 3.542,
+      "finish_reason": "tool_calls",
+      "prompt_tokens": 8101,
+      "completion_tokens": 64,
+      "reasoning_tokens": 0,
+      "reported_cost_usd": 0.00063,
+      "reasoning_text": "",
+      "assistant_text": "",
+      "tool_calls": [
+        {
+          "id": "call_6a8091bacccc80bfacb69691a513f093",
+          "name": "mc_submit",
+          "arguments": {
+            "notes": "Cathedral interior with polished_deepslate floor, stone_brick walls, stained glass windows, altar at far end, and hanging lanterns. Spawn area clear with solid floor beneath."
+          },
+          "result": "{\"ok\": true, \"submitted\": true, \"frozen\": true, \"block_count\": 3815, \"notes\": \"Cathedral interior with polished_deepslate floor, stone_brick walls, stained glass windows, altar at far end, and hanging lanterns. Spawn area clear with solid floor beneath.\", \"spawn\": [10, 1, 25], \"spawn_valid\": true, \"spawn_surface_y\": 1.0}"
+        }
+      ],
+      "checkpoint_images": [],
+      "block_count_after_turn": 3815
+    }
+  ]
+}

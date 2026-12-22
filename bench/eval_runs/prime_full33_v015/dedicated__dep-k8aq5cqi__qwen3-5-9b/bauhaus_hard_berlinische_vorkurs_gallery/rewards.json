@@ -1,0 +1,101 @@
+{
+  "model_id": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+  "task_id": "bauhaus_hard_berlinische_vorkurs_gallery",
+  "submitted_by_agent": true,
+  "reward_mode": "fidelity",
+  "hybrid_reward": {
+    "visual": 0.06944444444444445,
+    "scaffold": 1.0,
+    "reachable_coverage": 0.9684,
+    "valid_spawn": 1.0,
+    "submission": 1.0,
+    "usable_interior": 1.0,
+    "structure": 1.0,
+    "navigation": 0.98104,
+    "violations": 0,
+    "penalty": 0.0,
+    "navigation_gate": 1.0,
+    "scale": 1.0,
+    "total": 0.06931277777777778
+  },
+  "evaluation_failure": null,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 2845,
+    "max_blocks": 5990,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.9684,
+    "reachable_cells": 460,
+    "total_interior_cells": 475,
+    "inaccessible_component_count": 1
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 4.0
+    },
+    "unweighted_mean_1_to_10": 1.8,
+    "detected_failure_modes": [
+      "empty_box",
+      "missing_primary_elements",
+      "unfinished_interior"
+    ],
+    "strengths": [
+      "Basic spatial volume established"
+    ],
+    "defects": [
+      "Missing all primary furniture (orange tables)",
+      "Missing mezzanine gallery",
+      "Missing structural columns",
+      "Missing exhibition walls and art",
+      "Lack of material detail",
+      "Empty shell interior"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a plain grey room with a basic staircase and a grid-like ceiling; completely lacks the orange tables, columns, and gallery."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Confirms a hollow white/grey box with a basic staircase and a blue-tinted grid ceiling."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows empty grey walls and a flat floor with no architectural detailing or furniture."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows the side of the basic staircase and empty walls."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Reveals the build is a simple empty rectangular shell with a small staircase in one corner."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Confirms the lack of any interior elements, partitions, or the mezzanine level."
+      }
+    ],
+    "rationale": "The candidate failed to reconstruct almost every defining element of the reference. It provided a hollow, empty box with a basic staircase, omitting the orange tables, the mezzanine gallery, the columns, and the exhibition walls. While the views are coherent with each other, they coherently represent a void rather than the reference architecture.",
+    "error": null
+  }
+}

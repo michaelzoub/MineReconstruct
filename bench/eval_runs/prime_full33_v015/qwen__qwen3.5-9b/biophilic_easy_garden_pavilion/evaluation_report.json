@@ -1,0 +1,591 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-22T16:13:01Z",
+  "model_id": "qwen/qwen3.5-9b",
+  "model_slug": "qwen__qwen3.5-9b",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "biophilic_easy_garden_pavilion",
+    "title": "Amantaka Timber-Truss Tropical Garden Pool Pavilion (Luang Prabang)",
+    "style": "biophilic",
+    "style_label": "Biophilic / Tropical Modernism",
+    "difficulty": "easy",
+    "room_type": "Garden pool pavilion",
+    "bounds": {
+      "width": 16,
+      "height": 10,
+      "length": 18,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        15,
+        9,
+        17
+      ]
+    },
+    "max_blocks": 4096,
+    "canonical_spawn": [
+      7,
+      1,
+      15
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        7.5,
+        2.62,
+        15.5
+      ],
+      "look_at": [
+        7.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [],
+    "architectural_characteristics": [
+      "Serene single-volume tropical modernist pavilion with crisp white lime-plaster walls and pitched white-planked gable ceiling",
+      "Exposed dark teak king-post timber roof truss warmly uplit at the ridge junction",
+      "Centered rectangular sunken jade-green plunge/reflecting pool with stepped entry stairs and wooden coping ledges",
+      "Tall dark-framed multipane French glass doors swung open on the left facade directly onto lush tropical palm foliage and river pebbles",
+      "Symmetrical trio of slender vertical slit windows on the rear gable wall and recessed arched display niches with sculptural dark vessels on the right wall"
+    ],
+    "evaluation_criteria": [
+      "Must construct a rectangular white-walled gable-roofed pavilion featuring an exposed dark-wood triangular king-post roof truss spanning the upper volume",
+      "Floor center must contain a recessed stepped green-tinted indoor plunge/reflecting pool bordered by narrow walkways and low wood coping curbs",
+      "Left facade must include tall dark-mullioned French glass doors opening onto visible tropical greenery/palms outside",
+      "Rear wall must feature three narrow vertical centered windows, balanced by recessed arched wall niches along the right wall"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 10,
+    "tool_calls_count": 10,
+    "checkpoint_calls": 0,
+    "submitted_by_agent": true,
+    "rollout_error": null,
+    "prompt_tokens": 70489,
+    "completion_tokens": 5152,
+    "reasoning_tokens": 0
+  },
+  "artifacts": {
+    "run_dir": "qwen__qwen3.5-9b/biophilic_easy_garden_pavilion",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": null,
+    "entity_count": 0,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "model_id": "qwen/qwen3.5-9b",
+    "task_id": "biophilic_easy_garden_pavilion",
+    "submitted_by_agent": true,
+    "reward_mode": "fidelity",
+    "hybrid_reward": {
+      "visual": 0.1875,
+      "scaffold": 1.0,
+      "reachable_coverage": 0.4808,
+      "valid_spawn": 1.0,
+      "submission": 1.0,
+      "usable_interior": 1.0,
+      "structure": 1.0,
+      "navigation": 0.68848,
+      "violations": 1,
+      "penalty": 0.02,
+      "navigation_gate": 1.0,
+      "scale": 1.0,
+      "total": 0.17802582
+    },
+    "evaluation_failure": null,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 1215,
+      "max_blocks": 4096,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 1,
+        "invalid_material_attempts": 0,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 1,
+        "program_constraint_error_count": 1,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 0.4808,
+      "reachable_cells": 213,
+      "total_interior_cells": 443,
+      "inaccessible_component_count": 1
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 3.0,
+        "spatial_interpretation": 3.0,
+        "visual_architectural_similarity": 2.0,
+        "completeness": 2.0,
+        "multi_view_coherence": 4.0
+      },
+      "unweighted_mean_1_to_10": 2.8,
+      "detected_failure_modes": [
+        "missing_ceiling",
+        "unfinished_interior",
+        "empty_box",
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects"
+      ],
+      "strengths": [
+        "Correct basic room dimensions",
+        "Correct wall color"
+      ],
+      "defects": [
+        "Missing roof and ceiling",
+        "Pool is not a pool (no water, wrong material)",
+        "Roof truss is a floating cube",
+        "Missing doors and window frames",
+        "Missing wall niches",
+        "Floor material is sand instead of stone/plaster"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a basic white room with a dark wood rectangular frame on the floor and a large wooden block hanging from the ceiling. No water or pool is present."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Shows a plain white wall with a small window opening; lacks the arched niches and detailed wall textures of the reference."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows a sandy floor and a partial view of the wooden floor frame; the ceiling structure is a solid block rather than a truss."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows a completely blank white wall and sandy floor, indicating a lack of interior detail."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals the layout is a simple box with a wooden rectangle in the center; the 'pool' is filled with wood/sand rather than water."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the absence of a roof (open top), the absence of a pool, and that the 'truss' is just a floating wooden cube."
+        }
+      ],
+      "rationale": "The candidate failed to reconstruct the primary architectural features of the reference. The pool is missing water and is filled with sand/wood, the complex roof truss is reduced to a floating cube, and the ceiling is entirely absent. The interior is a bare shell lacking the doors, niches, and detailing that define the reference space.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 1215,
+    "max_blocks": 4096,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 1,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "program_constraint_error_count": 1,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        7,
+        1,
+        15
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 443,
+      "total_interior_cells": 443,
+      "reachable_cells": 213,
+      "unreachable_cells": 230,
+      "reachable_coverage_ratio": 0.4808,
+      "inaccessible_component_count": 1,
+      "largest_inaccessible_component_cells": 230,
+      "inaccessible_bboxes": [
+        {
+          "cell_count": 230,
+          "bbox": {
+            "min": [
+              1,
+              9,
+              0
+            ],
+            "max": [
+              14,
+              9,
+              16
+            ]
+          }
+        }
+      ],
+      "compute_ms": 19.729
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 7,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 45,
+    "candidates_rejected_void": 10,
+    "total_unique_voxels_covered": 125,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          7.5,
+          2.62,
+          15.5
+        ],
+        "look_at": [
+          7.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0571,
+        "novel_voxels_covered": 24
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          3.5,
+          3.62,
+          13.5
+        ],
+        "look_at": [
+          3.5,
+          3.201,
+          19.485
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          7.5,
+          2.62,
+          0.5
+        ],
+        "look_at": [
+          11.732,
+          2.201,
+          4.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 33
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          6.5,
+          3.62,
+          8.5
+        ],
+        "look_at": [
+          0.515,
+          3.201,
+          8.5
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 33
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          8.0,
+          25.2,
+          9.5
+        ],
+        "look_at": [
+          8.0,
+          1.0,
+          9.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          33.0,
+          27.0,
+          35.0
+        ],
+        "look_at": [
+          8.0,
+          2.0,
+          9.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 9781.73,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/biophilic_easy_garden_pavilion/renders/01_reference_aligned.png",
+        "bytes": 355748,
+        "capture_ms": 2427.17,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/biophilic_easy_garden_pavilion/renders/02_interior_coverage_1.png",
+        "bytes": 282951,
+        "capture_ms": 537.17,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/biophilic_easy_garden_pavilion/renders/03_interior_coverage_2.png",
+        "bytes": 360291,
+        "capture_ms": 401.65,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/biophilic_easy_garden_pavilion/renders/04_interior_coverage_3.png",
+        "bytes": 206087,
+        "capture_ms": 383.87,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/biophilic_easy_garden_pavilion/renders/05_top_down_cutaway.png",
+        "bytes": 328094,
+        "capture_ms": 392.65,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/biophilic_easy_garden_pavilion/renders/06_isometric_cutaway.png",
+        "bytes": 288875,
+        "capture_ms": 805.65,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 9.446,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 3773,
+      "completion_tokens": 1074,
+      "total_tokens": 4847
+    },
+    "individual_scores": {
+      "compositional_fidelity": 3.0,
+      "spatial_interpretation": 3.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 2.0,
+      "multi_view_coherence": 4.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a basic white room with a dark wood rectangular frame on the floor and a large wooden block hanging from the ceiling. No water or pool is present."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Shows a plain white wall with a small window opening; lacks the arched niches and detailed wall textures of the reference."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows a sandy floor and a partial view of the wooden floor frame; the ceiling structure is a solid block rather than a truss."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows a completely blank white wall and sandy floor, indicating a lack of interior detail."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals the layout is a simple box with a wooden rectangle in the center; the 'pool' is filled with wood/sand rather than water."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the absence of a roof (open top), the absence of a pool, and that the 'truss' is just a floating wooden cube."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Sunken jade-green plunge pool",
+          "candidate_representation": "Wooden frame with sand/wood filling",
+          "verdict": "inaccurate",
+          "notes": "The pool is not recessed, contains no water, and uses the wrong materials."
+        },
+        {
+          "reference_object": "Dark teak king-post roof truss",
+          "candidate_representation": "Floating dark wood cube",
+          "verdict": "heuristic_substitute",
+          "notes": "A simple block is used instead of modeling the triangular truss geometry."
+        },
+        {
+          "reference_object": "White-planked gable ceiling",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "The isometric view shows the structure has no roof or ceiling."
+        },
+        {
+          "reference_object": "French glass doors",
+          "candidate_representation": "Open gap in wall",
+          "verdict": "missing",
+          "notes": "No doors or glass panes were constructed."
+        },
+        {
+          "reference_object": "Trio of vertical slit windows",
+          "candidate_representation": "Three dark blocks/holes",
+          "verdict": "heuristic_substitute",
+          "notes": "Represented as simple holes without glass or frames."
+        },
+        {
+          "reference_object": "Arched display niches",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "The right wall is completely flat and blank."
+        },
+        {
+          "reference_object": "White lime-plaster walls",
+          "candidate_representation": "White concrete/quartz blocks",
+          "verdict": "accurate",
+          "notes": "The color and basic material match the white walls."
+        }
+      ],
+      "strengths": [
+        "Correct basic room dimensions",
+        "Correct wall color"
+      ],
+      "defects": [
+        "Missing roof and ceiling",
+        "Pool is not a pool (no water, wrong material)",
+        "Roof truss is a floating cube",
+        "Missing doors and window frames",
+        "Missing wall niches",
+        "Floor material is sand instead of stone/plaster"
+      ],
+      "detected_failure_modes": [
+        "missing_ceiling",
+        "unfinished_interior",
+        "empty_box",
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects"
+      ],
+      "compositional_fidelity": 3.0,
+      "spatial_interpretation": 3.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 2.0,
+      "multi_view_coherence": 4.0,
+      "rationale": "The candidate failed to reconstruct the primary architectural features of the reference. The pool is missing water and is filled with sand/wood, the complex roof truss is reduced to a floating cube, and the ceiling is entirely absent. The interior is a bare shell lacking the doors, niches, and detailing that define the reference space."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 61.0,
+    "total_pipeline_s": 86.638
+  },
+  "inference_cost": {
+    "agent_model": "qwen/qwen3.5-9b",
+    "agent_cost_usd": 0.006217,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001114,
+    "total_estimated_cost_usd": 0.007331
+  }
+}

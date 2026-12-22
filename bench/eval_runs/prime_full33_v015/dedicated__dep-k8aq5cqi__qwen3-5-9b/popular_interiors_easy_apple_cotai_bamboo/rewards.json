@@ -1,0 +1,86 @@
+{
+  "model_id": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+  "task_id": "popular_interiors_easy_apple_cotai_bamboo",
+  "submitted_by_agent": false,
+  "reward_mode": "fidelity",
+  "hybrid_reward": {
+    "visual": 0.06944444444444445,
+    "scaffold": 1.0,
+    "reachable_coverage": 0.0036,
+    "valid_spawn": 1.0,
+    "submission": 0.0,
+    "usable_interior": 1.0,
+    "structure": 1.0,
+    "navigation": 0.40216,
+    "violations": 1,
+    "penalty": 0.02,
+    "navigation_gate": 1.0,
+    "scale": 1.0,
+    "total": 0.06398692222222223
+  },
+  "evaluation_failure": null,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 2598,
+    "max_blocks": 4259,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.0036,
+    "reachable_cells": 1,
+    "total_interior_cells": 281,
+    "inaccessible_component_count": 3
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 4.0
+    },
+    "unweighted_mean_1_to_10": 1.8,
+    "detected_failure_modes": [
+      "empty_box",
+      "missing_primary_elements",
+      "unfinished_interior"
+    ],
+    "strengths": [],
+    "defects": [
+      "Complete absence of central architectural focal point",
+      "No furniture or interior assets",
+      "Lack of ceiling detailing (no skylight or track lines)",
+      "Empty shell geometry",
+      "No exterior bamboo garden representation"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic empty room with glass walls and a flat ceiling; completely lacks the central bamboo feature, furniture, and architectural detailing."
+      },
+      {
+        "view_label": "02_top_down_cutaway",
+        "observation": "Confirms the interior is a hollow, empty rectangular box with no internal geometry or furniture."
+      },
+      {
+        "view_label": "03_isometric_cutaway",
+        "observation": "Reveals a simple shell of glass blocks and a flat floor/ceiling, confirming the total absence of the reference's complex interior layout."
+      }
+    ],
+    "rationale": "The candidate failed to reconstruct any of the primary architectural or interior elements of the reference. It provided a hollow, empty glass box that lacks the central bamboo sanctuary, the furniture, and the specific ceiling/wall detailing. While the views are coherent with each other, they are coherent only in their shared emptiness and total lack of fidelity to the reference.",
+    "error": null
+  }
+}

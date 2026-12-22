@@ -1,0 +1,793 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-22T16:07:45Z",
+  "model_id": "qwen/qwen3.5-9b",
+  "model_slug": "qwen__qwen3.5-9b",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "brutalism_easy_concrete_forest_living",
+    "title": "Board-Formed Concrete & Walnut Forest Living Room (Brazilian Brutalism)",
+    "style": "brutalism",
+    "style_label": "Brutalism",
+    "difficulty": "easy",
+    "room_type": "Concrete forest living room",
+    "bounds": {
+      "width": 20,
+      "height": 10,
+      "length": 22,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        19,
+        9,
+        21
+      ]
+    },
+    "max_blocks": 4096,
+    "canonical_spawn": [
+      9,
+      1,
+      19
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        9.5,
+        2.62,
+        19.5
+      ],
+      "look_at": [
+        9.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [],
+    "architectural_characteristics": [
+      "Monolithic raw board-formed concrete ceiling slab with recessed square downlights supported by a round raw concrete column",
+      "Floor-to-ceiling slender-framed glass walls wrapping the rear and right sides, opening onto dense lush green forest foliage",
+      "Full-length warm walnut built-in media and bookshelf wall along the left side with warm linear cove lighting along the top",
+      "Grid-tiled pale stone/concrete floor furnished with a tufted dark leather lounge chair and ottoman, a long taupe-grey sofa on the right, a rustic red-framed wheeled coffee table, dark wood nesting tables in the foreground, and a round dining table near the rear glass"
+    ],
+    "evaluation_criteria": [
+      "Must construct a single-level open-plan living room capped by a raw grey concrete ceiling slab with recessed lights",
+      "Rear and right perimeter must be floor-to-ceiling glass opening onto lush exterior green trees/foliage",
+      "Left wall must feature a warm dark-wood built-in media/shelving unit with warm upper accent lighting",
+      "Interior must include the foreground dark wood tables, leather lounge chair, right-side sofa, red accent coffee table, and rear dining group with clear walkable circulation"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 10,
+    "tool_calls_count": 10,
+    "checkpoint_calls": 0,
+    "submitted_by_agent": true,
+    "rollout_error": null,
+    "prompt_tokens": 63627,
+    "completion_tokens": 3816,
+    "reasoning_tokens": 0
+  },
+  "artifacts": {
+    "run_dir": "qwen__qwen3.5-9b/brutalism_easy_concrete_forest_living",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": null,
+    "entity_count": 0,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "model_id": "qwen/qwen3.5-9b",
+    "task_id": "brutalism_easy_concrete_forest_living",
+    "submitted_by_agent": true,
+    "reward_mode": "fidelity",
+    "hybrid_reward": {
+      "visual": 0.2708333333333333,
+      "scaffold": 1.0,
+      "reachable_coverage": 0.7694,
+      "valid_spawn": 1.0,
+      "submission": 1.0,
+      "usable_interior": 1.0,
+      "structure": 1.0,
+      "navigation": 0.86164,
+      "violations": 0,
+      "penalty": 0.0,
+      "navigation_gate": 1.0,
+      "scale": 1.0,
+      "total": 0.26708608333333334
+    },
+    "evaluation_failure": null,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 1784,
+      "max_blocks": 4096,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 0,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 0,
+        "program_constraint_error_count": 0,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 0.7694,
+      "reachable_cells": 287,
+      "total_interior_cells": 373,
+      "inaccessible_component_count": 14
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 3.0,
+        "spatial_interpretation": 4.0,
+        "visual_architectural_similarity": 2.0,
+        "completeness": 4.0,
+        "multi_view_coherence": 5.0
+      },
+      "unweighted_mean_1_to_10": 3.6,
+      "detected_failure_modes": [
+        "heuristic_or_inaccurate_objects",
+        "missing_primary_elements"
+      ],
+      "strengths": [
+        "Basic spatial layout of walls and ceiling is present"
+      ],
+      "defects": [
+        "Extreme lack of detail in furniture (all basic cubes)",
+        "Incorrect material palette (striped walls instead of walnut panels)",
+        "Missing key architectural elements (column, dining set)",
+        "Poor representation of the exterior environment",
+        "Reference-aligned view is a flat texture, not a scene"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "This view is a flat texture of dark wood planks, not a 3D scene reconstruction."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Shows a room with a grey grid ceiling, blue glass walls, and a striped wood wall with floating bookshelves. Furniture consists of white and black blocks."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Confirms the use of basic block shapes for furniture and a lack of detailed architectural elements like the concrete column or specific furniture forms."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows a floating wooden block over a brown carpet, failing to represent the red wheeled coffee table or nesting tables."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals a very simplistic layout with basic rectangular blocks acting as placeholders for furniture; the 'forest' is just a thin line of leaves."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Shows the overall shell is a simple box with striped walls and basic block furniture, lacking all the sophisticated detailing of the reference."
+        }
+      ],
+      "rationale": "The candidate failed to capture almost any of the architectural sophistication of the reference. Furniture is reduced to generic colored cubes (heuristic substitutes), the walnut wall is incorrectly rendered as a striped pattern, and critical elements like the concrete column and dining area are missing. The 'reference-aligned' view is a complete failure as it is a 2D texture rather than a 3D perspective.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 1784,
+    "max_blocks": 4096,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        9,
+        1,
+        19
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0625,
+      "total_standable_cells": 373,
+      "total_interior_cells": 373,
+      "reachable_cells": 287,
+      "unreachable_cells": 86,
+      "reachable_coverage_ratio": 0.7694,
+      "inaccessible_component_count": 14,
+      "largest_inaccessible_component_cells": 15,
+      "inaccessible_bboxes": [
+        {
+          "cell_count": 15,
+          "bbox": {
+            "min": [
+              14,
+              4,
+              5
+            ],
+            "max": [
+              18,
+              4,
+              7
+            ]
+          }
+        },
+        {
+          "cell_count": 15,
+          "bbox": {
+            "min": [
+              14,
+              4,
+              10
+            ],
+            "max": [
+              18,
+              4,
+              12
+            ]
+          }
+        },
+        {
+          "cell_count": 13,
+          "bbox": {
+            "min": [
+              8,
+              3,
+              17
+            ],
+            "max": [
+              12,
+              3,
+              19
+            ]
+          }
+        },
+        {
+          "cell_count": 10,
+          "bbox": {
+            "min": [
+              0,
+              3,
+              15
+            ],
+            "max": [
+              3,
+              4,
+              17
+            ]
+          }
+        },
+        {
+          "cell_count": 10,
+          "bbox": {
+            "min": [
+              9,
+              3,
+              10
+            ],
+            "max": [
+              12,
+              4,
+              12
+            ]
+          }
+        },
+        {
+          "cell_count": 9,
+          "bbox": {
+            "min": [
+              3,
+              2,
+              3
+            ],
+            "max": [
+              5,
+              3,
+              5
+            ]
+          }
+        },
+        {
+          "cell_count": 4,
+          "bbox": {
+            "min": [
+              2,
+              7,
+              1
+            ],
+            "max": [
+              2,
+              7,
+              4
+            ]
+          }
+        },
+        {
+          "cell_count": 4,
+          "bbox": {
+            "min": [
+              14,
+              7,
+              16
+            ],
+            "max": [
+              14,
+              7,
+              19
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              0,
+              4,
+              8
+            ],
+            "max": [
+              0,
+              4,
+              8
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              1,
+              4,
+              0
+            ],
+            "max": [
+              1,
+              4,
+              0
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              3,
+              4,
+              0
+            ],
+            "max": [
+              3,
+              4,
+              0
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              4,
+              5,
+              8
+            ],
+            "max": [
+              4,
+              5,
+              8
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              10,
+              5,
+              18
+            ],
+            "max": [
+              10,
+              5,
+              18
+            ]
+          }
+        },
+        {
+          "cell_count": 1,
+          "bbox": {
+            "min": [
+              15,
+              3,
+              15
+            ],
+            "max": [
+              15,
+              3,
+              15
+            ]
+          }
+        }
+      ],
+      "compute_ms": 21.652
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 8,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 64,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 104,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          9.5,
+          2.62,
+          19.5
+        ],
+        "look_at": [
+          9.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 1.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          18.5,
+          4.62,
+          1.5
+        ],
+        "look_at": [
+          14.268,
+          4.201,
+          5.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          9.5,
+          4.62,
+          5.5
+        ],
+        "look_at": [
+          9.5,
+          4.201,
+          11.485
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          6.5,
+          2.62,
+          15.5
+        ],
+        "look_at": [
+          10.732,
+          2.201,
+          19.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 34
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          10.0,
+          28.8,
+          11.5
+        ],
+        "look_at": [
+          10.0,
+          1.0,
+          11.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          41.0,
+          31.0,
+          43.0
+        ],
+        "look_at": [
+          10.0,
+          2.0,
+          11.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 6683.6,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/brutalism_easy_concrete_forest_living/renders/01_reference_aligned.png",
+        "bytes": 10505,
+        "capture_ms": 365.79,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/brutalism_easy_concrete_forest_living/renders/02_interior_coverage_1.png",
+        "bytes": 566954,
+        "capture_ms": 412.83,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/brutalism_easy_concrete_forest_living/renders/03_interior_coverage_2.png",
+        "bytes": 439492,
+        "capture_ms": 317.98,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/brutalism_easy_concrete_forest_living/renders/04_interior_coverage_3.png",
+        "bytes": 372907,
+        "capture_ms": 279.35,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/brutalism_easy_concrete_forest_living/renders/05_top_down_cutaway.png",
+        "bytes": 474083,
+        "capture_ms": 284.55,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_baseline_v2/qwen__qwen3.5-9b/brutalism_easy_concrete_forest_living/renders/06_isometric_cutaway.png",
+        "bytes": 503061,
+        "capture_ms": 641.43,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 11.446,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 4279,
+      "completion_tokens": 1231,
+      "total_tokens": 5510
+    },
+    "individual_scores": {
+      "compositional_fidelity": 3.0,
+      "spatial_interpretation": 4.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 5.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "This view is a flat texture of dark wood planks, not a 3D scene reconstruction."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Shows a room with a grey grid ceiling, blue glass walls, and a striped wood wall with floating bookshelves. Furniture consists of white and black blocks."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Confirms the use of basic block shapes for furniture and a lack of detailed architectural elements like the concrete column or specific furniture forms."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows a floating wooden block over a brown carpet, failing to represent the red wheeled coffee table or nesting tables."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Reveals a very simplistic layout with basic rectangular blocks acting as placeholders for furniture; the 'forest' is just a thin line of leaves."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Shows the overall shell is a simple box with striped walls and basic block furniture, lacking all the sophisticated detailing of the reference."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "board-formed concrete ceiling",
+          "candidate_representation": "grey grid/stone blocks",
+          "verdict": "heuristic_substitute",
+          "notes": "Generic grey blocks instead of textured concrete slab."
+        },
+        {
+          "reference_object": "round raw concrete column",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "The structural column is completely omitted."
+        },
+        {
+          "reference_object": "floor-to-ceiling glass walls",
+          "candidate_representation": "blue glass blocks",
+          "verdict": "heuristic_substitute",
+          "notes": "Basic blue glass blocks without the slender framing seen in the reference."
+        },
+        {
+          "reference_object": "walnut built-in media/bookshelf wall",
+          "candidate_representation": "striped wood wall with floating bookshelves",
+          "verdict": "inaccurate",
+          "notes": "The wall is striped rather than a monolithic wood panel, and bookshelves are floating blocks."
+        },
+        {
+          "reference_object": "tufted dark leather lounge chair and ottoman",
+          "candidate_representation": "black block",
+          "verdict": "heuristic_substitute",
+          "notes": "Represented by a simple black cube."
+        },
+        {
+          "reference_object": "taupe-grey sofa",
+          "candidate_representation": "white block",
+          "verdict": "heuristic_substitute",
+          "notes": "Represented by a simple white cube."
+        },
+        {
+          "reference_object": "red-framed wheeled coffee table",
+          "candidate_representation": "brown wooden block",
+          "verdict": "inaccurate",
+          "notes": "Wrong color, wrong shape, and missing the wheels/frame."
+        },
+        {
+          "reference_object": "dark wood nesting tables",
+          "candidate_representation": "brown wooden block",
+          "verdict": "heuristic_substitute",
+          "notes": "Generic block placeholder."
+        },
+        {
+          "reference_object": "round dining table",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "The dining area is not represented."
+        },
+        {
+          "reference_object": "lush green forest foliage",
+          "candidate_representation": "thin line of leaf blocks",
+          "verdict": "heuristic_substitute",
+          "notes": "Extremely minimal representation compared to the dense forest in the reference."
+        }
+      ],
+      "strengths": [
+        "Basic spatial layout of walls and ceiling is present"
+      ],
+      "defects": [
+        "Extreme lack of detail in furniture (all basic cubes)",
+        "Incorrect material palette (striped walls instead of walnut panels)",
+        "Missing key architectural elements (column, dining set)",
+        "Poor representation of the exterior environment",
+        "Reference-aligned view is a flat texture, not a scene"
+      ],
+      "detected_failure_modes": [
+        "heuristic_or_inaccurate_objects",
+        "missing_primary_elements"
+      ],
+      "compositional_fidelity": 3.0,
+      "spatial_interpretation": 4.0,
+      "visual_architectural_similarity": 2.0,
+      "completeness": 4.0,
+      "multi_view_coherence": 5.0,
+      "rationale": "The candidate failed to capture almost any of the architectural sophistication of the reference. Furniture is reduced to generic colored cubes (heuristic substitutes), the walnut wall is incorrectly rendered as a striped pattern, and critical elements like the concrete column and dining area are missing. The 'reference-aligned' view is a complete failure as it is a 2D texture rather than a 3D perspective."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 37.823,
+    "total_pipeline_s": 76.753
+  },
+  "inference_cost": {
+    "agent_model": "qwen/qwen3.5-9b",
+    "agent_cost_usd": 0.005454,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001268,
+    "total_estimated_cost_usd": 0.006723
+  }
+}

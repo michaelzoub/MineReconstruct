@@ -1,0 +1,101 @@
+{
+  "model_id": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+  "task_id": "contemporary_medium_vesterheim_oculus",
+  "submitted_by_agent": true,
+  "reward_mode": "fidelity",
+  "hybrid_reward": {
+    "visual": 0.06944444444444445,
+    "scaffold": 1.0,
+    "reachable_coverage": 0.886,
+    "valid_spawn": 1.0,
+    "submission": 1.0,
+    "usable_interior": 1.0,
+    "structure": 1.0,
+    "navigation": 0.9316,
+    "violations": 0,
+    "penalty": 0.0,
+    "navigation_gate": 1.0,
+    "scale": 1.0,
+    "total": 0.06896944444444444
+  },
+  "evaluation_failure": null,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 2384,
+    "max_blocks": 4096,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 0,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.886,
+    "reachable_cells": 272,
+    "total_interior_cells": 307,
+    "inaccessible_component_count": 4
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 4.0
+    },
+    "unweighted_mean_1_to_10": 1.8,
+    "detected_failure_modes": [
+      "empty_box",
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects"
+    ],
+    "strengths": [
+      "Basic room dimensions are established"
+    ],
+    "defects": [
+      "Missing central oculus",
+      "Missing all windows",
+      "Missing all furniture and art",
+      "Missing structural columns",
+      "Lack of material detail",
+      "Empty shell interior"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "Shows a basic empty room with a textured brown ceiling and grey walls/floor; completely lacks the oculus, windows, and art."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Empty corner view showing plain white/grey walls and a flat textured ceiling."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Duplicate of previous view; confirms the interior is a bare, empty box."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Another empty corner view; no architectural detail or furniture present."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Confirms the build is a simple rectangular shell with no internal partitions or the central oculus feature."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Shows a basic hollow cube with no interior detailing, no windows, and no structural columns."
+      }
+    ],
+    "rationale": "The candidate failed to reconstruct any of the primary architectural features of the reference, delivering a bare, empty rectangular box. The defining sculptural oculus, structural columns, and gallery elements are entirely missing, and the materials are reduced to generic flat colors.",
+    "error": null
+  }
+}

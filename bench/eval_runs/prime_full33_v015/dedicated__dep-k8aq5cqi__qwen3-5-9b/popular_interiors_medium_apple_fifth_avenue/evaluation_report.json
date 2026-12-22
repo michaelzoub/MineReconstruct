@@ -1,0 +1,573 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-22T16:01:23Z",
+  "model_id": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+  "model_slug": "dedicated__dep-k8aq5cqi__qwen3-5-9b",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "popular_interiors_medium_apple_fifth_avenue",
+    "title": "Apple Fifth Avenue Flagship Hall (Foster + Partners, New York)",
+    "style": "popular_interiors",
+    "style_label": "Popular Interiors",
+    "difficulty": "medium",
+    "room_type": "Flagship retail hall",
+    "bounds": {
+      "width": 24,
+      "height": 11,
+      "length": 24,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        23,
+        10,
+        23
+      ]
+    },
+    "max_blocks": 5068,
+    "canonical_spawn": [
+      11,
+      1,
+      21
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        11.5,
+        2.62,
+        21.5
+      ],
+      "look_at": [
+        11.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [
+      {
+        "file": "extra_references/perspective_01.jpg",
+        "description": "Symmetrical axial view from the main floor showing the central spiral glass-and-steel staircase descending through the square skylight, flanked by indoor ficus trees, cylindrical columns, living green walls, and circular ceiling Sky Lenses."
+      }
+    ],
+    "architectural_characteristics": [
+      "Luminous subterranean flagship hall crowned by a sculpted white backlit ceiling punctured with symmetrical circular mirrored skylight oculi ('Sky Lenses') and a central square glass skylight",
+      "Monumental Forum wall clad in warm pale limestone hosting a huge flush black video screen fronted by grouped wooden cube Forum stools",
+      "Parallel rows of signature pale oak display tables arranged across a seamless bright cream terrazzo floor",
+      "Central spiral stainless-steel and glass staircase, paired indoor ficus trees in circular bench planters, brushed steel columns, and recessed living-plant side walls (visible across perspectives)"
+    ],
+    "evaluation_criteria": [
+      "Hall must feature pale warm-grey limestone walls with a prominent recessed black Forum display wall and wooden cube stools arranged cleanly in front",
+      "Seamless pale terrazzo floor must be organized with symmetrical parallel rows of minimalist light-oak display tables and wide navigable aisles",
+      "White ceiling must incorporate bright uniform illumination with circular skylight oculi and the central glass stairwell aperture",
+      "Secondary elements visible across perspectives (indoor trees in circular planters, sleek metallic columns, sculptural staircase) should integrate cohesively without cluttering floor circulation"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 10,
+    "tool_calls_count": 10,
+    "checkpoint_calls": 0,
+    "submitted_by_agent": false,
+    "rollout_error": null,
+    "prompt_tokens": 54151,
+    "completion_tokens": 6690,
+    "reasoning_tokens": 3909
+  },
+  "artifacts": {
+    "run_dir": "dedicated__dep-k8aq5cqi__qwen3-5-9b/popular_interiors_medium_apple_fifth_avenue",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": null,
+    "entity_count": 0,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "model_id": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+    "task_id": "popular_interiors_medium_apple_fifth_avenue",
+    "submitted_by_agent": false,
+    "reward_mode": "fidelity",
+    "hybrid_reward": {
+      "visual": 0.041666666666666664,
+      "scaffold": 1.0,
+      "reachable_coverage": 1.0,
+      "valid_spawn": 1.0,
+      "submission": 0.0,
+      "usable_interior": 1.0,
+      "structure": 1.0,
+      "navigation": 1.0,
+      "violations": 1,
+      "penalty": 0.02,
+      "navigation_gate": 1.0,
+      "scale": 1.0,
+      "total": 0.04083333333333333
+    },
+    "evaluation_failure": null,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 1496,
+      "max_blocks": 5068,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 0,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 1,
+        "program_constraint_error_count": 0,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 1.0,
+      "reachable_cells": 484,
+      "total_interior_cells": 484,
+      "inaccessible_component_count": 0
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 1.0,
+        "spatial_interpretation": 1.0,
+        "visual_architectural_similarity": 1.0,
+        "completeness": 1.0,
+        "multi_view_coherence": 4.0
+      },
+      "unweighted_mean_1_to_10": 1.6,
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "unfinished_interior"
+      ],
+      "strengths": [],
+      "defects": [
+        "Complete absence of all reference architectural elements",
+        "No furniture or interior detailing",
+        "Lack of material fidelity (plain grey/white blocks)",
+        "No ceiling structure or lighting",
+        "Empty shell geometry"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a completely empty grey box with a blue sky ceiling; no architectural elements from the reference are present."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Shows a corner of an empty grey room with a white floor."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows a corner of an empty grey room with a white floor."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows a corner of an empty grey room with a white floor."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms the build is a simple hollow square shell with no internal geometry or furniture."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the build is a basic empty box with no architectural detail."
+        }
+      ],
+      "rationale": "The candidate failed to reconstruct any part of the reference interior, providing only a hollow, empty grey box. Every single primary architectural element, piece of furniture, and decorative feature is missing. While the box is consistent across views, it contains zero substantive reference-aligned geometry.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 1496,
+    "max_blocks": 5068,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        11,
+        1,
+        21
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 484,
+      "total_interior_cells": 484,
+      "reachable_cells": 484,
+      "unreachable_cells": 0,
+      "reachable_coverage_ratio": 1.0,
+      "inaccessible_component_count": 0,
+      "largest_inaccessible_component_cells": 0,
+      "inaccessible_bboxes": [],
+      "compute_ms": 60.321
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 3,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 44,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 133,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          11.5,
+          2.62,
+          21.5
+        ],
+        "look_at": [
+          11.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.1429,
+        "novel_voxels_covered": 28
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          12.5,
+          2.62,
+          12.5
+        ],
+        "look_at": [
+          16.732,
+          2.201,
+          8.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          17.5,
+          2.62,
+          17.5
+        ],
+        "look_at": [
+          21.732,
+          2.201,
+          21.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          7.5,
+          2.62,
+          17.5
+        ],
+        "look_at": [
+          3.268,
+          2.201,
+          21.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          12.0,
+          31.6,
+          12.5
+        ],
+        "look_at": [
+          12.0,
+          1.0,
+          12.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          47.0,
+          34.0,
+          47.0
+        ],
+        "look_at": [
+          12.0,
+          2.0,
+          12.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 23566.13,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/popular_interiors_medium_apple_fifth_avenue/renders/01_reference_aligned.png",
+        "bytes": 240863,
+        "capture_ms": 5641.38,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/popular_interiors_medium_apple_fifth_avenue/renders/02_interior_coverage_1.png",
+        "bytes": 236825,
+        "capture_ms": 1741.36,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/popular_interiors_medium_apple_fifth_avenue/renders/03_interior_coverage_2.png",
+        "bytes": 234863,
+        "capture_ms": 1369.54,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/popular_interiors_medium_apple_fifth_avenue/renders/04_interior_coverage_3.png",
+        "bytes": 248055,
+        "capture_ms": 1129.97,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/popular_interiors_medium_apple_fifth_avenue/renders/05_top_down_cutaway.png",
+        "bytes": 221807,
+        "capture_ms": 838.73,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/popular_interiors_medium_apple_fifth_avenue/renders/06_isometric_cutaway.png",
+        "bytes": 217669,
+        "capture_ms": 1409.82,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 9.558,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 4043,
+      "completion_tokens": 944,
+      "total_tokens": 4987
+    },
+    "individual_scores": {
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 4.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "Shows a completely empty grey box with a blue sky ceiling; no architectural elements from the reference are present."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Shows a corner of an empty grey room with a white floor."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Shows a corner of an empty grey room with a white floor."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "Shows a corner of an empty grey room with a white floor."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms the build is a simple hollow square shell with no internal geometry or furniture."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Confirms the build is a basic empty box with no architectural detail."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Pale oak display tables",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "Completely omitted from the scene."
+        },
+        {
+          "reference_object": "Black Forum video screen",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "Completely omitted from the scene."
+        },
+        {
+          "reference_object": "Wooden cube Forum stools",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "Completely omitted from the scene."
+        },
+        {
+          "reference_object": "Spiral stainless-steel and glass staircase",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "Completely omitted from the scene."
+        },
+        {
+          "reference_object": "Circular mirrored skylight oculi (Sky Lenses)",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "Ceiling is a flat blue surface."
+        },
+        {
+          "reference_object": "Indoor ficus trees in circular planters",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "Completely omitted from the scene."
+        },
+        {
+          "reference_object": "Brushed steel columns",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "Completely omitted from the scene."
+        },
+        {
+          "reference_object": "Recessed living-plant side walls",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "Walls are plain grey."
+        }
+      ],
+      "strengths": [],
+      "defects": [
+        "Complete absence of all reference architectural elements",
+        "No furniture or interior detailing",
+        "Lack of material fidelity (plain grey/white blocks)",
+        "No ceiling structure or lighting",
+        "Empty shell geometry"
+      ],
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "unfinished_interior"
+      ],
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 4.0,
+      "rationale": "The candidate failed to reconstruct any part of the reference interior, providing only a hollow, empty grey box. Every single primary architectural element, piece of furniture, and decorative feature is missing. While the box is consistent across views, it contains zero substantive reference-aligned geometry."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 112.422,
+    "total_pipeline_s": 160.802
+  },
+  "inference_cost": {
+    "agent_model": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+    "agent_cost_usd": 0.0,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001125,
+    "total_estimated_cost_usd": 0.001125
+  }
+}

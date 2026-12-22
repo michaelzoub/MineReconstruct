@@ -1,0 +1,569 @@
+{
+  "schema_version": "1.0",
+  "timestamp": "2026-12-22T16:41:41Z",
+  "model_id": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+  "model_slug": "dedicated__dep-k8aq5cqi__qwen3-5-9b",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "task": {
+    "task_id": "biophilic_medium_courtyard_library",
+    "title": "Skylit Timber & Concrete Courtyard Reading Library",
+    "style": "biophilic",
+    "style_label": "Biophilic / Tropical Modernism",
+    "difficulty": "medium",
+    "room_type": "Courtyard library",
+    "bounds": {
+      "width": 16,
+      "height": 12,
+      "length": 22,
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        15,
+        11,
+        21
+      ]
+    },
+    "max_blocks": 4096,
+    "canonical_spawn": [
+      7,
+      1,
+      19
+    ],
+    "canonical_reference_camera": {
+      "pos": [
+        7.5,
+        2.62,
+        19.5
+      ],
+      "look_at": [
+        7.5,
+        2.4,
+        1.0
+      ],
+      "fov": 72.0
+    },
+    "reference_image": "reference.jpg",
+    "extra_references": [],
+    "architectural_characteristics": [
+      "Long narrow double-height reading gallery lined overhead on both walls with gridded warm timber bookshelves filled with books",
+      "Continuous louvered translucent skylight running the full length of the upper book-lined lightwell, spanned by rhythmic pale steel tie-beams fitted with articulated reading lamps",
+      "Continuous cantilevered warm-wood reading desk running along a floor-to-ceiling glass curtain wall overlooking an exterior gravel-and-pine courtyard garden",
+      "Opposite lower wall fitted with warm timber cabinetry, crisp white countertop, integrated black appliances, and a potted green houseplant",
+      "Polished raw grey concrete floor strip linking the cabinetry side and the sunlit window-desk seating zone down to a full-height rear bookshelf wall"
+    ],
+    "evaluation_criteria": [
+      "Must construct a tall, narrow linear gallery featuring upper gridded wood bookshelves along both sides beneath a continuous overhead skylight",
+      "Horizontal light-colored steel tie-beams must bridge rhythmically across the upper skylight void between the opposing bookshelf walls",
+      "Right facade must feature a floor-to-ceiling glazed wall looking onto an adjacent gravel-and-greenery courtyard, fronted inside by a continuous built-in wooden reading desk with chair and white table lamp",
+      "Left lower wall must feature built-in wood cabinetry with a light countertop and potted greenery, separated from the desk by a clean navigable grey concrete corridor floor"
+    ]
+  },
+  "rollout": {
+    "max_turns": 10,
+    "turns_taken": 10,
+    "tool_calls_count": 10,
+    "checkpoint_calls": 0,
+    "submitted_by_agent": true,
+    "rollout_error": null,
+    "prompt_tokens": 58389,
+    "completion_tokens": 6760,
+    "reasoning_tokens": 3838
+  },
+  "artifacts": {
+    "run_dir": "dedicated__dep-k8aq5cqi__qwen3-5-9b/biophilic_medium_courtyard_library",
+    "schematics": {
+      "full": "reconstruction.schem",
+      "cutaway": "reconstruction_cutaway.schem"
+    },
+    "entities": null,
+    "entity_count": 0,
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "trajectory": "trajectory.json",
+    "rewards": "rewards.json"
+  },
+  "rewards": {
+    "model_id": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+    "task_id": "biophilic_medium_courtyard_library",
+    "submitted_by_agent": true,
+    "reward_mode": "fidelity",
+    "hybrid_reward": {
+      "visual": 0.06944444444444445,
+      "scaffold": 1.0,
+      "reachable_coverage": 1.0,
+      "valid_spawn": 1.0,
+      "submission": 1.0,
+      "usable_interior": 1.0,
+      "structure": 1.0,
+      "navigation": 1.0,
+      "violations": 1,
+      "penalty": 0.02,
+      "navigation_gate": 1.0,
+      "scale": 1.0,
+      "total": 0.06805555555555556
+    },
+    "evaluation_failure": null,
+    "deterministic": {
+      "bounds_compliant": true,
+      "budget_compliant": true,
+      "schema_valid": true,
+      "multiblock_integrity_ok": true,
+      "support_integrity_ok": true,
+      "block_count": 1984,
+      "max_blocks": 4096,
+      "rollout_violations": {
+        "out_of_bounds_attempts": 0,
+        "invalid_material_attempts": 0,
+        "budget_exceeded_attempts": 0,
+        "program_error_count": 1,
+        "program_constraint_error_count": 0,
+        "post_freeze_mutation_attempts": 0
+      }
+    },
+    "navigability": {
+      "spawn_valid": true,
+      "reachable_coverage_ratio": 1.0,
+      "reachable_cells": 280,
+      "total_interior_cells": 280,
+      "inaccessible_component_count": 0
+    },
+    "multimodal_judge": {
+      "judge_model": "google/gemma-4-31b-it",
+      "individual_scores": {
+        "compositional_fidelity": 1.0,
+        "spatial_interpretation": 2.0,
+        "visual_architectural_similarity": 1.0,
+        "completeness": 1.0,
+        "multi_view_coherence": 4.0
+      },
+      "unweighted_mean_1_to_10": 1.8,
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects"
+      ],
+      "strengths": [],
+      "defects": [
+        "Complete absence of all primary furniture and architectural features",
+        "Lack of verticality and double-height volume",
+        "Missing all lighting and ceiling details",
+        "No material variety (only grey, white, and blue)",
+        "Empty shell construction"
+      ],
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "A completely empty grey room with one blue glass wall; no furniture, bookshelves, or architectural details present."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Shows a plain white wall and a blue glass wall meeting at a corner; no interior elements."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Repetition of the empty room view; no architectural fidelity to the reference."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "View of the blue glass wall and white wall; completely devoid of the reference's complex interior."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms the build is a simple rectangular box with no internal partitions, furniture, or ceiling details."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Reveals a hollow shell with three white walls and two blue glass walls; no bookshelves, desks, or lighting."
+        }
+      ],
+      "rationale": "The candidate failed to reconstruct any of the architectural or interior elements of the reference, providing only a hollow, empty box. While the build is consistent across views (multi-view coherence), it is a coherence of emptiness, lacking the bookshelves, desk, skylight, and cabinetry that define the scene.",
+      "error": null
+    }
+  },
+  "deterministic": {
+    "bounds_compliant": true,
+    "out_of_bounds_count": 0,
+    "budget_compliant": true,
+    "block_count": 1984,
+    "max_blocks": 4096,
+    "schema_valid": true,
+    "invalid_block_state_count": 0,
+    "invalid_block_states": [],
+    "multiblock_integrity_ok": true,
+    "multiblock_issues": [],
+    "support_integrity_ok": true,
+    "support_issues": [],
+    "rollout_violations": {
+      "out_of_bounds_attempts": 0,
+      "invalid_material_attempts": 0,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 1,
+      "program_constraint_error_count": 0,
+      "post_freeze_mutation_attempts": 0
+    },
+    "navigability": {
+      "spawn": [
+        7,
+        1,
+        19
+      ],
+      "spawn_valid": true,
+      "spawn_surface_y": 1.0,
+      "total_standable_cells": 280,
+      "total_interior_cells": 280,
+      "reachable_cells": 280,
+      "unreachable_cells": 0,
+      "reachable_coverage_ratio": 1.0,
+      "inaccessible_component_count": 0,
+      "largest_inaccessible_component_cells": 0,
+      "inaccessible_bboxes": [],
+      "compute_ms": 15.352
+    }
+  },
+  "camera_portfolio": {
+    "cutaway_y": 8,
+    "valid_interior_cameras": 3,
+    "candidates_evaluated": 192,
+    "candidates_rejected_clipping": 0,
+    "candidates_rejected_occlusion": 44,
+    "candidates_rejected_void": 0,
+    "total_unique_voxels_covered": 137,
+    "reference_camera_clear": true,
+    "fallback_triggered": false,
+    "cameras": [
+      {
+        "name": "01_reference_aligned",
+        "role": "reference_aligned",
+        "pos": [
+          7.5,
+          2.62,
+          19.5
+        ],
+        "look_at": [
+          7.5,
+          2.4,
+          1.0
+        ],
+        "fov": 72.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 33
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "role": "interior_coverage",
+        "pos": [
+          14.5,
+          2.62,
+          1.5
+        ],
+        "look_at": [
+          10.268,
+          2.201,
+          5.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "role": "interior_coverage",
+        "pos": [
+          9.5,
+          2.62,
+          8.5
+        ],
+        "look_at": [
+          5.268,
+          2.201,
+          12.732
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 35
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "role": "interior_coverage",
+        "pos": [
+          1.5,
+          2.62,
+          20.5
+        ],
+        "look_at": [
+          5.732,
+          2.201,
+          16.268
+        ],
+        "fov": 76.0,
+        "preset": "perspective",
+        "cutaway": false,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 34
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "role": "top_down_cutaway",
+        "pos": [
+          8.0,
+          30.8,
+          11.5
+        ],
+        "look_at": [
+          8.0,
+          1.0,
+          11.0
+        ],
+        "fov": 54.0,
+        "preset": "perspective",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "role": "isometric_cutaway",
+        "pos": [
+          37.0,
+          33.0,
+          43.0
+        ],
+        "look_at": [
+          8.0,
+          2.0,
+          11.0
+        ],
+        "fov": 54.0,
+        "preset": "isometric",
+        "cutaway": true,
+        "iso_pitch": 36.0,
+        "iso_yaw": 45.0,
+        "clearance_ok": true,
+        "near_occlusion_ratio": 0.0,
+        "void_escape_ratio": 0.0,
+        "novel_voxels_covered": 0
+      }
+    ]
+  },
+  "rendering": {
+    "backend": "schematic_headless_eval",
+    "license_note": "Validation backend uses schematic-renderer@1.6.1 (AGPL-3.0-only); production renderer licensing tracked in DESIGN.md Gate 2.",
+    "total_wall_ms": 7208.42,
+    "captures": [
+      {
+        "name": "01_reference_aligned",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/biophilic_medium_courtyard_library/renders/01_reference_aligned.png",
+        "bytes": 329583,
+        "capture_ms": 458.19,
+        "role": "reference_aligned",
+        "rel_file": "renders/01_reference_aligned.png"
+      },
+      {
+        "name": "02_interior_coverage_1",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/biophilic_medium_courtyard_library/renders/02_interior_coverage_1.png",
+        "bytes": 364647,
+        "capture_ms": 441.02,
+        "role": "interior_coverage",
+        "rel_file": "renders/02_interior_coverage_1.png"
+      },
+      {
+        "name": "03_interior_coverage_2",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/biophilic_medium_courtyard_library/renders/03_interior_coverage_2.png",
+        "bytes": 315734,
+        "capture_ms": 283.97,
+        "role": "interior_coverage",
+        "rel_file": "renders/03_interior_coverage_2.png"
+      },
+      {
+        "name": "04_interior_coverage_3",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/biophilic_medium_courtyard_library/renders/04_interior_coverage_3.png",
+        "bytes": 368050,
+        "capture_ms": 391.71,
+        "role": "interior_coverage",
+        "rel_file": "renders/04_interior_coverage_3.png"
+      },
+      {
+        "name": "05_top_down_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/biophilic_medium_courtyard_library/renders/05_top_down_cutaway.png",
+        "bytes": 268077,
+        "capture_ms": 289.66,
+        "role": "top_down_cutaway",
+        "rel_file": "renders/05_top_down_cutaway.png"
+      },
+      {
+        "name": "06_isometric_cutaway",
+        "file": "/Users/michaelzoubkoff/Documents/MineReconstruct/bench/eval_runs/qwen_post_trained_v2/dedicated__dep-k8aq5cqi__qwen3-5-9b/biophilic_medium_courtyard_library/renders/06_isometric_cutaway.png",
+        "bytes": 380536,
+        "capture_ms": 627.09,
+        "role": "isometric_cutaway",
+        "rel_file": "renders/06_isometric_cutaway.png"
+      }
+    ],
+    "comparison_sheet": "comparison_eval_vs_showcase.png",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "endpoint": "custom_client",
+    "latency_s": 8.312,
+    "views_used": [
+      "REFERENCE-ALIGNED (01_reference_aligned)",
+      "INTERIOR COVERAGE VIEW 1 (02_interior_coverage_1)",
+      "INTERIOR COVERAGE VIEW 2 (03_interior_coverage_2)",
+      "INTERIOR COVERAGE VIEW 3 (04_interior_coverage_3)",
+      "TOP-DOWN CUTAWAY (05_top_down_cutaway)",
+      "DIAGONAL CUTAWAY (06_isometric_cutaway)"
+    ],
+    "usage": {
+      "prompt_tokens": 3783,
+      "completion_tokens": 1023,
+      "total_tokens": 4806
+    },
+    "individual_scores": {
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 4.0
+    },
+    "evaluation": {
+      "per_view_observations": [
+        {
+          "view_label": "01_reference_aligned",
+          "observation": "A completely empty grey room with one blue glass wall; no furniture, bookshelves, or architectural details present."
+        },
+        {
+          "view_label": "02_interior_coverage_1",
+          "observation": "Shows a plain white wall and a blue glass wall meeting at a corner; no interior elements."
+        },
+        {
+          "view_label": "03_interior_coverage_2",
+          "observation": "Repetition of the empty room view; no architectural fidelity to the reference."
+        },
+        {
+          "view_label": "04_interior_coverage_3",
+          "observation": "View of the blue glass wall and white wall; completely devoid of the reference's complex interior."
+        },
+        {
+          "view_label": "05_top_down_cutaway",
+          "observation": "Confirms the build is a simple rectangular box with no internal partitions, furniture, or ceiling details."
+        },
+        {
+          "view_label": "06_isometric_cutaway",
+          "observation": "Reveals a hollow shell with three white walls and two blue glass walls; no bookshelves, desks, or lighting."
+        }
+      ],
+      "object_verifications": [
+        {
+          "reference_object": "Double-height gridded timber bookshelves",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "Completely omitted from both walls."
+        },
+        {
+          "reference_object": "Louvered translucent skylight",
+          "candidate_representation": "solid grey ceiling",
+          "verdict": "inaccurate",
+          "notes": "The ceiling is a flat, opaque grey surface."
+        },
+        {
+          "reference_object": "Steel tie-beams with reading lamps",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No structural beams or lighting fixtures present."
+        },
+        {
+          "reference_object": "Cantilevered wooden reading desk",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No desk or seating area constructed."
+        },
+        {
+          "reference_object": "Glass curtain wall",
+          "candidate_representation": "blue glass blocks",
+          "verdict": "heuristic_substitute",
+          "notes": "Used generic blue glass blocks to represent the window wall without the architectural framing."
+        },
+        {
+          "reference_object": "Timber cabinetry with white countertop",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "The lower wall is a plain white surface."
+        },
+        {
+          "reference_object": "Potted green houseplant",
+          "candidate_representation": "none",
+          "verdict": "missing",
+          "notes": "No greenery or decor present."
+        },
+        {
+          "reference_object": "Polished grey concrete floor",
+          "candidate_representation": "flat grey surface",
+          "verdict": "heuristic_substitute",
+          "notes": "A basic grey floor that lacks the specific zoning and material contrast of the reference."
+        }
+      ],
+      "strengths": [],
+      "defects": [
+        "Complete absence of all primary furniture and architectural features",
+        "Lack of verticality and double-height volume",
+        "Missing all lighting and ceiling details",
+        "No material variety (only grey, white, and blue)",
+        "Empty shell construction"
+      ],
+      "detected_failure_modes": [
+        "empty_box",
+        "missing_primary_elements",
+        "heuristic_or_inaccurate_objects"
+      ],
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 2.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 4.0,
+      "rationale": "The candidate failed to reconstruct any of the architectural or interior elements of the reference, providing only a hollow, empty box. While the build is consistent across views (multi-view coherence), it is a coherence of emptiness, lacking the bookshelves, desk, skylight, and cabinetry that define the scene."
+    }
+  },
+  "multimodal_judge_error": null,
+  "timing_s": {
+    "agent_rollout_s": 105.613,
+    "total_pipeline_s": 125.185
+  },
+  "inference_cost": {
+    "agent_model": "dedicated/dep-k8aq5cqi/qwen3-5-9b",
+    "agent_cost_usd": 0.0,
+    "judge_model": "google/gemma-4-31b-it",
+    "judge_cost_usd": 0.001099,
+    "total_estimated_cost_usd": 0.001099
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "model_id": "qwen/qwen3.5-9b",
+  "task_id": "popular_interiors_medium_apple_fifth_avenue",
+  "submitted_by_agent": true,
+  "reward_mode": "fidelity",
+  "hybrid_reward": {
+    "visual": 0.013888888888888888,
+    "scaffold": 1.0,
+    "reachable_coverage": 0.5021,
+    "valid_spawn": 1.0,
+    "submission": 1.0,
+    "usable_interior": 1.0,
+    "structure": 1.0,
+    "navigation": 0.70126,
+    "violations": 2,
+    "penalty": 0.04,
+    "navigation_gate": 1.0,
+    "scale": 1.0,
+    "total": 0.012935013333333334
+  },
+  "evaluation_failure": null,
+  "deterministic": {
+    "bounds_compliant": true,
+    "budget_compliant": true,
+    "schema_valid": true,
+    "multiblock_integrity_ok": true,
+    "support_integrity_ok": true,
+    "block_count": 2759,
+    "max_blocks": 5068,
+    "rollout_violations": {
+      "out_of_bounds_attempts": 1,
+      "invalid_material_attempts": 1,
+      "budget_exceeded_attempts": 0,
+      "program_error_count": 2,
+      "program_constraint_error_count": 2,
+      "post_freeze_mutation_attempts": 0
+    }
+  },
+  "navigability": {
+    "spawn_valid": true,
+    "reachable_coverage_ratio": 0.5021,
+    "reachable_cells": 243,
+    "total_interior_cells": 484,
+    "inaccessible_component_count": 1
+  },
+  "multimodal_judge": {
+    "judge_model": "google/gemma-4-31b-it",
+    "individual_scores": {
+      "compositional_fidelity": 1.0,
+      "spatial_interpretation": 1.0,
+      "visual_architectural_similarity": 1.0,
+      "completeness": 1.0,
+      "multi_view_coherence": 2.0
+    },
+    "unweighted_mean_1_to_10": 1.2,
+    "detected_failure_modes": [
+      "empty_box",
+      "missing_primary_elements",
+      "heuristic_or_inaccurate_objects",
+      "unfinished_interior"
+    ],
+    "strengths": [],
+    "defects": [
+      "Complete absence of primary architectural features",
+      "Failure to model the ceiling, staircase, and greenery",
+      "Incorrect material palette (grey instead of cream/white/limestone)",
+      "Lack of spatial organization and layout",
+      "Empty shell environment"
+    ],
+    "per_view_observations": [
+      {
+        "view_label": "01_reference_aligned",
+        "observation": "A close-up texture shot of oak planks; no architectural context or scene geometry is visible."
+      },
+      {
+        "view_label": "02_interior_coverage_1",
+        "observation": "Shows a single wooden table-like structure in a plain grey room with white walls; lacks all reference detailing."
+      },
+      {
+        "view_label": "03_interior_coverage_2",
+        "observation": "Shows the same wooden structure from a different angle; the environment remains a bare grey box."
+      },
+      {
+        "view_label": "04_interior_coverage_3",
+        "observation": "Shows a side view of the wooden block; confirms the absence of any other interior elements."
+      },
+      {
+        "view_label": "05_top_down_cutaway",
+        "observation": "Reveals a few wooden rectangles and some colored blocks on a grey floor; no architectural structure or layout fidelity."
+      },
+      {
+        "view_label": "06_isometric_cutaway",
+        "observation": "Shows a hollow white box with a few wooden planks on the floor; completely fails to reconstruct the reference hall."
+      }
+    ],
+    "rationale": "The candidate failed to reconstruct the scene, providing only a few wooden blocks inside a plain grey box. Every single primary architectural element from the reference\u2014including the ceiling, staircase, forum wall, and greenery\u2014is missing. The result is an empty shell with no fidelity to the reference's composition or visual identity.",
+    "error": null
+  }
+}
