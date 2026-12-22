@@ -2215,6 +2215,15 @@
         <div class="explore-bar">
           <div class="explore-filters">
             <label class="explore-filter-wrap">
+              <span class="eval-help" tabindex="0" role="note" aria-label="Difference between v1 eval and v2 eval">?<span class="eval-help-tip"><strong>v1 eval:</strong> Original 33-interior benchmark suite.<br><strong>v2 eval:</strong> Updated suite with the unified fidelity reward &amp; shared RL/eval tools (used for Qwen3.5-9B base vs RL).</span></span>
+              <span>Eval</span>
+              <select class="explore-select" id="filterEval" aria-label="Filter by eval version">
+                <option value="all"${state.exploreEval === "all" ? " selected" : ""}>All</option>
+                <option value="v2"${state.exploreEval === "v2" ? " selected" : ""}>v2 eval</option>
+                <option value="v1"${state.exploreEval === "v1" ? " selected" : ""}>v1 eval</option>
+              </select>
+            </label>
+            <label class="explore-filter-wrap">
               <span>Model</span>
               <select class="explore-select" id="filterModel" aria-label="Filter by model">
                 <option value="all"${state.exploreModel === "all" ? " selected" : ""}>All</option>
@@ -2222,15 +2231,6 @@
                   const shortName = displayModelName(mid);
                   return `<option value="${esc(mid)}"${state.exploreModel === mid ? " selected" : ""}>${esc(shortName)}</option>`;
                 }).join("")}
-              </select>
-            </label>
-            <label class="explore-filter-wrap">
-              <span>Eval</span>
-              <span class="eval-help" tabindex="0" role="note" aria-label="Difference between v1 eval and v2 eval">?<span class="eval-help-tip"><strong>v1 eval:</strong> Original 33-interior benchmark suite.<br><strong>v2 eval:</strong> Updated suite with the unified fidelity reward &amp; shared RL/eval tools (used for Qwen3.5-9B base vs RL).</span></span>
-              <select class="explore-select" id="filterEval" aria-label="Filter by eval version">
-                <option value="all"${state.exploreEval === "all" ? " selected" : ""}>All</option>
-                <option value="v2"${state.exploreEval === "v2" ? " selected" : ""}>v2 eval</option>
-                <option value="v1"${state.exploreEval === "v1" ? " selected" : ""}>v1 eval</option>
               </select>
             </label>
             <label class="explore-filter-wrap">
