@@ -1207,7 +1207,7 @@
       transform: translateX(-50%);
       width: 260px;
       padding: 10px 12px;
-      border-radius: 8px;
+      border-radius: var(--r-card);
       background: #18181b;
       color: #f4f4f5;
       font-family: var(--font-sans, system-ui, sans-serif);
@@ -2145,56 +2145,70 @@
       const styles = [...new Set(runs.map((r) => r.task?.style_label).filter(Boolean))];
       const rating = (run) => run.rewards?.multimodal_judge?.unweighted_mean_1_to_10;
 
-      const filtered = runs.filter((r) => {
-        if (state.exploreModel !== "all" && r.model_id !== state.exploreModel) return false;
-        if (state.exploreEval !== "all") {
-          const isV2 = evalVersionTag(r).isV2;
-          if (state.exploreEval === "v2" && !isV2) return false;
-          if (state.exploreEval === "v1" && isV2) return false;
-        }
-        if (state.exploreStyle !== "all" && r.task?.style_label !== state.exploreStyle) return false;
-        return true;
-      });
+      function updateExploreResults() {
+        const filtered = runs.filter((r) => {
+          if (state.exploreModel !== "all" && r.model_id !== state.exploreModel) return false;
+          if (state.exploreEval !== "all") {
+            const isV2 = evalVersionTag(r).isV2;
+            if (state.exploreEval === "v2" && !isV2) return false;
+            if (state.exploreEval === "v1" && isV2) return false;
+          }
+          if (state.exploreStyle !== "all" && r.task?.style_label !== state.exploreStyle) return false;
+          return true;
+        });
 
-      const ratingDirection = state.exploreRatingOrder === "desc" ? -1 : 1;
-      filtered.sort((a, b) => {
-        const aRating = rating(a);
-        const bRating = rating(b);
-        if (!Number.isFinite(aRating)) return Number.isFinite(bRating) ? 1 : 0;
-        if (!Number.isFinite(bRating)) return -1;
-        return ratingDirection * (aRating - bRating);
-      });
+        const ratingDirection = state.exploreRatingOrder === "desc" ? -1 : 1;
+        filtered.sort((a, b) => {
+          const aRating = rating(a);
+          const bRating = rating(b);
+          if (!Number.isFinite(aRating)) return Number.isFinite(bRating) ? 1 : 0;
+          if (!Number.isFinite(bRating)) return -1;
+          return ratingDirection * (aRating - bRating);
+        });
+
+        const hasFilter = state.exploreModel !== "all" || state.exploreEval !== "all" ||
+          state.exploreStyle !== "all" || state.exploreRatingOrder !== "desc";
+        const resetBtnEl = document.getElementById("filterReset");
+        if (resetBtnEl) resetBtnEl.hidden = !hasFilter;
+
+        const cardsHtml = filtered.length
+          ? `<div class="explore-grid">${filtered.map((run) => {
+              const shortModel = displayModelName(run.model_id);
+              const refUrl = runAssetUrl(run, "reference.jpg");
+              const [reconstruction] = getMinecraftImages(run, "showcase");
+              const renderUrl = reconstruction?.src;
+              const mean = rating(run);
+              return `
+                <button type="button" class="explore-card" data-open-run-model="${esc(run.model_id)}" data-open-run-task="${esc(run.task.task_id)}">
+                  <div class="explore-card-media">
+                    <img src="${esc(refUrl)}" alt="Reference: ${esc(run.task.title)}" loading="lazy" />
+                    <img src="${esc(renderUrl || refUrl)}" alt="Render: ${esc(run.task.title)}" loading="lazy" />
+                  </div>
+                  <div class="explore-card-body">
+                    <div class="explore-card-top">
+                      <span class="explore-card-tags">
+                        <span class="explore-card-model">${esc(shortModel)}</span>
+                        <span class="explore-card-eval${evalVersionTag(run).isV2 ? " explore-card-eval-v2" : ""}">${esc(evalVersionTag(run).label)}</span>
+                        <span class="explore-card-style">${esc(run.task.style_label)}</span>
+                      </span>
+                      <span class="explore-card-score" style="color:${scoreTone(mean, 10)}">${fmtNum(mean, 1)}</span>
+                    </div>
+                    <div class="explore-card-title">${esc(run.task.title)}</div>
+                  </div>
+                </button>`;
+            }).join("")}</div>`
+          : `<div class="empty-state">No experiments match the selected filters.</div>`;
+
+        const resultsEl = document.getElementById("exploreResults");
+        if (!resultsEl) return;
+        resultsEl.innerHTML = `${renderModelAverages(state.exploreModel)}${cardsHtml}`;
+        resultsEl.querySelectorAll("[data-open-run-model]").forEach((card) => {
+          card.onclick = () => enterViewer(card.dataset.openRunModel, card.dataset.openRunTask, true);
+        });
+      }
 
       const hasFilter = state.exploreModel !== "all" || state.exploreEval !== "all" ||
         state.exploreStyle !== "all" || state.exploreRatingOrder !== "desc";
-
-      const cardsHtml = filtered.length
-        ? `<div class="explore-grid">${filtered.map((run) => {
-            const shortModel = displayModelName(run.model_id);
-            const refUrl = runAssetUrl(run, "reference.jpg");
-            const [reconstruction] = getMinecraftImages(run, "showcase");
-            const renderUrl = reconstruction?.src;
-            const mean = rating(run);
-            return `
-              <button type="button" class="explore-card" data-open-run-model="${esc(run.model_id)}" data-open-run-task="${esc(run.task.task_id)}">
-                <div class="explore-card-media">
-                  <img src="${esc(refUrl)}" alt="Reference: ${esc(run.task.title)}" loading="lazy" />
-                  <img src="${esc(renderUrl || refUrl)}" alt="Render: ${esc(run.task.title)}" loading="lazy" />
-                </div>
-                <div class="explore-card-body">
-                  <div class="explore-card-top">
-                    <span class="explore-card-tags">
-                      <span class="explore-card-model">${esc(shortModel)}</span>
-                      <span class="explore-card-eval${evalVersionTag(run).isV2 ? " explore-card-eval-v2" : ""}">${esc(evalVersionTag(run).label)}</span>
-                      <span class="explore-card-style">${esc(run.task.style_label)}</span>
-                    </span>
-                    <span class="explore-card-score" style="color:${scoreTone(mean, 10)}">${fmtNum(mean, 1)}</span>
-                  </div>
-                  <div class="explore-card-title">${esc(run.task.title)}</div>
-                </div>
-              </button>`;
-          }).join("")}</div>`
-        : `<div class="empty-state">No experiments match the selected filters.</div>`;
 
       app.innerHTML = `
         ${isLocalViewer ? '<section id="evalProgress" class="eval-progress" aria-label="Live evaluations" hidden></section>' : ""}
@@ -2233,38 +2247,35 @@
                 <option value="asc"${state.exploreRatingOrder === "asc" ? " selected" : ""}>Lowest first</option>
               </select>
             </label>
-            ${hasFilter ? `<button type="button" class="explore-reset" id="filterReset">Reset</button>` : ""}
+            <button type="button" class="explore-reset" id="filterReset"${hasFilter ? "" : " hidden"}>Reset</button>
           </div>
         </div>
-        ${renderModelAverages(state.exploreModel)}
-        ${cardsHtml}
+        <div id="exploreResults"></div>
       `;
 
       renderEvalProgress();
+      updateExploreResults();
+
       const modelSel = document.getElementById("filterModel");
       const evalSel = document.getElementById("filterEval");
       const styleSel = document.getElementById("filterStyle");
       const ratingSel = document.getElementById("sortRating");
       const resetBtn = document.getElementById("filterReset");
-      if (modelSel) modelSel.onchange = () => { state.exploreModel = modelSel.value; renderExplore(); };
-      if (evalSel) evalSel.onchange = () => { state.exploreEval = evalSel.value; renderExplore(); };
-      if (styleSel) styleSel.onchange = () => { state.exploreStyle = styleSel.value; renderExplore(); };
-      if (ratingSel) ratingSel.onchange = () => {
-        state.exploreRatingOrder = ratingSel.value;
-        renderExplore();
-        document.getElementById("sortRating").focus();
-      };
+      if (modelSel) modelSel.onchange = () => { state.exploreModel = modelSel.value; updateExploreResults(); };
+      if (evalSel) evalSel.onchange = () => { state.exploreEval = evalSel.value; updateExploreResults(); };
+      if (styleSel) styleSel.onchange = () => { state.exploreStyle = styleSel.value; updateExploreResults(); };
+      if (ratingSel) ratingSel.onchange = () => { state.exploreRatingOrder = ratingSel.value; updateExploreResults(); };
       if (resetBtn) resetBtn.onclick = () => {
         state.exploreModel = "all";
         state.exploreEval = "all";
         state.exploreStyle = "all";
         state.exploreRatingOrder = "desc";
-        renderExplore();
+        if (modelSel) modelSel.value = "all";
+        if (evalSel) evalSel.value = "all";
+        if (styleSel) styleSel.value = "all";
+        if (ratingSel) ratingSel.value = "desc";
+        updateExploreResults();
       };
-
-      app.querySelectorAll("[data-open-run-model]").forEach((card) => {
-        card.onclick = () => enterViewer(card.dataset.openRunModel, card.dataset.openRunTask, true);
-      });
 
       animateViewerIn();
     }
